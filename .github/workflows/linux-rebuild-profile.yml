@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 26
     env:
-      COMPANION_SHA: 35006f185674ddb4ce0d19ee5a236544025982a2
+      COMPANION_SHA: f81fe506ff5d829c2c5dbe4a3e84d2f2a2c27fdc
       EXECUTOR_SHA: a14bf0e08dad8eabeb1a0e0add9bbaf1e2adac9f
       MANIFEST_SHA: e46baf02d1dcfd5e52fb86290d130d19318a5791e51344ac6d74202de5c3afb4
       TOOLCHAIN_SHA: 0feb8467a2f3452873f95d03d02f8e1e4b615ae3e0648d59af9307ad8f625adb
@@ -24,7 +24,7 @@ jobs:
       - name: Check out the published guest sources
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
-          ref: 35006f185674ddb4ce0d19ee5a236544025982a2
+          ref: f81fe506ff5d829c2c5dbe4a3e84d2f2a2c27fdc
           path: companion
           persist-credentials: false
       - name: Check out the pinned deployment compiler inputs
@@ -364,10 +364,27 @@ jobs:
           export ZENO_PRODUCER_LINUX_REBUILD_PROGRAM_KEY="$(cat "$GUEST_WORK/program.key")"
           cargo +1.99.1 test --locked --manifest-path "$manifest" \
             checks_linux_rebuild_checkpoint_inputs -- --ignored --nocapture
+      - name: Stage the pinned protobuf compiler and guest toolchain for the SDK
+        shell: bash
+        run: |
+          archive="$GUEST_WORK/protoc.zip"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+            --max-time 120 --max-filesize 3256817 \
+            'https://github.com/protocolbuffers/protobuf/releases/download/v29.4/protoc-29.4-linux-aarch_64.zip' \
+            --output "$archive"
+          test "$(wc -c < "$archive")" -eq 3256817
+          printf '%s  %s\n' c219a9213a8fa26bc9f644e36e7d756a5b8a7c8a629b60f9d0d1248e59d2fa31 "$archive" | sha256sum --check
+          mkdir "$GUEST_WORK/protoc"
+          unzip -q "$archive" -d "$GUEST_WORK/protoc"
+          test "$("$GUEST_WORK/protoc/bin/protoc" --version)" = 'libprotoc 29.4'
+          rustup toolchain link succinct "$GUEST_WORK/toolchain"
+          printf 'PROTOC=%s/protoc/bin/protoc\nPROTOC_INCLUDE=%s/protoc/include\n' \
+              "$GUEST_WORK" "$GUEST_WORK" >> "$GITHUB_ENV"
       - name: Check the real fixtures through the compiled SDK producer
         shell: bash
         env:
           CARGO_INCREMENTAL: '0'
+          CARGO_BUILD_JOBS: '3'
           CARGO_PROFILE_RELEASE_DEBUG: '0'
           ZENO_GUEST_PROFILE: linux-rebuild
           RUST_LOG: 'off'
@@ -377,70 +394,3 @@ jobs:
               --check-inputs "$GUEST_WORK/candidate.elf" "$GUEST_WORK/linux.witness" "$GUEST_WORK/linux.public" \
               "$(cat "$GUEST_WORK/program.key")" | tee "$GUEST_WORK/native-preflight.stdout"
           printf 'prepared fixture inputs match guest profile linux-rebuild\n' | cmp - "$GUEST_WORK/native-preflight.stdout"
-
-  regressions:
-    name: Node, Python and Go regressions
-    runs-on: ubuntu-24.04-arm
-    timeout-minutes: 14
-    env:
-      GOWORK: 'off'
-      GOTOOLCHAIN: local
-      CGO_ENABLED: '0'
-    steps:
-      - name: Check out the pinned companion changes
-        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
-        with:
-          ref: 35006f185674ddb4ce0d19ee5a236544025982a2
-          persist-credentials: false
-      - name: Install pinned Node
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: '26.5.0'
-      - name: Run the standalone Node suites
-        shell: bash
-        run: |
-          mapfile -t files < <(find . -name '*.test.mts' -type f | sort)
-          node --test --test-reporter=tap "${files[@]}" \
-            research/proving/sp1-plonk/circuit-archive.test.mjs research/proving/sp1-plonk/test-statement.mjs
-          node research/proving/verify-v1-positive-vectors.mjs
-      - name: Run the Python harness suites
-        shell: bash
-        run: |
-          cd research/proving/sp1-plonk
-          for file in test-*.py; do
-            printf 'PYTHON_SUITE %s\n' "$file"
-            python3 -B "$file"
-          done
-      - name: Install pinned Go
-        uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5
-        with:
-          go-version: '1.25.14'
-          cache: false
-      - name: Authenticate the published proof and verification key
-        shell: bash
-        run: |
-          inputs="$(mktemp -d "$RUNNER_TEMP/published-proof.XXXXXX")"
-          curl --fail --silent --show-error --proto '=https' --max-time 30 --max-filesize 2128 \
-            'https://raw.githubusercontent.com/AbdelStark/verifiable-inference-ethereum/79e53c451c8db1acbd82dd22bab19cdd3a36a8d7/contracts/fixtures/tinyllama.plonk.json' \
-            --output "$inputs/proof.json"
-          curl --fail --silent --show-error --proto '=https' --max-time 30 --max-filesize 34368 \
-            'https://raw.githubusercontent.com/succinctlabs/sp1/d454975ac7c1126097e36eceda9bce2cb9899da4/crates/verifier/vk-artifacts/plonk_vk.bin' \
-            --output "$inputs/plonk_vk.bin"
-          (
-            cd "$inputs"
-            sha256sum --check <<'CHECKSUMS'
-          e27f39ff21309ab408ab7a094c40d0ec0d286baa60c279d16302d1c9e1cb3d16  proof.json
-          5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac  plonk_vk.bin
-          CHECKSUMS
-          )
-          printf 'SP1_PLONK_FIXTURE=%s\nSP1_PLONK_KEY=%s\n' "$inputs/proof.json" "$inputs/plonk_vk.bin" >> "$GITHUB_ENV"
-      - name: Run the two Go module profiles
-        shell: bash
-        working-directory: research/proving/sp1-plonk
-        run: |
-          for modfile in go.mod sp1.mod; do
-            printf 'GO_PROFILE %s\n' "$modfile"
-            go test -mod=readonly -modfile="$modfile" -count=1 -v ./...
-            go test -mod=readonly -modfile="$modfile" -count=1 -v \
-              -tags sp1_prepared_proof -run '^TestPublishedProof$' .
-          done

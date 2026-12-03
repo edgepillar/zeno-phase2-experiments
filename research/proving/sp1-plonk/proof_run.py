@@ -286,7 +286,7 @@ def build_metadata_from_log(role, data):
     return record
 
 
-def check_executables(task, binaries, expected_configurations):
+def check_executables(task, binaries, expected_configurations, *, guest_profile="archived"):
     executions = {}
     sources = source_pins(Path(__file__).resolve().parent)
     for role, configuration in expected_configurations.items():
@@ -300,7 +300,7 @@ def check_executables(task, binaries, expected_configurations):
         if role in GO_CONFIGURATIONS:
             verify_go_build(record, configuration, binary["file"], sources)
         elif "hosted" in record:
-            verify_hosted_prover(record, binary["file"])
+            verify_hosted_prover(record, binary["file"], guest_profile=guest_profile)
         else:
             verify_prover_build(record, binary["file"])
         executions[role] = checked_file(binary["path"], binary["file"])
@@ -403,7 +403,7 @@ def run_captured_compression(task, *, setup_receipt, manifest, batch, captures, 
     inputs = prepared_objects(task, setup_receipt, manifest, batch, guest_profile=guest_profile)
     key, files, pins = check_prepared_inputs(setup_receipt, manifest, batch, inputs, guest_profile=guest_profile)
     binaries = materialize_captures(task, captures, PROVER_CONFIGURATIONS, method)
-    prover = check_executables(task, binaries, PROVER_CONFIGURATIONS)["prover"]
+    prover = check_executables(task, binaries, PROVER_CONFIGURATIONS, guest_profile=guest_profile)["prover"]
     bundle_path = task.write("compressed-proof.bin", b"")
     receipt_path = task.write("compressed-receipt.txt", b"")
     command = task.run([
@@ -446,7 +446,7 @@ def verify_captured_compression(task, *, compressed_record, setup_receipt, manif
         key=key, files=files, pins=pins,
     )
     binaries = materialize_captures(task, captures, PROVER_CONFIGURATIONS, method)
-    prover = str(check_executables(task, binaries, PROVER_CONFIGURATIONS)["prover"])
+    prover = str(check_executables(task, binaries, PROVER_CONFIGURATIONS, guest_profile=guest_profile)["prover"])
     command = _verify_compressed_proof(task, _producer_environment(task, guest_profile),
                                        prover, arguments, verify_timeout)
     evidence = {
@@ -471,7 +471,7 @@ def run_prepared_proof(task, *, transfer, setup_receipt, manifest, batch, inputs
         setup_receipt, manifest, batch, inputs, guest_profile=guest_profile, include_witness=include_witness,
     )
     elf_pin = guest_elf_pin(guest_profile)
-    executions = check_executables(task, binaries, PROOF_CONFIGURATIONS)
+    executions = check_executables(task, binaries, PROOF_CONFIGURATIONS, guest_profile=guest_profile)
     env = _producer_environment(task, guest_profile)
     prover = str(executions["prover"])
     if include_witness:
