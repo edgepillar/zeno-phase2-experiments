@@ -1,0 +1,132 @@
+{
+  "artifact_availability": {
+    "archived": {
+      "bytes": 8516112,
+      "sha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc",
+      "verified_retained_objects": 1
+    },
+    "relocatable": {
+      "bytes": 8515584,
+      "sha256": "270b6470afbe45f9b734ff047fa23b07465ddb521365f03616c6522a374f3ac0",
+      "verified_retained_objects": 0
+    },
+    "sibling_1": {
+      "bytes": 8516056,
+      "sha256": "ae85aa4753eda6fdf4a2dcabe779b07e7e3b5ea2e7a4f8fea20dcd10edfff7e8",
+      "verified_retained_objects": 0
+    },
+    "sibling_2": {
+      "bytes": 8516080,
+      "sha256": "a40245b382ab6796191a47720c495f8ec7e329ccc53b25ce9434d4c0af1cb608",
+      "verified_retained_objects": 0
+    }
+  },
+  "focused_node": {
+    "after": {
+      "commit": "cb2326a326e3c0caa7d6b998ff1db93cb8219a4b",
+      "counts": {
+        "fail": 0,
+        "pass": 45,
+        "skipped": 0,
+        "tests": 45
+      },
+      "exit": 0,
+      "runtime": "v26.5.0",
+      "stdout_sha256": "ce2c00ee0aa01c5c0c9b32983dd8dd547b538f23a1bd988e444a79b0b73fa75e"
+    },
+    "before": {
+      "commit": "c9e91e44f1821b91dbda04f4af974e8b3bac953b",
+      "counts": {
+        "fail": 0,
+        "pass": 45,
+        "skipped": 0,
+        "tests": 45
+      },
+      "exit": 0,
+      "runtime": "v26.5.0",
+      "stdout_sha256": "e980c393c3c24c0cad122d8dc4a78b2b863c0c009173667d12c686cf7cddb9f2"
+    }
+  },
+  "fresh_cargo_build": "NOT_RUN",
+  "inspection": {
+    "actual_exit": 0,
+    "matches_previous_archive_section_pins": 4,
+    "observed": {
+      "compiler": {
+        "bytes": 5023639,
+        "matches": 1,
+        "section": ".rodata",
+        "sha256": "72eb8cf885a7bb95882e0c0e0f39877587268aabad37a7e41893285b20c3aa2c"
+      },
+      "elf": {
+        "bytes": 8516112,
+        "sha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc"
+      },
+      "file_backed_sections": {
+        ".comment": {
+          "bytes": 164,
+          "sha256": "9bc5ebbf7a84dbc3fad713a35dfe77098e213d98520a89f828089a9987de0c8c"
+        },
+        ".data": {
+          "bytes": 9,
+          "sha256": "5e708146cbaa7e882d3646d4827bb4d35b3bebc89ee9d124d53462204676eae6"
+        },
+        ".eh_frame": {
+          "bytes": 9520,
+          "sha256": "8414219e5ba12c97a62eb0ce8b5a0c861c2456168d88528bb048b25ec2001737"
+        },
+        ".riscv.attributes": {
+          "bytes": 42,
+          "sha256": "771e5ad91a7a79f70d90637cf1b05265f9ba36dce25955b45f5bf52796c78b2e"
+        },
+        ".rodata": {
+          "bytes": 5219016,
+          "sha256": "5d62623a5b3ccc1d988e57fd2131471dbf72e2a91949497db457827189baf61c"
+        },
+        ".shstrtab": {
+          "bytes": 89,
+          "sha256": "09c70c33a280d81a10e9b5998b72c57318f0094f3f6e8356775b30010fb09b17"
+        },
+        ".strtab": {
+          "bytes": 1045593,
+          "sha256": "5d0c64189923c21ff9bc6abb5c52caf706c678edff339c966b94ceee20be8841"
+        },
+        ".symtab": {
+          "bytes": 716760,
+          "sha256": "3793ab74b043eb20bca14d5ea7866a20156535dfabf7a0e941cc52c4624a5cc0"
+        },
+        ".text": {
+          "bytes": 1523808,
+          "sha256": "d53d5821046a34d871d203cda431ac012a901150c884b343aa8993171ca8e747"
+        }
+      },
+      "path_marker_counts": {
+        "cargo_remap": {
+          "elf": 74,
+          "embedded_wasm": 0
+        },
+        "home": {
+          "elf": 0,
+          "embedded_wasm": 0
+        },
+        "volume": {
+          "elf": 0,
+          "embedded_wasm": 0
+        },
+        "workspace_remap": {
+          "elf": 76,
+          "embedded_wasm": 0
+        }
+      },
+      "status": "EMBEDDED_COMPILER_MATCH"
+    },
+    "revision": "cb2326a326e3c0caa7d6b998ff1db93cb8219a4b"
+  },
+  "relocatable_binary_comparison": "NOT_RUN_BYTES_UNAVAILABLE_IN_CHECKED_CATALOGS",
+  "scope": "Read-only contents check of the archived SP1 ELF",
+  "source": {
+    "path": "research/proving/sp1-plonk/inspect_guest_elf.py",
+    "revision": "cb2326a326e3c0caa7d6b998ff1db93cb8219a4b",
+    "sha256": "5d938eba7c2de162b0abfa9d6882cf86893b6669195fdea6571ab6155770c797"
+  }
+}

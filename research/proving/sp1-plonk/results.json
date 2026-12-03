@@ -1,0 +1,196 @@
+{
+  "go": "1.25.14",
+  "cgo": false,
+  "compiler_platform": "darwin/arm64",
+  "source_sha256": {
+    "go.mod": "42bbd1020456a85264fe9341edc93ac74f93e4b7e5ca05dd455656e09d557b0e",
+    "go.sum": "80ae2b862f3f45880e9d3551c6c4b5e1d2d7bf226d674764d7566f226a97a3c7",
+    "sp1.mod": "8c3dc3aa62d5855f02dc07a916af0be6f6e944c05e9c562e8ca07e318f890099",
+    "sp1.sum": "589b50aa8dc6dfbfbff21a2a680353898b22f044a9194ed56d1b5b4909a54d2a",
+    "verifier.go": "b48ac441c4bf4f552f18a1b686b88b3efe7e6733a195afe8e5035d501bb2e8c5",
+    "verifier_test.go": "500cafdfdf5893c886b210804ca371dd1f7ad7ff8fd2af6be82df5575b68aadb"
+  },
+  "matrix": {
+    "sp1-fork": {
+      "darwin/amd64": {
+        "execution": "Apple x86-64 translation",
+        "verification": "PASS"
+      },
+      "darwin/arm64": {
+        "execution": "native",
+        "verification": "PASS"
+      },
+      "linux/amd64": {
+        "execution": "QEMU 7.2.18 user mode",
+        "test_binary": {
+          "bytes": 6331931,
+          "sha256": "a155ebbee47554e53095462a3812245eb79e497ddc3c266fed3614327bd73d12"
+        },
+        "verification": "PASS"
+      },
+      "linux/arm64": {
+        "execution": "ARM64 container",
+        "verification": "PASS"
+      },
+      "windows/amd64": {
+        "compile": "PASS",
+        "verification": "NOT_RUN"
+      }
+    },
+    "upstream": {
+      "darwin/amd64": {
+        "execution": "Apple x86-64 translation",
+        "verification": "PASS"
+      },
+      "darwin/arm64": {
+        "execution": "native",
+        "verification": "PASS"
+      },
+      "linux/amd64": {
+        "execution": "QEMU 7.2.18 user mode",
+        "test_binary": {
+          "bytes": 6323414,
+          "sha256": "abf2343adbf8d774d50eed7620927d1f2f6d95891f96e1346f466b1551e9f595"
+        },
+        "verification": "PASS"
+      },
+      "linux/arm64": {
+        "execution": "ARM64 container",
+        "verification": "PASS"
+      },
+      "windows/amd64": {
+        "compile": "PASS",
+        "verification": "NOT_RUN"
+      }
+    }
+  },
+  "benchmark": {
+    "configurations": {
+      "sp1-fork": {
+        "median": {
+          "allocations_per_op": 911,
+          "bytes_per_op": 153973,
+          "ns_per_op": 1147413
+        },
+        "samples": [
+          {
+            "allocations_per_op": 911,
+            "bytes_per_op": 154120,
+            "iterations": 207,
+            "ns_per_op": 1148380
+          },
+          {
+            "allocations_per_op": 911,
+            "bytes_per_op": 153974,
+            "iterations": 204,
+            "ns_per_op": 1147413
+          },
+          {
+            "allocations_per_op": 911,
+            "bytes_per_op": 153973,
+            "iterations": 218,
+            "ns_per_op": 1075136
+          },
+          {
+            "allocations_per_op": 911,
+            "bytes_per_op": 153972,
+            "iterations": 204,
+            "ns_per_op": 1122580
+          },
+          {
+            "allocations_per_op": 911,
+            "bytes_per_op": 153972,
+            "iterations": 200,
+            "ns_per_op": 1163857
+          }
+        ]
+      },
+      "upstream": {
+        "median": {
+          "allocations_per_op": 911,
+          "bytes_per_op": 153974,
+          "ns_per_op": 1147853
+        },
+        "samples": [
+          {
+            "allocations_per_op": 911,
+            "bytes_per_op": 154129,
+            "iterations": 196,
+            "ns_per_op": 1152420
+          },
+          {
+            "allocations_per_op": 911,
+            "bytes_per_op": 153972,
+            "iterations": 205,
+            "ns_per_op": 1147853
+          },
+          {
+            "allocations_per_op": 911,
+            "bytes_per_op": 153972,
+            "iterations": 225,
+            "ns_per_op": 1105018
+          },
+          {
+            "allocations_per_op": 911,
+            "bytes_per_op": 153974,
+            "iterations": 187,
+            "ns_per_op": 1285652
+          },
+          {
+            "allocations_per_op": 911,
+            "bytes_per_op": 153974,
+            "iterations": 207,
+            "ns_per_op": 1137373
+          }
+        ]
+      }
+    },
+    "go_cpus": 1,
+    "platform": "darwin/arm64",
+    "time_target_ms": 200
+  },
+  "wrapped_proof_bytes": 964,
+  "native_proof_sha256": "ac9dcdbb31f49b1c25720339961ea0ff70548cd3bb9753a482f95a87e4ae0849",
+  "fixture": {
+    "url": "https://raw.githubusercontent.com/AbdelStark/verifiable-inference-ethereum/79e53c451c8db1acbd82dd22bab19cdd3a36a8d7/contracts/fixtures/tinyllama.plonk.json",
+    "sha256": "e27f39ff21309ab408ab7a094c40d0ec0d286baa60c279d16302d1c9e1cb3d16",
+    "bytes": 2128,
+    "git_blob": "fca972912db1e5cad7a5fadcccccb94000ae4990"
+  },
+  "verification_key": {
+    "url": "https://raw.githubusercontent.com/succinctlabs/sp1/d83ed91f96701209613720708f36ffce0e98ed33/crates/verifier/vk-artifacts/plonk_vk.bin",
+    "sha256": "5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac",
+    "bytes": 34368,
+    "git_blob": "81510a526f6d332111e36b815d6184a6d5c271f2"
+  },
+  "recorded_run_date_utc": "2026-11-30",
+  "scope": "Standalone pure-Go verification of the published SP1 v6.1.0 TinyLlama fixture",
+  "enclosing_command_outcomes": {
+    "upstream": [
+      {
+        "actual_exit": -9,
+        "output_complete": false
+      },
+      {
+        "actual_exit": 1,
+        "output_complete": true
+      }
+    ],
+    "sp1-fork": [
+      {
+        "actual_exit": 1,
+        "output_complete": true
+      }
+    ]
+  },
+  "linux_amd64_enclosing_command_outcomes": {
+    "upstream": {
+      "actual_exit": 0,
+      "output_complete": true
+    },
+    "sp1-fork": {
+      "actual_exit": 0,
+      "output_complete": true
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "archived_elf": {
+    "bytes": 8516112,
+    "sha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc"
+  },
+  "cargo_source": {
+    "revision": "5f94df4789f005f9a352888e8355ffc645b7ed0e",
+    "stable_hash": "https://github.com/rust-lang/cargo/blob/5f94df4789f005f9a352888e8355ffc645b7ed0e/src/workspace/source_id.rs#L504-L529"
+  },
+  "observations": {
+    "cargo_local_source_roles": {
+      "zeno-phase1-wasm": [
+        "sp1-wasm/runtime"
+      ],
+      "zeno-settlement-claim": [
+        "settlement-claim"
+      ],
+      "zeno-sp1-wasm-guest": [
+        "sp1-wasm/guest"
+      ]
+    },
+    "compiler_argv_tokens": 0,
+    "compiler_metadata_tokens": 0,
+    "layout": {
+      "absolute_claim_url_input": true,
+      "claim_outside_guest_workspace": true,
+      "staging_parent_name": "source"
+    },
+    "protected_streams_verified": 2,
+    "stderr_sha256": "6fc3b20faa8c817fe6e0bdc293f52b555f2d90a9c4e647279b24666a7518a9b8",
+    "stdout_sha256": "4f325c77eeb2a1873c3d3fb797e5cfa04ae291619e19d2dfd56067ff44249cda"
+  },
+  "qualifications": {
+    "elf_differences_attributed_to_workspace_identity": "NOT_ESTABLISHED",
+    "exact_archived_elf_rebuild": "NOT_ESTABLISHED",
+    "fresh_archived_layout_build": "NOT_RUN",
+    "native_plonk_wrap": "NOT_RUN"
+  },
+  "schema": "zeno:archived-guest-cargo-layout:v1",
+  "scope": "Source layout and compiler argument coverage observed in the original archived guest build streams.",
+  "stable_hash_rule": "Cargo hashes workspace-local paths relative to the workspace root. It hashes the source URL of an external path dependency."
+}

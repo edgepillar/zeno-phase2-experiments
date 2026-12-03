@@ -1,0 +1,88 @@
+{
+  "binding_evidence": {
+    "bytes": 2534,
+    "path": "research/proving/sp1-plonk/archived-checkpoint-tail-bound-results.json",
+    "revision": "b7fdb3aa5a21171ab59dc3b569eff6ddc897233a",
+    "sha256": "a4f4477932bdf04c05835033ce06397806fea1bf70661e3ec3c97cbefa92a7f1"
+  },
+  "command": {
+    "actual_exit": 0,
+    "output_complete": true,
+    "stdout": {
+      "bytes": 523,
+      "sha256": "91d151fe2926e8a52138c81902cffd85bc911c9b8ba71c5e4d98c510da45df0d"
+    }
+  },
+  "elf": {
+    "bytes": 8516112,
+    "sha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc"
+  },
+  "engine": "sp1-core-executor 6.10.0",
+  "inputs": {
+    "shortened-tail.digest": {
+      "bytes": 32,
+      "sha256": "102d26e44120040b77d2c8ef1460a673acd763f0636c430855bb4755483c73c0"
+    },
+    "shortened-tail.public": {
+      "bytes": 636,
+      "sha256": "a7be6609d8c2d553719e77607e2e90a8d727501e976680865b5c2b8fc96d02a5"
+    },
+    "shortened-tail.witness": {
+      "bytes": 3144,
+      "sha256": "3b5cb7941aa72be4f9a8d8dc742a7e60c769fcb6dea74cead561d9cff6b835e6"
+    }
+  },
+  "platform": {
+    "arch": "arm64",
+    "system": "Darwin"
+  },
+  "qualifications": {
+    "guest_execution": "PASS",
+    "native_plonk_wrap": "NOT_RUN",
+    "native_settlement": "NOT_RUN"
+  },
+  "range": {
+    "batchId": "1",
+    "end": "4",
+    "name": "shortened-tail",
+    "start": "3"
+  },
+  "results": {
+    "clock_units": 10020683,
+    "guest_exit": 0,
+    "masked_digest_sha256": "102d26e44120040b77d2c8ef1460a673acd763f0636c430855bb4755483c73c0",
+    "public_bytes": 636,
+    "public_sha256": "a7be6609d8c2d553719e77607e2e90a8d727501e976680865b5c2b8fc96d02a5",
+    "tests": {
+      "fail": 0,
+      "pass": 1,
+      "skip": 0
+    }
+  },
+  "schema": "zeno:r4-archived-checkpoint-tail-guest-execution:v1",
+  "scope": "Single archived guest execution using the synthetic batch-1 checkpoint-tail witness.",
+  "setup_evidence": {
+    "bytes": 2309,
+    "path": "research/proving/sp1-plonk/archived-sp1-light-setup-results.json",
+    "revision": "f5dfcafc0462ecb3f3a14b765a6e8afe5157e7c7",
+    "sha256": "55eba4e3733d2eb3b21f4fa5371ea788297b9d980a1482e5d414a78f7336062d"
+  },
+  "source_files": {
+    "Cargo.lock": {
+      "bytes": 71983,
+      "sha256": "7873fc651cb1a70f02098fce912f50a36e372eac23caad04d308a56d273bdfe5"
+    },
+    "Cargo.toml": {
+      "bytes": 222,
+      "sha256": "d60db8964b50ba1e5e8913bb325563c28bab8d21221ecaa295f1fa5fb1c1c9ca"
+    },
+    "execution.rs": {
+      "bytes": 1658,
+      "sha256": "81321e765f0e15647994b9b358fce8706b23ca6867e607970a804f550000b54b"
+    }
+  },
+  "toolchain": {
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+    "rust": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
+  }
+}

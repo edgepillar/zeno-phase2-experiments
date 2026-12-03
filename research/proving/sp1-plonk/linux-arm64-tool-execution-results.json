@@ -1,0 +1,365 @@
+{
+  "attempts": {
+    "first": {
+      "case_exits": {
+        "archived": 0,
+        "descriptor": 0,
+        "go": 0,
+        "protoc": 0,
+        "relocatable": 143
+      },
+      "guest_timeout_seconds": 120,
+      "qemu_exit": 0
+    },
+    "relocatable_retry": {
+      "boot_frames": [
+        {
+          "base_initramfs": {
+            "bytes": 9909747,
+            "sha256": "b571d07f3aec7c9b75ba184da3e7bccc15dfb36ef2c5e8aee4bed92d5becf0ae"
+          },
+          "guest_init": {
+            "bytes": 1047,
+            "sha256": "e53113033db0528a34a5772a88be6cc30b7e8c56877b32af18ddc6a0eccbd50a"
+          },
+          "initramfs": {
+            "bytes": 31907172,
+            "sha256": "3f5b1d60c27ffe33a0e8a9ccdac49c2029193c0e35ccdff50c85671eff2261b6"
+          },
+          "kernel": {
+            "bytes": 10416640,
+            "sha256": "4ac63d06e6cf5820905ffa7741292cfbe90fb0cf1edba4c42e871f6daf699437"
+          },
+          "stage": "boot_inputs"
+        },
+        {
+          "acceleration": "tcg",
+          "memory_mib": 3072,
+          "network": "none",
+          "stage": "qemu_boot",
+          "vcpus": 2,
+          "version": "QEMU emulator version 11.1.1"
+        },
+        {
+          "actual_exit": 0,
+          "stage": "qemu_exit"
+        }
+      ],
+      "case_exits": {
+        "relocatable": 0
+      },
+      "guest_timeout_seconds": 360,
+      "qemu_exit": 0
+    }
+  },
+  "boot_frames": [
+    {
+      "base_initramfs": {
+        "bytes": 9909747,
+        "sha256": "b571d07f3aec7c9b75ba184da3e7bccc15dfb36ef2c5e8aee4bed92d5becf0ae"
+      },
+      "descriptor_source": {
+        "bytes": 116,
+        "sha256": "509017e183fe3c95341ee63334a440e6cf969e2cb5ad8760a6d20f8ec020e53f"
+      },
+      "guest_init": {
+        "bytes": 1704,
+        "sha256": "65fd2d8ba8c2017ff3a11a60efa3cb7a3cf5dd2b6c17bff927ef0bc830ea99bd"
+      },
+      "initramfs": {
+        "bytes": 42581845,
+        "sha256": "3f32e622313f488bb2a84920e44016aa98f5ccc317093ec257bcc53b81ec9987"
+      },
+      "kernel": {
+        "bytes": 10416640,
+        "sha256": "4ac63d06e6cf5820905ffa7741292cfbe90fb0cf1edba4c42e871f6daf699437"
+      },
+      "stage": "boot_inputs"
+    },
+    {
+      "acceleration": "tcg",
+      "memory_mib": 3072,
+      "network": "none",
+      "stage": "qemu_boot",
+      "vcpus": 2,
+      "version": "QEMU emulator version 11.1.1"
+    },
+    {
+      "actual_exit": 0,
+      "stage": "qemu_exit"
+    }
+  ],
+  "boot_iso": {
+    "bytes": 94756864,
+    "sha256": "a7a629b626a7bb9e72590b5ff37261aea99cf3fa5ddd395ca4681f15465a6f94"
+  },
+  "descriptor_output": {
+    "bytes": 372,
+    "sha256": "bd8fcca2ee65423ba6b3d4f11172389ab163b66daa9021baf5b0b97cd930252d"
+  },
+  "fixture_archive_fingerprints": {
+    "archived": {
+      "bytes": 8516112,
+      "sha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc"
+    },
+    "go": {
+      "bytes": 57360344,
+      "sha256": "9bf234ea70ffec9347fdf6b22ce4add51717d3386a38a441e8c8743fceb5eaee"
+    },
+    "iso": {
+      "bytes": 94756864,
+      "sha256": "a7a629b626a7bb9e72590b5ff37261aea99cf3fa5ddd395ca4681f15465a6f94"
+    },
+    "protoc": {
+      "bytes": 3256817,
+      "sha256": "c219a9213a8fa26bc9f644e36e7d756a5b8a7c8a629b60f9d0d1248e59d2fa31"
+    },
+    "relocatable": {
+      "bytes": 8515584,
+      "sha256": "270b6470afbe45f9b734ff047fa23b07465ddb521365f03616c6522a374f3ac0"
+    },
+    "setup_cli": {
+      "bytes": 19932290,
+      "sha256": "d8cf8d08a78e21729f3f86ffc2f20d9af3ecf4bc33ac281befde28942266b38a"
+    }
+  },
+  "guest_kernel": "Linux 6.18.60-0-virt aarch64",
+  "harness": {
+    "research/proving/sp1-plonk/linux-arm64-relocatable-retry.patch": {
+      "bytes": 2583,
+      "sha256": "93483f31ff71fe3dd6f9e9f654205fdda46eda28b650b21a1a3eb9a57acad14b"
+    },
+    "research/proving/sp1-plonk/linux-arm64-tool-execution-init.sh": {
+      "bytes": 1704,
+      "sha256": "65fd2d8ba8c2017ff3a11a60efa3cb7a3cf5dd2b6c17bff927ef0bc830ea99bd"
+    },
+    "research/proving/sp1-plonk/linux-arm64-tool-execution.py": {
+      "bytes": 6113,
+      "sha256": "730fdbd4291ce52a3f17ff9123ff8f092994e5f3241ed22beb20ccaaeabf755e"
+    }
+  },
+  "input_fingerprints": {
+    "archived": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc",
+    "go": "4a78f4a4f9c8105e359b4b3877228c732b6084239cc1e17bab9a4819d0ff4374",
+    "protoc": "f320e9d99ac6e33a8bd53c5591e6bb3607e1d35b6cb911a4cc7fbbd480005bb1",
+    "relocatable": "270b6470afbe45f9b734ff047fa23b07465ddb521365f03616c6522a374f3ac0",
+    "setup_cli": "376f7a910376f3dd290de530bb71ad4eeec6245653053f25f838ff199828ce9a",
+    "timestamp": "14052c6042c1dd2d0b50245f2812eaab6eaf82db0b6e8ce483eae527f73b6ee8"
+  },
+  "native_linux_setup_scope": "OFFLINE_ARM64_QEMU_LIGHT",
+  "output_complete": true,
+  "profile_source": {
+    "archived": {
+      "elf": {
+        "bytes": 8516112,
+        "sha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc"
+      },
+      "expected_program_key": "009c641278503873fc90f85f2cb5e87d7497502b90c8bcd344227d32f24f70c5",
+      "prior_profile_evidence": {
+        "bytes": 2309,
+        "path": "research/proving/sp1-plonk/archived-sp1-light-setup-results.json",
+        "revision": "f5dfcafc0462ecb3f3a14b765a6e8afe5157e7c7",
+        "sha256": "55eba4e3733d2eb3b21f4fa5371ea788297b9d980a1482e5d414a78f7336062d"
+      }
+    },
+    "relocatable": {
+      "elf": {
+        "bytes": 8515584,
+        "sha256": "270b6470afbe45f9b734ff047fa23b07465ddb521365f03616c6522a374f3ac0"
+      },
+      "expected_program_key": "003e5c1214e1968e6d0e6e2010db18eb508f9704797a9e694eb9de097a960fa7",
+      "prior_profile_evidence": {
+        "bytes": 4891,
+        "path": "research/proving/sp1-plonk/relocatable-checkpoint-setup-results.json",
+        "revision": "77be56f673054de6d010945d9f624c1b43a202b2",
+        "sha256": "f14689d39a11c386b333cbe01f16a6dfea46764c94d0301b54d48092d9a82d8d"
+      }
+    }
+  },
+  "qemu_exit": 0,
+  "qualification": {
+    "archived_linux_light_setup": "PASS",
+    "linux_arm64_go_version": "PASS",
+    "linux_arm64_protoc_descriptor": "PASS",
+    "linux_arm64_workspace_build": "NOT_RUN",
+    "native_plonk_wrap": "NOT_RUN",
+    "relocatable_linux_light_setup": "PASS"
+  },
+  "results": {
+    "archived": {
+      "actual_exit": 0,
+      "captured_stderr_hex": "",
+      "captured_stdout_hex": "566572696669636174696f6e204b657920486173683a0a3078303039633634313237383530333837336663393066383566326362356538376437343937353032623930633862636433343432323764333266323466373063350a",
+      "output_complete": true,
+      "program_key": "009c641278503873fc90f85f2cb5e87d7497502b90c8bcd344227d32f24f70c5",
+      "state": "COMPLETE",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 90,
+        "sha256": "7c6aea29ea01f42c1790a77990baae5d09d694f1bf519472157a606945a9887f"
+      }
+    },
+    "descriptor": {
+      "actual_exit": 0,
+      "captured_stderr_hex": "",
+      "captured_stdout_hex": "",
+      "output_complete": true,
+      "state": "COMPLETE",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "go": {
+      "actual_exit": 0,
+      "captured_stderr_hex": "",
+      "captured_stdout_hex": "676f2076657273696f6e20676f312e32352e3134206c696e75782f61726d36340a",
+      "output_complete": true,
+      "state": "COMPLETE",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 33,
+        "sha256": "73918becf5bc914da78d512e39235857f1239fcc43d0b6fb2ada7670bfb33555"
+      }
+    },
+    "protoc": {
+      "actual_exit": 0,
+      "captured_stderr_hex": "",
+      "captured_stdout_hex": "6c696270726f746f632032392e340a",
+      "output_complete": true,
+      "state": "COMPLETE",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 15,
+        "sha256": "16b822cb2e811ff6d879377c36e5d3efca21cfd77d296839b6621d365d02454a"
+      }
+    },
+    "relocatable": {
+      "actual_exit": 0,
+      "captured_stderr_hex": "",
+      "captured_stdout_hex": "566572696669636174696f6e204b657920486173683a0a3078303033653563313231346531393638653664306536653230313064623138656235303866393730343739376139653639346562396465303937613936306661370a",
+      "output_complete": true,
+      "program_key": "003e5c1214e1968e6d0e6e2010db18eb508f9704797a9e694eb9de097a960fa7",
+      "state": "COMPLETE",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 90,
+        "sha256": "ed7fb2be24886b3371ad4d9e4f878c673093623ff41ff821a84cff35ae35185b"
+      }
+    }
+  },
+  "retry_source_pins": {
+    "init": {
+      "bytes": 1047,
+      "sha256": "e53113033db0528a34a5772a88be6cc30b7e8c56877b32af18ddc6a0eccbd50a"
+    },
+    "worker": {
+      "bytes": 5357,
+      "sha256": "ef15b68df56e4af8cdf87845a238060d208151598aced77545152dbc66475489"
+    }
+  },
+  "setup_receipts": {
+    "archived": {
+      "checked_cli_archive": {
+        "bytes": 19932290,
+        "sha256": "d8cf8d08a78e21729f3f86ffc2f20d9af3ecf4bc33ac281befde28942266b38a"
+      },
+      "command": {
+        "actual_exit": 0,
+        "output_complete": true,
+        "state": "COMPLETE",
+        "stdout": {
+          "bytes": 90,
+          "sha256": "7c6aea29ea01f42c1790a77990baae5d09d694f1bf519472157a606945a9887f"
+        }
+      },
+      "elf": {
+        "bytes": 8516112,
+        "sha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc"
+      },
+      "executable": {
+        "bytes": 51493808,
+        "sha256": "376f7a910376f3dd290de530bb71ad4eeec6245653053f25f838ff199828ce9a"
+      },
+      "platform": "linux_arm64",
+      "record_type": "SP1_SETUP_HANDOFF_V1",
+      "release_asset": {
+        "asset_id": 669538649,
+        "bytes": 19932290,
+        "commit": "d83ed91f96701209613720708f36ffce0e98ed33",
+        "platform": "linux_arm64",
+        "sha256": "d8cf8d08a78e21729f3f86ffc2f20d9af3ecf4bc33ac281befde28942266b38a",
+        "tag": "v6.10.0",
+        "url": "https://github.com/succinctlabs/sp1/releases/download/v6.10.0/cargo_prove_v6.10.0_linux_arm64.tar.gz"
+      },
+      "setup": {
+        "elfSha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc",
+        "programVKey": "009c641278503873fc90f85f2cb5e87d7497502b90c8bcd344227d32f24f70c5"
+      },
+      "setup_engine": "light",
+      "status": "COMPLETE"
+    },
+    "relocatable": {
+      "checked_cli_archive": {
+        "bytes": 19932290,
+        "sha256": "d8cf8d08a78e21729f3f86ffc2f20d9af3ecf4bc33ac281befde28942266b38a"
+      },
+      "command": {
+        "actual_exit": 0,
+        "output_complete": true,
+        "state": "COMPLETE",
+        "stdout": {
+          "bytes": 90,
+          "sha256": "ed7fb2be24886b3371ad4d9e4f878c673093623ff41ff821a84cff35ae35185b"
+        }
+      },
+      "elf": {
+        "bytes": 8515584,
+        "sha256": "270b6470afbe45f9b734ff047fa23b07465ddb521365f03616c6522a374f3ac0"
+      },
+      "executable": {
+        "bytes": 51493808,
+        "sha256": "376f7a910376f3dd290de530bb71ad4eeec6245653053f25f838ff199828ce9a"
+      },
+      "platform": "linux_arm64",
+      "record_type": "SP1_SETUP_HANDOFF_V1",
+      "release_asset": {
+        "asset_id": 669538649,
+        "bytes": 19932290,
+        "commit": "d83ed91f96701209613720708f36ffce0e98ed33",
+        "platform": "linux_arm64",
+        "sha256": "d8cf8d08a78e21729f3f86ffc2f20d9af3ecf4bc33ac281befde28942266b38a",
+        "tag": "v6.10.0",
+        "url": "https://github.com/succinctlabs/sp1/releases/download/v6.10.0/cargo_prove_v6.10.0_linux_arm64.tar.gz"
+      },
+      "setup": {
+        "elfSha256": "270b6470afbe45f9b734ff047fa23b07465ddb521365f03616c6522a374f3ac0",
+        "programVKey": "003e5c1214e1968e6d0e6e2010db18eb508f9704797a9e694eb9de097a960fa7"
+      },
+      "setup_engine": "light",
+      "status": "COMPLETE"
+    }
+  },
+  "workspace_inputs": {
+    "bytes": 8248,
+    "path": "research/proving/sp1-plonk/linux-arm64-workspace-inputs-results.json",
+    "revision": "3c772d8609a63c0a977be2288fb590ac609a7df2",
+    "sha256": "a254dc0daa37afc0e7952f487b27cbef0b8027f2ce2963e5ff5f310fd229d252"
+  }
+}

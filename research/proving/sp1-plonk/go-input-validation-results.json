@@ -1,0 +1,291 @@
+{
+  "current_adapter_sha256": "c6de335e6cede0ae6952f70c514fd6e8f82cd9d01e114ac6f6883b7c863e747c",
+  "full_statement_binding_suite": "NOT_RUN",
+  "prior_xgo_and_node_release_adapter_sha256": "6d15106b5f6b573f156f445613ebe8ae3ea0ba2768b24fe8a2611f6b832d4617",
+  "profiles": {
+    "sp1": {
+      "conclusion": "success",
+      "job_id": 143497322346,
+      "log_bytes": 22970,
+      "log_sha256": "ece4758130a4f5640a95193f7988862bbe7290c0138451f270b8f5a34291a2e3",
+      "observations": {
+        "after": {
+          "benchmark_exit": 0,
+          "counts": {
+            "fail": 0,
+            "pass": 7,
+            "skip": 0
+          },
+          "failed_tests": [],
+          "fixture_sha256": "e27f39ff21309ab408ab7a094c40d0ec0d286baa60c279d16302d1c9e1cb3d16",
+          "go": "go1.24.1 linux/amd64",
+          "key_sha256": "5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac",
+          "median_ns_per_op": 1342448.0,
+          "phase": "after",
+          "profile": "sp1",
+          "qualification_commit": "f7e30996d08a3b486acf6926dc520bc5bbdd14c2",
+          "run_attempt": "1",
+          "run_id": "46891724891",
+          "samples": [
+            {
+              "allocs_per_op": 907,
+              "bytes_per_op": 153796,
+              "iterations": 435,
+              "ns_per_op": 1342690.0
+            },
+            {
+              "allocs_per_op": 907,
+              "bytes_per_op": 153725,
+              "iterations": 439,
+              "ns_per_op": 1340825.0
+            },
+            {
+              "allocs_per_op": 907,
+              "bytes_per_op": 153727,
+              "iterations": 441,
+              "ns_per_op": 1334820.0
+            },
+            {
+              "allocs_per_op": 907,
+              "bytes_per_op": 153725,
+              "iterations": 436,
+              "ns_per_op": 1342448.0
+            },
+            {
+              "allocs_per_op": 907,
+              "bytes_per_op": 153726,
+              "iterations": 430,
+              "ns_per_op": 1344504.0
+            }
+          ],
+          "source_sha256": {
+            "go.mod": "42bbd1020456a85264fe9341edc93ac74f93e4b7e5ca05dd455656e09d557b0e",
+            "go.sum": "80ae2b862f3f45880e9d3551c6c4b5e1d2d7bf226d674764d7566f226a97a3c7",
+            "input_validation_test.go": "7ac32696b13a67c41a10bb48bacb4259cc7c0ebc793fc376e30e37f1ee157267",
+            "published_fixture_test.go": "63884e990f40e17d0b19d9ce6221306d5e160cf31d9e38e324e8efab382f253b",
+            "sp1.mod": "8c3dc3aa62d5855f02dc07a916af0be6f6e944c05e9c562e8ca07e318f890099",
+            "sp1.sum": "589b50aa8dc6dfbfbff21a2a680353898b22f044a9194ed56d1b5b4909a54d2a",
+            "verifier.go": "c6de335e6cede0ae6952f70c514fd6e8f82cd9d01e114ac6f6883b7c863e747c"
+          },
+          "test_exit": 0
+        },
+        "before": {
+          "benchmark_exit": 0,
+          "counts": {
+            "fail": 2,
+            "pass": 5,
+            "skip": 0
+          },
+          "failed_tests": [
+            "TestStatementInputPreflight",
+            "TestStatementInputPreflight/zero_program_key"
+          ],
+          "fixture_sha256": "e27f39ff21309ab408ab7a094c40d0ec0d286baa60c279d16302d1c9e1cb3d16",
+          "go": "go1.24.1 linux/amd64",
+          "key_sha256": "5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac",
+          "median_ns_per_op": 1343484.0,
+          "phase": "before",
+          "profile": "sp1",
+          "qualification_commit": "f7e30996d08a3b486acf6926dc520bc5bbdd14c2",
+          "run_attempt": "1",
+          "run_id": "46891724891",
+          "samples": [
+            {
+              "allocs_per_op": 907,
+              "bytes_per_op": 153796,
+              "iterations": 436,
+              "ns_per_op": 1342901.0
+            },
+            {
+              "allocs_per_op": 907,
+              "bytes_per_op": 153725,
+              "iterations": 436,
+              "ns_per_op": 1377912.0
+            },
+            {
+              "allocs_per_op": 907,
+              "bytes_per_op": 153725,
+              "iterations": 439,
+              "ns_per_op": 1341814.0
+            },
+            {
+              "allocs_per_op": 907,
+              "bytes_per_op": 153725,
+              "iterations": 440,
+              "ns_per_op": 1343484.0
+            },
+            {
+              "allocs_per_op": 907,
+              "bytes_per_op": 153726,
+              "iterations": 435,
+              "ns_per_op": 1349280.0
+            }
+          ],
+          "source_sha256": {
+            "go.mod": "42bbd1020456a85264fe9341edc93ac74f93e4b7e5ca05dd455656e09d557b0e",
+            "go.sum": "80ae2b862f3f45880e9d3551c6c4b5e1d2d7bf226d674764d7566f226a97a3c7",
+            "input_validation_test.go": "7ac32696b13a67c41a10bb48bacb4259cc7c0ebc793fc376e30e37f1ee157267",
+            "published_fixture_test.go": "63884e990f40e17d0b19d9ce6221306d5e160cf31d9e38e324e8efab382f253b",
+            "sp1.mod": "8c3dc3aa62d5855f02dc07a916af0be6f6e944c05e9c562e8ca07e318f890099",
+            "sp1.sum": "589b50aa8dc6dfbfbff21a2a680353898b22f044a9194ed56d1b5b4909a54d2a",
+            "verifier.go": "6d15106b5f6b573f156f445613ebe8ae3ea0ba2768b24fe8a2611f6b832d4617"
+          },
+          "test_exit": 1
+        }
+      }
+    },
+    "upstream": {
+      "conclusion": "success",
+      "job_id": 143497321637,
+      "log_bytes": 23007,
+      "log_sha256": "73942153936a41579b93ed25edf6845781e2d7d5146f9f6820da9dc13b302562",
+      "observations": {
+        "after": {
+          "benchmark_exit": 0,
+          "counts": {
+            "fail": 0,
+            "pass": 7,
+            "skip": 0
+          },
+          "failed_tests": [],
+          "fixture_sha256": "e27f39ff21309ab408ab7a094c40d0ec0d286baa60c279d16302d1c9e1cb3d16",
+          "go": "go1.24.1 linux/amd64",
+          "key_sha256": "5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac",
+          "median_ns_per_op": 1464048.0,
+          "phase": "after",
+          "profile": "upstream",
+          "qualification_commit": "f7e30996d08a3b486acf6926dc520bc5bbdd14c2",
+          "run_attempt": "1",
+          "run_id": "46891724891",
+          "samples": [
+            {
+              "allocs_per_op": 907,
+              "bytes_per_op": 153804,
+              "iterations": 397,
+              "ns_per_op": 1480345.0
+            },
+            {
+              "allocs_per_op": 907,
+              "bytes_per_op": 153726,
+              "iterations": 399,
+              "ns_per_op": 1458013.0
+            },
+            {
+              "allocs_per_op": 907,
+              "bytes_per_op": 153726,
+              "iterations": 398,
+              "ns_per_op": 1464048.0
+            },
+            {
+              "allocs_per_op": 907,
+              "bytes_per_op": 153725,
+              "iterations": 393,
+              "ns_per_op": 1540171.0
+            },
+            {
+              "allocs_per_op": 907,
+              "bytes_per_op": 153726,
+              "iterations": 404,
+              "ns_per_op": 1454095.0
+            }
+          ],
+          "source_sha256": {
+            "go.mod": "42bbd1020456a85264fe9341edc93ac74f93e4b7e5ca05dd455656e09d557b0e",
+            "go.sum": "80ae2b862f3f45880e9d3551c6c4b5e1d2d7bf226d674764d7566f226a97a3c7",
+            "input_validation_test.go": "7ac32696b13a67c41a10bb48bacb4259cc7c0ebc793fc376e30e37f1ee157267",
+            "published_fixture_test.go": "63884e990f40e17d0b19d9ce6221306d5e160cf31d9e38e324e8efab382f253b",
+            "sp1.mod": "8c3dc3aa62d5855f02dc07a916af0be6f6e944c05e9c562e8ca07e318f890099",
+            "sp1.sum": "589b50aa8dc6dfbfbff21a2a680353898b22f044a9194ed56d1b5b4909a54d2a",
+            "verifier.go": "c6de335e6cede0ae6952f70c514fd6e8f82cd9d01e114ac6f6883b7c863e747c"
+          },
+          "test_exit": 0
+        },
+        "before": {
+          "benchmark_exit": 0,
+          "counts": {
+            "fail": 2,
+            "pass": 5,
+            "skip": 0
+          },
+          "failed_tests": [
+            "TestStatementInputPreflight",
+            "TestStatementInputPreflight/zero_program_key"
+          ],
+          "fixture_sha256": "e27f39ff21309ab408ab7a094c40d0ec0d286baa60c279d16302d1c9e1cb3d16",
+          "go": "go1.24.1 linux/amd64",
+          "key_sha256": "5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac",
+          "median_ns_per_op": 1460249.0,
+          "phase": "before",
+          "profile": "upstream",
+          "qualification_commit": "f7e30996d08a3b486acf6926dc520bc5bbdd14c2",
+          "run_attempt": "1",
+          "run_id": "46891724891",
+          "samples": [
+            {
+              "allocs_per_op": 907,
+              "bytes_per_op": 153804,
+              "iterations": 397,
+              "ns_per_op": 1467260.0
+            },
+            {
+              "allocs_per_op": 907,
+              "bytes_per_op": 153726,
+              "iterations": 398,
+              "ns_per_op": 1468169.0
+            },
+            {
+              "allocs_per_op": 907,
+              "bytes_per_op": 153726,
+              "iterations": 399,
+              "ns_per_op": 1455368.0
+            },
+            {
+              "allocs_per_op": 907,
+              "bytes_per_op": 153726,
+              "iterations": 400,
+              "ns_per_op": 1454599.0
+            },
+            {
+              "allocs_per_op": 907,
+              "bytes_per_op": 153726,
+              "iterations": 402,
+              "ns_per_op": 1460249.0
+            }
+          ],
+          "source_sha256": {
+            "go.mod": "42bbd1020456a85264fe9341edc93ac74f93e4b7e5ca05dd455656e09d557b0e",
+            "go.sum": "80ae2b862f3f45880e9d3551c6c4b5e1d2d7bf226d674764d7566f226a97a3c7",
+            "input_validation_test.go": "7ac32696b13a67c41a10bb48bacb4259cc7c0ebc793fc376e30e37f1ee157267",
+            "published_fixture_test.go": "63884e990f40e17d0b19d9ce6221306d5e160cf31d9e38e324e8efab382f253b",
+            "sp1.mod": "8c3dc3aa62d5855f02dc07a916af0be6f6e944c05e9c562e8ca07e318f890099",
+            "sp1.sum": "589b50aa8dc6dfbfbff21a2a680353898b22f044a9194ed56d1b5b4909a54d2a",
+            "verifier.go": "6d15106b5f6b573f156f445613ebe8ae3ea0ba2768b24fe8a2611f6b832d4617"
+          },
+          "test_exit": 1
+        }
+      }
+    }
+  },
+  "qualification": {
+    "current_adapter_hosted_xgo_matrix": "NOT_RUN",
+    "full_statement_binding_suite": "NOT_RUN",
+    "native_zeno_proof": "NOT_RUN",
+    "published_proof": "PASS_IN_BOTH_PROFILES",
+    "synthetic_inputs": "PASS_IN_BOTH_PROFILES"
+  },
+  "run": {
+    "conclusion": "success",
+    "created_at": "2026-12-02T13:27:48Z",
+    "event": "push",
+    "head_branch": "qualify/r4-input-validation",
+    "head_sha": "f7e30996d08a3b486acf6926dc520bc5bbdd14c2",
+    "html_url": "https://github.com/edgepillar/zeno-docs/actions/runs/46891724891",
+    "id": 46891724891,
+    "run_attempt": 1,
+    "status": "completed",
+    "updated_at": "2026-12-02T13:28:53Z"
+  },
+  "schema": "zeno:r4-go-input-validation-results:v1",
+  "scope": "Go input preflight for synthetic headers and unchanged published SP1 v6.1.0 fixture.",
+  "uploaded_artifacts": 0
+}

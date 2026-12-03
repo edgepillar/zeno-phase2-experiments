@@ -1,0 +1,132 @@
+{
+  "baseline_revision": "c3ea42ff2e6e4dbc5a7b94713c37353f03b40930",
+  "changed_runner_files": [
+    "README.md",
+    "bind_replay.py",
+    "program_setup.py",
+    "proof_run.py",
+    "prover_build.py",
+    "runner_memory.py",
+    "verifier.go",
+    "verifier_test.go",
+    "verify_tail_handoff.py",
+    "zeno_shortened_batch.rs"
+  ],
+  "cli_checks": {
+    "new-verifier-historical-manifest": {
+      "exit": 0,
+      "manifest_sha256": "5c1a3aed8b9161e5b5222b5bbef5352a253dd95f263bd8bb5b028ef316596637",
+      "source_revision": "979113e062c48c29758f15e60c4226f1bf87d727",
+      "status": "HANDOFF_SOURCE_MATCH"
+    },
+    "new-verifier-selected-manifest": {
+      "exit": 0,
+      "manifest_sha256": "e46baf02d1dcfd5e52fb86290d130d19318a5791e51344ac6d74202de5c3afb4",
+      "source_revision": "a1a5d67765e1c50f295fd216986a390af7e90780",
+      "status": "HANDOFF_SOURCE_MATCH"
+    },
+    "old-verifier-historical-manifest": {
+      "exit": 0,
+      "manifest_sha256": "5c1a3aed8b9161e5b5222b5bbef5352a253dd95f263bd8bb5b028ef316596637",
+      "source_revision": "979113e062c48c29758f15e60c4226f1bf87d727",
+      "status": "HANDOFF_SOURCE_MATCH"
+    },
+    "old-verifier-selected-manifest": {
+      "exit": 1,
+      "manifest_sha256": "e46baf02d1dcfd5e52fb86290d130d19318a5791e51344ac6d74202de5c3afb4",
+      "status": "HISTORICAL_SOURCE_EQUALITY_REQUIRED"
+    }
+  },
+  "declarations_preserved": [
+    "fixture inputs",
+    "toolchain pins",
+    "runner sizing",
+    "recorded reproduction"
+  ],
+  "executor_files_checked": 11,
+  "guest_and_driver_files_checked": 30,
+  "historical_runner_source": {
+    "files_checked": 20,
+    "revision": "979113e062c48c29758f15e60c4226f1bf87d727"
+  },
+  "manifest": {
+    "bytes": 19213,
+    "path": "research/proving/sp1-plonk/checkpoint-tail-handoff.json",
+    "sha256": "e46baf02d1dcfd5e52fb86290d130d19318a5791e51344ac6d74202de5c3afb4"
+  },
+  "native_zeno_plonk_wrap": "NOT_RUN",
+  "previous_manifest": {
+    "path": "research/proving/sp1-plonk/checkpoint-tail-handoff.json",
+    "revision": "c3ea42ff2e6e4dbc5a7b94713c37353f03b40930",
+    "sha256": "5c1a3aed8b9161e5b5222b5bbef5352a253dd95f263bd8bb5b028ef316596637"
+  },
+  "python_tests": {
+    "new-control-on-baseline": {
+      "counts": {
+        "errors": 0,
+        "fail": 1,
+        "pass": 30,
+        "skipped": 0,
+        "tests": 31
+      },
+      "exit": 1
+    },
+    "python-baseline": {
+      "counts": {
+        "errors": 0,
+        "fail": 0,
+        "pass": 175,
+        "skipped": 0,
+        "tests": 175
+      },
+      "exit": 0
+    },
+    "python-candidate": {
+      "counts": {
+        "errors": 0,
+        "fail": 0,
+        "pass": 176,
+        "skipped": 0,
+        "tests": 176
+      },
+      "exit": 0
+    }
+  },
+  "reproduction_evidence_files_checked": 6,
+  "reproduction_evidence_revision": "46137a9b3407eada6bde070a1ae5c6c686f26769",
+  "retained_input_check": {
+    "current_and_historical_manifest_checks": "PASS",
+    "files": {
+      "guest.elf": {
+        "bytes": 8516112,
+        "sha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc"
+      },
+      "plonk_vk.bin": {
+        "bytes": 34368,
+        "sha256": "5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac"
+      },
+      "shortened-tail.draft.public": {
+        "bytes": 636,
+        "sha256": "8bf98c213d4240bbfab9100b22ce485d613a47c45e76aaeb8bf548e088a49297"
+      },
+      "shortened-tail.draft.witness": {
+        "bytes": 3144,
+        "sha256": "91fe1816c033a88314c22a19237d9a1162d6734c5736941f0fba0e791463f37d"
+      }
+    },
+    "status": "VERIFIED"
+  },
+  "schema": 1,
+  "selected_runner_source_revision": "a1a5d67765e1c50f295fd216986a390af7e90780",
+  "source_pins_checked": 20,
+  "tested_revision": "9a0613e4227fc48e1177296d5dd33f33f0b676b6",
+  "verified_linux_toolchains": {
+    "architecture": "arm64",
+    "archives": {
+      "cargo_prove_v6.10.0_linux_arm64.tar.gz": {
+        "bytes": 19932290,
+        "sha256": "d8cf8d08a78e21729f3f86ffc2f20d9af3ecf4bc33ac281befde28942266b38a"
+      }
+    }
+  }
+}

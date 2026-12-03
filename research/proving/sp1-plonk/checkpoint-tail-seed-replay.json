@@ -1,0 +1,184 @@
+{
+  "candidate_commit": "aba1943ad977e4d954b804b047b73494f41d12b0",
+  "focused_node_tests": {
+    "after": {
+      "commit": "aba1943ad977e4d954b804b047b73494f41d12b0",
+      "counts": {
+        "fail": 0,
+        "pass": 43,
+        "skipped": 0,
+        "tests": 43
+      },
+      "exit": 0,
+      "runtime": "v26.5.0",
+      "stdout_sha256": "1a3ec7d416f97d4ea0c026065b944b4bb91540bcd74fa938e03e450cfd355fec"
+    },
+    "before": {
+      "commit": "c42c9bdb679795d01c471a264f03addf0b163970",
+      "counts": {
+        "fail": 0,
+        "pass": 43,
+        "skipped": 0,
+        "tests": 43
+      },
+      "exit": 0,
+      "runtime": "v26.5.0",
+      "stdout_sha256": "6e969e650b25cfc213cade56778fa69bde67e1ba6f3da4b063d7efc9c3f56fa9"
+    }
+  },
+  "fresh_go_suite": "NOT_RUN_STORAGE_TASK_LIMIT",
+  "native_source_recovery": {
+    "fresh_native_seed_export": "NOT_RUN",
+    "historical_overlay_files_recovered": 2,
+    "local_source_pins": "MATCH",
+    "public_source_match": "NOT_ESTABLISHED",
+    "recorded_file_pins_matched": 22
+  },
+  "runs": {
+    "baseline": {
+      "actual_exit": 0,
+      "client": {
+        "repository": "Zeno-L2/zeno-client-ts",
+        "revision": "62e07ed81b1fa561274847bf7e198ce5c7af5aac"
+      },
+      "companion": "c42c9bdb679795d01c471a264f03addf0b163970",
+      "gas_table_sha256": "1a1cab016d17033fddea289e0e56ba8d382a61f6bf8d65f6b939012b905cbe02",
+      "manifest_sha256": "7bd9b41a2cdf801d70ee413876ea464be1b6f5a0ac0c28e73a860aba7024e8a0",
+      "node": "v26.5.0",
+      "outputs": {
+        "shortened-tail.draft.public": {
+          "bytes": 636,
+          "sha256": "8bf98c213d4240bbfab9100b22ce485d613a47c45e76aaeb8bf548e088a49297"
+        },
+        "shortened-tail.draft.witness": {
+          "bytes": 3144,
+          "sha256": "91fe1816c033a88314c22a19237d9a1162d6734c5736941f0fba0e791463f37d"
+        }
+      },
+      "scope": "Positive replay using the retained, verified synthetic seed bytes",
+      "sdk": {
+        "repository": "digitalSloth/znn-typescript-sdk",
+        "revision": "75cd2565bd388c1df6b441bfcc1670e8da483c77"
+      },
+      "seed_files": {
+        "batch-main.public": {
+          "bytes": 732,
+          "sha256": "ab077fea67823ad0c942adaf0e1fabb9e408c4030775ffb65d82655aec43119d"
+        },
+        "batch-main.witness": {
+          "bytes": 11023,
+          "sha256": "3eedf2a83bb8ea992db6cafd4e6d5048cb52be5d8e6850e049a6c6bba78f5717"
+        },
+        "batch-resume.public": {
+          "bytes": 732,
+          "sha256": "286e488ee8887d047656f8bc23f6f81ac03dffff37745b77ecf961b244cbb285"
+        }
+      },
+      "seed_stream": {
+        "bytes": 12487,
+        "sha256": "127856de9b52abcb046c72c771d35a5ed71eecab8be6e7e891bf03766029fd91"
+      },
+      "stderr_bytes": 0,
+      "stdout_bytes": 3780
+    },
+    "files-after": {
+      "actual_exit": 0,
+      "client": {
+        "repository": "Zeno-L2/zeno-client-ts",
+        "revision": "62e07ed81b1fa561274847bf7e198ce5c7af5aac"
+      },
+      "companion": "aba1943ad977e4d954b804b047b73494f41d12b0",
+      "gas_table_sha256": "1a1cab016d17033fddea289e0e56ba8d382a61f6bf8d65f6b939012b905cbe02",
+      "input_mode": "REGULAR_FILES",
+      "manifest_sha256": "7bd9b41a2cdf801d70ee413876ea464be1b6f5a0ac0c28e73a860aba7024e8a0",
+      "node": "v26.5.0",
+      "outputs": {
+        "shortened-tail.draft.public": {
+          "bytes": 636,
+          "sha256": "8bf98c213d4240bbfab9100b22ce485d613a47c45e76aaeb8bf548e088a49297"
+        },
+        "shortened-tail.draft.witness": {
+          "bytes": 3144,
+          "sha256": "91fe1816c033a88314c22a19237d9a1162d6734c5736941f0fba0e791463f37d"
+        }
+      },
+      "scope": "Positive replay using the retained, verified synthetic seed bytes",
+      "sdk": {
+        "repository": "digitalSloth/znn-typescript-sdk",
+        "revision": "75cd2565bd388c1df6b441bfcc1670e8da483c77"
+      },
+      "seed_files": {
+        "batch-main.public": {
+          "bytes": 732,
+          "sha256": "ab077fea67823ad0c942adaf0e1fabb9e408c4030775ffb65d82655aec43119d"
+        },
+        "batch-main.witness": {
+          "bytes": 11023,
+          "sha256": "3eedf2a83bb8ea992db6cafd4e6d5048cb52be5d8e6850e049a6c6bba78f5717"
+        },
+        "batch-resume.public": {
+          "bytes": 732,
+          "sha256": "286e488ee8887d047656f8bc23f6f81ac03dffff37745b77ecf961b244cbb285"
+        }
+      },
+      "seed_stream": {
+        "bytes": 12487,
+        "sha256": "127856de9b52abcb046c72c771d35a5ed71eecab8be6e7e891bf03766029fd91"
+      },
+      "stderr_bytes": 0,
+      "stdout_bytes": 3780
+    },
+    "stdin-after": {
+      "actual_exit": 0,
+      "client": {
+        "repository": "Zeno-L2/zeno-client-ts",
+        "revision": "62e07ed81b1fa561274847bf7e198ce5c7af5aac"
+      },
+      "companion": "aba1943ad977e4d954b804b047b73494f41d12b0",
+      "gas_table_sha256": "1a1cab016d17033fddea289e0e56ba8d382a61f6bf8d65f6b939012b905cbe02",
+      "input_mode": "BOUNDED_STDIN",
+      "manifest_sha256": "7bd9b41a2cdf801d70ee413876ea464be1b6f5a0ac0c28e73a860aba7024e8a0",
+      "node": "v26.5.0",
+      "outputs": {
+        "shortened-tail.draft.public": {
+          "bytes": 636,
+          "sha256": "8bf98c213d4240bbfab9100b22ce485d613a47c45e76aaeb8bf548e088a49297"
+        },
+        "shortened-tail.draft.witness": {
+          "bytes": 3144,
+          "sha256": "91fe1816c033a88314c22a19237d9a1162d6734c5736941f0fba0e791463f37d"
+        }
+      },
+      "scope": "Positive replay using the retained, verified synthetic seed bytes",
+      "sdk": {
+        "repository": "digitalSloth/znn-typescript-sdk",
+        "revision": "75cd2565bd388c1df6b441bfcc1670e8da483c77"
+      },
+      "seed_files": {
+        "batch-main.public": {
+          "bytes": 732,
+          "sha256": "ab077fea67823ad0c942adaf0e1fabb9e408c4030775ffb65d82655aec43119d"
+        },
+        "batch-main.witness": {
+          "bytes": 11023,
+          "sha256": "3eedf2a83bb8ea992db6cafd4e6d5048cb52be5d8e6850e049a6c6bba78f5717"
+        },
+        "batch-resume.public": {
+          "bytes": 732,
+          "sha256": "286e488ee8887d047656f8bc23f6f81ac03dffff37745b77ecf961b244cbb285"
+        }
+      },
+      "seed_stream": {
+        "bytes": 12487,
+        "sha256": "127856de9b52abcb046c72c771d35a5ed71eecab8be6e7e891bf03766029fd91"
+      },
+      "stderr_bytes": 0,
+      "stdout_bytes": 3780
+    }
+  },
+  "scope": "Positive checkpoint-tail draft replay with the three retained synthetic seed files",
+  "source_sha256": {
+    "research/proving/sp1-wasm/testdata/prepare-shortened-batch-replay.mjs": "7925f5d000fa277da18a073f8721d5d80ec6cbeb1844be6fab3551a8343db568",
+    "research/proving/sp1-wasm/testdata/reconstruct-shortened-batch-claims.mjs": "0eee9f7163302be8224d4b61e0599c23210c5b5c781f50f037de210bf27e2164"
+  }
+}

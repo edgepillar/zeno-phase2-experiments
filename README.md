@@ -55,3 +55,12 @@ node --test research/proving/batch-budget.test.mts \
 [Activation results](research/proving/batch-budget-empty-activation-results.json) ·
 [Proposer timing controls](phase-2/improvements/proposer-epoch-boundary-results.json) ·
 [Phase 2 SPEC proposal](https://github.com/Zeno-L2/zeno-docs/pull/1)
+
+## SP1 synthetic checkpoint guest
+
+The guest source bundle includes the locked Rust workspace, the
+deployment compiler driver, and the synthetic checkpoint seed replay.
+The public records cover source verification, guest execution,
+runner sizing, and bounded published-fixture verifier results.
+
+[Guest build and seed replay guide](SP1-GUEST.md)

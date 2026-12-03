@@ -1,0 +1,70 @@
+{
+  "check_prepared_inputs": "PASS",
+  "draft_replay": {
+    "actual_exit": 0,
+    "draft_inputs": {
+      "shortened-tail.draft.public": {
+        "bytes": 636,
+        "sha256": "8bf98c213d4240bbfab9100b22ce485d613a47c45e76aaeb8bf548e088a49297"
+      },
+      "shortened-tail.draft.witness": {
+        "bytes": 3144,
+        "sha256": "91fe1816c033a88314c22a19237d9a1162d6734c5736941f0fba0e791463f37d"
+      }
+    },
+    "output_complete": true,
+    "runtime": "v26.5.0",
+    "stream": {
+      "bytes": 3780,
+      "sha256": "cb27faf2c5a44460d405b108fc64e8069b75016919f26c46c6935298e35e3740"
+    }
+  },
+  "elf": {
+    "bytes": 8516112,
+    "sha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc"
+  },
+  "package_sha256": "d9024d301578300f88d3a11be8be524809454222b3cc3338bb008f9823deecab",
+  "prepared_manifest": {
+    "artifacts": {
+      "shortened-tail.digest": {
+        "bytes": 32,
+        "sha256": "102d26e44120040b77d2c8ef1460a673acd763f0636c430855bb4755483c73c0"
+      },
+      "shortened-tail.public": {
+        "bytes": 636,
+        "sha256": "a7be6609d8c2d553719e77607e2e90a8d727501e976680865b5c2b8fc96d02a5"
+      },
+      "shortened-tail.witness": {
+        "bytes": 3144,
+        "sha256": "3b5cb7941aa72be4f9a8d8dc742a7e60c769fcb6dea74cead561d9cff6b835e6"
+      }
+    },
+    "guestElfSha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc",
+    "programVKey": "009c641278503873fc90f85f2cb5e87d7497502b90c8bcd344227d32f24f70c5",
+    "ranges": [
+      {
+        "batchId": "1",
+        "end": "4",
+        "name": "shortened-tail",
+        "start": "3"
+      }
+    ],
+    "registryId": "b1a07fecfb131d38e9179b2141199197217074975aba34d1a822c3a9352085f0",
+    "scope": "SYNTHETIC_CHECKPOINT_POLICY"
+  },
+  "previous_handoff_sha256": "da40bef66429c3bc27a5fb21ea98a4b8da3096dea2fc755b23f27a974ac5375f",
+  "qualification": {
+    "native_plonk_wrap": "NOT_RUN",
+    "native_settlement": "NOT_RUN"
+  },
+  "schema": "zeno:r4-archived-checkpoint-tail-bound-results:v1",
+  "scope": "Batch 1 synthetic replay bound to the verified archived SP1 program setup.",
+  "seed_manifest_sha256": "39bd4a21669f13b68fcab185433c83267f823f3c3539809f9a5e1a5142694d3a",
+  "setup_evidence": {
+    "bytes": 2309,
+    "path": "research/proving/sp1-plonk/archived-sp1-light-setup-results.json",
+    "revision": "f5dfcafc0462ecb3f3a14b765a6e8afe5157e7c7",
+    "sha256": "55eba4e3733d2eb3b21f4fa5371ea788297b9d980a1482e5d414a78f7336062d"
+  },
+  "source_revision": "99d7aa411b3d7ba9ea49350e872474061b254d6c"
+}

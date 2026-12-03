@@ -1,0 +1,220 @@
+{
+  "binary_capture_complete": true,
+  "build_arguments": [
+    "build",
+    "--release",
+    "--locked",
+    "--bin",
+    "zeno_shortened_batch",
+    "--message-format=json"
+  ],
+  "cargo_build_exit": 0,
+  "cargo_manifest": {
+    "bytes": 412,
+    "sha256": "bfb74c3d7f6157cf3443ec0a9479d933c6586c7064243f3fda470ed5bdde1760"
+  },
+  "checked_cli_inputs": [
+    "elf",
+    "witness",
+    "public",
+    "program_key"
+  ],
+  "compiler_artifact_events": 728,
+  "features": {
+    "sp1_core_executor_runner": [
+      "default"
+    ],
+    "sp1_recursion_gnark_ffi": [
+      "native"
+    ],
+    "sp1_sdk": [
+      "native-gnark"
+    ],
+    "zeno_shortened_batch": []
+  },
+  "fixture_execution_pins": {
+    "bytes": 4966,
+    "path": "research/proving/sp1-plonk/dual-checkpoint-tail-execution-results.json",
+    "revision": "8d368e368dee67ca49727c1a899b042ee6a4d56e",
+    "sha256": "6cc6450751cb1e7e4657efd7c94eccbeb3f79a47c5c2daf63645a4a5d41e12c8"
+  },
+  "generated_bindings": {
+    "bytes": 153371,
+    "sha256": "6a496fda7e2439994cdcfcf662679508e00999d5878c613f386ab834c16ce50c"
+  },
+  "gnark_ffi": {
+    "archive": {
+      "bytes": 57848,
+      "sha256": "e56340adcfa47da2f24dde5da6b6bfd25bb3a80b3c9deb3b8ad6a518effa6b7f"
+    },
+    "source_commit": "d83ed91f96701209613720708f36ffce0e98ed33",
+    "source_files": {
+      "build.rs": {
+        "bytes": 4838,
+        "sha256": "e3b993e3db0d582756aa4bd1eb4e1cbf310698aafa8a6d3c0c216bc0dcd30cb9"
+      },
+      "go/go.mod": {
+        "bytes": 1197,
+        "sha256": "b1286654011c91fadc9178174fdd3e2475bcfe37d36b9045d79ff3e775cd7d39"
+      },
+      "go/go.sum": {
+        "bytes": 6067,
+        "sha256": "5e19d9a86d7a07302aab453b64c6ff5393e082df7c3a146d913ab6f6e6ed862c"
+      }
+    }
+  },
+  "independently_checked_fixture_pin": "digest",
+  "lock_pin": {
+    "bytes": 135342,
+    "sha256": "7a15aa62af1181054339ded3e53ec1c97c42cf65ba8e731b92df580c6c026ad4"
+  },
+  "native_ffi_archive": {
+    "bytes": 49835720,
+    "sha256": "2079a30aa28c0b56e3f454fcf7f4cfc60e4565a66eeeb97eac5d6fd97b7e31e7"
+  },
+  "native_ffi_header": {
+    "bytes": 3120,
+    "sha256": "c45c0d0b9a3c46e1255ee6702a45a2d660a25e04205e7210745499c2b1f1105e"
+  },
+  "producer_arch": "arm64",
+  "producer_binary": {
+    "bytes": 74203544,
+    "sha256": "2193a3fb3a75589d60c22805a410ed68fc9fff2a2804f7efe7aa1c996683f719"
+  },
+  "producer_source": {
+    "bytes": 9475,
+    "path": "research/proving/sp1-plonk/zeno_shortened_batch.rs",
+    "revision": "ffa147c99e3ff6dc4d5c82a3cd8531af753e7636",
+    "sha256": "e083bb9192a1557b951c3f62cb7051f409c366e1a90760d24893155e4d4109c0"
+  },
+  "profiles": {
+    "archived": {
+      "actual_exit": 0,
+      "expected_stdout": true,
+      "inputs": {
+        "digest": {
+          "bytes": 32,
+          "sha256": "102d26e44120040b77d2c8ef1460a673acd763f0636c430855bb4755483c73c0"
+        },
+        "elf": {
+          "bytes": 8516112,
+          "sha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc"
+        },
+        "public": {
+          "bytes": 636,
+          "sha256": "a7be6609d8c2d553719e77607e2e90a8d727501e976680865b5c2b8fc96d02a5"
+        },
+        "witness": {
+          "bytes": 3144,
+          "sha256": "3b5cb7941aa72be4f9a8d8dc742a7e60c769fcb6dea74cead561d9cff6b835e6"
+        }
+      },
+      "program_key": "009c641278503873fc90f85f2cb5e87d7497502b90c8bcd344227d32f24f70c5",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 53,
+      "stdout_sha256": "72752a3cf591e87be1990226f79ada269124879ea7da8ba91e7747700b2e6c9c"
+    },
+    "relocatable": {
+      "actual_exit": 0,
+      "expected_stdout": true,
+      "inputs": {
+        "digest": {
+          "bytes": 32,
+          "sha256": "d0b8eabc6c086d3a381934e43d02677fa3fcd26f5f42071a803a88f49a9fb7bb"
+        },
+        "elf": {
+          "bytes": 8515584,
+          "sha256": "270b6470afbe45f9b734ff047fa23b07465ddb521365f03616c6522a374f3ac0"
+        },
+        "public": {
+          "bytes": 636,
+          "sha256": "1cf58a8f2138eb3a355e4196017c3de42202b3b8d4a1fe4be604aecdf2423108"
+        },
+        "witness": {
+          "bytes": 3144,
+          "sha256": "d5c4bcf5bfb35cc4edcb1276ebb44d6cbf15564bda75f933a4a468e603c3d94a"
+        }
+      },
+      "program_key": "003e5c1214e1968e6d0e6e2010db18eb508f9704797a9e694eb9de097a960fa7",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 56,
+      "stdout_sha256": "b9115a2a41b43621e6250c05f960593c4e1d684a5ef38cd5d4c07d13ef877d89"
+    }
+  },
+  "qualification": {
+    "archived_read_only_input_check": "PASS",
+    "linked_prover_binary": "PASS",
+    "native_plonk_wrap": "NOT_RUN",
+    "published_registry_release_build": "PASS",
+    "relocatable_read_only_input_check": "PASS",
+    "upstream_linux_workspace_build": "NOT_RUN"
+  },
+  "read_only_cli": "--check-inputs",
+  "runner": {
+    "archive": {
+      "bytes": 37936,
+      "sha256": "32945178fe9179e404de98f9408ba1153ecc4a6ccf21242a3767b6641e711408"
+    },
+    "source_commit": "d83ed91f96701209613720708f36ffce0e98ed33",
+    "source_files": {
+      "build.rs": {
+        "bytes": 5365,
+        "sha256": "7abd5a34008416f024bc8caecf386fd578e79db30ff2be0d3705895b246ca325"
+      }
+    }
+  },
+  "runner_arch": "arm64",
+  "runner_binary": {
+    "archive": {
+      "bytes": 26206,
+      "sha256": "10dfc42bdc4990b5069bf3911489a3f8d75c6a53b4d5befb012134c30138c484"
+    },
+    "source_commit": "d83ed91f96701209613720708f36ffce0e98ed33",
+    "source_files": {
+      "Cargo.lock": {
+        "bytes": 82395,
+        "sha256": "7f8f62f4965251f5d1b8542191037b64a88453650d23aa31a4386bb9e3fad9ca"
+      },
+      "src/main.rs": {
+        "bytes": 4549,
+        "sha256": "44e10f8f3fa7d4119ffe2cd5fe326fd775511a87e0c5b3045706d40e983d9101"
+      }
+    }
+  },
+  "runner_executable": {
+    "bytes": 466368,
+    "sha256": "2ba7a9fbe83efa739a046577a71d252b1cba372641abe72b0fb9f7278963144d"
+  },
+  "sp1_sdk": {
+    "archive": {
+      "bytes": 215542,
+      "sha256": "699ee2e78537efab20f76aa2049058aa5fa803c804cc6cd4bce25a50ee59c341"
+    },
+    "source_commit": "d83ed91f96701209613720708f36ffce0e98ed33",
+    "source_files": {
+      "Cargo.toml.orig": {
+        "bytes": 3888,
+        "sha256": "1c50e5c02dc18f568b0b1e0995e076b64a9f488229628ca02f37e1eb5db6782d"
+      },
+      "src/lib.rs": {
+        "bytes": 15499,
+        "sha256": "179ffb4c53545ee33237103ed56dfe6fcfaec94b094c40fd42611a724f19a6fc"
+      }
+    }
+  },
+  "typecheck_baseline": {
+    "bytes": 6066,
+    "path": "research/proving/sp1-plonk/native-sdk-release-check-results.json",
+    "revision": "4fe3db0dca5b088e29e2dd36546e07c5cd53699f",
+    "sha256": "e15de59d1a8ccacf8a3abcb8a7f65ffc91b76227c9584351e4b664231c015c7a"
+  },
+  "versions": {
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+    "clang": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "go": "go version go1.25.14 darwin/arm64",
+    "macos_sdk": "27.2",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
+  }
+}

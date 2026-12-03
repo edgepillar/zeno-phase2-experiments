@@ -1,0 +1,237 @@
+{
+  "cargo_source_identity": "https://github.com/rust-lang/cargo/blob/5f94df4789f005f9a352888e8355ffc645b7ed0e/src/workspace/source_id.rs#L504-L529",
+  "inputs": {
+    "archived": {
+      "bytes": 8516112,
+      "sha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc"
+    },
+    "fresh_archived_layout": {
+      "bytes": 8516144,
+      "sha256": "ab6391493ddfa280391e2c36d38ab57efb439778eb3a151899c5b5e124a3beb8"
+    },
+    "relocatable": {
+      "bytes": 8515584,
+      "sha256": "270b6470afbe45f9b734ff047fa23b07465ddb521365f03616c6522a374f3ac0"
+    }
+  },
+  "instruction_comparison_evidence": {
+    "bytes": 6786,
+    "path": "research/proving/sp1-plonk/archived-guest-instruction-comparison.json",
+    "revision": "a192a2a6857a6c5b9eebc6512b82d6f5727cc238",
+    "sha256": "c47fe497c9af152ca37051fa9d94b9e4f68eb0fd6b60bf100d5d032a53307950"
+  },
+  "metadata_control": {
+    "actual_exit": 0,
+    "case_exits": [
+      {
+        "actual_exit": 0,
+        "location": "A",
+        "placement": "inside"
+      },
+      {
+        "actual_exit": 0,
+        "location": "B",
+        "placement": "inside"
+      },
+      {
+        "actual_exit": 0,
+        "location": "A",
+        "placement": "outside"
+      },
+      {
+        "actual_exit": 0,
+        "location": "B",
+        "placement": "outside"
+      }
+    ],
+    "output_complete": true,
+    "platform": {
+      "arch": "arm64",
+      "system": "Darwin"
+    },
+    "run": {
+      "cargo_version": "cargo 1.99.1 (5f94df478 2026-08-27)",
+      "cases": {
+        "inside": {
+          "A": {
+            "pass": 1
+          },
+          "B": {
+            "pass": 1
+          }
+        },
+        "outside": {
+          "A": {
+            "pass": 1
+          },
+          "B": {
+            "pass": 1
+          }
+        }
+      },
+      "rustc_version": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "same_metadata_across_locations": {
+        "inside": {
+          "probe_child": true,
+          "probe_parent": true
+        },
+        "outside": {
+          "probe_child": false,
+          "probe_parent": false
+        }
+      },
+      "schema": "zeno:r4-cargo-source-identity-control:v1",
+      "tests": {
+        "fail": 0,
+        "pass": 4,
+        "skip": 0
+      }
+    },
+    "stdout": {
+      "bytes": 706,
+      "sha256": "d5b44e99bca1c6da1be213bbf79a300b6c744ef98333eccd102aa8fb23a49ecb"
+    }
+  },
+  "qualifications": {
+    "all_archive_instruction_differences_attributed_to_cargo_source_identity": "NOT_ESTABLISHED",
+    "archived_elf_exact_rebuild": "NOT_ESTABLISHED",
+    "native_plonk_wrap": "NOT_RUN",
+    "original_rustc_metadata_arguments": "NOT_RECORDED",
+    "path_sensitivity_for_sibling_dependency_and_parent": "VERIFIED_CONTROL"
+  },
+  "schema": "zeno:r4-archived-guest-cargo-source-identity:v1",
+  "scope": "Rust v0 disambiguators in three pinned guest ELFs and a four-case native Cargo control.",
+  "source_pins": {
+    "cargo_source_id_control.py": {
+      "bytes": 6179,
+      "sha256": "c10762450a0cba433db19cafb91e161b6521c781db63c06c88a0cef0be8a1a7c"
+    },
+    "compare_guest_code.py": {
+      "bytes": 8743,
+      "sha256": "45386cf9e6b716f96e05c2e96e593122eb5573ef2f4cebc0776a282c9e403537"
+    },
+    "test-compare-guest-code.py": {
+      "bytes": 2758,
+      "sha256": "8122cf1229726cfbd5cc35398cda5f296130d08439a9f5d825850705f4b6cfc0"
+    }
+  },
+  "symbol_comparisons_to_archive": {
+    "fresh_archived_layout": {
+      "alloc": {
+        "archived_distinct_disambiguators": 1,
+        "archived_mentions": 296,
+        "disambiguators_match": true,
+        "rebuilt_distinct_disambiguators": 1,
+        "rebuilt_mentions": 296
+      },
+      "core": {
+        "archived_distinct_disambiguators": 1,
+        "archived_mentions": 687,
+        "disambiguators_match": true,
+        "rebuilt_distinct_disambiguators": 1,
+        "rebuilt_mentions": 687
+      },
+      "sha2": {
+        "archived_distinct_disambiguators": 1,
+        "archived_mentions": 1,
+        "disambiguators_match": true,
+        "rebuilt_distinct_disambiguators": 1,
+        "rebuilt_mentions": 1
+      },
+      "sp1_zkvm": {
+        "archived_distinct_disambiguators": 1,
+        "archived_mentions": 1,
+        "disambiguators_match": true,
+        "rebuilt_distinct_disambiguators": 1,
+        "rebuilt_mentions": 1
+      },
+      "wasmi": {
+        "archived_distinct_disambiguators": 1,
+        "archived_mentions": 3473,
+        "disambiguators_match": true,
+        "rebuilt_distinct_disambiguators": 1,
+        "rebuilt_mentions": 3473
+      },
+      "zeno_phase1_wasm": {
+        "archived_distinct_disambiguators": 1,
+        "archived_mentions": 340,
+        "disambiguators_match": false,
+        "rebuilt_distinct_disambiguators": 1,
+        "rebuilt_mentions": 340
+      },
+      "zeno_settlement_claim": {
+        "archived_distinct_disambiguators": 1,
+        "archived_mentions": 22,
+        "disambiguators_match": false,
+        "rebuilt_distinct_disambiguators": 1,
+        "rebuilt_mentions": 22
+      },
+      "zeno_sp1_wasm_guest": {
+        "archived_distinct_disambiguators": 1,
+        "archived_mentions": 5,
+        "disambiguators_match": false,
+        "rebuilt_distinct_disambiguators": 1,
+        "rebuilt_mentions": 5
+      }
+    },
+    "relocatable": {
+      "alloc": {
+        "archived_distinct_disambiguators": 1,
+        "archived_mentions": 296,
+        "disambiguators_match": true,
+        "rebuilt_distinct_disambiguators": 1,
+        "rebuilt_mentions": 296
+      },
+      "core": {
+        "archived_distinct_disambiguators": 1,
+        "archived_mentions": 687,
+        "disambiguators_match": true,
+        "rebuilt_distinct_disambiguators": 1,
+        "rebuilt_mentions": 687
+      },
+      "sha2": {
+        "archived_distinct_disambiguators": 1,
+        "archived_mentions": 1,
+        "disambiguators_match": true,
+        "rebuilt_distinct_disambiguators": 1,
+        "rebuilt_mentions": 1
+      },
+      "sp1_zkvm": {
+        "archived_distinct_disambiguators": 1,
+        "archived_mentions": 1,
+        "disambiguators_match": true,
+        "rebuilt_distinct_disambiguators": 1,
+        "rebuilt_mentions": 1
+      },
+      "wasmi": {
+        "archived_distinct_disambiguators": 1,
+        "archived_mentions": 3473,
+        "disambiguators_match": true,
+        "rebuilt_distinct_disambiguators": 1,
+        "rebuilt_mentions": 3473
+      },
+      "zeno_phase1_wasm": {
+        "archived_distinct_disambiguators": 1,
+        "archived_mentions": 340,
+        "disambiguators_match": false,
+        "rebuilt_distinct_disambiguators": 1,
+        "rebuilt_mentions": 340
+      },
+      "zeno_settlement_claim": {
+        "archived_distinct_disambiguators": 1,
+        "archived_mentions": 22,
+        "disambiguators_match": false,
+        "rebuilt_distinct_disambiguators": 1,
+        "rebuilt_mentions": 22
+      },
+      "zeno_sp1_wasm_guest": {
+        "archived_distinct_disambiguators": 1,
+        "archived_mentions": 5,
+        "disambiguators_match": false,
+        "rebuilt_distinct_disambiguators": 1,
+        "rebuilt_mentions": 5
+      }
+    }
+  },
+  "symbol_format": "https://doc.rust-lang.org/rustc/symbol-mangling/v0.html#path-crate-root"
+}

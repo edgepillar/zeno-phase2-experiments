@@ -1,0 +1,69 @@
+{
+  "scope": "Read-only reconstruction of the synthetic shortened-tail fixture from the exact retained seed bytes",
+  "node": "v26.5.0",
+  "runner_commit": "7976bd05066fa7fb3bdd48f5acbe85821809d412",
+  "handoff_sha256": "ce3a8b46bd581c4410b4f06c24334fbe450b5a06e37a936640d04aecd28561ff",
+  "gas_table_sha256": "1a1cab016d17033fddea289e0e56ba8d382a61f6bf8d65f6b939012b905cbe02",
+  "seed_exporter_task": "CLOSED/SUCCESS",
+  "seed_files": {
+    "batch-main.witness": {
+      "bytes": 11023,
+      "sha256": "3eedf2a83bb8ea992db6cafd4e6d5048cb52be5d8e6850e049a6c6bba78f5717"
+    },
+    "batch-main.public": {
+      "bytes": 732,
+      "sha256": "ab077fea67823ad0c942adaf0e1fabb9e408c4030775ffb65d82655aec43119d"
+    },
+    "batch-resume.public": {
+      "bytes": 732,
+      "sha256": "286e488ee8887d047656f8bc23f6f81ac03dffff37745b77ecf961b244cbb285"
+    }
+  },
+  "seed_transport": "Verified protected object reads and bounded in-memory pipes",
+  "profiles": [
+    {
+      "name": "original",
+      "client_revision": "8a9cf674f1356dceeb290a179be3c5fcec49da66",
+      "sdk_revision": "a17e1401fe2ceeddc9d36832b94b30dc944a0405",
+      "actual_exit": 0,
+      "stdout_bytes": 3780,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outputs": {
+        "shortened-tail.draft.witness": {
+          "bytes": 3144,
+          "sha256": "91fe1816c033a88314c22a19237d9a1162d6734c5736941f0fba0e791463f37d",
+          "matches_handoff": true
+        },
+        "shortened-tail.draft.public": {
+          "bytes": 636,
+          "sha256": "8bf98c213d4240bbfab9100b22ce485d613a47c45e76aaeb8bf548e088a49297",
+          "matches_handoff": true
+        }
+      }
+    },
+    {
+      "name": "public",
+      "client_revision": "62e07ed81b1fa561274847bf7e198ce5c7af5aac",
+      "sdk_revision": "75cd2565bd388c1df6b441bfcc1670e8da483c77",
+      "actual_exit": 0,
+      "stdout_bytes": 3780,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outputs": {
+        "shortened-tail.draft.witness": {
+          "bytes": 3144,
+          "sha256": "91fe1816c033a88314c22a19237d9a1162d6734c5736941f0fba0e791463f37d",
+          "matches_handoff": true
+        },
+        "shortened-tail.draft.public": {
+          "bytes": 636,
+          "sha256": "8bf98c213d4240bbfab9100b22ce485d613a47c45e76aaeb8bf548e088a49297",
+          "matches_handoff": true
+        }
+      }
+    }
+  ],
+  "native_seed_regeneration": "NOT_RUN",
+  "native_proof_verification": "NOT_RUN"
+}

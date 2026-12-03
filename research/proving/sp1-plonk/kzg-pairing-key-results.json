@@ -1,0 +1,455 @@
+{
+  "complete_statement_binding": "NOT_ESTABLISHED",
+  "fixture_sha256": "e27f39ff21309ab408ab7a094c40d0ec0d286baa60c279d16302d1c9e1cb3d16",
+  "go": {
+    "before": {
+      "before-r4-sp1": {
+        "actual_exit": 1,
+        "main_tests": {
+          "fail": 1
+        },
+        "packages": {
+          "fail": 1
+        },
+        "passed_main_test_names": {},
+        "subtests": {}
+      },
+      "before-r4-upstream": {
+        "actual_exit": 1,
+        "main_tests": {
+          "fail": 1
+        },
+        "packages": {
+          "fail": 1
+        },
+        "passed_main_test_names": {},
+        "subtests": {}
+      }
+    },
+    "before_demonstrated": true,
+    "benchmark_results": {
+      "r4-benchmark-sp1": {
+        "actual_exit": 0,
+        "main_tests": {},
+        "packages": {
+          "pass": 1
+        },
+        "passed_main_test_names": {},
+        "subtests": {}
+      },
+      "r4-benchmark-upstream": {
+        "actual_exit": 0,
+        "main_tests": {},
+        "packages": {
+          "pass": 1
+        },
+        "passed_main_test_names": {},
+        "subtests": {}
+      }
+    },
+    "benchmarks": {
+      "r4-benchmark-sp1": [
+        {
+          "allocations_per_op": 913,
+          "bytes_per_op": 154263,
+          "iterations": 159,
+          "ns_per_op": 1479139
+        },
+        {
+          "allocations_per_op": 913,
+          "bytes_per_op": 154070,
+          "iterations": 166,
+          "ns_per_op": 1441343
+        },
+        {
+          "allocations_per_op": 913,
+          "bytes_per_op": 154071,
+          "iterations": 159,
+          "ns_per_op": 1512274
+        },
+        {
+          "allocations_per_op": 913,
+          "bytes_per_op": 154069,
+          "iterations": 153,
+          "ns_per_op": 1542875
+        },
+        {
+          "allocations_per_op": 913,
+          "bytes_per_op": 154069,
+          "iterations": 151,
+          "ns_per_op": 1560043
+        }
+      ],
+      "r4-benchmark-upstream": [
+        {
+          "allocations_per_op": 913,
+          "bytes_per_op": 154283,
+          "iterations": 144,
+          "ns_per_op": 1606265
+        },
+        {
+          "allocations_per_op": 913,
+          "bytes_per_op": 154069,
+          "iterations": 152,
+          "ns_per_op": 1573576
+        },
+        {
+          "allocations_per_op": 913,
+          "bytes_per_op": 154069,
+          "iterations": 152,
+          "ns_per_op": 1533545
+        },
+        {
+          "allocations_per_op": 913,
+          "bytes_per_op": 154071,
+          "iterations": 158,
+          "ns_per_op": 1505848
+        },
+        {
+          "allocations_per_op": 913,
+          "bytes_per_op": 154071,
+          "iterations": 157,
+          "ns_per_op": 1511614
+        }
+      ]
+    },
+    "benchmarks_passed": true,
+    "capture": {
+      "actual_exit": 0,
+      "output_complete": true,
+      "reason": null,
+      "state": "COMPLETE",
+      "stderr": {
+        "bytes": 1981,
+        "sha256": "b89f89218b50e7c894e0ac4b2b73ad60b2e59266817580458def066839f93987"
+      },
+      "stdout": {
+        "bytes": 88437,
+        "sha256": "7257528f41d21187c273bf605eb987d3d422f2987a36e2cb824eee3f292b5318"
+      }
+    },
+    "cases": {
+      "r3-pinned-module": {
+        "actual_exit": 0,
+        "main_tests": {
+          "pass": 9
+        },
+        "packages": {
+          "pass": 1
+        },
+        "passed_main_test_names": {
+          "TestBranchedLeafOpeningCosts": 1,
+          "TestLeafOpeningCosts": 1,
+          "TestMixedNeighborOpenings": 1,
+          "TestPhase3Model": 1,
+          "TestPrehashedCheckpointReplay": 1,
+          "TestPrehashedDiskRestart": 1,
+          "TestPrehashedNodeProjection": 1,
+          "TestSignedCheckpoint": 1,
+          "TestV1MixedNeighborOpenings": 1
+        },
+        "r3_membership": {
+          "fold": {
+            "branch_hashes": 238080,
+            "leaf_hashes": 930,
+            "permutations": 252930,
+            "singleton_padding": 225693
+          },
+          "openings": 930,
+          "profile": "full",
+          "proof_bytes": 2389646,
+          "proof_sha256": "41a03918c8bded817876bb071d4239748e546318145be5cac9460c6e9e0960e5",
+          "root": "6472383672766584a2ff197f910b8343bf90ae3f09aef69b1a3d1ac93b5273a5"
+        },
+        "r3_mixed_encoded": {
+          "compressed": {
+            "member_bytes": 2304153,
+            "member_sha256": "48bfadfae07f4378ae0ec5907187e9a3997f84664817f641eec20fd4c646f3c1",
+            "neighbor_bytes": 2333913,
+            "neighbor_sha256": "609e4ac06a0573819922b373ae47c63a48939e8bc75958ff95039f19ae22c8fb",
+            "openings": 930,
+            "profile": "compressed",
+            "root": "4a8a9b2f0a9c859d398126a4920dc2fcc26a601bc84ff692f3348c6662660441"
+          },
+          "prehashed": {
+            "member_bytes": 2304153,
+            "member_sha256": "205978c09b26e35a6bfdfc7c61ce4b16af3edfad10a641a22919632e41b7e2a3",
+            "neighbor_bytes": 435221,
+            "neighbor_sha256": "0da7d76a0c90677c976576036d15eb72b07472a485a799115ca8bd7a4e23f17a",
+            "openings": 930,
+            "profile": "prehashed",
+            "root": "125b1c0b4c156772c85b34c430712d07123997bf2ee2e01430f4b15e7aa3f5ac"
+          }
+        },
+        "subtests": {
+          "pass": 7
+        }
+      },
+      "r3-wire-timing": {
+        "actual_exit": 0,
+        "main_tests": {},
+        "packages": {
+          "pass": 1
+        },
+        "passed_main_test_names": {},
+        "subtests": {},
+        "wire_samples": {
+          "compressed/wireMember930": [
+            {
+              "iterations": 26,
+              "ns_per_batch": 8902891
+            },
+            {
+              "iterations": 24,
+              "ns_per_batch": 9049431
+            },
+            {
+              "iterations": 26,
+              "ns_per_batch": 8412833
+            },
+            {
+              "iterations": 25,
+              "ns_per_batch": 8462085
+            },
+            {
+              "iterations": 25,
+              "ns_per_batch": 8314987
+            }
+          ],
+          "compressed/wireNeighbor930": [
+            {
+              "iterations": 26,
+              "ns_per_batch": 9764938
+            },
+            {
+              "iterations": 22,
+              "ns_per_batch": 9425646
+            },
+            {
+              "iterations": 25,
+              "ns_per_batch": 14740162
+            },
+            {
+              "iterations": 19,
+              "ns_per_batch": 10593454
+            },
+            {
+              "iterations": 16,
+              "ns_per_batch": 17347677
+            }
+          ],
+          "full/wireMember930": [
+            {
+              "iterations": 3,
+              "ns_per_batch": 91177792
+            },
+            {
+              "iterations": 2,
+              "ns_per_batch": 94124979
+            },
+            {
+              "iterations": 3,
+              "ns_per_batch": 87406361
+            },
+            {
+              "iterations": 3,
+              "ns_per_batch": 87098194
+            },
+            {
+              "iterations": 3,
+              "ns_per_batch": 86518278
+            }
+          ],
+          "full/wireNeighbor930": [
+            {
+              "iterations": 3,
+              "ns_per_batch": 86149320
+            },
+            {
+              "iterations": 3,
+              "ns_per_batch": 77357833
+            },
+            {
+              "iterations": 3,
+              "ns_per_batch": 86564750
+            },
+            {
+              "iterations": 3,
+              "ns_per_batch": 82927097
+            },
+            {
+              "iterations": 3,
+              "ns_per_batch": 79480069
+            }
+          ],
+          "prehashed/wireMember930": [
+            {
+              "iterations": 21,
+              "ns_per_batch": 10461976
+            },
+            {
+              "iterations": 24,
+              "ns_per_batch": 9131132
+            },
+            {
+              "iterations": 21,
+              "ns_per_batch": 11276839
+            },
+            {
+              "iterations": 18,
+              "ns_per_batch": 10504444
+            },
+            {
+              "iterations": 24,
+              "ns_per_batch": 9193868
+            }
+          ],
+          "prehashed/wireNeighbor930": [
+            {
+              "iterations": 49,
+              "ns_per_batch": 4361457
+            },
+            {
+              "iterations": 51,
+              "ns_per_batch": 4439408
+            },
+            {
+              "iterations": 48,
+              "ns_per_batch": 4394869
+            },
+            {
+              "iterations": 48,
+              "ns_per_batch": 4633732
+            },
+            {
+              "iterations": 52,
+              "ns_per_batch": 4452337
+            }
+          ]
+        }
+      },
+      "r4-sp1": {
+        "actual_exit": 0,
+        "main_tests": {
+          "pass": 8
+        },
+        "packages": {
+          "pass": 2
+        },
+        "passed_main_test_names": {
+          "TestFixedProfileBounds": 1,
+          "TestPublishedProof": 1,
+          "TestSolidityPointDecoding": 1,
+          "TestSolidityScalarDecoding": 1,
+          "TestStatementInputPreflight": 1,
+          "TestStatementInputWordOrder": 1,
+          "TestVerifyPublishedProofRequest": 1,
+          "TestVerifyRequestRejectsInvalidFrames": 1
+        },
+        "subtests": {
+          "pass": 5
+        }
+      },
+      "r4-upstream": {
+        "actual_exit": 0,
+        "main_tests": {
+          "pass": 8
+        },
+        "packages": {
+          "pass": 2
+        },
+        "passed_main_test_names": {
+          "TestFixedProfileBounds": 1,
+          "TestPublishedProof": 1,
+          "TestSolidityPointDecoding": 1,
+          "TestSolidityScalarDecoding": 1,
+          "TestStatementInputPreflight": 1,
+          "TestStatementInputWordOrder": 1,
+          "TestVerifyPublishedProofRequest": 1,
+          "TestVerifyRequestRejectsInvalidFrames": 1
+        },
+        "subtests": {
+          "pass": 5
+        }
+      },
+      "settlement-claim": {
+        "actual_exit": 0,
+        "main_tests": {
+          "pass": 7
+        },
+        "packages": {
+          "pass": 1
+        },
+        "passed_main_test_names": {
+          "TestAdmissionPrefixSharedVector": 1,
+          "TestAggregateU256Bound": 1,
+          "TestRangeAndAssetBounds": 1,
+          "TestReplayClaimFromRetainedEndpoint": 1,
+          "TestReplayIndexPreservesChunkData": 1,
+          "TestSP1ReplayWitnessVectors": 1,
+          "TestSharedClaimVector": 1
+        },
+        "subtests": {
+          "pass": 3
+        }
+      }
+    },
+    "gofmt": "PASS",
+    "passed": true,
+    "version": "go version go1.25.14 darwin/arm64"
+  },
+  "hosted_qualification": "NOT_RUN",
+  "native_checkpoint_tail_plonk": "NOT_RUN",
+  "node": {
+    "capture": {
+      "actual_exit": 0,
+      "output_complete": true,
+      "reason": null,
+      "state": "COMPLETE",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 14906,
+        "sha256": "02aeb72068d0f04c16c1842cc050acb5429e1e482b4d4d7aa664e4e6ebc3df45"
+      }
+    },
+    "counts": {
+      "cancelled": 0,
+      "fail": 0,
+      "pass": 69,
+      "skipped": 0,
+      "tests": 69
+    },
+    "passed": true,
+    "version": "v26.5.0"
+  },
+  "release_key_sha256": "5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac",
+  "source_before": {
+    "head": "2cc435419ba3cf987f9e38370c7f8630d24b79bc",
+    "tree": "450231f91f6f221052d67233508a6f9659da5c4e"
+  },
+  "source_candidate": "bd8d4d4d1384c23a75e9992629f0e7d002d6d32f",
+  "source_tested": {
+    "head": "893ad4b57bf93d37b2516047d27d80ea0e673ca3",
+    "tree": "5120bc74e6bb454f757b406ec688dddfb9aeecff"
+  },
+  "verifier_benchmarks": {
+    "benchtime": "200ms",
+    "cgo_enabled": false,
+    "go_cpus": 1,
+    "includes_key_initialization": false,
+    "medians": {
+      "sp1": {
+        "allocations_per_op": 913,
+        "median_ms": 1.512274
+      },
+      "upstream": {
+        "allocations_per_op": 913,
+        "median_ms": 1.533545
+      }
+    },
+    "sample_count": 5
+  }
+}

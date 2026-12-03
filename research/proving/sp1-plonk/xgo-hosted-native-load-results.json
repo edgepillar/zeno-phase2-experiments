@@ -1,0 +1,542 @@
+{
+  "artifact_retention_days": 1,
+  "builds_matching_previous_run_sha256_and_bytes": 10,
+  "hosted_builds_verified": 10,
+  "input_pins": {
+    ".github/workflows/r4-xgo-qualification.yml": "41e1a4369ab1a1027bea6726c8de83ff3f3e28d8d729721276e3e08f9aa9185b",
+    "research/proving/sp1-plonk/go.sum": "80ae2b862f3f45880e9d3551c6c4b5e1d2d7bf226d674764d7566f226a97a3c7",
+    "research/proving/sp1-plonk/verifier.go": "6d15106b5f6b573f156f445613ebe8ae3ea0ba2768b24fe8a2611f6b832d4617",
+    "research/proving/sp1-plonk/xgo_qualification.py": "47e982979d02994b4caf64a79725b1c508e22005986905c544abf6f49ef3ed64"
+  },
+  "native_loads_verified": 5,
+  "prior_build_run": 46886537975,
+  "qualification": {
+    "full_statement_binding_suite": "NOT_RUN",
+    "native_settlement": "NOT_RUN",
+    "native_zeno_proof": "NOT_RUN",
+    "ordinary_node_tests": "NOT_RUN"
+  },
+  "run": {
+    "conclusion": "success",
+    "created_at": "2026-12-02T13:04:26Z",
+    "event": "push",
+    "head_branch": "qualify/r4-xgo-libraries",
+    "head_sha": "a1c9fb90dbbf39a54f2a5acfeb4100270b9b96fd",
+    "html_url": "https://github.com/edgepillar/zeno-docs/actions/runs/46887608070",
+    "id": 46887608070,
+    "run_attempt": 1,
+    "status": "completed",
+    "updated_at": "2026-12-02T13:10:20Z"
+  },
+  "schema": "zeno:r4-hosted-xgo-native-load-results:v1",
+  "scope": "Fork CI with same-attempt library digests and the published SP1 v6.1.0 positive fixture.",
+  "targets": {
+    "darwin/amd64": {
+      "build": {
+        "artifact": {
+          "created_at": "2026-12-02T13:09:52Z",
+          "digest": "sha256:886857398f5175d086cda0040c3093c6a909200c4a30e7052821128d644321a8",
+          "expired": false,
+          "expires_at": "2026-12-03T13:09:49Z",
+          "id": 15608003193,
+          "name": "r4-darwin-amd64-1",
+          "size_in_bytes": 13071971
+        },
+        "builds": {
+          "cmd/libznn": {
+            "actual_exit": 0,
+            "artifact": {
+              "bytes": 36460144,
+              "name": "r4-library-darwin-amd64.dylib",
+              "sha256": "7f21d813d6a4aa777e3b5c7ce08546461b510e5913073c123e60584a94d072b2"
+            },
+            "companion_commit": "a1c9fb90dbbf39a54f2a5acfeb4100270b9b96fd",
+            "go_version": "go1.24.1",
+            "overlay_files_sha256": "b1cdd87914c077916961bf0ccb56ff89ee4863b731696c631967947270de05c7",
+            "package": "cmd/libznn",
+            "run_attempt": "1",
+            "run_id": "46887608070",
+            "source_revision": "a818308382ca23e280bc14e9481889bb13ceb604",
+            "target": "darwin/amd64"
+          },
+          "cmd/znnd": {
+            "actual_exit": 0,
+            "artifact": {
+              "bytes": 35344120,
+              "name": "r4-daemon-darwin-amd64",
+              "sha256": "a039a9d17aa1e040f39618c14a1fe40870faa6954cbac3f18ffb88621be7e1ee"
+            },
+            "companion_commit": "a1c9fb90dbbf39a54f2a5acfeb4100270b9b96fd",
+            "go_version": "go1.24.1",
+            "overlay_files_sha256": "b1cdd87914c077916961bf0ccb56ff89ee4863b731696c631967947270de05c7",
+            "package": "cmd/znnd",
+            "run_attempt": "1",
+            "run_id": "46887608070",
+            "source_revision": "a818308382ca23e280bc14e9481889bb13ceb604",
+            "target": "darwin/amd64"
+          }
+        },
+        "conclusion": "success",
+        "job_id": 143482788348,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "log_bytes": 57957,
+        "log_sha256": "d61157ddebbee0eda4b1199540f7899b55b666afcc1df75e54648196db01bd5b",
+        "steps": {
+          "Build C shared library": "success",
+          "Build daemon": "success",
+          "Complete job": "success",
+          "Load Linux library in the build job": "skipped",
+          "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683": "success",
+          "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065": "success",
+          "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683": "success",
+          "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065": "success",
+          "Set up job": "success",
+          "Transfer matching native library and receipt": "success",
+          "Verify inputs and stage node overlay": "success"
+        }
+      },
+      "native": {
+        "conclusion": "success",
+        "job_id": 143486193792,
+        "labels": [
+          "macos-15-intel"
+        ],
+        "load": {
+          "actual_exit": 0,
+          "artifact": {
+            "bytes": 36460144,
+            "name": "r4-library-darwin-amd64.dylib",
+            "sha256": "7f21d813d6a4aa777e3b5c7ce08546461b510e5913073c123e60584a94d072b2"
+          },
+          "exports": [
+            "RunNode",
+            "RunNodeWithConfig",
+            "StopNode"
+          ],
+          "published_fixture_exit": 0,
+          "target": "darwin/amd64"
+        },
+        "log_bytes": 16549,
+        "log_sha256": "2e7d64e60fa44fff157f326666451e6c4645db76b2aa3a7404d62fe64de724d1",
+        "steps": {
+          "Complete job": "success",
+          "Fetch this run attempt's library": "success",
+          "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683": "success",
+          "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065": "success",
+          "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683": "success",
+          "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065": "success",
+          "Set up job": "success",
+          "Verify digest, load, and check public fixture": "success"
+        }
+      }
+    },
+    "darwin/arm64": {
+      "build": {
+        "artifact": {
+          "created_at": "2026-12-02T13:06:55Z",
+          "digest": "sha256:a9996fa970e4730394a6d39f87e46a1834b7976371de83277a243487cd9665af",
+          "expired": false,
+          "expires_at": "2026-12-03T13:06:52Z",
+          "id": 15606582526,
+          "name": "r4-darwin-arm64-1",
+          "size_in_bytes": 12430704
+        },
+        "builds": {
+          "cmd/libznn": {
+            "actual_exit": 0,
+            "artifact": {
+              "bytes": 35024690,
+              "name": "r4-library-darwin-arm64.dylib",
+              "sha256": "e77080510a6840d0b03c58b14fcfa2fd97029f1fb0d3072564f214cbc71b6339"
+            },
+            "companion_commit": "a1c9fb90dbbf39a54f2a5acfeb4100270b9b96fd",
+            "go_version": "go1.24.1",
+            "overlay_files_sha256": "b1cdd87914c077916961bf0ccb56ff89ee4863b731696c631967947270de05c7",
+            "package": "cmd/libznn",
+            "run_attempt": "1",
+            "run_id": "46887608070",
+            "source_revision": "a818308382ca23e280bc14e9481889bb13ceb604",
+            "target": "darwin/arm64"
+          },
+          "cmd/znnd": {
+            "actual_exit": 0,
+            "artifact": {
+              "bytes": 33994978,
+              "name": "r4-daemon-darwin-arm64",
+              "sha256": "35d8b7f5d142be0859aa5b42a651f9e7a2a90e471db1bacf8a2d79b02ab62ea9"
+            },
+            "companion_commit": "a1c9fb90dbbf39a54f2a5acfeb4100270b9b96fd",
+            "go_version": "go1.24.1",
+            "overlay_files_sha256": "b1cdd87914c077916961bf0ccb56ff89ee4863b731696c631967947270de05c7",
+            "package": "cmd/znnd",
+            "run_attempt": "1",
+            "run_id": "46887608070",
+            "source_revision": "a818308382ca23e280bc14e9481889bb13ceb604",
+            "target": "darwin/arm64"
+          }
+        },
+        "conclusion": "success",
+        "job_id": 143482787906,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "log_bytes": 57972,
+        "log_sha256": "a3e303e586dd2c0dd00eb7ee955f69574a64d0954471dc871d975718d15247bc",
+        "steps": {
+          "Build C shared library": "success",
+          "Build daemon": "success",
+          "Complete job": "success",
+          "Load Linux library in the build job": "skipped",
+          "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683": "success",
+          "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065": "success",
+          "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683": "success",
+          "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065": "success",
+          "Set up job": "success",
+          "Transfer matching native library and receipt": "success",
+          "Verify inputs and stage node overlay": "success"
+        }
+      },
+      "native": {
+        "conclusion": "success",
+        "job_id": 143486194053,
+        "labels": [
+          "macos-15"
+        ],
+        "load": {
+          "actual_exit": 0,
+          "artifact": {
+            "bytes": 35024690,
+            "name": "r4-library-darwin-arm64.dylib",
+            "sha256": "e77080510a6840d0b03c58b14fcfa2fd97029f1fb0d3072564f214cbc71b6339"
+          },
+          "exports": [
+            "RunNode",
+            "RunNodeWithConfig",
+            "StopNode"
+          ],
+          "published_fixture_exit": 0,
+          "target": "darwin/arm64"
+        },
+        "log_bytes": 16710,
+        "log_sha256": "2a793b09c7e05d3f5ac97b24b823b9d763033797ee2c886c3f1e494ec335d190",
+        "steps": {
+          "Complete job": "success",
+          "Fetch this run attempt's library": "success",
+          "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683": "success",
+          "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065": "success",
+          "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683": "success",
+          "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065": "success",
+          "Set up job": "success",
+          "Verify digest, load, and check public fixture": "success"
+        }
+      }
+    },
+    "linux/amd64": {
+      "build": {
+        "artifact": {
+          "created_at": "2026-12-02T13:06:56Z",
+          "digest": "sha256:faa366a908b912ed77aa4c3c0926a075346644d13c8a1a2f36fb6e720cd50760",
+          "expired": false,
+          "expires_at": "2026-12-03T13:06:53Z",
+          "id": 15608506586,
+          "name": "r4-linux-amd64-1",
+          "size_in_bytes": 13920914
+        },
+        "builds": {
+          "cmd/libznn": {
+            "actual_exit": 0,
+            "artifact": {
+              "bytes": 40541064,
+              "name": "r4-library-linux-amd64.so",
+              "sha256": "82dd652f8d3a4f098515ab2649d4c04a14f6bc8eaf31cbf841ed8f0cf0a42f42"
+            },
+            "companion_commit": "a1c9fb90dbbf39a54f2a5acfeb4100270b9b96fd",
+            "go_version": "go1.24.1",
+            "overlay_files_sha256": "b1cdd87914c077916961bf0ccb56ff89ee4863b731696c631967947270de05c7",
+            "package": "cmd/libznn",
+            "run_attempt": "1",
+            "run_id": "46887608070",
+            "source_revision": "a818308382ca23e280bc14e9481889bb13ceb604",
+            "target": "linux/amd64"
+          },
+          "cmd/znnd": {
+            "actual_exit": 0,
+            "artifact": {
+              "bytes": 35836472,
+              "name": "r4-daemon-linux-amd64",
+              "sha256": "9f404402a97ddc9a09c4391d75c4838d9d68fd3f05f7978815386e16bfeb65a1"
+            },
+            "companion_commit": "a1c9fb90dbbf39a54f2a5acfeb4100270b9b96fd",
+            "go_version": "go1.24.1",
+            "overlay_files_sha256": "b1cdd87914c077916961bf0ccb56ff89ee4863b731696c631967947270de05c7",
+            "package": "cmd/znnd",
+            "run_attempt": "1",
+            "run_id": "46887608070",
+            "source_revision": "a818308382ca23e280bc14e9481889bb13ceb604",
+            "target": "linux/amd64"
+          }
+        },
+        "conclusion": "success",
+        "job_id": 143482788437,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "log_bytes": 58463,
+        "log_sha256": "0e29959a879c8c01afafe8c84d5dd0839be6c0a66a3799ab3268903f561b8f70",
+        "steps": {
+          "Build C shared library": "success",
+          "Build daemon": "success",
+          "Complete job": "success",
+          "Load Linux library in the build job": "skipped",
+          "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683": "success",
+          "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065": "success",
+          "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683": "success",
+          "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065": "success",
+          "Set up job": "success",
+          "Transfer matching native library and receipt": "success",
+          "Verify inputs and stage node overlay": "success"
+        }
+      },
+      "native": {
+        "conclusion": "success",
+        "job_id": 143486193975,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "load": {
+          "actual_exit": 0,
+          "artifact": {
+            "bytes": 40541064,
+            "name": "r4-library-linux-amd64.so",
+            "sha256": "82dd652f8d3a4f098515ab2649d4c04a14f6bc8eaf31cbf841ed8f0cf0a42f42"
+          },
+          "exports": [
+            "RunNode",
+            "RunNodeWithConfig",
+            "StopNode"
+          ],
+          "published_fixture_exit": 0,
+          "target": "linux/amd64"
+        },
+        "log_bytes": 16222,
+        "log_sha256": "38fa80d2977612f37d81cc4788dbccd19f88b50caae4cd58c829a1eae33002ee",
+        "steps": {
+          "Complete job": "success",
+          "Fetch this run attempt's library": "success",
+          "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683": "success",
+          "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065": "success",
+          "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683": "success",
+          "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065": "success",
+          "Set up job": "success",
+          "Verify digest, load, and check public fixture": "success"
+        }
+      }
+    },
+    "linux/arm64": {
+      "build": {
+        "artifact": {
+          "created_at": "2026-12-02T13:07:29Z",
+          "digest": "sha256:9fa1a3f0684666b0d9f3cf13bfdf1884c733c8bcac3086f55a6c82c3014ad418",
+          "expired": false,
+          "expires_at": "2026-12-03T13:07:27Z",
+          "id": 15607557937,
+          "name": "r4-linux-arm64-1",
+          "size_in_bytes": 12990294
+        },
+        "builds": {
+          "cmd/libznn": {
+            "actual_exit": 0,
+            "artifact": {
+              "bytes": 38784000,
+              "name": "r4-library-linux-arm64.so",
+              "sha256": "6a2dfb863716c99f6915bc08d5bcd9126497b978d8dac6aa8b712b1aab6c0c73"
+            },
+            "companion_commit": "a1c9fb90dbbf39a54f2a5acfeb4100270b9b96fd",
+            "go_version": "go1.24.1",
+            "overlay_files_sha256": "b1cdd87914c077916961bf0ccb56ff89ee4863b731696c631967947270de05c7",
+            "package": "cmd/libznn",
+            "run_attempt": "1",
+            "run_id": "46887608070",
+            "source_revision": "a818308382ca23e280bc14e9481889bb13ceb604",
+            "target": "linux/arm64"
+          },
+          "cmd/znnd": {
+            "actual_exit": 0,
+            "artifact": {
+              "bytes": 34178040,
+              "name": "r4-daemon-linux-arm64",
+              "sha256": "12153ab26728c61d0266d06558b6c76201e9fdd76083d67b3f02ee8efcf0efd3"
+            },
+            "companion_commit": "a1c9fb90dbbf39a54f2a5acfeb4100270b9b96fd",
+            "go_version": "go1.24.1",
+            "overlay_files_sha256": "b1cdd87914c077916961bf0ccb56ff89ee4863b731696c631967947270de05c7",
+            "package": "cmd/znnd",
+            "run_attempt": "1",
+            "run_id": "46887608070",
+            "source_revision": "a818308382ca23e280bc14e9481889bb13ceb604",
+            "target": "linux/arm64"
+          }
+        },
+        "conclusion": "success",
+        "job_id": 143482788756,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "log_bytes": 58458,
+        "log_sha256": "3fe4dc2dbcec1c9eca55acbdd7f1f7f11f4c67f5cbade05197ea748ae74001f2",
+        "steps": {
+          "Build C shared library": "success",
+          "Build daemon": "success",
+          "Complete job": "success",
+          "Load Linux library in the build job": "skipped",
+          "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683": "success",
+          "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065": "success",
+          "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683": "success",
+          "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065": "success",
+          "Set up job": "success",
+          "Transfer matching native library and receipt": "success",
+          "Verify inputs and stage node overlay": "success"
+        }
+      },
+      "native": {
+        "conclusion": "success",
+        "job_id": 143486193819,
+        "labels": [
+          "ubuntu-24.04-arm"
+        ],
+        "load": {
+          "actual_exit": 0,
+          "artifact": {
+            "bytes": 38784000,
+            "name": "r4-library-linux-arm64.so",
+            "sha256": "6a2dfb863716c99f6915bc08d5bcd9126497b978d8dac6aa8b712b1aab6c0c73"
+          },
+          "exports": [
+            "RunNode",
+            "RunNodeWithConfig",
+            "StopNode"
+          ],
+          "published_fixture_exit": 0,
+          "target": "linux/arm64"
+        },
+        "log_bytes": 16271,
+        "log_sha256": "794788e22d052e491e12673da57835b3e1c967f8ff6ddaa9d305f2bb2f2aeb84",
+        "steps": {
+          "Complete job": "success",
+          "Fetch this run attempt's library": "success",
+          "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683": "success",
+          "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065": "success",
+          "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683": "success",
+          "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065": "success",
+          "Set up job": "success",
+          "Verify digest, load, and check public fixture": "success"
+        }
+      }
+    },
+    "windows/amd64": {
+      "build": {
+        "artifact": {
+          "created_at": "2026-12-02T13:06:54Z",
+          "digest": "sha256:1344cc2951f7606c5a8e8fa38e76ef1664935b918d2ba9db4682edd69ba95811",
+          "expired": false,
+          "expires_at": "2026-12-03T13:06:50Z",
+          "id": 15608221641,
+          "name": "r4-windows-amd64-1",
+          "size_in_bytes": 13136386
+        },
+        "builds": {
+          "cmd/libznn": {
+            "actual_exit": 0,
+            "artifact": {
+              "bytes": 36647424,
+              "name": "r4-library-windows-amd64.dll",
+              "sha256": "cd8a36f0d0c1074cfe55558bf6acfe418d900ea552409c75bbf05a2451d326af"
+            },
+            "companion_commit": "a1c9fb90dbbf39a54f2a5acfeb4100270b9b96fd",
+            "go_version": "go1.24.1",
+            "overlay_files_sha256": "b1cdd87914c077916961bf0ccb56ff89ee4863b731696c631967947270de05c7",
+            "package": "cmd/libznn",
+            "run_attempt": "1",
+            "run_id": "46887608070",
+            "source_revision": "a818308382ca23e280bc14e9481889bb13ceb604",
+            "target": "windows/amd64"
+          },
+          "cmd/znnd": {
+            "actual_exit": 0,
+            "artifact": {
+              "bytes": 35501568,
+              "name": "r4-daemon-windows-amd64.exe",
+              "sha256": "0380456a0acb851ae5a1db8ea8d737858c573a10104b76e8a9c1f22adee8bd97"
+            },
+            "companion_commit": "a1c9fb90dbbf39a54f2a5acfeb4100270b9b96fd",
+            "go_version": "go1.24.1",
+            "overlay_files_sha256": "b1cdd87914c077916961bf0ccb56ff89ee4863b731696c631967947270de05c7",
+            "package": "cmd/znnd",
+            "run_attempt": "1",
+            "run_id": "46887608070",
+            "source_revision": "a818308382ca23e280bc14e9481889bb13ceb604",
+            "target": "windows/amd64"
+          }
+        },
+        "conclusion": "success",
+        "job_id": 143482788463,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "log_bytes": 58019,
+        "log_sha256": "3d8bca4460763db1709a0b1d73cc699d0b695fafb66ece64a1581befdec96e1f",
+        "steps": {
+          "Build C shared library": "success",
+          "Build daemon": "success",
+          "Complete job": "success",
+          "Load Linux library in the build job": "skipped",
+          "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683": "success",
+          "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065": "success",
+          "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683": "success",
+          "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065": "success",
+          "Set up job": "success",
+          "Transfer matching native library and receipt": "success",
+          "Verify inputs and stage node overlay": "success"
+        }
+      },
+      "native": {
+        "conclusion": "success",
+        "job_id": 143486193850,
+        "labels": [
+          "windows-2022"
+        ],
+        "load": {
+          "actual_exit": 0,
+          "artifact": {
+            "bytes": 36647424,
+            "name": "r4-library-windows-amd64.dll",
+            "sha256": "cd8a36f0d0c1074cfe55558bf6acfe418d900ea552409c75bbf05a2451d326af"
+          },
+          "exports": [
+            "RunNode",
+            "RunNodeWithConfig",
+            "StopNode"
+          ],
+          "published_fixture_exit": 0,
+          "target": "windows/amd64"
+        },
+        "log_bytes": 15865,
+        "log_sha256": "5776d5d138e4bcefd7dbb9080701a9fee83776a4069cfeee09b624aaae5d7944",
+        "steps": {
+          "Complete job": "success",
+          "Fetch this run attempt's library": "success",
+          "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683": "success",
+          "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065": "success",
+          "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683": "success",
+          "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065": "success",
+          "Set up job": "success",
+          "Verify digest, load, and check public fixture": "success"
+        }
+      }
+    }
+  },
+  "temporary_artifact_stored_bytes": 65550269,
+  "temporary_artifacts": 5
+}

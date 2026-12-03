@@ -1,0 +1,180 @@
+{
+  "schema": "zeno:r4-xgo-workflow-source-and-registry:v1",
+  "observed_at_utc": "2026-12-02T08:27:44.828896+00:00",
+  "scope": "Pinned workflow and container registry metadata",
+  "source_pins": {
+    "node_module": {
+      "repository": "digitalSloth/go-zenon",
+      "revision": "a818308382ca23e280bc14e9481889bb13ceb604",
+      "path": "go.mod",
+      "git_blob": "769fee9e73bf3cac3b3a5a7727507be205f09e1f",
+      "sha256": "d7236f557a84f8b81e555e9a0e2e3253df09a56603ea241c191cb8883383e1c7",
+      "bytes": 6868
+    },
+    "ordinary_test": {
+      "repository": "digitalSloth/go-zenon",
+      "revision": "a818308382ca23e280bc14e9481889bb13ceb604",
+      "path": ".github/workflows/test.yml",
+      "git_blob": "5aa14399d53367fe4dc4cb881156c58b38375ff7",
+      "sha256": "792b6e9ee4294fa721d53ec5d8a97d16d312bae9b8b8b262a5d42c3de7074dbf",
+      "bytes": 1502
+    },
+    "release_workflow": {
+      "repository": "digitalSloth/go-zenon",
+      "revision": "a818308382ca23e280bc14e9481889bb13ceb604",
+      "path": ".github/workflows/znn_builder.yml",
+      "git_blob": "5289f6cfe45a3c6d3d4b154e64c96c137ab75918",
+      "sha256": "02cc2af41aab9ca4beb27ebde722b2b95a9e2e48ef409a9878c350d624bbe12f",
+      "bytes": 9826
+    },
+    "action_descriptor": {
+      "repository": "crazy-max/ghaction-xgo",
+      "revision": "acf46aa99b919eb9ef6bba89dfd13bafa680667f",
+      "path": "action.yml",
+      "git_blob": "c3fad8ed523076e411e398611474997d6f2f2a99",
+      "sha256": "6198a36065bc50369779bf242497f36b0f87fb8233cda47d6f7077b61d675eff",
+      "bytes": 1944
+    },
+    "action_source": {
+      "repository": "crazy-max/ghaction-xgo",
+      "revision": "acf46aa99b919eb9ef6bba89dfd13bafa680667f",
+      "path": "src/main.ts",
+      "git_blob": "ea33bb99c9fbb8fea98e8c382b246422fe22dcc9",
+      "sha256": "0335d73cb30deb567806dcb22804cf7572473cd0e9e753136e5360814c81ce8b",
+      "bytes": 2519
+    },
+    "action_executed_bundle": {
+      "repository": "crazy-max/ghaction-xgo",
+      "revision": "acf46aa99b919eb9ef6bba89dfd13bafa680667f",
+      "path": "dist/index.js",
+      "git_blob": "2d097c08be5a796569409c893b4629123566e972",
+      "sha256": "3c94ed7060bc0da5430d22b79efd4d21ef5b1f4c3366fe37146f2f9df32df3e9",
+      "bytes": 584399
+    },
+    "action_installer": {
+      "repository": "crazy-max/ghaction-xgo",
+      "revision": "acf46aa99b919eb9ef6bba89dfd13bafa680667f",
+      "path": "src/installer.ts",
+      "git_blob": "7533cd40ce7d803b0391ddff9db8ce39d3c0cbc2",
+      "sha256": "2833011da9b8fe0ffb5044aba1e3d9854d8b686db0b5ce38632eed07562ead97",
+      "bytes": 3343
+    },
+    "action_release_map": {
+      "repository": "crazy-max/ghaction-xgo",
+      "revision": "master",
+      "path": ".github/xgo-releases.json",
+      "git_blob": "ceb4d5ceccafffdbd01c1f0077a51638fb7dea23",
+      "sha256": "816fe8301e7fbc2b0b6416bacdae3e7ab8d0c37d7229b954c18d99caa5ef3bf4",
+      "bytes": 81817
+    },
+    "xgo_cli": {
+      "repository": "crazy-max/xgo",
+      "revision": "8945744183736a0e7189269f0f4983cd1162ada3",
+      "path": "xgo.go",
+      "git_blob": "fb29213ca65c3aaba1e7b3694dd44e9f41bea6b2",
+      "sha256": "58a98ed1f4b946b05e8a3015bd63f23454d6b197734c7379fd5ef07a916cab9f",
+      "bytes": 16307
+    },
+    "image_build_entrypoint": {
+      "repository": "crazy-max/xgo",
+      "revision": "16b7015dcf1c72fe0d2f2aea1aa67cf88f8307ac",
+      "path": "rootfs/usr/local/bin/xgo-build",
+      "git_blob": "f13be12e41e1fd585958909c04c7b0647844f1d5",
+      "sha256": "054924f33a78d4ddc7059153bb30099133878008f9b2aedf315bc34260529401",
+      "bytes": 28675
+    },
+    "image_dockerfile": {
+      "repository": "crazy-max/xgo",
+      "revision": "16b7015dcf1c72fe0d2f2aea1aa67cf88f8307ac",
+      "path": "Dockerfile",
+      "git_blob": "a562ee5383a32362eb0f99da4a4f28a0a330c115",
+      "sha256": "3b88622d43ae35677f1fe0f460ed0bb67713a84b7aec01814caf2f74008f5cef",
+      "bytes": 3805
+    }
+  },
+  "node_module_go": "1.23",
+  "gnark_profiles_minimum_go": "1.24.0",
+  "release_trigger": {
+    "events": [
+      "push",
+      "workflow_dispatch"
+    ],
+    "push_branches": [
+      "dev",
+      "testnet"
+    ],
+    "push_tags": [
+      "v*"
+    ]
+  },
+  "release_test_go_version_file": "go.mod",
+  "cross_build_depends_on_release_tests": true,
+  "xgo_launcher": {
+    "version": "v0.36.0",
+    "source_revision": "8945744183736a0e7189269f0f4983cd1162ada3",
+    "amd64_release_asset": "https://github.com/crazy-max/xgo/releases/download/v0.36.0/xgo_0.36.0_linux_amd64.tar.gz",
+    "bytes": 2594668,
+    "published_checksum": {
+      "sha256": "e5801dd5abb975c13b11aaf3423e987494dac6e1c7393b9f32da99066253f48e",
+      "source": "https://github.com/crazy-max/xgo/releases/download/v0.36.0/checksums.txt"
+    },
+    "executed": false
+  },
+  "release_matrix": [
+    {
+      "package": "cmd/znnd",
+      "targets": [
+        "darwin/arm64",
+        "darwin/amd64",
+        "windows/amd64",
+        "linux/amd64",
+        "linux/arm64"
+      ],
+      "buildmode": "default",
+      "build_tags": []
+    },
+    {
+      "package": "cmd/libznn",
+      "targets": [
+        "darwin/arm64",
+        "darwin/amd64",
+        "linux/amd64",
+        "linux/arm64"
+      ],
+      "buildmode": "c-shared",
+      "build_tags": [
+        "libznn"
+      ]
+    },
+    {
+      "package": "cmd/libznn",
+      "targets": [
+        "windows/amd64"
+      ],
+      "buildmode": "c-shared",
+      "build_tags": [
+        "libznn"
+      ]
+    }
+  ],
+  "image_registry": {
+    "tag": "ghcr.io/crazy-max/xgo:1.24.1",
+    "content_digest": "sha256:1af510679db6acdbb0bcc65d9098bcdca64bc85a896f6c8178912d11b0cba655",
+    "amd64_manifest_digest": "sha256:eafebe3db491db21994544f02b3513a54d7f14f6ad8ee44b16cc29e1acdc3b31",
+    "amd64_configuration_digest": "sha256:fc499864142d16c3bbb82092443c91036e478dc3adbd56fcc3dfc4180b141874",
+    "layer_count": 11,
+    "toolchain_env": {
+      "GOROOT": "/usr/local/go",
+      "GO_VERSION": "1.24.1"
+    },
+    "entrypoint": [
+      "xgo-build"
+    ],
+    "source_revision": "16b7015dcf1c72fe0d2f2aea1aa67cf88f8307ac",
+    "source_repository": "https://github.com/crazy-max/xgo"
+  },
+  "configured_go_minimum_comparison": "MEETS_GNARK_DECLARATION",
+  "candidate_cross_build": "NOT_RUN",
+  "candidate_library_load": "NOT_RUN",
+  "candidate_settlement_verification": "NOT_RUN"
+}

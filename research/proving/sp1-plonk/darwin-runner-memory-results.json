@@ -1,0 +1,53 @@
+{
+  "baseline_revision": "1cd31fc034e945da48d728df49fc5d2020c1b275",
+  "changed_source_sha256": {
+    "research/proving/sp1-plonk/checkpoint-tail-runner.md": "7f782742c4a1b64695b54eabe51da67f969c1705baf0894690ba58cd9ef64a80",
+    "research/proving/sp1-plonk/proof_run.py": "7885c80f7204cd8b0b468031501bb4a97fcc6dc28764c0e0440b373c73b89655",
+    "research/proving/sp1-plonk/runner_memory.py": "f07f867bedb25f0ee39dc52f66281ea64f8b8b49cbd3ba472decdb480623abb9",
+    "research/proving/sp1-plonk/test-proof-run.py": "864b763e26487c6366cf867211a9fc1cb04e604e5c9043e5030b06ae7106fed0",
+    "research/proving/sp1-plonk/test-runner-memory.py": "a416003449b6a7e52843fba7b1dc7d3c5f84685bb82612df04a07db41ac57faa"
+  },
+  "darwin_arm64_host": {
+    "after": "REFUSED",
+    "before": "NO_RECEIPT",
+    "physical_memory_gib": 20,
+    "plonk_memory_floor_gib": 64
+  },
+  "guard_scope": "Memory admission before circuit staging in the managed PLONK producer",
+  "handoff_manifest_sha256": "5c1a3aed8b9161e5b5222b5bbef5352a253dd95f263bd8bb5b028ef316596637",
+  "native_zeno_plonk_wrap": "NOT_RUN",
+  "python_tests": {
+    "new-controls-on-baseline": {
+      "counts": {
+        "errors": 0,
+        "fail": 4,
+        "pass": 8,
+        "skipped": 0,
+        "tests": 12
+      },
+      "exit": 1
+    },
+    "python-baseline": {
+      "counts": {
+        "errors": 0,
+        "fail": 0,
+        "pass": 171,
+        "skipped": 0,
+        "tests": 171
+      },
+      "exit": 0
+    },
+    "python-candidate": {
+      "counts": {
+        "errors": 0,
+        "fail": 0,
+        "pass": 175,
+        "skipped": 0,
+        "tests": 175
+      },
+      "exit": 0
+    }
+  },
+  "schema": 1,
+  "tested_revision": "ed0ecf06210d01ddbc57980e0e64e6b50456db31"
+}

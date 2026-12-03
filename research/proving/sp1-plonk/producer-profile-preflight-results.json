@@ -1,0 +1,121 @@
+{
+  "base_example": {
+    "bytes": 6027,
+    "sha256": "704b075cbeb9080d15644db7ca2e04c371a6bc6e608c877f3bc5f5a5b6659bea"
+  },
+  "input_pins": {
+    "archived": {
+      "elf": {
+        "bytes": 8516112,
+        "sha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc"
+      },
+      "input_artifacts": {
+        "shortened-tail.digest": {
+          "bytes": 32,
+          "sha256": "102d26e44120040b77d2c8ef1460a673acd763f0636c430855bb4755483c73c0"
+        },
+        "shortened-tail.public": {
+          "bytes": 636,
+          "sha256": "a7be6609d8c2d553719e77607e2e90a8d727501e976680865b5c2b8fc96d02a5"
+        },
+        "shortened-tail.witness": {
+          "bytes": 3144,
+          "sha256": "3b5cb7941aa72be4f9a8d8dc742a7e60c769fcb6dea74cead561d9cff6b835e6"
+        }
+      },
+      "programVKey": "009c641278503873fc90f85f2cb5e87d7497502b90c8bcd344227d32f24f70c5",
+      "setup_receipt_sha256": "d6f6e1eb30d32105c9f52c0128844e7e90f40524231de2afd1cdbcc4140f76b3"
+    },
+    "relocatable": {
+      "elf": {
+        "bytes": 8515584,
+        "sha256": "270b6470afbe45f9b734ff047fa23b07465ddb521365f03616c6522a374f3ac0"
+      },
+      "input_artifacts": {
+        "shortened-tail.digest": {
+          "bytes": 32,
+          "sha256": "d0b8eabc6c086d3a381934e43d02677fa3fcd26f5f42071a803a88f49a9fb7bb"
+        },
+        "shortened-tail.public": {
+          "bytes": 636,
+          "sha256": "1cf58a8f2138eb3a355e4196017c3de42202b3b8d4a1fe4be604aecdf2423108"
+        },
+        "shortened-tail.witness": {
+          "bytes": 3144,
+          "sha256": "d5c4bcf5bfb35cc4edcb1276ebb44d6cbf15564bda75f933a4a468e603c3d94a"
+        }
+      },
+      "programVKey": "003e5c1214e1968e6d0e6e2010db18eb508f9704797a9e694eb9de097a960fa7",
+      "setup_receipt_sha256": "28104dbb98f84d2ae2b52820f75d2a35740fb5675a130f7cddb3316f1b559393"
+    }
+  },
+  "paired_execution": {
+    "bytes": 4966,
+    "path": "research/proving/sp1-plonk/dual-checkpoint-tail-execution-results.json",
+    "revision": "8d368e368dee67ca49727c1a899b042ee6a4d56e",
+    "sha256": "6cc6450751cb1e7e4657efd7c94eccbeb3f79a47c5c2daf63645a4a5d41e12c8"
+  },
+  "platform": {
+    "arch": "arm64",
+    "system": "Darwin"
+  },
+  "qualification": {
+    "native_plonk_wrap": "NOT_RUN",
+    "native_sdk_compile": "NOT_RUN",
+    "rust_input_preflight": "PASS"
+  },
+  "runner_sources": {
+    "bind_replay.py": {
+      "bytes": 5172,
+      "sha256": "f955cc4c2fefa43bf8cbce18c22cef1d31215e94243e1ab2a8168c40c0390fad"
+    },
+    "producer-input-check/Cargo.lock": {
+      "bytes": 2810,
+      "sha256": "94a4ceb719d495c280e6653cb395b60725bed2ad22775099daf2a11d645dafdd"
+    },
+    "producer-input-check/Cargo.toml": {
+      "bytes": 201,
+      "sha256": "e4f8dac0c957f5631f2327ab1678d986076fb03d0afca8580fc8244100dfa8c3"
+    },
+    "producer-input-check/preflight.rs": {
+      "bytes": 3474,
+      "sha256": "264dad01c061144e4751810e6a5f42f777a51178b28ee81fd740022128b219e3"
+    },
+    "program_setup.py": {
+      "bytes": 11462,
+      "sha256": "54a3fa53f5b6c9883e00cb57da6f43e89db59e86f963af2863db906a6cb0d0a4"
+    },
+    "proof_run.py": {
+      "bytes": 40481,
+      "sha256": "f555578165f9b81ecbd259368509a9527b0ad5dc281b8c1150dc73284e8e223c"
+    },
+    "test-proof-run.py": {
+      "bytes": 61683,
+      "sha256": "fa87b0e2e662d878ff9e0596c39d4d7fc2a22513a141480206f02a83341b6657"
+    },
+    "zeno_shortened_batch.rs": {
+      "bytes": 9475,
+      "sha256": "e083bb9192a1557b951c3f62cb7051f409c366e1a90760d24893155e4d4109c0"
+    }
+  },
+  "rust_tests": {
+    "fail": 0,
+    "pass": 6,
+    "skip": 0
+  },
+  "schema": "zeno:r4-producer-profile-preflight:v1",
+  "scope": "Rust argument and file validation executed on both independently bound checkpoint profiles. Managed runner ordering checked with synthetic command receipts.",
+  "test_output": "\nrunning 6 tests\ntest tests::accepts_original_cli_arguments_and_archived_default ... ok\ntest tests::accepts_preflight_without_output_paths ... ok\ntest tests::archived_profile_refuses_relocatable_inputs ... ok\ntest tests::checks_archived_checkpoint_inputs ... ok\ntest tests::checks_relocatable_checkpoint_inputs ... ok\ntest tests::refuses_an_unknown_profile ... ok\n\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s\n\n",
+  "test_process": {
+    "actual_exit": 0,
+    "output_complete": true,
+    "stdout": {
+      "bytes": 3925,
+      "sha256": "d67b0948e43804e4060363ec120d89358ee19079e8a40d6045f6947f1726e456"
+    }
+  },
+  "toolchain": {
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
+  }
+}

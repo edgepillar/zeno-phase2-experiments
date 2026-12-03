@@ -1,0 +1,328 @@
+{
+  "node_revision": "a818308382ca23e280bc14e9481889bb13ceb604",
+  "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+  "profiles": {
+    "baseline/ordinary": {
+      "conclusion": "success",
+      "job_id": 143488965447,
+      "log_bytes": 34375,
+      "log_sha256": "5b4635831c26d04e700c990525766e0b892993a6ffbdb04b558d706ab59aaf96",
+      "module": {
+        "files_sha256": {
+          "go.mod": "d7236f557a84f8b81e555e9a0e2e3253df09a56603ea241c191cb8883383e1c7",
+          "go.sum": "ab370c6e6453903a8f12fc6ddf025613161ed53406f056ee738abc7ca012a32f"
+        },
+        "go": "go version go1.23.12 linux/amd64",
+        "lane": "ordinary",
+        "modules": {},
+        "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+        "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+        "profile": "baseline",
+        "qualification_commit": "56fb200a0ee6a6c7a8e5967e0d0ae40fd6073ea0",
+        "run_attempt": "1",
+        "run_id": "46889367162"
+      },
+      "steps": {
+        "Check pre-release Go environment": "skipped",
+        "Confirm effective Go and prepare dependencies": "success",
+        "Run ordinary build command": "success",
+        "Run repository Go tests": "success",
+        "Set up Go from the staged module": "success",
+        "Stage pinned node and selected module profile": "success"
+      },
+      "test": {
+        "actual_exit": 0,
+        "command": [
+          "go",
+          "test",
+          "-json",
+          "-failfast",
+          "-p",
+          "1",
+          "./..."
+        ],
+        "diagnostics": [
+          "go: downloading github.com/stretchr/testify v1.10.0",
+          "go: downloading gopkg.in/yaml.v3 v3.0.1",
+          "go: downloading github.com/davecgh/go-spew v1.1.1",
+          "go: downloading github.com/pmezard/go-difflib v1.0.0"
+        ],
+        "failed_packages": [],
+        "failed_tests": [],
+        "go": "go version go1.23.12 linux/amd64",
+        "lane": "ordinary",
+        "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+        "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+        "package_events": {
+          "fail": 0,
+          "pass": 47,
+          "skip": 7
+        },
+        "profile": "baseline",
+        "qualification_commit": "56fb200a0ee6a6c7a8e5967e0d0ae40fd6073ea0",
+        "run_attempt": "1",
+        "run_id": "46889367162",
+        "test_events": {
+          "fail": 0,
+          "pass": 2807,
+          "skip": 4
+        }
+      }
+    },
+    "baseline/pre-release": {
+      "conclusion": "success",
+      "job_id": 143488965751,
+      "log_bytes": 24612,
+      "log_sha256": "ce1641ab589daf09bc4219c20e8bc21d60c61e06bc730cede8c88a76b3c2b03c",
+      "module": {
+        "files_sha256": {
+          "go.mod": "d7236f557a84f8b81e555e9a0e2e3253df09a56603ea241c191cb8883383e1c7",
+          "go.sum": "ab370c6e6453903a8f12fc6ddf025613161ed53406f056ee738abc7ca012a32f"
+        },
+        "go": "go version go1.23.12 linux/amd64",
+        "lane": "pre-release",
+        "modules": {},
+        "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+        "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+        "profile": "baseline",
+        "qualification_commit": "56fb200a0ee6a6c7a8e5967e0d0ae40fd6073ea0",
+        "run_attempt": "1",
+        "run_id": "46889367162"
+      },
+      "steps": {
+        "Check pre-release Go environment": "success",
+        "Confirm effective Go and prepare dependencies": "success",
+        "Run ordinary build command": "skipped",
+        "Run repository Go tests": "success",
+        "Set up Go from the staged module": "success",
+        "Stage pinned node and selected module profile": "success"
+      },
+      "test": {
+        "actual_exit": 0,
+        "command": [
+          "go",
+          "test",
+          "-json",
+          "-failfast",
+          "-p",
+          "1",
+          "./..."
+        ],
+        "diagnostics": [
+          "go: downloading github.com/syndtr/goleveldb v1.0.1-0.20210819022825-2ae1ddf74ef7",
+          "go: downloading github.com/pkg/errors v0.9.1",
+          "go: downloading github.com/ethereum/go-ethereum v1.10.22",
+          "go: downloading github.com/hashicorp/golang-lru v0.5.5-0.20210104140557-80c98217689d",
+          "go: downloading google.golang.org/protobuf v1.32.0",
+          "go: downloading github.com/urfave/cli/v2 v2.10.2",
+          "go: downloading github.com/inconshreveable/log15 v0.0.0-20201112154412-8562bdadbbac",
+          "go: downloading github.com/tyler-smith/go-bip39 v1.1.0"
+        ],
+        "failed_packages": [],
+        "failed_tests": [],
+        "go": "go version go1.23.12 linux/amd64",
+        "lane": "pre-release",
+        "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+        "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+        "package_events": {
+          "fail": 0,
+          "pass": 47,
+          "skip": 7
+        },
+        "profile": "baseline",
+        "qualification_commit": "56fb200a0ee6a6c7a8e5967e0d0ae40fd6073ea0",
+        "run_attempt": "1",
+        "run_id": "46889367162",
+        "test_events": {
+          "fail": 0,
+          "pass": 2807,
+          "skip": 4
+        }
+      }
+    },
+    "candidate/ordinary": {
+      "conclusion": "success",
+      "job_id": 143488964888,
+      "log_bytes": 39860,
+      "log_sha256": "fc1560967134955e8e8102606ac61bb1ff7e3306467b7b3500bad893012bb0db",
+      "module": {
+        "files_sha256": {
+          "cmd/libznn/sp1_positive_key.bin": "5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac",
+          "cmd/libznn/sp1_positive_payload.bin": "1e8e0aaa6e7eb0c9dfa7427a888e3f1f026b28f7a8765625a7117125436b95c7",
+          "cmd/libznn/zeno_r4_platform_check.go": "6984631408bb7b99251cf7f82235acb94f2ce9b29f8fbfa09a27fc654ea0662f",
+          "go.mod": "490cb68a79142518db2e25156b19f316dfda7ef1c18246bb163b9251b314aadd",
+          "go.sum": "8d7624a4eaab0ea566a4dd26978d087dcd8d469326f1093a6da205f90307cdec",
+          "internal/zeno_r4_platform_fixture/verifier.go": "6d15106b5f6b573f156f445613ebe8ae3ea0ba2768b24fe8a2611f6b832d4617"
+        },
+        "go": "go version go1.24.1 linux/amd64",
+        "lane": "ordinary",
+        "modules": {
+          "github.com/consensys/gnark": "v0.14.0",
+          "github.com/consensys/gnark-crypto": "v0.19.0"
+        },
+        "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+        "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+        "profile": "candidate",
+        "qualification_commit": "56fb200a0ee6a6c7a8e5967e0d0ae40fd6073ea0",
+        "run_attempt": "1",
+        "run_id": "46889367162"
+      },
+      "overlay_comparison": {
+        "cmd/libznn/sp1_positive_key.bin": true,
+        "cmd/libznn/sp1_positive_payload.bin": true,
+        "cmd/libznn/zeno_r4_platform_check.go": true,
+        "go.mod": false,
+        "go.sum": true,
+        "internal/zeno_r4_platform_fixture/verifier.go": true
+      },
+      "steps": {
+        "Check pre-release Go environment": "skipped",
+        "Confirm effective Go and prepare dependencies": "success",
+        "Run ordinary build command": "success",
+        "Run repository Go tests": "success",
+        "Set up Go from the staged module": "success",
+        "Stage pinned node and selected module profile": "success"
+      },
+      "test": {
+        "actual_exit": 0,
+        "command": [
+          "go",
+          "test",
+          "-json",
+          "-failfast",
+          "-p",
+          "1",
+          "./..."
+        ],
+        "diagnostics": [],
+        "failed_packages": [],
+        "failed_tests": [],
+        "go": "go version go1.24.1 linux/amd64",
+        "lane": "ordinary",
+        "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+        "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+        "package_events": {
+          "fail": 0,
+          "pass": 47,
+          "skip": 8
+        },
+        "profile": "candidate",
+        "qualification_commit": "56fb200a0ee6a6c7a8e5967e0d0ae40fd6073ea0",
+        "run_attempt": "1",
+        "run_id": "46889367162",
+        "test_events": {
+          "fail": 0,
+          "pass": 2807,
+          "skip": 4
+        }
+      }
+    },
+    "candidate/pre-release": {
+      "conclusion": "success",
+      "job_id": 143488965591,
+      "log_bytes": 40092,
+      "log_sha256": "7c36f443475021bba9dd7eeb9d856a94f963ae0288bd0c75338ee7ac68a666b4",
+      "module": {
+        "files_sha256": {
+          "cmd/libznn/sp1_positive_key.bin": "5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac",
+          "cmd/libznn/sp1_positive_payload.bin": "1e8e0aaa6e7eb0c9dfa7427a888e3f1f026b28f7a8765625a7117125436b95c7",
+          "cmd/libznn/zeno_r4_platform_check.go": "6984631408bb7b99251cf7f82235acb94f2ce9b29f8fbfa09a27fc654ea0662f",
+          "go.mod": "490cb68a79142518db2e25156b19f316dfda7ef1c18246bb163b9251b314aadd",
+          "go.sum": "8d7624a4eaab0ea566a4dd26978d087dcd8d469326f1093a6da205f90307cdec",
+          "internal/zeno_r4_platform_fixture/verifier.go": "6d15106b5f6b573f156f445613ebe8ae3ea0ba2768b24fe8a2611f6b832d4617"
+        },
+        "go": "go version go1.24.1 linux/amd64",
+        "lane": "pre-release",
+        "modules": {
+          "github.com/consensys/gnark": "v0.14.0",
+          "github.com/consensys/gnark-crypto": "v0.19.0"
+        },
+        "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+        "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+        "profile": "candidate",
+        "qualification_commit": "56fb200a0ee6a6c7a8e5967e0d0ae40fd6073ea0",
+        "run_attempt": "1",
+        "run_id": "46889367162"
+      },
+      "overlay_comparison": {
+        "cmd/libznn/sp1_positive_key.bin": true,
+        "cmd/libznn/sp1_positive_payload.bin": true,
+        "cmd/libznn/zeno_r4_platform_check.go": true,
+        "go.mod": false,
+        "go.sum": true,
+        "internal/zeno_r4_platform_fixture/verifier.go": true
+      },
+      "steps": {
+        "Check pre-release Go environment": "success",
+        "Confirm effective Go and prepare dependencies": "success",
+        "Run ordinary build command": "skipped",
+        "Run repository Go tests": "success",
+        "Set up Go from the staged module": "success",
+        "Stage pinned node and selected module profile": "success"
+      },
+      "test": {
+        "actual_exit": 0,
+        "command": [
+          "go",
+          "test",
+          "-json",
+          "-failfast",
+          "-p",
+          "1",
+          "./..."
+        ],
+        "diagnostics": [],
+        "failed_packages": [],
+        "failed_tests": [],
+        "go": "go version go1.24.1 linux/amd64",
+        "lane": "pre-release",
+        "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+        "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+        "package_events": {
+          "fail": 0,
+          "pass": 47,
+          "skip": 8
+        },
+        "profile": "candidate",
+        "qualification_commit": "56fb200a0ee6a6c7a8e5967e0d0ae40fd6073ea0",
+        "run_attempt": "1",
+        "run_id": "46889367162",
+        "test_events": {
+          "fail": 0,
+          "pass": 2807,
+          "skip": 4
+        }
+      }
+    }
+  },
+  "qualification": {
+    "full_sp1_statement_binding_suite": "NOT_RUN",
+    "native_settlement_proof": "NOT_RUN",
+    "production_repository_mutation": "NOT_RUN",
+    "release_publication": "NOT_RUN"
+  },
+  "run": {
+    "conclusion": "success",
+    "created_at": "2026-12-02T13:14:26Z",
+    "event": "push",
+    "head_branch": "qualify/r4-node-tests",
+    "head_sha": "56fb200a0ee6a6c7a8e5967e0d0ae40fd6073ea0",
+    "html_url": "https://github.com/edgepillar/zeno-docs/actions/runs/46889367162",
+    "id": 46889367162,
+    "run_attempt": 1,
+    "status": "completed",
+    "updated_at": "2026-12-02T13:23:52Z"
+  },
+  "schema": "zeno:r4-hosted-node-go-test-results:v1",
+  "scope": "Pinned node ordinary build and Go test steps, and the Go test step used before release.",
+  "uploaded_artifacts": 0,
+  "xgo_reference_run": 46887608070,
+  "xgo_source_overlay": {
+    "cmd/libznn/sp1_positive_key.bin": "5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac",
+    "cmd/libznn/sp1_positive_payload.bin": "1e8e0aaa6e7eb0c9dfa7427a888e3f1f026b28f7a8765625a7117125436b95c7",
+    "cmd/libznn/zeno_r4_platform_check.go": "6984631408bb7b99251cf7f82235acb94f2ce9b29f8fbfa09a27fc654ea0662f",
+    "go.mod": "155255cc959e7e2e1879128a18c0e370ace43f5b6befbf7901935dbd62f0e2b2",
+    "go.sum": "8d7624a4eaab0ea566a4dd26978d087dcd8d469326f1093a6da205f90307cdec",
+    "internal/zeno_r4_platform_fixture/verifier.go": "6d15106b5f6b573f156f445613ebe8ae3ea0ba2768b24fe8a2611f6b832d4617"
+  }
+}

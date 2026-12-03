@@ -1,0 +1,18 @@
+[package]
+name = "zeno-phase1-wasm"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.96"
+publish = false
+
+[dependencies]
+sha3 = { version = "=0.10.8", default-features = false }
+wasmi = { version = "=2.0.4", default-features = false, features = [
+    "stable", "validate", "portable-dispatch", "prefer-btree-collections",
+] }
+wasmparser = { version = "=0.228.0", default-features = false }
+zeno-settlement-claim = { path = "../../settlement-claim" }
+
+[build-dependencies]
+serde_json = "=1.0.154"
+sha2 = "=0.10.9"

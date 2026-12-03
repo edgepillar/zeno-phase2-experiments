@@ -1,0 +1,204 @@
+{
+  "abi_reference": "https://riscv-non-isa.github.io/riscv-elf-psabi-doc/#pc-relative-symbol-addresses",
+  "archived_elf": {
+    "bytes": 8516112,
+    "sha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc"
+  },
+  "archived_layout_rebuild": {
+    "archive_sections": {
+      ".comment": {
+        "bytes": 164,
+        "sha256": "9bc5ebbf7a84dbc3fad713a35dfe77098e213d98520a89f828089a9987de0c8c"
+      },
+      ".data": {
+        "bytes": 9,
+        "sha256": "5e708146cbaa7e882d3646d4827bb4d35b3bebc89ee9d124d53462204676eae6"
+      },
+      ".eh_frame": {
+        "bytes": 9520,
+        "sha256": "8414219e5ba12c97a62eb0ce8b5a0c861c2456168d88528bb048b25ec2001737"
+      },
+      ".riscv.attributes": {
+        "bytes": 42,
+        "sha256": "771e5ad91a7a79f70d90637cf1b05265f9ba36dce25955b45f5bf52796c78b2e"
+      },
+      ".rodata": {
+        "bytes": 5219016,
+        "pinned_compiler_matches": 1,
+        "sha256": "5d62623a5b3ccc1d988e57fd2131471dbf72e2a91949497db457827189baf61c"
+      },
+      ".shstrtab": {
+        "bytes": 89,
+        "sha256": "09c70c33a280d81a10e9b5998b72c57318f0094f3f6e8356775b30010fb09b17"
+      },
+      ".strtab": {
+        "bytes": 1045593,
+        "sha256": "5d0c64189923c21ff9bc6abb5c52caf706c678edff339c966b94ceee20be8841"
+      },
+      ".symtab": {
+        "bytes": 716760,
+        "sha256": "3793ab74b043eb20bca14d5ea7866a20156535dfabf7a0e941cc52c4624a5cc0"
+      },
+      ".text": {
+        "bytes": 1523808,
+        "sha256": "d53d5821046a34d871d203cda431ac012a901150c884b343aa8993171ca8e747"
+      }
+    },
+    "cargo_actual_exit": 0,
+    "cargo_lock_sha256": "360c3d8aa8321b289406a065eb82039c9e205bb6cc5441a09d651260eb1e8c45",
+    "cargo_version": "cargo 1.99.1 (5f94df478 2026-08-27)",
+    "changed_sections_against_archive": [
+      ".rodata",
+      ".strtab",
+      ".symtab",
+      ".text"
+    ],
+    "compiler_archive": {
+      "bytes": 313088381,
+      "sha256": "a8e9e9695af87d8d1277e7febb8ca238004d634ff489158b32fe04e71fea63b3"
+    },
+    "driver_actual_exit": 1,
+    "expected_archive_elf": {
+      "bytes": 8516112,
+      "sha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc"
+    },
+    "instruction_comparison": {
+      "changed_auipc_high_immediates": 13,
+      "changed_auipc_high_immediates_with_matched_consumer": 13,
+      "changed_instruction_words": 116,
+      "changed_low_immediates_with_matched_producer": 103,
+      "changed_text_bytes": 137,
+      "equal_32_byte_windows_at_paired_rodata_targets": 49,
+      "function_extents": {
+        "archived": 4390,
+        "equal_address_offsets_and_sizes_including_aliases": true,
+        "rebuilt": 4390
+      },
+      "paired_target_sections": {
+        ".rodata/.rodata": 90,
+        ".text/.text": 13
+      },
+      "producer_distances_in_instructions": {
+        "1": 92,
+        "10": 1,
+        "2": 6,
+        "3": 4
+      },
+      "text_bytes": 1523808,
+      "unclassified_changed_instruction_words": 0
+    },
+    "matches_historical_sibling_observation": false,
+    "matches_prior_relocatable": false,
+    "observed_elf": {
+      "bytes": 8516144,
+      "sha256": "ab6391493ddfa280391e2c36d38ab57efb439778eb3a151899c5b5e124a3beb8"
+    },
+    "output_complete": true,
+    "profile": "archived-layout",
+    "rebuild_sections": {
+      ".comment": {
+        "bytes": 164,
+        "sha256": "9bc5ebbf7a84dbc3fad713a35dfe77098e213d98520a89f828089a9987de0c8c"
+      },
+      ".data": {
+        "bytes": 9,
+        "sha256": "5e708146cbaa7e882d3646d4827bb4d35b3bebc89ee9d124d53462204676eae6"
+      },
+      ".eh_frame": {
+        "bytes": 9520,
+        "sha256": "8414219e5ba12c97a62eb0ce8b5a0c861c2456168d88528bb048b25ec2001737"
+      },
+      ".riscv.attributes": {
+        "bytes": 42,
+        "sha256": "771e5ad91a7a79f70d90637cf1b05265f9ba36dce25955b45f5bf52796c78b2e"
+      },
+      ".rodata": {
+        "bytes": 5219016,
+        "pinned_compiler_matches": 1,
+        "sha256": "f1e84b73fdf27aec5fa42c3afb34919569891f53e78c2a80a4707d9b0b191a8d"
+      },
+      ".shstrtab": {
+        "bytes": 89,
+        "sha256": "09c70c33a280d81a10e9b5998b72c57318f0094f3f6e8356775b30010fb09b17"
+      },
+      ".strtab": {
+        "bytes": 1045631,
+        "sha256": "d3e5dede6a5dd2e13523ffc64924af57f19ec11c543c1b9325e309a6a907f138"
+      },
+      ".symtab": {
+        "bytes": 716760,
+        "sha256": "5eb227cfb8aeb7028165bc7d6d6872013f84cad9765730aa3a349bb087ff5604"
+      },
+      ".text": {
+        "bytes": 1523808,
+        "sha256": "217a69158bf3cc74f03dd8937a7eed8538903e992798af4af4a8f407f3b173ad"
+      }
+    },
+    "runtime_manifest_sha256": "35886f59b17bf333f3cb31639fb3dfc3f39f1587da6fc8958d6add04bf5a210d",
+    "source_files": 29,
+    "source_revision": "d0aa395271bddcd31e141f55d5e35e118c150213",
+    "source_tree": "a9304e78432e6e56f9d49a0c823d446da5124fb0",
+    "status": "BUILT_DISTINCT_ELF",
+    "target": "riscv64im-succinct-zkvm-elf"
+  },
+  "comparison": {
+    "changed_auipc_high_immediates": 139,
+    "changed_auipc_high_immediates_with_matched_consumer": 139,
+    "changed_instruction_words": 1668,
+    "changed_low_immediates_with_matched_producer": 1529,
+    "changed_text_bytes": 3060,
+    "equal_32_byte_windows_at_paired_rodata_targets": 1405,
+    "function_extents": {
+      "archived": 4390,
+      "equal_address_offsets_and_sizes_including_aliases": true,
+      "rebuilt": 4390
+    },
+    "paired_target_sections": {
+      ".rodata/.rodata": 1516,
+      ".text/.text": 13
+    },
+    "producer_distances_in_instructions": {
+      "1": 1509,
+      "10": 1,
+      "2": 14,
+      "3": 5
+    },
+    "text_bytes": 1523808,
+    "unclassified_changed_instruction_words": 0
+  },
+  "controls": {
+    "same_file": "PASS",
+    "unit_tests": {
+      "fail": 0,
+      "pass": 5,
+      "skip": 0
+    }
+  },
+  "elf_symbol_table_reference": "https://gabi.xinuos.com/elf/05-symtab.html",
+  "qualification": {
+    "all_changed_instruction_words_classified": "PASS",
+    "archived_elf_exact_rebuild": "NOT_ESTABLISHED",
+    "native_plonk_wrap": "NOT_RUN",
+    "semantic_equivalence": "NOT_ESTABLISHED"
+  },
+  "relocatable_elf": {
+    "bytes": 8515584,
+    "sha256": "270b6470afbe45f9b734ff047fa23b07465ddb521365f03616c6522a374f3ac0"
+  },
+  "schema": "zeno:r4-guest-instruction-comparison:v1",
+  "scope": "Static comparison of two SHA-256-pinned linked guest ELFs.",
+  "source_files": {
+    "compare_guest_code.py": {
+      "bytes": 6680,
+      "sha256": "eefcd9f7e457ce4c74840ae2efb08bd8d199189e1311083b4ce10e4044d0c0b9"
+    },
+    "inspect_guest_elf.py": {
+      "bytes": 3802,
+      "sha256": "12cea2557efbe22e1e4497101941d48862023e8dcf3f8defd2c0ad9897ee4be5"
+    },
+    "test-compare-guest-code.py": {
+      "bytes": 2228,
+      "sha256": "385dbb2a5409e853ea30674d659c687b6a20373a93a40cfef45327d61eaa1847"
+    }
+  }
+}

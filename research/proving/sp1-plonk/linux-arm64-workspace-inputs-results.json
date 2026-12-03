@@ -1,0 +1,215 @@
+{
+  "checked_workspace_requirements": {
+    "Cargo.lock": {
+      "bytes": 243385,
+      "sha256": "fdaff98cd18d8671e7ead0c626dccdf832644d362cbfb9992a45a5e12143bdcd"
+    },
+    "Cargo.toml": {
+      "bytes": 13368,
+      "sha256": "9fe79d3ef7e591f42fb41868cc270b09e905aa1c2506819c67e8ba6032d3f1bc"
+    },
+    "crates/cli/src/lib.rs": {
+      "bytes": 4493,
+      "sha256": "4dd936d44d687457482642154c8b38efbe4b53e50409bdb935d6dac9d75f135b"
+    },
+    "crates/sdk/Cargo.toml": {
+      "bytes": 4128,
+      "sha256": "72ace8ac7f874818adb6a53d43299e29b3eac55ff0bdd4111433a367bdc33e0b"
+    },
+    "crates/test-artifacts/build.rs": {
+      "bytes": 2019,
+      "sha256": "f16335a6c9ec6357d97b110ec6e262ce1c9bca11a7a1ef5779305ce9e16c5d0e"
+    }
+  },
+  "git_tree_source_url": "https://api.github.com/repos/succinctlabs/sp1/git/trees/8a6efd6806ce9358a25fef47202d40bdb9b71750?recursive=1",
+  "go": {
+    "archive": {
+      "bytes": 57360344,
+      "sha256": "9bf234ea70ffec9347fdf6b22ce4add51717d3386a38a441e8c8743fceb5eaee"
+    },
+    "archive_entries": 16133,
+    "executable": {
+      "architecture": "arm64",
+      "bytes": 13936375,
+      "format": "ELF64",
+      "interpreter": null,
+      "member": "go/bin/go",
+      "sha256": "4a78f4a4f9c8105e359b4b3877228c732b6084239cc1e17bab9a4819d0ff4374"
+    },
+    "name": "go1.25.14.linux-arm64.tar.gz",
+    "regular_content_bytes": 202869423,
+    "transport": "VERIFIED_CAS_REUSE"
+  },
+  "guest_rust": {
+    "archive": {
+      "bytes": 392952568,
+      "sha256": "0feb8467a2f3452873f95d03d02f8e1e4b615ae3e0648d59af9307ad8f625adb"
+    },
+    "archive_probe": {
+      "archive_entries": 193,
+      "decoded_regular_bytes": 1229399423,
+      "executables": {
+        "bin/rustc": {
+          "architecture": "arm64",
+          "bytes": 9536,
+          "format": "ELF64",
+          "interpreter": "/lib/ld-linux-aarch64.so.1",
+          "member": "bin/rustc",
+          "sha256": "630c39503038b55c78a47fdab9f708aa190d8aa71f4ef4849cb32d59a73b8b93"
+        }
+      },
+      "links_extracted": 0,
+      "links_verified_as_archive_metadata": 5,
+      "regular_files": 174,
+      "target": "riscv64im-succinct-zkvm-elf",
+      "target_libraries_checked": [
+        "libcore",
+        "libstd"
+      ]
+    },
+    "asset_id": 625631057,
+    "host_cargo_required": true,
+    "original_inspection_outcome": "FAILURE",
+    "status": "ARCHIVE_VERIFIED",
+    "tag": "succinct-1.96.0-64bit-v3",
+    "toolchain_authority": {
+      "bytes": 4493,
+      "path": "crates/cli/src/lib.rs",
+      "sha256": "4dd936d44d687457482642154c8b38efbe4b53e50409bdb935d6dac9d75f135b",
+      "source_revision": "d83ed91f96701209613720708f36ffce0e98ed33"
+    },
+    "url": "https://github.com/succinctlabs/rust/releases/download/succinct-1.96.0-64bit-v3/rust-toolchain-aarch64-unknown-linux-gnu.tar.gz"
+  },
+  "locked_git_sources": [
+    "https://github.com/sp1-patches/RustCrypto-hashes?tag=patch-sha2-0.10.9-sp1-6.10.0#e48b656ebc806117554bb33c2f8687e4637e37ff",
+    "https://github.com/sp1-patches/bls12_381?tag=patch-0.8.0-sp1-6.10.0#d347c2b1049c14a1b51c761057ea7b4cea9b38a4",
+    "https://github.com/sp1-patches/bn?tag=patch-0.6.0-sp1-6.10.0-substrate-bn#ab4d0085567695967cf34c23b3090f1ae02a03d1",
+    "https://github.com/sp1-patches/elliptic-curves?tag=patch-k256-13.4-sp1-6.10.0#cd63f2b5a832e15fa98cedb73df2ce89bb1a032a",
+    "https://github.com/sp1-patches/elliptic-curves?tag=patch-p256-13.2-sp1-6.10.0#f074fbff1b10b270f3c5ae255443d589c97b3175",
+    "https://github.com/sp1-patches/signatures?tag=sp1-skip-verify-on-recovery#1880299a48fe7ef249edaa616fd411239fb5daf1",
+    "https://github.com/sp1-patches/tiny-keccak?tag=patch-2.0.2-sp1-6.10.0#8fca2536a39c02691f2877e838a2e5b016e892cc"
+  ],
+  "platform": "linux-arm64",
+  "producer_source": {
+    "bytes": 9475,
+    "path": "research/proving/sp1-plonk/zeno_shortened_batch.rs",
+    "revision": "ffa147c99e3ff6dc4d5c82a3cd8531af753e7636",
+    "sha256": "e083bb9192a1557b951c3f62cb7051f409c366e1a90760d24893155e4d4109c0"
+  },
+  "protoc": {
+    "actual_exit": 0,
+    "archive": {
+      "bytes": 3256817,
+      "sha256": "c219a9213a8fa26bc9f644e36e7d756a5b8a7c8a629b60f9d0d1248e59d2fa31"
+    },
+    "archive_entries": 22,
+    "executable": {
+      "architecture": "arm64",
+      "bytes": 9621840,
+      "format": "ELF64",
+      "interpreter": null,
+      "sha256": "f320e9d99ac6e33a8bd53c5591e6bb3607e1d35b6cb911a4cc7fbbd480005bb1"
+    },
+    "output_complete": true,
+    "regular_content_bytes": 9742646,
+    "release": {
+      "asset_id": 239014936,
+      "bytes": 3256817,
+      "checksum_reference": "https://github.com/aspect-build/toolchains_protoc/blob/62147011ad679dfe9ce272458ead6d7569a7070c/protoc/private/versions.bzl",
+      "sha384_sri": "sha384-lOY1mQ6byM58OvW1Ua4p1Gr7a+2cUlZzL9TNC8i5LYnIhFoQEqe8aEI8fdXps24T",
+      "url": "https://github.com/protocolbuffers/protobuf/releases/download/v29.4/protoc-29.4-linux-aarch_64.zip",
+      "version": "29.4"
+    },
+    "standard_timestamp_schema": {
+      "bytes": 6449,
+      "sha256": "14052c6042c1dd2d0b50245f2812eaab6eaf82db0b6e8ce483eae527f73b6ee8"
+    }
+  },
+  "qualification": {
+    "linux_arm64_go_archive": "PASS",
+    "linux_arm64_guest_toolchain_archive": "PASS",
+    "linux_arm64_protoc_archive": "PASS",
+    "linux_arm64_setup_cli_archive": "PASS",
+    "linux_arm64_tool_execution": "NOT_RUN",
+    "linux_arm64_workspace_build": "NOT_RUN",
+    "native_plonk_wrap": "NOT_RUN",
+    "upstream_source_archive_tree": "PASS"
+  },
+  "setup_cli": {
+    "actual_exit": 0,
+    "archive": {
+      "bytes": 19932290,
+      "sha256": "d8cf8d08a78e21729f3f86ffc2f20d9af3ecf4bc33ac281befde28942266b38a"
+    },
+    "archive_entries": 1,
+    "executable": {
+      "architecture": "arm64",
+      "bytes": 51493808,
+      "format": "ELF64",
+      "interpreter": null,
+      "member": "cargo-prove",
+      "sha256": "376f7a910376f3dd290de530bb71ad4eeec6245653053f25f838ff199828ce9a"
+    },
+    "output_complete": true,
+    "regular_content_bytes": 51493808,
+    "release": {
+      "asset_id": 669538649,
+      "bytes": 19932290,
+      "commit": "d83ed91f96701209613720708f36ffce0e98ed33",
+      "platform": "linux_arm64",
+      "sha256": "d8cf8d08a78e21729f3f86ffc2f20d9af3ecf4bc33ac281befde28942266b38a",
+      "tag": "v6.10.0",
+      "url": "https://github.com/succinctlabs/sp1/releases/download/v6.10.0/cargo_prove_v6.10.0_linux_arm64.tar.gz"
+    }
+  },
+  "workspace_archive_url": "https://codeload.github.com/succinctlabs/sp1/tar.gz/d83ed91f96701209613720708f36ffce0e98ed33",
+  "workspace_host_rust_minimum": "1.91.1",
+  "workspace_source": {
+    "actual_exit": 0,
+    "archive": {
+      "bytes": 48912428,
+      "sha256": "3f6e35d5af89336b19e02ae1cd4c39b820831734496c8a1e084e96c3ff0ac11e"
+    },
+    "inventory_sha256": "a40c333f5a15e9c9c9d7c9928be5f382efd034e13a1cf620863ed40ccda66937",
+    "links_extracted": 0,
+    "lock_pins": {
+      "Cargo.lock": {
+        "bytes": 243385,
+        "sha256": "fdaff98cd18d8671e7ead0c626dccdf832644d362cbfb9992a45a5e12143bdcd"
+      },
+      "crates/recursion/gnark-ffi/go/go.mod": {
+        "bytes": 1197,
+        "sha256": "b1286654011c91fadc9178174fdd3e2475bcfe37d36b9045d79ff3e775cd7d39"
+      },
+      "crates/recursion/gnark-ffi/go/go.sum": {
+        "bytes": 6067,
+        "sha256": "5e19d9a86d7a07302aab453b64c6ff5393e082df7c3a146d913ab6f6e6ed862c"
+      }
+    },
+    "mode_counts": {
+      "040000": 893,
+      "100644": 2149,
+      "100755": 27,
+      "120000": 3
+    },
+    "output_complete": true,
+    "reconstructed_git_tree": "8a6efd6806ce9358a25fef47202d40bdb9b71750",
+    "regular_content_bytes": 94290892,
+    "source_commit": "d83ed91f96701209613720708f36ffce0e98ed33",
+    "source_tree_entries": 3072,
+    "symlinks_verified_as_archive_metadata": {
+      "crates/build/src/SP1_CIRCUIT_VERSION": {
+        "relative_target": "../../../SP1_CIRCUIT_VERSION",
+        "resolved_tree_path": "SP1_CIRCUIT_VERSION"
+      },
+      "crates/prover/SP1_CIRCUIT_VERSION": {
+        "relative_target": "../../SP1_CIRCUIT_VERSION",
+        "resolved_tree_path": "SP1_CIRCUIT_VERSION"
+      },
+      "crates/recursion/gnark-ffi/assets/SP1_CIRCUIT_VERSION": {
+        "relative_target": "../../../../SP1_CIRCUIT_VERSION",
+        "resolved_tree_path": "SP1_CIRCUIT_VERSION"
+      }
+    }
+  }
+}

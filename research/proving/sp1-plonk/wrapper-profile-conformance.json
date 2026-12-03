@@ -1,0 +1,84 @@
+{
+  "companion_parent": "518a5fd086a550e7e0a3c3cdac95d0f8d036ae03",
+  "current_source_sha256": {
+    "research/proving/sp1-plonk/statement.mts": "be6c3c679135459c934af5694ada06a27d63feaabd40f4d1eceba2a12b4edd7d",
+    "research/proving/sp1-plonk/test-statement.mjs": "f419a06c7fa0dcac9b5cadf4268d0f87428441dcf8dd4255e342591cff247c61"
+  },
+  "fixture": {
+    "SP1_PLONK_FIXTURE": "e27f39ff21309ab408ab7a094c40d0ec0d286baa60c279d16302d1c9e1cb3d16",
+    "SP1_PLONK_KEY": "5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac"
+  },
+  "input_names": [
+    "program_verification_key",
+    "masked_public_values_digest",
+    "exit_code",
+    "recursion_root",
+    "proof_nonce"
+  ],
+  "input_words": 5,
+  "node": {
+    "after": {
+      "fail": 0,
+      "pass": 42,
+      "skipped": 0,
+      "stdout_sha256": "576b6d453b37f48206b3547c752165c3ce68b3903354b3941acde7ad93baf60e",
+      "tests": 42
+    },
+    "before": {
+      "fail": 0,
+      "pass": 42,
+      "skipped": 0,
+      "stdout_sha256": "1600507396b266cb344d8c672800ae04c7a71792bcd4d999a67e30b1123672d7",
+      "tests": 42
+    },
+    "published_fixture": {
+      "fail": 0,
+      "pass": 1,
+      "skipped": 0,
+      "stdout_sha256": "1d3e365afd08fc1c13accadeb09cf59c35a54073f57257fd292abbe8adc8b18c",
+      "tests": 1
+    },
+    "version": "v26.5.0"
+  },
+  "proof_verification_in_this_check": "NOT_RUN",
+  "public_source_receipt_sha256": "6c3490b8ff64556d79637f77b1d043e002d58600e85d472a6f8bb13053cab2b7",
+  "rust_digest_modes": [
+    "SHA256_MASKED_253",
+    "BLAKE3_MASKED_253"
+  ],
+  "schema": "zeno:r4-sp1-wrapper-profile-source:v1",
+  "scope": "Public wrappers and the unmodified SP1 v6.1.0 release fixture",
+  "sdk_embedded_key_git_blob": "81510a526f6d332111e36b815d6184a6d5c271f2",
+  "sha256_of_valid_input_words": "336306f515950be167a7fd68834dc76057d783b5e629de7991e628a500ed172d",
+  "solidity_digest": "SHA256_MASKED_253",
+  "sources": {
+    "rust_library": {
+      "git_blob": "c5e4b5eea8f4983c4e4a40ac98ed5fad54bc2db4",
+      "path": "crates/verifier/src/lib.rs",
+      "repository": "succinctlabs/sp1",
+      "revision": "d83ed91f96701209613720708f36ffce0e98ed33",
+      "sha256": "e6a0ac1e5a757d3cd616aa4a840d6ae0dcfadf5fd816e932e93db268b3881727"
+    },
+    "rust_plonk": {
+      "git_blob": "4c0a5695e7cace9b949d730ffb0f572d69816812",
+      "path": "crates/verifier/src/plonk/mod.rs",
+      "repository": "succinctlabs/sp1",
+      "revision": "d83ed91f96701209613720708f36ffce0e98ed33",
+      "sha256": "cde61507680c9033386825c41f2fae98060a1dee653e0f4696dd0d3f992fe7c2"
+    },
+    "rust_utils": {
+      "git_blob": "ff6c446991706bcf2aee8bfa1449e70e69299d9c",
+      "path": "crates/verifier/src/utils.rs",
+      "repository": "succinctlabs/sp1",
+      "revision": "d83ed91f96701209613720708f36ffce0e98ed33",
+      "sha256": "7a74191f59c54bd1d6f92338776afb12ec689f40520ed19b4d8ac89e17abba3c"
+    },
+    "solidity": {
+      "git_blob": "2bd03a30c1cf771f203e072721a4ff2cff33677a",
+      "path": "contracts/src/v6.1.0/SP1VerifierPlonk.sol",
+      "repository": "succinctlabs/sp1-contracts",
+      "revision": "d3629729c3216eb51bd4859d027a8eb729399fa4",
+      "sha256": "23484564ed34dd6b083f591d52c311a5567951f32b2322e7036e804cc782dd04"
+    }
+  }
+}

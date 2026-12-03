@@ -1,0 +1,206 @@
+{
+  "commands": {
+    "cargo": {
+      "actual_exit": 0,
+      "output_complete": true,
+      "state": "COMPLETE",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 36,
+        "sha256": "c35608815f43d0b8788a9b826fad2bb17384f49fb328dc4fe64da9db5f5ef4d6"
+      }
+    },
+    "cargo_check": {
+      "actual_exit": 0,
+      "output_complete": true,
+      "state": "COMPLETE",
+      "stderr": {
+        "bytes": 121,
+        "sha256": "f9ac6d5ffc9abf4bc130866c89a8ec4a5af33b8a3abb692cff88a3c02030f1bb"
+      },
+      "stdout": {
+        "bytes": 576,
+        "sha256": "96a0ab2159c82f82139f9c244e7d2e86308271a7703f514e36b43e9dabb1837f"
+      }
+    },
+    "glibc": {
+      "actual_exit": 0,
+      "output_complete": true,
+      "state": "COMPLETE",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 11,
+        "sha256": "e78219876cbb3a4271b8644a89d469ccdd95b82433f72784c61a9dd2f88b1192"
+      }
+    },
+    "rustc": {
+      "actual_exit": 0,
+      "output_complete": true,
+      "state": "COMPLETE",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 197,
+        "sha256": "ba203e33fe4a5b8e05147bb6e57fb1ddace26d9f799f357420b666887dd7e2f1"
+      }
+    }
+  },
+  "handoff_sha256": "5c1a3aed8b9161e5b5222b5bbef5352a253dd95f263bd8bb5b028ef316596637",
+  "qualification": {
+    "gnu_userspace_execution": "PASS",
+    "linux_arm64_host_rust_execution": "PASS",
+    "native_plonk_wrap": "NOT_RUN",
+    "offline_cargo_check": "PASS",
+    "upstream_linux_workspace_build": "NOT_RUN"
+  },
+  "run": {
+    "boot_frames": [
+      {
+        "base_initramfs": {
+          "bytes": 9909747,
+          "sha256": "b571d07f3aec7c9b75ba184da3e7bccc15dfb36ef2c5e8aee4bed92d5becf0ae"
+        },
+        "guest_init": {
+          "bytes": 2194,
+          "sha256": "4bdc2cfee8b9adcfe8f491581d08e55c442295b444e8ec60889fa2b70c3bbd77"
+        },
+        "guest_regular_bytes": 624288255,
+        "guest_regular_files": 2713,
+        "initramfs": {
+          "bytes": 230616285,
+          "sha256": "47ec63e34485fe215271ec62ccd07e7f9cfc4522aff73045fc7612707accbff8"
+        },
+        "kernel": {
+          "bytes": 10416640,
+          "sha256": "4ac63d06e6cf5820905ffa7741292cfbe90fb0cf1edba4c42e871f6daf699437"
+        },
+        "stage": "boot_inputs",
+        "verified_archive_inputs": {
+          "cargo": {
+            "bytes": 10588432,
+            "sha256": "5156832e0c1254e9b49a79edabdc6d4c35f32f8fc1cf3ca700f268ff96087ab0"
+          },
+          "iso": {
+            "bytes": 94756864,
+            "sha256": "a7a629b626a7bb9e72590b5ff37261aea99cf3fa5ddd395ca4681f15465a6f94"
+          },
+          "rust-std": {
+            "bytes": 31796492,
+            "sha256": "e25668477083d6a9ddb87b9beb9c00742225f38233ccb4bfba3afa7a07427f52"
+          },
+          "rustc": {
+            "bytes": 68717724,
+            "sha256": "acdcdfe09ae1f103aa9a2b7f88903a9588bc2e99288af10e6fbf5514e2e49f25"
+          },
+          "ubuntu_base": {
+            "bytes": 29936675,
+            "sha256": "a91d5a93010193712d346d761372b7c9db6dfcf093893161c64ca107f05914f2"
+          }
+        }
+      },
+      {
+        "acceleration": "tcg",
+        "memory_mib": 4096,
+        "network": "none",
+        "stage": "qemu_boot",
+        "vcpus": 2,
+        "version": "QEMU emulator version 11.1.1"
+      },
+      {
+        "actual_exit": 0,
+        "stage": "qemu_exit"
+      }
+    ],
+    "cargo_version": "cargo 1.99.1 (5f94df478 2026-08-27)",
+    "glibc_version": "2.39",
+    "guest_kernel": "Linux 6.18.60-0-virt aarch64",
+    "input_fingerprints": {
+      "installed_cargo": "25b6901ec9ecffaa6a88591a77d3036a63a96ecffd1a45dd622a88385d0956af",
+      "installed_libc": "6e3cc56b98887cb3cc2a9fe78b6dd4610184aa27bd05d592cb287db93e82d494",
+      "installed_loader": "49005ef8e9db9a45691ff875e6ca18dd8723c7ec5c1a863a276a1186dbf22774",
+      "installed_rustc": "08383c36a0893aa8bb95fd43ee4616b112a5b20a181683192ca4130c3d3d603c"
+    },
+    "runtime_scope": "OFFLINE_ARM64_QEMU_CARGO_CHECK",
+    "rust_metadata": {
+      "bytes": 2168,
+      "sha256": "167949f41e57a7b9079982c434213b30074d13e2c298113c62ffab43a2d70bbd"
+    },
+    "rustc_verbose_version": [
+      "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "binary: rustc",
+      "commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67",
+      "commit-date: 2026-10-13",
+      "host: aarch64-unknown-linux-gnu",
+      "release: 1.99.1",
+      "LLVM version: 23.1.1"
+    ]
+  },
+  "runtime_inputs": {
+    "cargo": {
+      "archive": {
+        "bytes": 10588432,
+        "sha256": "5156832e0c1254e9b49a79edabdc6d4c35f32f8fc1cf3ca700f268ff96087ab0"
+      }
+    },
+    "iso": {
+      "archive": {
+        "bytes": 94756864,
+        "sha256": "a7a629b626a7bb9e72590b5ff37261aea99cf3fa5ddd395ca4681f15465a6f94"
+      }
+    },
+    "rust-std": {
+      "archive": {
+        "bytes": 31796492,
+        "sha256": "e25668477083d6a9ddb87b9beb9c00742225f38233ccb4bfba3afa7a07427f52"
+      }
+    },
+    "rustc": {
+      "archive": {
+        "bytes": 68717724,
+        "sha256": "acdcdfe09ae1f103aa9a2b7f88903a9588bc2e99288af10e6fbf5514e2e49f25"
+      }
+    },
+    "ubuntu_base": {
+      "archive": {
+        "bytes": 29936675,
+        "sha256": "a91d5a93010193712d346d761372b7c9db6dfcf093893161c64ca107f05914f2"
+      }
+    }
+  },
+  "serial_output": {
+    "bytes": 3385,
+    "sha256": "fa3dbc30b3765ba4a9283bcaf8aa892d0b7744a35ad408a0cd1a286d11fff005"
+  },
+  "smoke_sources": {
+    "research/proving/sp1-plonk/host-smoke/Cargo.lock": {
+      "bytes": 68,
+      "sha256": "405220c344a1c9c34950aa443449c29b4733b434c733de62fa0e7da87f997e7b"
+    },
+    "research/proving/sp1-plonk/host-smoke/Cargo.toml": {
+      "bytes": 86,
+      "sha256": "1d5ad33aa08ceb3bd4507045a899d06dbfa8067adacef731ef29b0c727c1c76f"
+    },
+    "research/proving/sp1-plonk/host-smoke/guest-init.sh": {
+      "bytes": 2194,
+      "sha256": "4bdc2cfee8b9adcfe8f491581d08e55c442295b444e8ec60889fa2b70c3bbd77"
+    },
+    "research/proving/sp1-plonk/host-smoke/src/lib.rs": {
+      "bytes": 92,
+      "sha256": "f5d836fa81d99b5ce6cae5e167bae6c30cf6322ed2dc91865bde21dd3b2f2559"
+    }
+  },
+  "source_revision": "fee51a29e2dabc65b1706eee1319da4556a0b610",
+  "toolchain_inputs": {
+    "bytes": 10623,
+    "path": "research/proving/sp1-plonk/linux-arm64-host-toolchain-results.json",
+    "sha256": "69a77d9279117c3b77391259264a70dc4940c6c3ed945b5c4426cac65cbcbf01"
+  }
+}

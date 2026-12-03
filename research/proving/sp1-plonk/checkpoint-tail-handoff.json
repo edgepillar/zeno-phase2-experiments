@@ -1,0 +1,505 @@
+{
+  "archived_guest_cargo_source_identity": {
+    "evidence": {
+      "bytes": 7191,
+      "path": "research/proving/sp1-plonk/archived-guest-cargo-source-id-results.json",
+      "revision": "406af50866aec8681b7c606d60f74e564af3c3d6",
+      "sha256": "1f3af00b5b3b962d17b4c6195915b89215913c5cfbd964321b5fd850f8ce04ae"
+    },
+    "previous_manifest": {
+      "path": "research/proving/sp1-plonk/checkpoint-tail-handoff.json",
+      "revision": "26e3ab311e4244539079aa35e79b3d3a8a03fa57",
+      "sha256": "aa98132537f36b2c37a208989b81c0241a4fe02c3b444f67508e41c3a909dd9b"
+    },
+    "status": "VERIFIED_CONTROL_AND_SYMBOL_COMPARISON"
+  },
+  "archived_guest_execution": {
+    "engine": "sp1-core-executor 6.10.0",
+    "evidence": {
+      "bytes": 2697,
+      "path": "research/proving/sp1-plonk/archived-checkpoint-tail-execution-results.json",
+      "revision": "bdbddf825b123ce09e5d980cc33252077941db89",
+      "sha256": "5c179a8730a8fe8538d5a3faf0f99d001f2b94bd80a0b24eddc294342a0e4b82"
+    },
+    "previous_manifest": {
+      "path": "research/proving/sp1-plonk/checkpoint-tail-handoff.json",
+      "revision": "3c09e8888582f335d58f6b1527b3a8fb0ff3eea1",
+      "sha256": "9d982bcc7afd08a6087d99cee6729ea12f8a46dffab73bf1155eaf3a15fa42f2"
+    },
+    "range": {
+      "batchId": "1",
+      "end": "4",
+      "name": "shortened-tail",
+      "start": "3"
+    },
+    "status": "VERIFIED_DARWIN_ARM64_EXECUTION"
+  },
+  "archived_guest_instruction_comparison": {
+    "archive_rebuild": "BUILT_DISTINCT_ELF",
+    "evidence": {
+      "bytes": 6786,
+      "path": "research/proving/sp1-plonk/archived-guest-instruction-comparison.json",
+      "revision": "a192a2a6857a6c5b9eebc6512b82d6f5727cc238",
+      "sha256": "c47fe497c9af152ca37051fa9d94b9e4f68eb0fd6b60bf100d5d032a53307950"
+    },
+    "previous_manifest": {
+      "path": "research/proving/sp1-plonk/checkpoint-tail-handoff.json",
+      "revision": "ab717194b1a95e0ccaae6df4f6bf21139cae19cc",
+      "sha256": "e3033998f269402c9cdc771cc515e1ba7428fd25731d8f5857c3199b0b951a53"
+    }
+  },
+  "archived_guest_setup": {
+    "elf_sha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc",
+    "evidence": {
+      "bytes": 2309,
+      "path": "research/proving/sp1-plonk/archived-sp1-light-setup-results.json",
+      "revision": "f5dfcafc0462ecb3f3a14b765a6e8afe5157e7c7",
+      "sha256": "55eba4e3733d2eb3b21f4fa5371ea788297b9d980a1482e5d414a78f7336062d"
+    },
+    "previous_manifest": {
+      "path": "research/proving/sp1-plonk/checkpoint-tail-handoff.json",
+      "revision": "ca2aa472fb9c1fd8aa4395f0a7419917904e0675",
+      "sha256": "adad45a80073e8202088b2123517ef0f6b1c525b229e0f8bcdcd21f5b73860ba"
+    },
+    "program_vkey": "009c641278503873fc90f85f2cb5e87d7497502b90c8bcd344227d32f24f70c5",
+    "status": "VERIFIED_DARWIN_ARM64_LIGHT"
+  },
+  "bound_checkpoint_tail": {
+    "artifacts": {
+      "shortened-tail.digest": {
+        "bytes": 32,
+        "sha256": "102d26e44120040b77d2c8ef1460a673acd763f0636c430855bb4755483c73c0"
+      },
+      "shortened-tail.public": {
+        "bytes": 636,
+        "sha256": "a7be6609d8c2d553719e77607e2e90a8d727501e976680865b5c2b8fc96d02a5"
+      },
+      "shortened-tail.witness": {
+        "bytes": 3144,
+        "sha256": "3b5cb7941aa72be4f9a8d8dc742a7e60c769fcb6dea74cead561d9cff6b835e6"
+      }
+    },
+    "evidence": {
+      "bytes": 2534,
+      "path": "research/proving/sp1-plonk/archived-checkpoint-tail-bound-results.json",
+      "revision": "b7fdb3aa5a21171ab59dc3b569eff6ddc897233a",
+      "sha256": "a4f4477932bdf04c05835033ce06397806fea1bf70661e3ec3c97cbefa92a7f1"
+    },
+    "previous_manifest": {
+      "path": "research/proving/sp1-plonk/checkpoint-tail-handoff.json",
+      "revision": "99d7aa411b3d7ba9ea49350e872474061b254d6c",
+      "sha256": "da40bef66429c3bc27a5fb21ea98a4b8da3096dea2fc755b23f27a974ac5375f"
+    },
+    "range": {
+      "batchId": "1",
+      "end": "4",
+      "name": "shortened-tail",
+      "start": "3"
+    },
+    "scope": "SYNTHETIC_CHECKPOINT_POLICY"
+  },
+  "circuit_archive": {
+    "bytes": 2305113029,
+    "circuitVersion": "v6.1.0",
+    "crc64nvme": "qtkhMmLw/yQ=",
+    "eTag": "\"5f6fdfa8c06267e4f09a43e09e22ff51-275\"",
+    "sdkCommit": "d83ed91f96701209613720708f36ffce0e98ed33",
+    "url": "https://sp1-circuits.s3-us-east-2.amazonaws.com/v6.1.0-plonk.tar.gz"
+  },
+  "fixture_reconstruction": {
+    "client": {
+      "repository": "Zeno-L2/zeno-client-ts",
+      "revision": "62e07ed81b1fa561274847bf7e198ce5c7af5aac"
+    },
+    "evidence": "research/proving/sp1-plonk/checkpoint-tail-reconstruction.json",
+    "evidence_sha256": "958069b1bc670cdf7285e6a440589479fe4da68489ef85b9799d38e42c464dc0",
+    "historical_native_seed_source_audit": {
+      "candidate_regeneration": "NOT_RUN",
+      "evidence": "research/proving/sp1-plonk/checkpoint-tail-seed-source-audit.json",
+      "public_source_match": "NOT_ESTABLISHED",
+      "sha256": "2b59d8daf31a0d080c36e4c5839e68fb654ab6c7f90d564557e32b581bf8221b"
+    },
+    "sdk": {
+      "repository": "digitalSloth/znn-typescript-sdk",
+      "revision": "75cd2565bd388c1df6b441bfcc1670e8da483c77"
+    },
+    "seed_availability": "BUNDLED_AND_REGENERATED",
+    "seed_files": {
+      "batch-main.public": {
+        "bytes": 732,
+        "sha256": "ab077fea67823ad0c942adaf0e1fabb9e408c4030775ffb65d82655aec43119d"
+      },
+      "batch-main.witness": {
+        "bytes": 11023,
+        "sha256": "3eedf2a83bb8ea992db6cafd4e6d5048cb52be5d8e6850e049a6c6bba78f5717"
+      },
+      "batch-resume.public": {
+        "bytes": 732,
+        "sha256": "286e488ee8887d047656f8bc23f6f81ac03dffff37745b77ecf961b244cbb285"
+      }
+    }
+  },
+  "go_configurations": {
+    "go.mod": {
+      "github.com/consensys/gnark": [
+        "github.com/consensys/gnark",
+        "v0.14.0"
+      ],
+      "github.com/consensys/gnark-crypto": [
+        "github.com/consensys/gnark-crypto",
+        "v0.19.0"
+      ]
+    },
+    "sp1.mod": {
+      "github.com/consensys/gnark": [
+        "github.com/p4u/gnark",
+        "v0.0.0-20251217225531-cd7874155e26"
+      ],
+      "github.com/consensys/gnark-crypto": [
+        "github.com/consensys/gnark-crypto",
+        "v0.19.3-0.20251115174214-022ec58e8c19"
+      ]
+    }
+  },
+  "guest_source": {
+    "build_guide": "SP1-GUEST.md",
+    "elf_build_evidence": {
+      "path": "research/proving/sp1-plonk/checkpoint-tail-elf-build.json",
+      "sha256": "4d4f8cda14d4cdb979391a32313685e6857cd122e8178a7e37b06d381b42b4e6"
+    },
+    "elf_rebuild": "ARCHIVED_DIGEST_DIFFERS_RELOCATABLE_MATCH",
+    "fixture_generator": "research/proving/sp1-wasm/testdata/prepare-shortened-batch-replay.mjs",
+    "fixture_reproduction": "BUNDLED_SEED_REPLAY_VERIFIED",
+    "historical_build_input_match": {
+      "companion_compiler_driver_files": 1,
+      "evidence": "research/proving/sp1-plonk/checkpoint-tail-guest-source.json",
+      "executor_compiler_files": 11,
+      "guest_workspace_and_dependency_files": 29,
+      "sha256": "ced7a3bb86bd359107a08553c6539ee6e47eb6e7a9d292bcb200b3a0651416a5"
+    },
+    "native_seed_regeneration": "VERIFIED",
+    "original_revision": "b9fdf0f3ba8c22e184f56fd9e237844c668c6ea9",
+    "public_compiler_inputs": {
+      "matching_git_blobs": 24,
+      "repository": "Zeno-L2/zeno-executor",
+      "revision": "a14bf0e08dad8eabeb1a0e0add9bbaf1e2adac9f"
+    },
+    "repository": "edgepillar/zeno-docs",
+    "revision": "d0aa395271bddcd31e141f55d5e35e118c150213",
+    "workspace": "research/proving/sp1-wasm",
+    "workspace_identity_evidence": {
+      "path": "research/proving/sp1-plonk/checkpoint-tail-elf-workspace-identity.json",
+      "sha256": "0991bed5f8497f7d6e93d19cc41159e43a3b19373f11fffe0cef6ca1193ad0f1",
+      "status": "PAIRED_ELF_MATCH"
+    },
+    "workspace_tree": "a9304e78432e6e56f9d49a0c823d446da5124fb0"
+  },
+  "initial_runner_sizing_gib": {
+    "free_disk": 106,
+    "memory": 64
+  },
+  "inputs": {
+    "guest.elf": {
+      "bytes": 8516112,
+      "sha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc"
+    },
+    "plonk_vk.bin": {
+      "bytes": 34368,
+      "sha256": "5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac",
+      "source": "https://raw.githubusercontent.com/succinctlabs/sp1/d454975ac7c1126097e36eceda9bce2cb9899da4/crates/verifier/vk-artifacts/plonk_vk.bin"
+    },
+    "shortened-tail.draft.public": {
+      "bytes": 636,
+      "sha256": "8bf98c213d4240bbfab9100b22ce485d613a47c45e76aaeb8bf548e088a49297"
+    },
+    "shortened-tail.draft.witness": {
+      "bytes": 3144,
+      "sha256": "91fe1816c033a88314c22a19237d9a1162d6734c5736941f0fba0e791463f37d"
+    }
+  },
+  "linux_targets": {
+    "amd64": {
+      "go": {
+        "archive": "go1.25.14.linux-amd64.tar.gz",
+        "sha256": "a21ae5633a269bcd7e90cf767e48225633795e99d831742cbf3397064fee7712"
+      },
+      "sp1_setup_cli": {
+        "asset_id": 669536201,
+        "bytes": 21138096,
+        "commit": "d83ed91f96701209613720708f36ffce0e98ed33",
+        "platform": "linux_amd64",
+        "sha256": "10394a834a0ab325b3736a74d0b7087274f2c6a66e2b38f96ecf3e9ecdf9e7b5",
+        "tag": "v6.10.0",
+        "url": "https://github.com/succinctlabs/sp1/releases/download/v6.10.0/cargo_prove_v6.10.0_linux_amd64.tar.gz"
+      }
+    },
+    "arm64": {
+      "go": {
+        "archive": "go1.25.14.linux-arm64.tar.gz",
+        "sha256": "9bf234ea70ffec9347fdf6b22ce4add51717d3386a38a441e8c8743fceb5eaee"
+      },
+      "sp1_setup_cli": {
+        "asset_id": 669538649,
+        "bytes": 19932290,
+        "commit": "d83ed91f96701209613720708f36ffce0e98ed33",
+        "platform": "linux_arm64",
+        "sha256": "d8cf8d08a78e21729f3f86ffc2f20d9af3ecf4bc33ac281befde28942266b38a",
+        "tag": "v6.10.0",
+        "url": "https://github.com/succinctlabs/sp1/releases/download/v6.10.0/cargo_prove_v6.10.0_linux_arm64.tar.gz"
+      }
+    }
+  },
+  "native_build_source_correction": {
+    "previous_manifest": {
+      "path": "research/proving/sp1-plonk/checkpoint-tail-handoff.json",
+      "revision": "a60bee9e93f1b1d7663d31e6f3789f1e26f59463",
+      "sha256": "830027bbc117803d17d0490698e60f6286486712572f5007426491108b11304b"
+    },
+    "producer_build_helper": {
+      "bytes": 8536,
+      "path": "research/proving/sp1-plonk/prover_build.py",
+      "revision": "994c436b26ae4e563488de7a2e89af0ae7e7bb2b",
+      "sha256": "a3f5a458bd540ab457c0226cebd9e328b2cee24a48debadb559850fd2c502f81"
+    },
+    "published_crate": {
+      "bytes": 57848,
+      "name": "sp1-recursion-gnark-ffi",
+      "sha256": "e56340adcfa47da2f24dde5da6b6bfd25bb3a80b3c9deb3b8ad6a518effa6b7f",
+      "version": "6.10.0"
+    },
+    "source_blob": {
+      "bytes": 1197,
+      "sha256": "b1286654011c91fadc9178174fdd3e2475bcfe37d36b9045d79ff3e775cd7d39"
+    }
+  },
+  "range": {
+    "batchId": "1",
+    "end": "4",
+    "name": "shortened-tail",
+    "start": "3"
+  },
+  "recommended_runner_memory_gib": {
+    "max": 128,
+    "min": 96
+  },
+  "relocatable_checkpoint_execution": {
+    "engine": "sp1-core-executor 6.10.0",
+    "evidence": {
+      "bytes": 4966,
+      "path": "research/proving/sp1-plonk/dual-checkpoint-tail-execution-results.json",
+      "revision": "8d368e368dee67ca49727c1a899b042ee6a4d56e",
+      "sha256": "6cc6450751cb1e7e4657efd7c94eccbeb3f79a47c5c2daf63645a4a5d41e12c8"
+    },
+    "previous_manifest": {
+      "path": "research/proving/sp1-plonk/checkpoint-tail-handoff.json",
+      "revision": "ce6cde5571753d702d78db084b071c81424b5703",
+      "sha256": "b209ced98b9796f930b3c49244be3fea808f42681de6cd57b29c05547cf60e37"
+    },
+    "range": {
+      "batchId": "1",
+      "end": "4",
+      "name": "shortened-tail",
+      "start": "3"
+    },
+    "status": "VERIFIED_DARWIN_ARM64_EXECUTION"
+  },
+  "relocatable_checkpoint_setup": {
+    "artifacts": {
+      "shortened-tail.digest": {
+        "bytes": 32,
+        "sha256": "d0b8eabc6c086d3a381934e43d02677fa3fcd26f5f42071a803a88f49a9fb7bb"
+      },
+      "shortened-tail.public": {
+        "bytes": 636,
+        "sha256": "1cf58a8f2138eb3a355e4196017c3de42202b3b8d4a1fe4be604aecdf2423108"
+      },
+      "shortened-tail.witness": {
+        "bytes": 3144,
+        "sha256": "d5c4bcf5bfb35cc4edcb1276ebb44d6cbf15564bda75f933a4a468e603c3d94a"
+      }
+    },
+    "elf": {
+      "bytes": 8515584,
+      "sha256": "270b6470afbe45f9b734ff047fa23b07465ddb521365f03616c6522a374f3ac0"
+    },
+    "evidence": {
+      "bytes": 4891,
+      "path": "research/proving/sp1-plonk/relocatable-checkpoint-setup-results.json",
+      "revision": "77be56f673054de6d010945d9f624c1b43a202b2",
+      "sha256": "f14689d39a11c386b333cbe01f16a6dfea46764c94d0301b54d48092d9a82d8d"
+    },
+    "previous_manifest": {
+      "path": "research/proving/sp1-plonk/checkpoint-tail-handoff.json",
+      "revision": "9453697b1e03c90fda2da39e6ac33e4a56b0452d",
+      "sha256": "592ce8e1d2f59163b39a7a2d17c05d78dc862b9d5c14b32913056b90ee2da26a"
+    },
+    "program_vkey": "003e5c1214e1968e6d0e6e2010db18eb508f9704797a9e694eb9de097a960fa7",
+    "range": {
+      "batchId": "1",
+      "end": "4",
+      "name": "shortened-tail",
+      "start": "3"
+    },
+    "status": "VERIFIED_SETUP_AND_BINDING_DARWIN_ARM64"
+  },
+  "relocatable_producer_preflight": {
+    "evidence": {
+      "bytes": 4616,
+      "path": "research/proving/sp1-plonk/producer-profile-preflight-results.json",
+      "revision": "ffa147c99e3ff6dc4d5c82a3cd8531af753e7636",
+      "sha256": "07eaec1042697e7c878f700a8bfda0a7ec80986cab7d978cae6253c20f6686ab"
+    },
+    "previous_manifest": {
+      "path": "research/proving/sp1-plonk/checkpoint-tail-handoff.json",
+      "revision": "88eae44bf86388fde74591eead14f9d1fdca44bd",
+      "sha256": "6e9e684263b6d1c7d723dbe2fa1272b6cf9858be749a8fc11408d581a7741bd5"
+    },
+    "producer_source": {
+      "bytes": 9475,
+      "path": "research/proving/sp1-plonk/zeno_shortened_batch.rs",
+      "revision": "ffa147c99e3ff6dc4d5c82a3cd8531af753e7636",
+      "sha256": "e083bb9192a1557b951c3f62cb7051f409c366e1a90760d24893155e4d4109c0"
+    },
+    "status": "RUST_INPUT_CHECKS_PASSED"
+  },
+  "reproduction": {
+    "companion_revision": "46137a9b3407eada6bde070a1ae5c6c686f26769",
+    "files": {
+      "build_driver": {
+        "bytes": 9064,
+        "path": "research/proving/sp1-plonk/build_guest.py",
+        "sha256": "b35c4b7dc0ada14222fa6e566cedd0582ba22c2ea802ed270442a4ce650bda33"
+      },
+      "draft_evidence": {
+        "bytes": 2675,
+        "path": "research/proving/sp1-plonk/checkpoint-tail-seed-bundle-results.json",
+        "sha256": "59ebb01c3fb807d1794926faaf72dd086c8741d2224b8868b018ac1fae8792de"
+      },
+      "elf_evidence": {
+        "bytes": 2984,
+        "path": "research/proving/sp1-plonk/relocatable-guest-reproduction-results.json",
+        "sha256": "f5d65fc5d5407aeafeb209e1dc4fc1fa818307fc4c76332eb69cf9c43d79cb4b"
+      },
+      "fixture_generator": {
+        "bytes": 7980,
+        "path": "research/proving/sp1-wasm/testdata/prepare-shortened-batch-replay.mjs",
+        "sha256": "7925f5d000fa277da18a073f8721d5d80ec6cbeb1844be6fab3551a8343db568"
+      },
+      "native_seed_evidence": {
+        "bytes": 2852,
+        "path": "research/proving/sp1-plonk/checkpoint-tail-native-export-results.json",
+        "sha256": "37a2cbcffc26780373db12ee7cb5cc788dd7054fd716a4b213b4949dd390e736"
+      },
+      "previous_handoff": {
+        "bytes": 9760,
+        "path": "research/proving/sp1-plonk/checkpoint-tail-handoff.json",
+        "sha256": "e9b6698952487048831f8997a9e635ede30bc5cedfe40e710fe47257502d4dfb"
+      }
+    }
+  },
+  "scope": "SYNTHETIC_TAIL_SP1_NATIVE_REPRODUCTION",
+  "source_files": {
+    "directory": "research/proving/sp1-plonk",
+    "files": {
+      "README.md": {
+        "bytes": 39154,
+        "sha256": "8d00751dd5037830a5da1b719e34d13638ae5afe88664c67bf7203e5c57605f3"
+      },
+      "bind_replay.py": {
+        "bytes": 5172,
+        "sha256": "f955cc4c2fefa43bf8cbce18c22cef1d31215e94243e1ab2a8168c40c0390fad"
+      },
+      "circuit-archive.mjs": {
+        "bytes": 6131,
+        "sha256": "290f501a01d657e05648f689f6de070308e3c987991da0e7fd24cfe38c0ae5dc"
+      },
+      "circuit-release.json": {
+        "bytes": 280,
+        "sha256": "e720143d75aaffdad07463f79c00b97c49ffa3fdc7449c133620e45b9c2dbf7e"
+      },
+      "circuit_stage.py": {
+        "bytes": 9798,
+        "sha256": "84283e884d9e03252fce0bd78ffeacefc664238e645fe9a5077643327bce7fb8"
+      },
+      "circuit_transfer.py": {
+        "bytes": 7140,
+        "sha256": "d7b4a96e7c6a5b1940827442940138cbb50b148e6533ed8f37eb3a27828b70de"
+      },
+      "go.mod": {
+        "bytes": 752,
+        "sha256": "42bbd1020456a85264fe9341edc93ac74f93e4b7e5ca05dd455656e09d557b0e"
+      },
+      "go.sum": {
+        "bytes": 4737,
+        "sha256": "80ae2b862f3f45880e9d3551c6c4b5e1d2d7bf226d674764d7566f226a97a3c7"
+      },
+      "go_build.py": {
+        "bytes": 10328,
+        "sha256": "716d8d318e2881953b87f58c06ff51934ee4158992dd5863ef26c45a9fc32f07"
+      },
+      "prepared_proof_test.go": {
+        "bytes": 4453,
+        "sha256": "b58366a65f27548a427907cd552d76428f5ffbfb9e87c51c3dde80b42ed412a0"
+      },
+      "program_setup.py": {
+        "bytes": 11462,
+        "sha256": "54a3fa53f5b6c9883e00cb57da6f43e89db59e86f963af2863db906a6cb0d0a4"
+      },
+      "proof_run.py": {
+        "bytes": 40450,
+        "sha256": "7885c80f7204cd8b0b468031501bb4a97fcc6dc28764c0e0440b373c73b89655"
+      },
+      "prover_build.py": {
+        "bytes": 8536,
+        "sha256": "a3f5a458bd540ab457c0226cebd9e328b2cee24a48debadb559850fd2c502f81"
+      },
+      "runner_memory.py": {
+        "bytes": 4800,
+        "sha256": "f07f867bedb25f0ee39dc52f66281ea64f8b8b49cbd3ba472decdb480623abb9"
+      },
+      "sp1.mod": {
+        "bytes": 877,
+        "sha256": "8c3dc3aa62d5855f02dc07a916af0be6f6e944c05e9c562e8ca07e318f890099"
+      },
+      "sp1.sum": {
+        "bytes": 4642,
+        "sha256": "589b50aa8dc6dfbfbff21a2a680353898b22f044a9194ed56d1b5b4909a54d2a"
+      },
+      "verifier.go": {
+        "bytes": 10531,
+        "sha256": "c6de335e6cede0ae6952f70c514fd6e8f82cd9d01e114ac6f6883b7c863e747c"
+      },
+      "verifier_test.go": {
+        "bytes": 6398,
+        "sha256": "bc9da88f814730b90f5e3a5f93d891c06087da9a91fae352f14969f82d1669a6"
+      },
+      "verify_tail_handoff.py": {
+        "bytes": 29186,
+        "sha256": "c1a26678fe12a2124c596deb9d481553aa70a2a7d3e71c50092bfd84a9f4ed35"
+      },
+      "zeno_shortened_batch.rs": {
+        "bytes": 9475,
+        "sha256": "e083bb9192a1557b951c3f62cb7051f409c366e1a90760d24893155e4d4109c0"
+      }
+    },
+    "repository": "edgepillar/zeno-docs",
+    "revision": "a1a5d67765e1c50f295fd216986a390af7e90780",
+    "supply": "LISTED_FILES"
+  },
+  "source_references": {
+    "sp1": {
+      "locks": {
+        "Cargo.lock": "fdaff98cd18d8671e7ead0c626dccdf832644d362cbfb9992a45a5e12143bdcd",
+        "crates/recursion/gnark-ffi/go/go.mod": "b1286654011c91fadc9178174fdd3e2475bcfe37d36b9045d79ff3e775cd7d39",
+        "crates/recursion/gnark-ffi/go/go.sum": "5e19d9a86d7a07302aab453b64c6ff5393e082df7c3a146d913ab6f6e6ed862c"
+      },
+      "repository": "succinctlabs/sp1",
+      "revision": "d83ed91f96701209613720708f36ffce0e98ed33",
+      "version": "v6.10.0"
+    }
+  },
+  "unresolved": {
+    "circuit_archive_sha256": "RECORD_DURING_VERIFIED_TRANSFER",
+    "native_zeno_proof": "NOT_RUN"
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "circuit_archive": {
+    "bytes": 2305113029,
+    "circuitVersion": "v6.1.0",
+    "crc64nvme": "qtkhMmLw/yQ=",
+    "eTag": "\"5f6fdfa8c06267e4f09a43e09e22ff51-275\"",
+    "sdkCommit": "d83ed91f96701209613720708f36ffce0e98ed33",
+    "url": "https://sp1-circuits.s3-us-east-2.amazonaws.com/v6.1.0-plonk.tar.gz"
+  },
+  "fixture_reconstruction": {
+    "client": {
+      "repository": "Zeno-L2/zeno-client-ts",
+      "revision": "62e07ed81b1fa561274847bf7e198ce5c7af5aac"
+    },
+    "evidence": "research/proving/sp1-plonk/checkpoint-tail-reconstruction.json",
+    "evidence_sha256": "958069b1bc670cdf7285e6a440589479fe4da68489ef85b9799d38e42c464dc0",
+    "native_seed_source_audit": {
+      "candidate_regeneration": "NOT_RUN",
+      "evidence": "research/proving/sp1-plonk/checkpoint-tail-seed-source-audit.json",
+      "public_source_match": "NOT_ESTABLISHED",
+      "sha256": "2b59d8daf31a0d080c36e4c5839e68fb654ab6c7f90d564557e32b581bf8221b"
+    },
+    "sdk": {
+      "repository": "digitalSloth/znn-typescript-sdk",
+      "revision": "75cd2565bd388c1df6b441bfcc1670e8da483c77"
+    },
+    "seed_availability": "RETAINED_ONLY",
+    "seed_files": {
+      "batch-main.public": {
+        "bytes": 732,
+        "sha256": "ab077fea67823ad0c942adaf0e1fabb9e408c4030775ffb65d82655aec43119d"
+      },
+      "batch-main.witness": {
+        "bytes": 11023,
+        "sha256": "3eedf2a83bb8ea992db6cafd4e6d5048cb52be5d8e6850e049a6c6bba78f5717"
+      },
+      "batch-resume.public": {
+        "bytes": 732,
+        "sha256": "286e488ee8887d047656f8bc23f6f81ac03dffff37745b77ecf961b244cbb285"
+      }
+    }
+  },
+  "go_configurations": {
+    "go.mod": {
+      "github.com/consensys/gnark": [
+        "github.com/consensys/gnark",
+        "v0.14.0"
+      ],
+      "github.com/consensys/gnark-crypto": [
+        "github.com/consensys/gnark-crypto",
+        "v0.19.0"
+      ]
+    },
+    "sp1.mod": {
+      "github.com/consensys/gnark": [
+        "github.com/p4u/gnark",
+        "v0.0.0-20251217225531-cd7874155e26"
+      ],
+      "github.com/consensys/gnark-crypto": [
+        "github.com/consensys/gnark-crypto",
+        "v0.19.3-0.20251115174214-022ec58e8c19"
+      ]
+    }
+  },
+  "guest_source": {
+    "build_guide": "SP1-GUEST.md",
+    "elf_build_evidence": {
+      "path": "research/proving/sp1-plonk/checkpoint-tail-elf-build.json",
+      "sha256": "4d4f8cda14d4cdb979391a32313685e6857cd122e8178a7e37b06d381b42b4e6"
+    },
+    "elf_rebuild": "BUILT_DIGEST_DIFFERS",
+    "fixture_generator": "research/proving/sp1-wasm/testdata/prepare-shortened-batch-replay.mjs",
+    "fixture_reproduction": "RETAINED_SEED_REPLAY_VERIFIED",
+    "historical_build_input_match": {
+      "companion_compiler_driver_files": 1,
+      "evidence": "research/proving/sp1-plonk/checkpoint-tail-guest-source.json",
+      "executor_compiler_files": 11,
+      "guest_workspace_and_dependency_files": 29,
+      "sha256": "ced7a3bb86bd359107a08553c6539ee6e47eb6e7a9d292bcb200b3a0651416a5"
+    },
+    "native_seed_regeneration": "NOT_RUN",
+    "original_revision": "b9fdf0f3ba8c22e184f56fd9e237844c668c6ea9",
+    "public_compiler_inputs": {
+      "matching_git_blobs": 24,
+      "repository": "Zeno-L2/zeno-executor",
+      "revision": "a14bf0e08dad8eabeb1a0e0add9bbaf1e2adac9f"
+    },
+    "repository": "edgepillar/zeno-docs",
+    "revision": "d0aa395271bddcd31e141f55d5e35e118c150213",
+    "workspace": "research/proving/sp1-wasm",
+    "workspace_identity_evidence": {
+      "path": "research/proving/sp1-plonk/checkpoint-tail-elf-workspace-identity.json",
+      "sha256": "0991bed5f8497f7d6e93d19cc41159e43a3b19373f11fffe0cef6ca1193ad0f1",
+      "status": "PAIRED_ELF_MATCH"
+    },
+    "workspace_tree": "a9304e78432e6e56f9d49a0c823d446da5124fb0"
+  },
+  "initial_runner_sizing_gib": {
+    "free_disk": 106,
+    "memory": 64
+  },
+  "inputs": {
+    "guest.elf": {
+      "bytes": 8516112,
+      "sha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc"
+    },
+    "plonk_vk.bin": {
+      "bytes": 34368,
+      "sha256": "5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac",
+      "source": "https://raw.githubusercontent.com/succinctlabs/sp1/d454975ac7c1126097e36eceda9bce2cb9899da4/crates/verifier/vk-artifacts/plonk_vk.bin"
+    },
+    "shortened-tail.draft.public": {
+      "bytes": 636,
+      "sha256": "8bf98c213d4240bbfab9100b22ce485d613a47c45e76aaeb8bf548e088a49297"
+    },
+    "shortened-tail.draft.witness": {
+      "bytes": 3144,
+      "sha256": "91fe1816c033a88314c22a19237d9a1162d6734c5736941f0fba0e791463f37d"
+    }
+  },
+  "linux_targets": {
+    "amd64": {
+      "go": {
+        "archive": "go1.25.14.linux-amd64.tar.gz",
+        "sha256": "a21ae5633a269bcd7e90cf767e48225633795e99d831742cbf3397064fee7712"
+      },
+      "sp1_setup_cli": {
+        "asset_id": 669536201,
+        "bytes": 21138096,
+        "commit": "d83ed91f96701209613720708f36ffce0e98ed33",
+        "platform": "linux_amd64",
+        "sha256": "10394a834a0ab325b3736a74d0b7087274f2c6a66e2b38f96ecf3e9ecdf9e7b5",
+        "tag": "v6.10.0",
+        "url": "https://github.com/succinctlabs/sp1/releases/download/v6.10.0/cargo_prove_v6.10.0_linux_amd64.tar.gz"
+      }
+    },
+    "arm64": {
+      "go": {
+        "archive": "go1.25.14.linux-arm64.tar.gz",
+        "sha256": "9bf234ea70ffec9347fdf6b22ce4add51717d3386a38a441e8c8743fceb5eaee"
+      },
+      "sp1_setup_cli": {
+        "asset_id": 669538649,
+        "bytes": 19932290,
+        "commit": "d83ed91f96701209613720708f36ffce0e98ed33",
+        "platform": "linux_arm64",
+        "sha256": "d8cf8d08a78e21729f3f86ffc2f20d9af3ecf4bc33ac281befde28942266b38a",
+        "tag": "v6.10.0",
+        "url": "https://github.com/succinctlabs/sp1/releases/download/v6.10.0/cargo_prove_v6.10.0_linux_arm64.tar.gz"
+      }
+    }
+  },
+  "range": {
+    "batchId": "1",
+    "end": "4",
+    "name": "shortened-tail",
+    "start": "3"
+  },
+  "recommended_runner_memory_gib": {
+    "max": 128,
+    "min": 96
+  },
+  "scope": "SYNTHETIC_TAIL_SP1_NATIVE_REPRODUCTION",
+  "source_files": {
+    "directory": "research/proving/sp1-plonk",
+    "files": {
+      "README.md": {
+        "bytes": 42046,
+        "sha256": "1c98051c1b9605de9e2cdf900e43ce859572f3f60299f508c2207ba153ac0178"
+      },
+      "bind_replay.py": {
+        "bytes": 4680,
+        "sha256": "38a70c6c5e1001c5c53e83c286fae77ad997423032ff4209f7271351a6d1bc1c"
+      },
+      "circuit-archive.mjs": {
+        "bytes": 6131,
+        "sha256": "290f501a01d657e05648f689f6de070308e3c987991da0e7fd24cfe38c0ae5dc"
+      },
+      "circuit-release.json": {
+        "bytes": 280,
+        "sha256": "e720143d75aaffdad07463f79c00b97c49ffa3fdc7449c133620e45b9c2dbf7e"
+      },
+      "circuit_stage.py": {
+        "bytes": 9798,
+        "sha256": "84283e884d9e03252fce0bd78ffeacefc664238e645fe9a5077643327bce7fb8"
+      },
+      "circuit_transfer.py": {
+        "bytes": 7140,
+        "sha256": "d7b4a96e7c6a5b1940827442940138cbb50b148e6533ed8f37eb3a27828b70de"
+      },
+      "go.mod": {
+        "bytes": 752,
+        "sha256": "42bbd1020456a85264fe9341edc93ac74f93e4b7e5ca05dd455656e09d557b0e"
+      },
+      "go.sum": {
+        "bytes": 4737,
+        "sha256": "80ae2b862f3f45880e9d3551c6c4b5e1d2d7bf226d674764d7566f226a97a3c7"
+      },
+      "go_build.py": {
+        "bytes": 10328,
+        "sha256": "716d8d318e2881953b87f58c06ff51934ee4158992dd5863ef26c45a9fc32f07"
+      },
+      "prepared_proof_test.go": {
+        "bytes": 4453,
+        "sha256": "b58366a65f27548a427907cd552d76428f5ffbfb9e87c51c3dde80b42ed412a0"
+      },
+      "program_setup.py": {
+        "bytes": 10549,
+        "sha256": "4ccff12334e30063ab747d834a804a5256040118104b6a79a4bcbba880d1c940"
+      },
+      "proof_run.py": {
+        "bytes": 38372,
+        "sha256": "90ce52cdfd5029046af0204a9d7b9815cf14996ec1e8cafcbe81a35faa46093e"
+      },
+      "prover_build.py": {
+        "bytes": 8535,
+        "sha256": "3f69f34da50c42e618fb3e91dfba33fba2a767a8805530d5847ec3b3354fcff6"
+      },
+      "sp1.mod": {
+        "bytes": 877,
+        "sha256": "8c3dc3aa62d5855f02dc07a916af0be6f6e944c05e9c562e8ca07e318f890099"
+      },
+      "sp1.sum": {
+        "bytes": 4642,
+        "sha256": "589b50aa8dc6dfbfbff21a2a680353898b22f044a9194ed56d1b5b4909a54d2a"
+      },
+      "verifier.go": {
+        "bytes": 10422,
+        "sha256": "6d15106b5f6b573f156f445613ebe8ae3ea0ba2768b24fe8a2611f6b832d4617"
+      },
+      "verifier_test.go": {
+        "bytes": 5821,
+        "sha256": "a986d25764829fda0ab10dccf988e7f224181ba26b55a556a738fe32a00aba22"
+      },
+      "verify_tail_handoff.py": {
+        "bytes": 20899,
+        "sha256": "0709b46867e064e016c0254ee78b9779a1686734e5bcafedbed968719e247429"
+      },
+      "zeno_shortened_batch.rs": {
+        "bytes": 6027,
+        "sha256": "704b075cbeb9080d15644db7ca2e04c371a6bc6e608c877f3bc5f5a5b6659bea"
+      }
+    },
+    "repository": "edgepillar/zeno-docs",
+    "revision": "d0aa395271bddcd31e141f55d5e35e118c150213",
+    "supply": "LISTED_FILES"
+  },
+  "source_references": {
+    "sp1": {
+      "locks": {
+        "Cargo.lock": "fdaff98cd18d8671e7ead0c626dccdf832644d362cbfb9992a45a5e12143bdcd",
+        "crates/recursion/gnark-ffi/go/go.mod": "b1286654011c91fadc9178174fdd3e475bcfe37d36b9045d79ff3e775cd7d39",
+        "crates/recursion/gnark-ffi/go/go.sum": "5e19d9a86d7a07302aab453b64c6ff5393e082df7c3a146d913ab6f6e6ed862c"
+      },
+      "repository": "succinctlabs/sp1",
+      "revision": "d83ed91f96701209613720708f36ffce0e98ed33",
+      "version": "v6.10.0"
+    }
+  },
+  "unresolved": {
+    "circuit_archive_sha256": "RECORD_DURING_VERIFIED_TRANSFER",
+    "native_zeno_proof": "NOT_RUN",
+    "zeno_program_key": "NOT_ESTABLISHED"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "checked_source_files": {
+    "Cargo.lock": "fdaff98cd18d8671e7ead0c626dccdf832644d362cbfb9992a45a5e12143bdcd",
+    "crates/recursion/gnark-ffi/go/go.mod": "b1286654011c91fadc9178174fdd3e2475bcfe37d36b9045d79ff3e775cd7d39",
+    "crates/recursion/gnark-ffi/go/go.sum": "5e19d9a86d7a07302aab453b64c6ff5393e082df7c3a146d913ab6f6e6ed862c"
+  },
+  "corrected_helper": {
+    "bytes": 8536,
+    "path": "research/proving/sp1-plonk/prover_build.py",
+    "revision": "994c436b26ae4e563488de7a2e89af0ae7e7bb2b",
+    "sha256": "a3f5a458bd540ab457c0226cebd9e328b2cee24a48debadb559850fd2c502f81"
+  },
+  "go_archive_attempt": {
+    "actual_exit": 0,
+    "archive": {
+      "bytes": 49819280,
+      "sha256": "efcc19ba8232d90b49ecbab4bbdd32cdbd163e815d797e94e7f4f34ff97b8231"
+    },
+    "archive_arch": "arm64",
+    "c_header": {
+      "bytes": 3120,
+      "sha256": "c45c0d0b9a3c46e1255ee6702a45a2d660a25e04205e7210745499c2b1f1105e"
+    },
+    "cgo_enabled": true,
+    "command": [
+      "go",
+      "build",
+      "-tags=debug",
+      "-o",
+      "libsp1gnark.a",
+      "-buildmode=c-archive",
+      "."
+    ],
+    "go_distribution": {
+      "bytes": 58123934,
+      "sha256": "5b26c0b6f308240fca2614fb02f622cfcc8c0cc3b69c78bba4845489a4590259"
+    },
+    "go_flags": "-mod=readonly -p=2",
+    "output_complete": true,
+    "toolchain": {
+      "clang": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+      "go": "go version go1.25.14 darwin/arm64",
+      "macos_sdk": "27.2"
+    }
+  },
+  "original_go_source_preflight": {
+    "actual_exit": 1,
+    "go_compilation_started": false
+  },
+  "prior_rust_attempts": [
+    {
+      "actual_exit": 101,
+      "cargo_lock": {
+        "bytes": 135342,
+        "sha256": "7a15aa62af1181054339ded3e53ec1c97c42cf65ba8e731b92df580c6c026ad4"
+      },
+      "output_complete": true,
+      "stage": "MACOS_SDK_HEADERS"
+    },
+    {
+      "actual_exit": 101,
+      "cargo_lock": {
+        "bytes": 135342,
+        "sha256": "7a15aa62af1181054339ded3e53ec1c97c42cf65ba8e731b92df580c6c026ad4"
+      },
+      "output_complete": true,
+      "stage": "NESTED_CARGO_LAUNCH"
+    },
+    {
+      "actual_exit": 1,
+      "output_complete": true,
+      "stage": "RUST_FFI_TRANSITIVE_RUNNER_DEPENDENCY"
+    }
+  ],
+  "qualification": {
+    "ffi_rust_bindings": "NOT_RUN",
+    "full_rust_sdk_typecheck": "NOT_ESTABLISHED",
+    "go_c_archive": "PASS",
+    "go_c_header": "PASS",
+    "linked_prover_binary": "NOT_RUN",
+    "native_plonk_wrap": "NOT_RUN",
+    "pinned_native_inputs": "PASS",
+    "upstream_linux_workspace_build": "NOT_RUN"
+  },
+  "registry_archive": {
+    "bytes": 57848,
+    "sha256": "e56340adcfa47da2f24dde5da6b6bfd25bb3a80b3c9deb3b8ad6a518effa6b7f"
+  },
+  "related_producer_source": {
+    "bytes": 9475,
+    "path": "research/proving/sp1-plonk/zeno_shortened_batch.rs",
+    "revision": "ffa147c99e3ff6dc4d5c82a3cd8531af753e7636",
+    "sha256": "e083bb9192a1557b951c3f62cb7051f409c366e1a90760d24893155e4d4109c0"
+  },
+  "restored_go_module_pin": {
+    "bytes": 1197,
+    "sha256": "b1286654011c91fadc9178174fdd3e2475bcfe37d36b9045d79ff3e775cd7d39"
+  },
+  "sdk_revision": "d83ed91f96701209613720708f36ffce0e98ed33",
+  "test_counts": {
+    "after": {
+      "fail": 0,
+      "pass": 5,
+      "skip": 0
+    },
+    "before": {
+      "fail": 1,
+      "pass": 4,
+      "skip": 0
+    }
+  }
+}

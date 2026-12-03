@@ -1,0 +1,78 @@
+{
+  "archived_elf": {
+    "bytes": 8516112,
+    "sha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc"
+  },
+  "build_inputs": {
+    "cargo_lock_sha256": "360c3d8aa8321b289406a065eb82039c9e205bb6cc5441a09d651260eb1e8c45",
+    "compiler_wasm": {
+      "bytes": 5023639,
+      "sha256": "72eb8cf885a7bb95882e0c0e0f39877587268aabad37a7e41893285b20c3aa2c"
+    },
+    "gas_table": {
+      "bytes": 19204,
+      "sha256": "1a1cab016d17033fddea289e0e56ba8d382a61f6bf8d65f6b939012b905cbe02"
+    },
+    "runtime_manifest_sha256": "412c5a4aac5dc8b332bace7d9213c6d5c779970410323a75a48657683c6525e7"
+  },
+  "driver": {
+    "cargo_version": "cargo 1.99.1 (5f94df478 2026-08-27)",
+    "compiler_archive": {
+      "bytes": 313088381,
+      "sha256": "a8e9e9695af87d8d1277e7febb8ca238004d634ff489158b32fe04e71fea63b3"
+    },
+    "file": "research/proving/sp1-plonk/build_guest.py",
+    "profile": "relocatable",
+    "sha256": "b35c4b7dc0ada14222fa6e566cedd0582ba22c2ea802ed270442a4ce650bda33",
+    "target": "riscv64im-succinct-zkvm-elf"
+  },
+  "guest_source_revision": "d0aa395271bddcd31e141f55d5e35e118c150213",
+  "guest_source_tree": "a9304e78432e6e56f9d49a0c823d446da5124fb0",
+  "handoff_sha256": "e9b6698952487048831f8997a9e635ede30bc5cedfe40e710fe47257502d4dfb",
+  "offline_comparison": {
+    "archived_minus_relocatable_entry_address": 472,
+    "archived_minus_relocatable_executable_segment_address": 472,
+    "changed_file_backed_sections": [
+      ".rodata",
+      ".strtab",
+      ".symtab",
+      ".text"
+    ],
+    "embedded_compiler_copies_per_image": 1,
+    "entry_offset_in_executable_segment_bytes": {
+      "archived": 1436840,
+      "relocatable": 1436840
+    },
+    "equal_length_text_bytes": 1523808,
+    "read_only_data_equal_after_registry_prefix_normalization": false,
+    "registry_prefix_normalization_length_reduction": 444,
+    "residual_read_only_data_byte_count_difference": 28,
+    "same_elf_bytes": false,
+    "same_entry_point": false,
+    "symmetric_named_function_symbol_count_difference": 3168,
+    "symmetric_named_function_symbol_count_difference_after_legacy_hash_normalization": 3168,
+    "text_bytes_with_different_values_at_same_offset": 3060
+  },
+  "qualification": {
+    "archived_elf_exact_rebuild": "NOT_ESTABLISHED",
+    "binary_semantic_equivalence": "NOT_ESTABLISHED",
+    "native_plonk_wrap": "NOT_RUN",
+    "native_seed_export": "NOT_RUN"
+  },
+  "result": {
+    "artifact": {
+      "bytes": 8515584,
+      "sha256": "270b6470afbe45f9b734ff047fa23b07465ddb521365f03616c6522a374f3ac0"
+    },
+    "capture_complete": true,
+    "capture_exit": 0,
+    "cargo_exit": 0,
+    "managed_scratch_reconciled": true,
+    "matches_paired_relocatable_builds": true,
+    "status": "GUEST_ELF_MATCH"
+  },
+  "schema": "zeno:r4-managed-relocatable-guest-rebuild:v1",
+  "scope": "Darwin arm64 rebuild and offline comparison with the archived guest ELF.",
+  "source_file_count": 29,
+  "source_revision": "587027ba7b3e78bc10cc2438bf1a21f9de9fd7c5"
+}

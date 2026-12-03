@@ -1,0 +1,288 @@
+{
+  "distribution": {
+    "archives": {
+      "cargo": {
+        "bytes": 10588432,
+        "sha256": "5156832e0c1254e9b49a79edabdc6d4c35f32f8fc1cf3ca700f268ff96087ab0",
+        "url": "https://static.rust-lang.org/dist/2026-10-15/cargo-1.99.1-aarch64-unknown-linux-gnu.tar.xz"
+      },
+      "clippy-preview": {
+        "bytes": 3805468,
+        "sha256": "3bea76c26dcf30c176c0a8a8cc283eb59fabd754e24a68b4ca0701e5f3245f6b",
+        "url": "https://static.rust-lang.org/dist/2026-10-15/clippy-1.99.1-aarch64-unknown-linux-gnu.tar.xz"
+      },
+      "llvm-tools-preview": {
+        "bytes": 33456604,
+        "sha256": "cd1818058908c1c4e99bd2843fe103df255157454e16186ec9cc3b5b5823b39c",
+        "url": "https://static.rust-lang.org/dist/2026-10-15/llvm-tools-1.99.1-aarch64-unknown-linux-gnu.tar.xz"
+      },
+      "rust-std": {
+        "bytes": 31796492,
+        "sha256": "e25668477083d6a9ddb87b9beb9c00742225f38233ccb4bfba3afa7a07427f52",
+        "url": "https://static.rust-lang.org/dist/2026-10-15/rust-std-1.99.1-aarch64-unknown-linux-gnu.tar.xz"
+      },
+      "rustc": {
+        "bytes": 68717724,
+        "sha256": "acdcdfe09ae1f103aa9a2b7f88903a9588bc2e99288af10e6fbf5514e2e49f25",
+        "url": "https://static.rust-lang.org/dist/2026-10-15/rustc-1.99.1-aarch64-unknown-linux-gnu.tar.xz"
+      },
+      "rustc-dev": {
+        "bytes": 113780244,
+        "sha256": "eb786738654b9f640816aec1e9bf8fed5fc5dd0137ca1a6cec494965ec08a758",
+        "url": "https://static.rust-lang.org/dist/2026-10-15/rustc-dev-1.99.1-aarch64-unknown-linux-gnu.tar.xz"
+      },
+      "ubuntu_base": {
+        "bytes": 29936675,
+        "checksum_manifest": "https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/SHA256SUMS",
+        "checksum_manifest_sha256": "30f23cec3a46679bcf21dbe0c0a0ab51440e9b2f5ac69b3ae1d4a7a71c0ffc69",
+        "filename": "ubuntu-base-24.04.5-base-arm64.tar.gz",
+        "sha256": "a91d5a93010193712d346d761372b7c9db6dfcf093893161c64ca107f05914f2",
+        "url": "https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/ubuntu-base-24.04.5-base-arm64.tar.gz"
+      }
+    },
+    "manifest_sha256": "fb152be80975c194aa5fc684b2aec3a6e14e2b855efe2faa4e5f8ae6e590f463",
+    "rust_manifest_url": "https://static.rust-lang.org/dist/channel-rust-1.99.1.toml",
+    "target": "aarch64-unknown-linux-gnu",
+    "total_bytes": 292081639,
+    "version": "1.99.1"
+  },
+  "linux_execution_baseline": {
+    "bytes": 12540,
+    "path": "research/proving/sp1-plonk/linux-arm64-tool-execution-results.json",
+    "revision": "5eaba8ce7431fbad948924172cfe1e531f7569a7",
+    "sha256": "05055c933d08df61f704592df2b57161075a30e557706bc6c627fe8f384b9dd6"
+  },
+  "platform": "linux-arm64",
+  "qualification": {
+    "gnu_userspace_execution": "NOT_RUN",
+    "linux_arm64_host_rust_archives": "PASS",
+    "linux_arm64_ubuntu_base_archive": "PASS",
+    "native_host_rust_execution": "NOT_RUN",
+    "native_plonk_wrap": "NOT_RUN",
+    "upstream_linux_workspace_build": "NOT_RUN"
+  },
+  "upstream_toolchain_file": {
+    "bytes": 82,
+    "path": "rust-toolchain.toml",
+    "sha256": "c742379c24db0f0eb6ae93a40dbad147ffe8bc79dc9c262f015029134bd5de62",
+    "source_revision": "d83ed91f96701209613720708f36ffce0e98ed33"
+  },
+  "verified_archives": {
+    "cargo": {
+      "actual_exit": 0,
+      "archive": {
+        "bytes": 10588432,
+        "sha256": "5156832e0c1254e9b49a79edabdc6d4c35f32f8fc1cf3ca700f268ff96087ab0"
+      },
+      "output_complete": true,
+      "probe": {
+        "archive_entries": 68,
+        "decoded_regular_bytes": 36171305,
+        "entry_types": {
+          "directories": 12,
+          "regular_files": 56
+        },
+        "links_and_special_files_extracted": 0,
+        "selected_members": {
+          "executable": {
+            "architecture": "arm64",
+            "bytes": 35538136,
+            "format": "ELF64",
+            "interpreter": "/lib/ld-linux-aarch64.so.1",
+            "path": "cargo-1.99.1-aarch64-unknown-linux-gnu/cargo/bin/cargo",
+            "sha256": "25b6901ec9ecffaa6a88591a77d3036a63a96ecffd1a45dd622a88385d0956af"
+          }
+        }
+      },
+      "transport": "DOWNLOADED_AND_VERIFIED"
+    },
+    "clippy-preview": {
+      "actual_exit": 0,
+      "archive": {
+        "bytes": 3805468,
+        "sha256": "3bea76c26dcf30c176c0a8a8cc283eb59fabd754e24a68b4ca0701e5f3245f6b"
+      },
+      "output_complete": true,
+      "probe": {
+        "archive_entries": 22,
+        "decoded_regular_bytes": 16217018,
+        "entry_types": {
+          "directories": 6,
+          "regular_files": 16
+        },
+        "links_and_special_files_extracted": 0,
+        "selected_members": {
+          "executable": {
+            "architecture": "arm64",
+            "bytes": 14776816,
+            "format": "ELF64",
+            "interpreter": "/lib/ld-linux-aarch64.so.1",
+            "path": "clippy-1.99.1-aarch64-unknown-linux-gnu/clippy-preview/bin/clippy-driver",
+            "sha256": "6b1d4d3db614d11c741717479ce6b91a4873e4f76966db28c57dbeb2c7153f5e"
+          }
+        }
+      },
+      "transport": "DOWNLOADED_AND_VERIFIED"
+    },
+    "llvm-tools-preview": {
+      "actual_exit": 0,
+      "archive": {
+        "bytes": 33456604,
+        "sha256": "cd1818058908c1c4e99bd2843fe103df255157454e16186ec9cc3b5b5823b39c"
+      },
+      "output_complete": true,
+      "probe": {
+        "archive_entries": 33,
+        "decoded_regular_bytes": 168644692,
+        "entry_types": {
+          "directories": 7,
+          "regular_files": 26
+        },
+        "links_and_special_files_extracted": 0,
+        "selected_members": {
+          "executable": {
+            "architecture": "arm64",
+            "bytes": 965656,
+            "format": "ELF64",
+            "interpreter": "/lib/ld-linux-aarch64.so.1",
+            "path": "llvm-tools-1.99.1-aarch64-unknown-linux-gnu/llvm-tools-preview/lib/rustlib/aarch64-unknown-linux-gnu/bin/llvm-objdump",
+            "sha256": "24f137c87ca636eff288c7bc8dc2f88ce684b1b094647f42ff188c2b269f94e5"
+          }
+        }
+      },
+      "transport": "DOWNLOADED_AND_VERIFIED"
+    },
+    "rust-std": {
+      "actual_exit": 0,
+      "archive": {
+        "bytes": 31796492,
+        "sha256": "e25668477083d6a9ddb87b9beb9c00742225f38233ccb4bfba3afa7a07427f52"
+      },
+      "output_complete": true,
+      "probe": {
+        "archive_entries": 81,
+        "decoded_regular_bytes": 169043408,
+        "entry_types": {
+          "directories": 7,
+          "regular_files": 74
+        },
+        "links_and_special_files_extracted": 0,
+        "selected_members": {
+          "libcore": {
+            "bytes": 3279358,
+            "path": "rust-std-1.99.1-aarch64-unknown-linux-gnu/rust-std-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libcore-89b975c6293f41a8.rlib"
+          },
+          "libstd": {
+            "bytes": 12868686,
+            "path": "rust-std-1.99.1-aarch64-unknown-linux-gnu/rust-std-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libstd-f9f1a1f02cfcb825.rlib"
+          }
+        }
+      },
+      "transport": "DOWNLOADED_AND_VERIFIED"
+    },
+    "rustc": {
+      "actual_exit": 0,
+      "archive": {
+        "bytes": 68717724,
+        "sha256": "acdcdfe09ae1f103aa9a2b7f88903a9588bc2e99288af10e6fbf5514e2e49f25"
+      },
+      "output_complete": true,
+      "probe": {
+        "archive_entries": 69,
+        "decoded_regular_bytes": 314590060,
+        "entry_types": {
+          "directories": 17,
+          "regular_files": 52
+        },
+        "links_and_special_files_extracted": 0,
+        "selected_members": {
+          "executable": {
+            "architecture": "arm64",
+            "bytes": 1264248,
+            "format": "ELF64",
+            "interpreter": "/lib/ld-linux-aarch64.so.1",
+            "path": "rustc-1.99.1-aarch64-unknown-linux-gnu/rustc/bin/rustc",
+            "sha256": "08383c36a0893aa8bb95fd43ee4616b112a5b20a181683192ca4130c3d3d603c"
+          }
+        }
+      },
+      "transport": "DOWNLOADED_AND_VERIFIED"
+    },
+    "rustc-dev": {
+      "actual_exit": 0,
+      "archive": {
+        "bytes": 113780244,
+        "sha256": "eb786738654b9f640816aec1e9bf8fed5fc5dd0137ca1a6cec494965ec08a758"
+      },
+      "output_complete": true,
+      "probe": {
+        "archive_entries": 3612,
+        "decoded_regular_bytes": 630401115,
+        "entry_types": {
+          "directories": 446,
+          "regular_files": 3166
+        },
+        "links_and_special_files_extracted": 0,
+        "selected_members": {
+          "compiler_library": {
+            "bytes": 114016,
+            "path": "rustc-dev-1.99.1-aarch64-unknown-linux-gnu/rustc-dev/lib/rustlib/aarch64-unknown-linux-gnu/lib/librustc_stable_hash-349089559d1bad00.rmeta"
+          }
+        }
+      },
+      "transport": "DOWNLOADED_AND_VERIFIED"
+    },
+    "ubuntu_base": {
+      "actual_exit": 0,
+      "archive": {
+        "bytes": 29936675,
+        "sha256": "a91d5a93010193712d346d761372b7c9db6dfcf093893161c64ca107f05914f2"
+      },
+      "output_complete": true,
+      "probe": {
+        "archive_entries": 3413,
+        "decoded_regular_bytes": 100784109,
+        "entry_types": {
+          "absolute_symlinks": 20,
+          "directories": 655,
+          "hardlinks": 2,
+          "regular_files": 2562,
+          "relative_symlinks": 174
+        },
+        "links_and_special_files_extracted": 0,
+        "selected_members": {
+          "libc": {
+            "architecture": "arm64",
+            "bytes": 1722920,
+            "format": "ELF64",
+            "interpreter": "/lib/ld-linux-aarch64.so.1",
+            "path": "usr/lib/aarch64-linux-gnu/libc.so.6",
+            "sha256": "6e3cc56b98887cb3cc2a9fe78b6dd4610184aa27bd05d592cb287db93e82d494"
+          },
+          "loader": {
+            "architecture": "arm64",
+            "bytes": 203968,
+            "format": "ELF64",
+            "interpreter": null,
+            "path": "usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+            "sha256": "49005ef8e9db9a45691ff875e6ca18dd8723c7ec5c1a863a276a1186dbf22774"
+          },
+          "os_release": {
+            "bytes": 400,
+            "id": "ubuntu",
+            "path": "usr/lib/os-release",
+            "sha256": "87458b3b1f1ca0e5c693ade771de7007c3783bdc692fa6b39eb6414bf2af2763",
+            "version": "24.04"
+          }
+        }
+      },
+      "transport": "DOWNLOADED_AND_VERIFIED"
+    }
+  },
+  "workspace_inputs": {
+    "bytes": 8248,
+    "path": "research/proving/sp1-plonk/linux-arm64-workspace-inputs-results.json",
+    "revision": "5eaba8ce7431fbad948924172cfe1e531f7569a7",
+    "sha256": "a254dc0daa37afc0e7952f487b27cbef0b8027f2ce2963e5ff5f310fd229d252"
+  }
+}

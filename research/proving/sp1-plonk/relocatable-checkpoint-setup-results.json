@@ -1,0 +1,140 @@
+{
+  "archive_input_comparison": {
+    "public": "PROGRAM_KEY_ONLY",
+    "witness": "PROGRAM_KEY_ONLY"
+  },
+  "bound_manifest": {
+    "artifacts": {
+      "shortened-tail.digest": {
+        "bytes": 32,
+        "sha256": "d0b8eabc6c086d3a381934e43d02677fa3fcd26f5f42071a803a88f49a9fb7bb"
+      },
+      "shortened-tail.public": {
+        "bytes": 636,
+        "sha256": "1cf58a8f2138eb3a355e4196017c3de42202b3b8d4a1fe4be604aecdf2423108"
+      },
+      "shortened-tail.witness": {
+        "bytes": 3144,
+        "sha256": "d5c4bcf5bfb35cc4edcb1276ebb44d6cbf15564bda75f933a4a468e603c3d94a"
+      }
+    },
+    "guestElfSha256": "270b6470afbe45f9b734ff047fa23b07465ddb521365f03616c6522a374f3ac0",
+    "programVKey": "003e5c1214e1968e6d0e6e2010db18eb508f9704797a9e694eb9de097a960fa7",
+    "ranges": [
+      {
+        "batchId": "1",
+        "end": "4",
+        "name": "shortened-tail",
+        "start": "3"
+      }
+    ],
+    "registryId": "b1a07fecfb131d38e9179b2141199197217074975aba34d1a822c3a9352085f0",
+    "scope": "SYNTHETIC_CHECKPOINT_POLICY"
+  },
+  "build_evidence": {
+    "bytes": 2984,
+    "path": "research/proving/sp1-plonk/relocatable-guest-reproduction-results.json",
+    "revision": "9453697b1e03c90fda2da39e6ac33e4a56b0452d",
+    "sha256": "f5d65fc5d5407aeafeb209e1dc4fc1fa818307fc4c76332eb69cf9c43d79cb4b"
+  },
+  "draft_inputs": {
+    "shortened-tail.draft.public": {
+      "bytes": 636,
+      "sha256": "8bf98c213d4240bbfab9100b22ce485d613a47c45e76aaeb8bf548e088a49297"
+    },
+    "shortened-tail.draft.witness": {
+      "bytes": 3144,
+      "sha256": "91fe1816c033a88314c22a19237d9a1162d6734c5736941f0fba0e791463f37d"
+    }
+  },
+  "draft_stream": {
+    "bytes": 3780,
+    "sha256": "cb27faf2c5a44460d405b108fc64e8069b75016919f26c46c6935298e35e3740"
+  },
+  "elf": {
+    "bytes": 8515584,
+    "sha256": "270b6470afbe45f9b734ff047fa23b07465ddb521365f03616c6522a374f3ac0"
+  },
+  "package_manifest": {
+    "bytes": 519,
+    "sha256": "bc7fe05e2f8a717c881c5ac8347df8c0360f40979d0bf23dedca9bb95b6ea1fe"
+  },
+  "platform": {
+    "arch": "arm64",
+    "system": "Darwin"
+  },
+  "prior_archived_setup": {
+    "bytes": 2309,
+    "path": "research/proving/sp1-plonk/archived-sp1-light-setup-results.json",
+    "revision": "f5dfcafc0462ecb3f3a14b765a6e8afe5157e7c7",
+    "sha256": "55eba4e3733d2eb3b21f4fa5371ea788297b9d980a1482e5d414a78f7336062d"
+  },
+  "profile": "relocatable",
+  "qualification": {
+    "guest_execution": "NOT_RUN",
+    "guest_setup": "PASS",
+    "native_plonk_wrap": "NOT_RUN",
+    "prepared_input_binding": "PASS"
+  },
+  "retained_setup_stdout_hex": "566572696669636174696f6e204b657920486173683a0a3078303033653563313231346531393638653664306536653230313064623138656235303866393730343739376139653639346562396465303937613936306661370a",
+  "schema": "zeno:r4-relocatable-checkpoint-setup:v1",
+  "scope": "Light setup and checkpoint-tail binding for the reproducible guest ELF and synthetic batch 1.",
+  "setup_receipt": {
+    "checked_cli_archive": {
+      "bytes": 18135238,
+      "sha256": "250cb4ff9f62f849995e939b3b501d394159fe2dedd9caaf9e73dba19004a462"
+    },
+    "command": {
+      "actual_exit": 0,
+      "output_complete": true,
+      "state": "COMPLETE",
+      "stdout": {
+        "bytes": 90,
+        "sha256": "ed7fb2be24886b3371ad4d9e4f878c673093623ff41ff821a84cff35ae35185b"
+      }
+    },
+    "elf": {
+      "bytes": 8515584,
+      "sha256": "270b6470afbe45f9b734ff047fa23b07465ddb521365f03616c6522a374f3ac0"
+    },
+    "executable": {
+      "bytes": 48965616,
+      "sha256": "a2ae8c8c226e59e85aeeaef1677b22b02aa1fcf80a146a105bc302118d03eb09"
+    },
+    "platform": "darwin_arm64",
+    "record_type": "SP1_SETUP_HANDOFF_V1",
+    "release_asset": {
+      "asset_id": 669532969,
+      "bytes": 18135238,
+      "commit": "d83ed91f96701209613720708f36ffce0e98ed33",
+      "platform": "darwin_arm64",
+      "sha256": "250cb4ff9f62f849995e939b3b501d394159fe2dedd9caaf9e73dba19004a462",
+      "tag": "v6.10.0",
+      "url": "https://github.com/succinctlabs/sp1/releases/download/v6.10.0/cargo_prove_v6.10.0_darwin_arm64.tar.gz"
+    },
+    "setup": {
+      "elfSha256": "270b6470afbe45f9b734ff047fa23b07465ddb521365f03616c6522a374f3ac0",
+      "programVKey": "003e5c1214e1968e6d0e6e2010db18eb508f9704797a9e694eb9de097a960fa7"
+    },
+    "setup_engine": "light",
+    "status": "COMPLETE"
+  },
+  "source_pins": {
+    "bind_replay.py": {
+      "bytes": 5162,
+      "sha256": "a7925e9e369bdec3ae47506b9b752d867505b48e20b51081c55ff9ef2e267201"
+    },
+    "program_setup.py": {
+      "bytes": 11467,
+      "sha256": "c077aeba2043df984879be009c119c84546789f0f9a5e24771bb047237cceebf"
+    },
+    "proof_run.py": {
+      "bytes": 38985,
+      "sha256": "fdc1762d69fb8546f627ec3b96b0620af7cb8706925cc3cad3478cbde589b024"
+    },
+    "test-bind-replay.py": {
+      "bytes": 55559,
+      "sha256": "5b570f1cbe46186994c7a5606b25b5c8c8b2fe3d00be7777dd07d0a4a591cdaa"
+    }
+  }
+}

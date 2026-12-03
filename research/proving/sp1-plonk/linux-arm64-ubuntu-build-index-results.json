@@ -1,0 +1,492 @@
+{
+  "base_archive": {
+    "bytes": 29936675,
+    "sha256": "a91d5a93010193712d346d761372b7c9db6dfcf093893161c64ca107f05914f2"
+  },
+  "base_release": "Ubuntu Base 24.04.5",
+  "base_state": {
+    "dpkg_status": {
+      "bytes": 86977,
+      "installed_packages": 91,
+      "libc6_version": "2.39-0ubuntu8.8",
+      "path": "var/lib/dpkg/status",
+      "sha256": "564a13abac77cd67aab31339157e0e7f984c1d27f2dbd5aef283f3ef2b2b069c"
+    },
+    "keyring": {
+      "bytes": 3607,
+      "package_version": "2023.11.28.1",
+      "path": "usr/share/keyrings/ubuntu-archive-keyring.gpg",
+      "sha256": "80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31"
+    }
+  },
+  "indexes": {
+    "noble-security/main/binary-arm64/Packages.xz": {
+      "actual_exit": 0,
+      "archive": {
+        "bytes": 1333036,
+        "sha256": "93bf0a34a03653448ed3a8db32b8e767d3ab67a82edf6eb91c39801384cef64a"
+      },
+      "inspection": {
+        "decompressed_bytes": 7401458,
+        "packages": 6946,
+        "selected": [
+          {
+            "architecture": "arm64",
+            "archive_path": "pool/main/g/gcc-13/gcc-13_13.3.0-6ubuntu2~24.04.1_arm64.deb",
+            "bytes": 484024,
+            "depends": "gcc-13-aarch64-linux-gnu (= 13.3.0-6ubuntu2~24.04.1), gcc-13-base (= 13.3.0-6ubuntu2~24.04.1), cpp-13 (= 13.3.0-6ubuntu2~24.04.1), binutils (>= 2.39)",
+            "name": "gcc-13",
+            "pre_depends": null,
+            "sha256": "04b729a6c728b92c941926be688f8c1a90a89602b10f131516a1e7574cc5b418",
+            "version": "13.3.0-6ubuntu2~24.04.1"
+          },
+          {
+            "architecture": "arm64",
+            "archive_path": "pool/main/g/glibc/libc6_2.39-0ubuntu8.12_arm64.deb",
+            "bytes": 2774244,
+            "depends": "libgcc-s1",
+            "name": "libc6",
+            "pre_depends": null,
+            "sha256": "2578bc27d4e077f5e93c283d2502bc693c516d9590a20a27840b548a4d436820",
+            "version": "2.39-0ubuntu8.12"
+          },
+          {
+            "architecture": "arm64",
+            "archive_path": "pool/main/g/glibc/libc6-dev_2.39-0ubuntu8.12_arm64.deb",
+            "bytes": 1596322,
+            "depends": "libc6 (= 2.39-0ubuntu8.12), libc-dev-bin (= 2.39-0ubuntu8.12), linux-libc-dev, libcrypt-dev, rpcsvc-proto",
+            "name": "libc6-dev",
+            "pre_depends": null,
+            "sha256": "b8411b504a468c19a2acf4ff38a2015997853d078138afac76ff89c9599794b2",
+            "version": "2.39-0ubuntu8.12"
+          },
+          {
+            "architecture": "arm64",
+            "archive_path": "pool/main/o/openssl/libssl-dev_3.0.13-0ubuntu3.16_arm64.deb",
+            "bytes": 2379194,
+            "depends": "libssl3t64 (= 3.0.13-0ubuntu3.16)",
+            "name": "libssl-dev",
+            "pre_depends": null,
+            "sha256": "a5026a035b9461fa9783e26a027f8c91bad7606ef0eeb7250382a532308bf61d",
+            "version": "3.0.13-0ubuntu3.16"
+          }
+        ]
+      },
+      "output_complete": true,
+      "transport": "DOWNLOADED_AND_VERIFIED",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261202T175600Z/dists/noble-security/main/binary-arm64/Packages.xz"
+    },
+    "noble-security/universe/binary-arm64/Packages.xz": {
+      "actual_exit": 0,
+      "archive": {
+        "bytes": 1346788,
+        "sha256": "b5eade17bf4f93fd31e69dd2b64fde22b7ab3472bc351afad512df4b6017eebe"
+      },
+      "inspection": {
+        "decompressed_bytes": 8370188,
+        "packages": 6558,
+        "selected": []
+      },
+      "output_complete": true,
+      "transport": "DOWNLOADED_AND_VERIFIED",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261202T175600Z/dists/noble-security/universe/binary-arm64/Packages.xz"
+    },
+    "noble-updates/main/binary-arm64/Packages.xz": {
+      "actual_exit": 0,
+      "archive": {
+        "bytes": 1573556,
+        "sha256": "5e3f5c099c760d215ce1d2fbdc18b1cdb40cfe58bc48d98bb27814e0c772b479"
+      },
+      "inspection": {
+        "decompressed_bytes": 8657652,
+        "packages": 8035,
+        "selected": [
+          {
+            "architecture": "arm64",
+            "archive_path": "pool/main/g/gcc-13/gcc-13_13.3.0-6ubuntu2~24.04.1_arm64.deb",
+            "bytes": 484024,
+            "depends": "gcc-13-aarch64-linux-gnu (= 13.3.0-6ubuntu2~24.04.1), gcc-13-base (= 13.3.0-6ubuntu2~24.04.1), cpp-13 (= 13.3.0-6ubuntu2~24.04.1), binutils (>= 2.39)",
+            "name": "gcc-13",
+            "pre_depends": null,
+            "sha256": "04b729a6c728b92c941926be688f8c1a90a89602b10f131516a1e7574cc5b418",
+            "version": "13.3.0-6ubuntu2~24.04.1"
+          },
+          {
+            "architecture": "arm64",
+            "archive_path": "pool/main/g/glibc/libc6_2.39-0ubuntu8.12_arm64.deb",
+            "bytes": 2774244,
+            "depends": "libgcc-s1",
+            "name": "libc6",
+            "pre_depends": null,
+            "sha256": "2578bc27d4e077f5e93c283d2502bc693c516d9590a20a27840b548a4d436820",
+            "version": "2.39-0ubuntu8.12"
+          },
+          {
+            "architecture": "arm64",
+            "archive_path": "pool/main/g/glibc/libc6-dev_2.39-0ubuntu8.12_arm64.deb",
+            "bytes": 1596322,
+            "depends": "libc6 (= 2.39-0ubuntu8.12), libc-dev-bin (= 2.39-0ubuntu8.12), linux-libc-dev, libcrypt-dev, rpcsvc-proto",
+            "name": "libc6-dev",
+            "pre_depends": null,
+            "sha256": "b8411b504a468c19a2acf4ff38a2015997853d078138afac76ff89c9599794b2",
+            "version": "2.39-0ubuntu8.12"
+          },
+          {
+            "architecture": "arm64",
+            "archive_path": "pool/main/o/openssl/libssl-dev_3.0.13-0ubuntu3.17_arm64.deb",
+            "bytes": 2379046,
+            "depends": "libssl3t64 (= 3.0.13-0ubuntu3.17)",
+            "name": "libssl-dev",
+            "pre_depends": null,
+            "sha256": "f52aa650a081d2fc2c0265ba65c2119bf1669dd1bb8cf25f866d5067cdc591dd",
+            "version": "3.0.13-0ubuntu3.17"
+          }
+        ]
+      },
+      "output_complete": true,
+      "transport": "DOWNLOADED_AND_VERIFIED",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261202T175600Z/dists/noble-updates/main/binary-arm64/Packages.xz"
+    },
+    "noble-updates/universe/binary-arm64/Packages.xz": {
+      "actual_exit": 0,
+      "archive": {
+        "bytes": 1785684,
+        "sha256": "c55574e044cccd51d28ce131eb75ee7611219eb38a4250024115ba921c461d40"
+      },
+      "inspection": {
+        "decompressed_bytes": 11020791,
+        "packages": 8641,
+        "selected": [
+          {
+            "architecture": "arm64",
+            "archive_path": "pool/universe/l/llvm-toolchain-18/clang-18_18.1.3-1ubuntu1_arm64.deb",
+            "bytes": 78398,
+            "depends": "libc6 (>= 2.34), libclang-cpp18 (>= 1:18.1.3), libllvm18 (= 1:18.1.3-1ubuntu1), libstdc++6 (>= 11), libstdc++-13-dev, libgcc-13-dev, libobjc-13-dev, libclang-common-18-dev (= 1:18.1.3-1ubuntu1), llvm-18-linker-tools (= 1:18.1.3-1ubuntu1), libclang1-18 (= 1:18.1.3-1ubuntu1), libc6-dev, binutils",
+            "name": "clang-18",
+            "pre_depends": null,
+            "sha256": "e3a70e054d3c0d0841cd7d1555deeab82d75609d34438b1cfc1b187b0add7d77",
+            "version": "1:18.1.3-1ubuntu1"
+          },
+          {
+            "architecture": "arm64",
+            "archive_path": "pool/universe/l/llvm-toolchain-18/libclang-18-dev_18.1.3-1ubuntu1_arm64.deb",
+            "bytes": 29447938,
+            "depends": "libstdc++-13-dev, libgcc-13-dev, libobjc-13-dev, libclang1-18 (= 1:18.1.3-1ubuntu1), libclang-common-18-dev (= 1:18.1.3-1ubuntu1)",
+            "name": "libclang-18-dev",
+            "pre_depends": null,
+            "sha256": "0a928fceb60b3cbc407ab2d7d2487a9998394ad042e357cc2cbfe14c03be604e",
+            "version": "1:18.1.3-1ubuntu1"
+          }
+        ]
+      },
+      "output_complete": true,
+      "transport": "DOWNLOADED_AND_VERIFIED",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261202T175600Z/dists/noble-updates/universe/binary-arm64/Packages.xz"
+    },
+    "noble/main/binary-arm64/Packages.xz": {
+      "actual_exit": null,
+      "archive": {
+        "bytes": 1376632,
+        "sha256": "4a1901e6124fb0a111f5dffc8f5c14474f449e2ecfa71f2eaf0b29917edb53f9"
+      },
+      "inspection": {
+        "decompressed_bytes": 7028761,
+        "packages": 5977,
+        "selected": [
+          {
+            "architecture": "arm64",
+            "archive_path": "pool/main/b/build-essential/build-essential_12.10ubuntu1_arm64.deb",
+            "bytes": 4932,
+            "depends": "libc6-dev | libc-dev, gcc (>= 4:12.3), g++ (>= 4:12.3), make, dpkg-dev (>= 1.17.11)",
+            "name": "build-essential",
+            "pre_depends": null,
+            "sha256": "6242b151676903160a5eeaffcddaba3d1c77b1d94d60dfad28c2d8c505cd9dee",
+            "version": "12.10ubuntu1"
+          },
+          {
+            "architecture": "arm64",
+            "archive_path": "pool/main/g/gcc-defaults/g++_13.2.0-7ubuntu1_arm64.deb",
+            "bytes": 1082,
+            "depends": "cpp (= 4:13.2.0-7ubuntu1), cpp-aarch64-linux-gnu (= 4:13.2.0-7ubuntu1), gcc (= 4:13.2.0-7ubuntu1), g++-13 (>= 13.2.0-11~), g++-aarch64-linux-gnu (= 4:13.2.0-7ubuntu1), gcc-13 (>= 13.2.0-11~)",
+            "name": "g++",
+            "pre_depends": null,
+            "sha256": "1c0786b509b97ebce60d6c98de64c7f8a9ed0e68ccdbc908a3feb6045123b89c",
+            "version": "4:13.2.0-7ubuntu1"
+          },
+          {
+            "architecture": "arm64",
+            "archive_path": "pool/main/g/gcc-defaults/gcc_13.2.0-7ubuntu1_arm64.deb",
+            "bytes": 5018,
+            "depends": "cpp (= 4:13.2.0-7ubuntu1), cpp-aarch64-linux-gnu (= 4:13.2.0-7ubuntu1), gcc-13 (>= 13.2.0-11~), gcc-aarch64-linux-gnu (= 4:13.2.0-7ubuntu1)",
+            "name": "gcc",
+            "pre_depends": null,
+            "sha256": "11dec7614bba0bd5b7cfad6a9890a4680dac5de6908ae625dd07105679bad67c",
+            "version": "4:13.2.0-7ubuntu1"
+          },
+          {
+            "architecture": "arm64",
+            "archive_path": "pool/main/g/gcc-13/gcc-13_13.2.0-23ubuntu4_arm64.deb",
+            "bytes": 471946,
+            "depends": "gcc-13-aarch64-linux-gnu (= 13.2.0-23ubuntu4), gcc-13-base (= 13.2.0-23ubuntu4), binutils (>= 2.42)",
+            "name": "gcc-13",
+            "pre_depends": null,
+            "sha256": "342f2db4f1a0ceecc890606d28bff7e4f03ed37be0b618a737666ecd92f0f63e",
+            "version": "13.2.0-23ubuntu4"
+          },
+          {
+            "architecture": "arm64",
+            "archive_path": "pool/main/g/glibc/libc6_2.39-0ubuntu8_arm64.deb",
+            "bytes": 2774086,
+            "depends": "libgcc-s1",
+            "name": "libc6",
+            "pre_depends": null,
+            "sha256": "04d7cb73e608b41713b63ef915577f7f5d75e95b1b33174e82e05687fdb6cfaf",
+            "version": "2.39-0ubuntu8"
+          },
+          {
+            "architecture": "arm64",
+            "archive_path": "pool/main/g/glibc/libc6-dev_2.39-0ubuntu8_arm64.deb",
+            "bytes": 1596150,
+            "depends": "libc6 (= 2.39-0ubuntu8), libc-dev-bin (= 2.39-0ubuntu8), linux-libc-dev, libcrypt-dev, rpcsvc-proto",
+            "name": "libc6-dev",
+            "pre_depends": null,
+            "sha256": "cf8d2af040044ea5f9205a7a7a3eceabe9bc182fd780a1dac8e849f8eccee1f1",
+            "version": "2.39-0ubuntu8"
+          },
+          {
+            "architecture": "arm64",
+            "archive_path": "pool/main/o/openssl/libssl-dev_3.0.13-0ubuntu3_arm64.deb",
+            "bytes": 2334048,
+            "depends": "libssl3t64 (= 3.0.13-0ubuntu3)",
+            "name": "libssl-dev",
+            "pre_depends": null,
+            "sha256": "6de1d5fba4be658601fa100af502d968158409e2b256fd12cbc18e093bc69240",
+            "version": "3.0.13-0ubuntu3"
+          },
+          {
+            "architecture": "arm64",
+            "archive_path": "pool/main/p/pkgconf/pkg-config_1.8.1-2build1_arm64.deb",
+            "bytes": 7264,
+            "depends": "pkgconf (>= 1.8.0-7~)",
+            "name": "pkg-config",
+            "pre_depends": null,
+            "sha256": "460d166c529651438347548fc1b2731440ce52c2643f678ec993a29dce5a3647",
+            "version": "1.8.1-2build1"
+          },
+          {
+            "architecture": "all",
+            "archive_path": "pool/main/u/ubuntu-keyring/ubuntu-keyring_2023.11.28.1_all.deb",
+            "bytes": 11124,
+            "depends": null,
+            "name": "ubuntu-keyring",
+            "pre_depends": null,
+            "sha256": "36de43b15853ccae0028e9a767613770c704833f82586f28eb262f0311adb8a8",
+            "version": "2023.11.28.1"
+          }
+        ]
+      },
+      "transport": "VERIFIED_CAS_REUSE",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261202T175600Z/dists/noble/main/binary-arm64/Packages.xz"
+    },
+    "noble/universe/binary-arm64/Packages.xz": {
+      "actual_exit": 0,
+      "archive": {
+        "bytes": 15313828,
+        "sha256": "6df230cf5cfebcbd59e4e2713b8eed07dc0aaed66fb471ebf046cb70ccb07275"
+      },
+      "inspection": {
+        "decompressed_bytes": 72105605,
+        "packages": 63665,
+        "selected": [
+          {
+            "architecture": "arm64",
+            "archive_path": "pool/universe/l/llvm-defaults/clang_18.0-59~exp2_arm64.deb",
+            "bytes": 5854,
+            "depends": "clang-18 (>= 18~)",
+            "name": "clang",
+            "pre_depends": null,
+            "sha256": "f351ba05afe32548884b3684b85e4000e0ebb071dbc08e75126fdbd46f64c0f3",
+            "version": "1:18.0-59~exp2"
+          },
+          {
+            "architecture": "arm64",
+            "archive_path": "pool/universe/l/llvm-toolchain-18/clang-18_18.1.3-1_arm64.deb",
+            "bytes": 78862,
+            "depends": "libc6 (>= 2.34), libclang-cpp18 (>= 1:18.1.3), libllvm18 (= 1:18.1.3-1), libstdc++6 (>= 11), libstdc++-13-dev, libgcc-13-dev, libobjc-13-dev, libclang-common-18-dev (= 1:18.1.3-1), llvm-18-linker-tools (= 1:18.1.3-1), libclang1-18 (= 1:18.1.3-1), libc6-dev, binutils",
+            "name": "clang-18",
+            "pre_depends": null,
+            "sha256": "ba8baed3519a5287c22494d061d727a100f1865ab3b128cdab561d3f868d1303",
+            "version": "1:18.1.3-1"
+          },
+          {
+            "architecture": "arm64",
+            "archive_path": "pool/universe/l/llvm-toolchain-18/libclang-18-dev_18.1.3-1_arm64.deb",
+            "bytes": 29448484,
+            "depends": "libstdc++-13-dev, libgcc-13-dev, libobjc-13-dev, libclang1-18 (= 1:18.1.3-1), libclang-common-18-dev (= 1:18.1.3-1)",
+            "name": "libclang-18-dev",
+            "pre_depends": null,
+            "sha256": "097c2d879455b92c47f043af548770147b10550bd7339e4b5b9d5f58a7d61b88",
+            "version": "1:18.1.3-1"
+          },
+          {
+            "architecture": "arm64",
+            "archive_path": "pool/universe/l/llvm-defaults/libclang-dev_18.0-59~exp2_arm64.deb",
+            "bytes": 5424,
+            "depends": "libclang-18-dev (>= 18~)",
+            "name": "libclang-dev",
+            "pre_depends": null,
+            "sha256": "251b65e8ace87f1905132264104148dcb057013dccbbc491a0d0a393a24ec971",
+            "version": "1:18.0-59~exp2"
+          }
+        ]
+      },
+      "output_complete": true,
+      "transport": "DOWNLOADED_AND_VERIFIED",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261202T175600Z/dists/noble/universe/binary-arm64/Packages.xz"
+    }
+  },
+  "platform": "linux-arm64",
+  "qualification": {
+    "linux_arm64_package_indexes": "PASS",
+    "native_plonk_wrap": "NOT_RUN",
+    "package_installation": "NOT_RUN",
+    "package_solver": "NOT_RUN",
+    "ubuntu_snapshot_release_signature": "PASS",
+    "upstream_linux_workspace_build": "NOT_RUN"
+  },
+  "releases": {
+    "noble": {
+      "actual_exit": 0,
+      "archive": {
+        "bytes": 255850,
+        "sha256": "cdb2f31d809f589719a53c6ad15f255b27569c4059542ada282aaa21b8e164b0"
+      },
+      "indexes": {
+        "main/binary-arm64/Packages.xz": {
+          "bytes": 1376632,
+          "sha256": "4a1901e6124fb0a111f5dffc8f5c14474f449e2ecfa71f2eaf0b29917edb53f9"
+        },
+        "universe/binary-arm64/Packages.xz": {
+          "bytes": 15313828,
+          "sha256": "6df230cf5cfebcbd59e4e2713b8eed07dc0aaed66fb471ebf046cb70ccb07275"
+        }
+      },
+      "output_complete": true,
+      "signature": {
+        "actual_exit": 0,
+        "date": "Thu, 25 Apr 2024 15:10:33 UTC",
+        "signer_fingerprint": "F6ECB3762474EDA9D21B7022871920D1991BC93C",
+        "status_and_diagnostics": {
+          "bytes": 632,
+          "sha256": "b58ca48979b690c5bc720ea38ec18cc9749b6e06f97c09ff7229e0f8d0ecb9cd"
+        },
+        "valid_until": null,
+        "verified_cleartext": {
+          "bytes": 254968,
+          "sha256": "26758a13cecfaff9ff274d31ea9a4633674a999bd130c09f6ecd66a4b8071184"
+        }
+      },
+      "transport": "DOWNLOADED_AND_VERIFIED",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261202T175600Z/dists/noble/InRelease"
+    },
+    "noble-security": {
+      "actual_exit": 0,
+      "archive": {
+        "bytes": 126127,
+        "sha256": "40ceced7533d222b1322f8f577873f7b0ec2f6b16cfc4b0f295182be89d3a4ab"
+      },
+      "indexes": {
+        "main/binary-arm64/Packages.xz": {
+          "bytes": 1333036,
+          "sha256": "93bf0a34a03653448ed3a8db32b8e767d3ab67a82edf6eb91c39801384cef64a"
+        },
+        "universe/binary-arm64/Packages.xz": {
+          "bytes": 1346788,
+          "sha256": "b5eade17bf4f93fd31e69dd2b64fde22b7ab3472bc351afad512df4b6017eebe"
+        }
+      },
+      "output_complete": true,
+      "signature": {
+        "actual_exit": 0,
+        "date": "Wed, 02 Dec 2026 17:03:35 UTC",
+        "signer_fingerprint": "F6ECB3762474EDA9D21B7022871920D1991BC93C",
+        "status_and_diagnostics": {
+          "bytes": 632,
+          "sha256": "626f623604556d784af09a70802deead196eaeb6f7d10a46c3952b24e1644f7b"
+        },
+        "valid_until": null,
+        "verified_cleartext": {
+          "bytes": 125245,
+          "sha256": "2879389a149c13e613ecfd244d37e6e8c18e0916bf19f961576b878f4786da2a"
+        }
+      },
+      "transport": "DOWNLOADED_AND_VERIFIED",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261202T175600Z/dists/noble-security/InRelease"
+    },
+    "noble-updates": {
+      "actual_exit": 0,
+      "archive": {
+        "bytes": 126125,
+        "sha256": "51e4a98496defde6ae2310c4e4c97ff43150f2ef855dd65c252f755ee98a6dfc"
+      },
+      "indexes": {
+        "main/binary-arm64/Packages.xz": {
+          "bytes": 1573556,
+          "sha256": "5e3f5c099c760d215ce1d2fbdc18b1cdb40cfe58bc48d98bb27814e0c772b479"
+        },
+        "universe/binary-arm64/Packages.xz": {
+          "bytes": 1785684,
+          "sha256": "c55574e044cccd51d28ce131eb75ee7611219eb38a4250024115ba921c461d40"
+        }
+      },
+      "output_complete": true,
+      "signature": {
+        "actual_exit": 0,
+        "date": "Wed, 02 Dec 2026 15:14:43 UTC",
+        "signer_fingerprint": "F6ECB3762474EDA9D21B7022871920D1991BC93C",
+        "status_and_diagnostics": {
+          "bytes": 632,
+          "sha256": "d76c2d5a355174ca04d88374dfae9b921e592133774b59775a52ce4b684790b7"
+        },
+        "valid_until": null,
+        "verified_cleartext": {
+          "bytes": 125243,
+          "sha256": "c36d10a1f7090e2a8087c6d32d96a6b3fcb7675c26656876f1b287f097130aad"
+        }
+      },
+      "transport": "DOWNLOADED_AND_VERIFIED",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261202T175600Z/dists/noble-updates/InRelease"
+    }
+  },
+  "root_packages": [
+    "build-essential",
+    "gcc",
+    "g++",
+    "clang",
+    "libclang-dev",
+    "pkg-config",
+    "libssl-dev"
+  ],
+  "runtime_input": {
+    "bytes": 6663,
+    "path": "research/proving/sp1-plonk/linux-arm64-gnu-runtime-results.json",
+    "sha256": "02a5baa0f22171d0b72c44c010fac193b2dde1ed9f149eb212e264e302f725ce"
+  },
+  "snapshot": "20261202T175600Z",
+  "source_revision": "513d3dc3664f7151ad123c890b2ee18a0e2c0e7e",
+  "toolchain_input": {
+    "bytes": 10623,
+    "path": "research/proving/sp1-plonk/linux-arm64-host-toolchain-results.json",
+    "sha256": "69a77d9279117c3b77391259264a70dc4940c6c3ed945b5c4426cac65cbcbf01"
+  },
+  "upstream": {
+    "locks": {
+      "Cargo.lock": "fdaff98cd18d8671e7ead0c626dccdf832644d362cbfb9992a45a5e12143bdcd",
+      "crates/recursion/gnark-ffi/go/go.mod": "b1286654011c91fadc9178174fdd3e2475bcfe37d36b9045d79ff3e775cd7d39",
+      "crates/recursion/gnark-ffi/go/go.sum": "5e19d9a86d7a07302aab453b64c6ff5393e082df7c3a146d913ab6f6e6ed862c"
+    },
+    "repository": "succinctlabs/sp1",
+    "revision": "d83ed91f96701209613720708f36ffce0e98ed33",
+    "version": "v6.10.0"
+  }
+}

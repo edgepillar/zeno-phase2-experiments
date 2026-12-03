@@ -1,0 +1,84 @@
+{
+  "schema": "zeno:checkpoint-tail-seed-source-audit:v1",
+  "scope": "Retained synthetic seed recovery and public source comparison",
+  "source_coverage": "Tracked files in packages named by the original go list transcript, their local testdata and module manifests",
+  "original_export": {
+    "receipt_sha256": "d7bfb2df5f4c37999c0812ea8f44078c5d6d47bf5ea75cc908c5414df79df1cd",
+    "complete": false,
+    "managed_exit": -9,
+    "go_test_exit": 0,
+    "go_tests_passed": 8,
+    "stdout_sha256": "a3abeba39afa4b876eaa9216d8584883f7c335215dc2c4b41d0ac75006ab96a2"
+  },
+  "recovery": {
+    "receipt_sha256": "56570f48bd27228b40c51ab02f46420055c5dbc4f2a303d36c8d7c9726a4f515",
+    "managed_exit": 0,
+    "complete": true,
+    "stdout_sha256": "27817ec56141cdf9087f7f2c929e7650dde5ae81780400726f780aeb8820c9c7",
+    "seed_files": {
+      "batch-main.public": {
+        "bytes": 732,
+        "sha256": "ab077fea67823ad0c942adaf0e1fabb9e408c4030775ffb65d82655aec43119d"
+      },
+      "batch-main.witness": {
+        "bytes": 11023,
+        "sha256": "3eedf2a83bb8ea992db6cafd4e6d5048cb52be5d8e6850e049a6c6bba78f5717"
+      },
+      "batch-resume.public": {
+        "bytes": 732,
+        "sha256": "286e488ee8887d047656f8bc23f6f81ac03dffff37745b77ecf961b244cbb285"
+      }
+    }
+  },
+  "candidate_comparison": [
+    {
+      "role": "node",
+      "repository": "digitalSloth/go-zenon",
+      "revision": "2835c436b197fece5c76adf4ba8dc1decca2e3ea",
+      "tree": "f89d645c7f5be85dfe10dc7a510d80df7965d22f",
+      "packages": 10,
+      "retained_files": 135,
+      "candidate_files": 135,
+      "matching_blobs": 130,
+      "changed_blobs": 5,
+      "retained_only": 0,
+      "candidate_only": 0,
+      "exact_content_match": false
+    },
+    {
+      "role": "node",
+      "repository": "digitalSloth/go-zenon",
+      "revision": "a818308382ca23e280bc14e9481889bb13ceb604",
+      "tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+      "packages": 10,
+      "retained_files": 135,
+      "candidate_files": 155,
+      "matching_blobs": 54,
+      "changed_blobs": 76,
+      "retained_only": 5,
+      "candidate_only": 25,
+      "exact_content_match": false
+    },
+    {
+      "role": "executor",
+      "repository": "Zeno-L2/zeno-executor",
+      "revision": "a14bf0e08dad8eabeb1a0e0add9bbaf1e2adac9f",
+      "tree": "00323994f2165d6dc81da300eabe311ddb30cf43",
+      "packages": 11,
+      "retained_files": 143,
+      "candidate_files": 139,
+      "matching_blobs": 121,
+      "changed_blobs": 18,
+      "retained_only": 4,
+      "candidate_only": 0,
+      "exact_content_match": false
+    }
+  ],
+  "companion_source_pins": {
+    "revision": "c5a5ac5f476f26843421d536748c07ea4d065c1c",
+    "captured_exporter_pins": 16,
+    "matching_files": 12,
+    "recorded_exporter_head_matching_files": 14
+  },
+  "fresh_public_seed_regeneration": "NOT_RUN"
+}

@@ -1,0 +1,378 @@
+{
+  "compiler_package_inventory": {
+    "apt_config_sha256": "db07efb95350efb3aaaf3a667431508cb5fc40d94c93258490a9a673871fac1b",
+    "gcc_packages": [
+      "gcc-13-aarch64-linux-gnu_13.3.0-6ubuntu2~24.04.1_arm64.deb",
+      "gcc-13_13.3.0-6ubuntu2~24.04.1_arm64.deb",
+      "gcc-aarch64-linux-gnu_13.2.0-7ubuntu1_arm64.deb",
+      "gcc_13.2.0-7ubuntu1_arm64.deb"
+    ],
+    "manifest_sha256": "98abfd7e071458368971c5672eb0ab866323f16c53cc7611b9aaf24aea189a55",
+    "packages_verified": 80,
+    "pool_bytes": 174656730,
+    "scope": "Retained offline archive bytes verified against the previous signed-snapshot package manifest"
+  },
+  "corrected_hosted_xgo_matrix": "NOT_RUN",
+  "full_statement_binding": "NOT_ESTABLISHED",
+  "guest_workspace_size_attempt": {
+    "capture": {
+      "actual_exit": 0,
+      "output_complete": true,
+      "reason": null,
+      "state": "COMPLETE",
+      "stderr": {
+        "bytes": 11406,
+        "sha256": "459fa9e22efd197f8005019e683e53752b615d27409cb514d8b2e354039afcb7"
+      },
+      "stdout": {
+        "bytes": 39847,
+        "sha256": "7227538d9fdf2cc0b78b0c2b5ddd33683ded501686cac7fae2276968114a130e"
+      }
+    },
+    "exports": [],
+    "guest_markers": [
+      "ZENO_LINUX_ABI_BEGIN",
+      "ZENO_LINUX_OFFLINE_GCC_BEGIN",
+      "ZENO_LINUX_OFFLINE_GCC_READY",
+      "ZENO_LINUX_INPUTS_MATCH",
+      "ZENO_LINUX_ABI_END 1"
+    ],
+    "header": [],
+    "host_stages": [
+      {
+        "files": 635,
+        "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+        "overlay": {
+          "cmd/libznn/sp1_positive_key.bin": {
+            "bytes": 34368,
+            "sha256": "5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac"
+          },
+          "cmd/libznn/sp1_positive_payload.bin": {
+            "bytes": 1028,
+            "sha256": "1e8e0aaa6e7eb0c9dfa7427a888e3f1f026b28f7a8765625a7117125436b95c7"
+          },
+          "cmd/libznn/zeno_r4_platform_check.go": {
+            "bytes": 719,
+            "sha256": "6984631408bb7b99251cf7f82235acb94f2ce9b29f8fbfa09a27fc654ea0662f"
+          },
+          "go.mod": {
+            "bytes": 7216,
+            "sha256": "155255cc959e7e2e1879128a18c0e370ace43f5b6befbf7901935dbd62f0e2b2"
+          },
+          "go.sum": {
+            "bytes": 72740,
+            "sha256": "8d7624a4eaab0ea566a4dd26978d087dcd8d469326f1093a6da205f90307cdec"
+          },
+          "internal/zeno_r4_platform_fixture/verifier.go": {
+            "bytes": 11103,
+            "sha256": "4872ce0f099981f2214e9e475d93cec3c4d9f24cfd5820caeaccfb3749a2435e"
+          }
+        },
+        "packages": 749,
+        "stage": "linux_dependencies_ready"
+      },
+      {
+        "archive_bytes": 247127793,
+        "image": {
+          "bytes": 1546923507,
+          "sha256": "685fb734ed76a96fb12bd4eb87f648730059693170606626d6535e8d4ccb3446"
+        },
+        "kernel": {
+          "bytes": 10412544,
+          "sha256": "cd05fed9e617b5df93dc62ece9b78c422fd94e9b432a2f7c092714b139d5eef4"
+        },
+        "manifest_sha256": "f05f912d4dc36d8ebc1144f85f2fdbdaecc86e18277a12e63066173dfb268f7d",
+        "network": "none",
+        "proxy_entries": 920,
+        "stage": "offline_guest_ready"
+      },
+      {
+        "actual_exit": 0,
+        "stage": "qemu_exit"
+      }
+    ],
+    "library": [],
+    "modules": {},
+    "original_policy_unchanged": true,
+    "outcome": "SUCCESS",
+    "revision": "4f66e3c705d63bba496159e510241259f91a1c30",
+    "scratch_retained": false,
+    "state": "CLOSED",
+    "terminal_lines": [
+      "github.com/google/pprof/profile: write /tmp/zeno-gotmp/go-build896272925/b716/importcfg: no space left on device",
+      "github.com/consensys/gnark-crypto/hash: write /tmp/zeno-gotmp/go-build896272925/b724/importcfg: no space left on device",
+      "github.com/consensys/gnark/internal/kvstore: write /tmp/zeno-gotmp/go-build896272925/b728/importcfg: no space left on device",
+      "# github.com/ethereum/go-ethereum/crypto/secp256k1",
+      "cgo-dwarf-inference:60:1: fatal error: error writing to /tmp/zeno-gotmp/cc846g5d.s: No space left on device",
+      "compilation terminated.",
+      "ZENO_LINUX_ABI_END 1",
+      "[  469.125996] reboot: Power down"
+    ],
+    "verified": false
+  },
+  "initial_linux_guest": {
+    "capture": {
+      "actual_exit": 0,
+      "output_complete": true,
+      "reason": null,
+      "state": "COMPLETE",
+      "stderr": {
+        "bytes": 11406,
+        "sha256": "27dbda10d32d60cde9622414bd7b3bc6a35b13c48bdca807c8a14e88b8cb7aaa"
+      },
+      "stdout": {
+        "bytes": 7740,
+        "sha256": "6afb44c68f964b7bff4a365a52be7eac93ab3225a528453a704d43e199bd3083"
+      }
+    },
+    "exports": [],
+    "guest_markers": [
+      "ZENO_LINUX_ABI_BEGIN",
+      "ZENO_LINUX_INPUTS_MATCH",
+      "ZENO_LINUX_ABI_END 1"
+    ],
+    "header": [],
+    "host_stages": [
+      {
+        "files": 635,
+        "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+        "overlay": {
+          "cmd/libznn/sp1_positive_key.bin": {
+            "bytes": 34368,
+            "sha256": "5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac"
+          },
+          "cmd/libznn/sp1_positive_payload.bin": {
+            "bytes": 1028,
+            "sha256": "1e8e0aaa6e7eb0c9dfa7427a888e3f1f026b28f7a8765625a7117125436b95c7"
+          },
+          "cmd/libznn/zeno_r4_platform_check.go": {
+            "bytes": 719,
+            "sha256": "6984631408bb7b99251cf7f82235acb94f2ce9b29f8fbfa09a27fc654ea0662f"
+          },
+          "go.mod": {
+            "bytes": 7216,
+            "sha256": "155255cc959e7e2e1879128a18c0e370ace43f5b6befbf7901935dbd62f0e2b2"
+          },
+          "go.sum": {
+            "bytes": 72740,
+            "sha256": "8d7624a4eaab0ea566a4dd26978d087dcd8d469326f1093a6da205f90307cdec"
+          },
+          "internal/zeno_r4_platform_fixture/verifier.go": {
+            "bytes": 11103,
+            "sha256": "4872ce0f099981f2214e9e475d93cec3c4d9f24cfd5820caeaccfb3749a2435e"
+          }
+        },
+        "packages": 749,
+        "stage": "linux_dependencies_ready"
+      },
+      {
+        "archive_bytes": 247127793,
+        "image": {
+          "bytes": 1546923520,
+          "sha256": "8f40f3d7c0db5be36a58286714eb32ed8036145887fd390e3d1c692447643e05"
+        },
+        "kernel": {
+          "bytes": 10412544,
+          "sha256": "cd05fed9e617b5df93dc62ece9b78c422fd94e9b432a2f7c092714b139d5eef4"
+        },
+        "manifest_sha256": "f05f912d4dc36d8ebc1144f85f2fdbdaecc86e18277a12e63066173dfb268f7d",
+        "network": "none",
+        "proxy_entries": 920,
+        "stage": "offline_guest_ready"
+      },
+      {
+        "actual_exit": 0,
+        "stage": "qemu_exit"
+      }
+    ],
+    "library": [],
+    "modules": {},
+    "original_policy_unchanged": true,
+    "outcome": "SUCCESS",
+    "revision": "4f66e3c705d63bba496159e510241259f91a1c30",
+    "scratch_retained": false,
+    "state": "CLOSED",
+    "terminal_lines": [
+      "go: downloading lukechampine.com/blake3 v1.2.1",
+      "go: downloading github.com/spaolacci/murmur3 v1.1.0",
+      "go: downloading github.com/koron/go-ssdp v0.0.4",
+      "go: downloading golang.org/x/text v0.28.0",
+      "# runtime/cgo",
+      "cgo: C compiler \"/usr/bin/gcc\" not found: exec: \"/usr/bin/gcc\": stat /usr/bin/gcc: no such file or directory",
+      "ZENO_LINUX_ABI_END 1",
+      "[  391.367304] reboot: Power down"
+    ],
+    "verified": false
+  },
+  "local_linux_arm64_cgo": "PASS",
+  "native_checkpoint_tail_plonk": "NOT_RUN",
+  "offline_gcc_guest": {
+    "capture": {
+      "actual_exit": 0,
+      "output_complete": true,
+      "reason": null,
+      "state": "COMPLETE",
+      "stderr": {
+        "bytes": 11406,
+        "sha256": "fb7ddd6ed67db631e935c50a1a4d8022d644320f61169243c969ec360f2ab33c"
+      },
+      "stdout": {
+        "bytes": 38389,
+        "sha256": "5f743bd59e2ae7837cfa2ac6370e70886fea1ad7e1953b0b3f9cde8c7b960244"
+      }
+    },
+    "exports": [
+      "RunNode",
+      "RunNodeWithConfig",
+      "StopNode"
+    ],
+    "guest_markers": [
+      "ZENO_LINUX_BUILD_TMPFS_MOUNTED",
+      "ZENO_LINUX_ABI_BEGIN",
+      "ZENO_LINUX_OFFLINE_GCC_BEGIN",
+      "ZENO_LINUX_OFFLINE_GCC_READY",
+      "ZENO_LINUX_INPUTS_MATCH",
+      "ZENO_LINUX_BUILD_EXIT 0",
+      "ZENO_LINUX_METADATA_BEGIN",
+      "ZENO_LINUX_METADATA_END",
+      "ZENO_LINUX_EXPORT RunNode",
+      "ZENO_LINUX_EXPORT RunNodeWithConfig",
+      "ZENO_LINUX_EXPORT StopNode",
+      "ZENO_LINUX_FIXTURE_EXIT 0",
+      "ZENO_LINUX_LIBRARY 38816768 c909e735eb9bd451351dfa39032d76c079aa1cfa586fb9a64c826e04822a36ba",
+      "ZENO_LINUX_HEADER af1fd08b84b0ac275a4212984fc10655e7fe3d269f4686bc0b15dd9a91f00f74",
+      "ZENO_LINUX_ABI_END 0"
+    ],
+    "header": [
+      [
+        "af1fd08b84b0ac275a4212984fc10655e7fe3d269f4686bc0b15dd9a91f00f74"
+      ]
+    ],
+    "host_stages": [
+      {
+        "files": 635,
+        "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+        "overlay": {
+          "cmd/libznn/sp1_positive_key.bin": {
+            "bytes": 34368,
+            "sha256": "5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac"
+          },
+          "cmd/libznn/sp1_positive_payload.bin": {
+            "bytes": 1028,
+            "sha256": "1e8e0aaa6e7eb0c9dfa7427a888e3f1f026b28f7a8765625a7117125436b95c7"
+          },
+          "cmd/libznn/zeno_r4_platform_check.go": {
+            "bytes": 719,
+            "sha256": "6984631408bb7b99251cf7f82235acb94f2ce9b29f8fbfa09a27fc654ea0662f"
+          },
+          "go.mod": {
+            "bytes": 7216,
+            "sha256": "155255cc959e7e2e1879128a18c0e370ace43f5b6befbf7901935dbd62f0e2b2"
+          },
+          "go.sum": {
+            "bytes": 72740,
+            "sha256": "8d7624a4eaab0ea566a4dd26978d087dcd8d469326f1093a6da205f90307cdec"
+          },
+          "internal/zeno_r4_platform_fixture/verifier.go": {
+            "bytes": 11103,
+            "sha256": "4872ce0f099981f2214e9e475d93cec3c4d9f24cfd5820caeaccfb3749a2435e"
+          }
+        },
+        "packages": 749,
+        "stage": "linux_dependencies_ready"
+      },
+      {
+        "archive_bytes": 247127793,
+        "image": {
+          "bytes": 1546923519,
+          "sha256": "9b96e1f14cfea7f2272bb8dc4340046621c21256d062342e37d3d59cdbb711d5"
+        },
+        "kernel": {
+          "bytes": 10412544,
+          "sha256": "cd05fed9e617b5df93dc62ece9b78c422fd94e9b432a2f7c092714b139d5eef4"
+        },
+        "manifest_sha256": "f05f912d4dc36d8ebc1144f85f2fdbdaecc86e18277a12e63066173dfb268f7d",
+        "network": "none",
+        "proxy_entries": 920,
+        "stage": "offline_guest_ready"
+      },
+      {
+        "actual_exit": 0,
+        "stage": "qemu_exit"
+      }
+    ],
+    "library": [
+      [
+        "38816768",
+        "c909e735eb9bd451351dfa39032d76c079aa1cfa586fb9a64c826e04822a36ba"
+      ]
+    ],
+    "modules": {
+      "github.com/consensys/gnark": "v0.14.0",
+      "github.com/consensys/gnark-crypto": "v0.19.0",
+      "golang.org/x/crypto": "v0.41.0",
+      "golang.org/x/sys": "v0.35.0"
+    },
+    "original_policy_unchanged": true,
+    "outcome": "SUCCESS",
+    "revision": "4f66e3c705d63bba496159e510241259f91a1c30",
+    "scratch_retained": false,
+    "state": "CLOSED",
+    "verified": true
+  },
+  "prior_companion_regression": {
+    "go_top_level": 32,
+    "node": {
+      "cancelled": 0,
+      "fail": 0,
+      "pass": 69,
+      "skipped": 0,
+      "tests": 69
+    },
+    "revision": "4f66e3c705d63bba496159e510241259f91a1c30"
+  },
+  "source_input_transport": {
+    "outcome": "SUCCESS",
+    "pins": {
+      "kernel_iso": {
+        "bytes": 93464576,
+        "sha256": "cf88d8ba67389d20d9ed307366b52e487c15d7d3ee3233b62b95f709daa1d430",
+        "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/aarch64/alpine-virt-3.24.4-aarch64.iso"
+      },
+      "linux_go": {
+        "bytes": 74749277,
+        "sha256": "8df5750ffc0281017fb6070fba450f5d22b600a02081dceef47966ffaf36a3af",
+        "url": "https://dl.google.com/go/go1.24.1.linux-arm64.tar.gz"
+      }
+    },
+    "receipts": {
+      "kernel_iso": {
+        "actual_exit": 0,
+        "output_complete": true,
+        "state": "COMPLETE",
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 93464576,
+          "sha256": "cf88d8ba67389d20d9ed307366b52e487c15d7d3ee3233b62b95f709daa1d430"
+        }
+      },
+      "linux_go": {
+        "actual_exit": 0,
+        "output_complete": true,
+        "state": "COMPLETE",
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 74749277,
+          "sha256": "8df5750ffc0281017fb6070fba450f5d22b600a02081dceef47966ffaf36a3af"
+        }
+      }
+    },
+    "state": "CLOSED"
+  }
+}

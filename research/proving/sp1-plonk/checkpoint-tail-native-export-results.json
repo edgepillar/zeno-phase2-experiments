@@ -1,0 +1,80 @@
+{
+  "go_exporter": {
+    "companion": "c084aa89c4a9c549b31fc1ed99ce72c8b032d4ba",
+    "driver_path": "research/proving/sp1-wasm/testdata/checkpoint-tail-native-export.py",
+    "driver_sha256": "d872b142a7c03cff72484bd6526f08b341dcc824bdd7dd5de00fd5ab6f66a726",
+    "lock_path": "research/proving/sp1-wasm/testdata/checkpoint-tail-native-export-lock.json",
+    "lock_sha256": "38a6ec4a0274ac8889921c5bfca1d9ab3a239374863d1d38213da4097940de55"
+  },
+  "outputs": {
+    "batch-main.public": {
+      "bytes": 732,
+      "sha256": "ab077fea67823ad0c942adaf0e1fabb9e408c4030775ffb65d82655aec43119d"
+    },
+    "batch-main.witness": {
+      "bytes": 11023,
+      "sha256": "3eedf2a83bb8ea992db6cafd4e6d5048cb52be5d8e6850e049a6c6bba78f5717"
+    },
+    "batch-resume.public": {
+      "bytes": 732,
+      "sha256": "286e488ee8887d047656f8bc23f6f81ac03dffff37745b77ecf961b244cbb285"
+    }
+  },
+  "profiles": {
+    "archived_baseline": {
+      "actual_exit": 0,
+      "matched_files": 3,
+      "tests": {
+        "fail": 0,
+        "pass": 1,
+        "skip": 0
+      }
+    },
+    "public_dependencies": {
+      "actual_exit": 0,
+      "go_sum_sha256": "3a1dca46796eb11e73aa750157a5cd3175e3488a7320b55ca9b2a16b8a743e9a",
+      "matched_files": 3,
+      "tests": {
+        "fail": 0,
+        "pass": 1,
+        "skip": 0
+      }
+    },
+    "tracked_cli": {
+      "actual_exit": 0,
+      "file_outputs_verified": 3,
+      "go_sum_sha256": "3a1dca46796eb11e73aa750157a5cd3175e3488a7320b55ca9b2a16b8a743e9a",
+      "tests": {
+        "fail": 0,
+        "pass": 1,
+        "skip": 0
+      }
+    }
+  },
+  "public_dependency_pins": {
+    "docs": "0d297553b01805e89b9da73ce1a9fd930167fe34",
+    "executor": "a14bf0e08dad8eabeb1a0e0add9bbaf1e2adac9f",
+    "node": "2835c436b197fece5c76adf4ba8dc1decca2e3ea",
+    "overlay_sha256": {
+      "admitted": "38f55d5184ad71c5417532094f105a775a5c7e6813bd468c63ff5044445eee79",
+      "batch": "68ee78de0dcc18051615362f3b08f875ba97e5667e88232afc9b7fca7a09c41b",
+      "sparse": "887717a9cba03dc8a2ed1d411e6f00a8e3c29d1ece524498478b3a2cbcada648",
+      "transition": "0d15ce9bd06300c1f98ee834fe8bbb1b0be148b705988cb9f3965a69b5e4f8c4"
+    },
+    "trees": {
+      "executor": "00323994f2165d6dc81da300eabe311ddb30cf43",
+      "node": "f89d645c7f5be85dfe10dc7a510d80df7965d22f",
+      "settlement_claim": "7a7fcbc37e631cf537068e76b1fec2975f98c2f3"
+    }
+  },
+  "qualification": {
+    "archived_guest_exact_rebuild": "NOT_ESTABLISHED",
+    "native_plonk_wrap": "NOT_RUN"
+  },
+  "schema": "zeno:r4-checkpoint-tail-native-export-verified:v1",
+  "scope": "The positive main and resumed synthetic batch seed export run against the pinned public node and executor trees.",
+  "toolchain": {
+    "go_executable_sha256": "55770db639faa42f3ebc998ac583b008f7ff2b4bbb9dbb8a76511a9a6ffa4a19",
+    "go_version": "go version go1.25.14 darwin/arm64"
+  }
+}

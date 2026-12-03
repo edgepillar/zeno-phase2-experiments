@@ -1,0 +1,189 @@
+{
+  "cargo_source": {
+    "repo": "rust-lang/cargo",
+    "revision": "5f94df4789f005f9a352888e8355ffc645b7ed0e",
+    "source_pins": [
+      {
+        "git_blob": "dbfbc367daebb2d09341e3d2e7e0d7422096d5f9",
+        "path": "src/workspace/source_id.rs",
+        "sha256": "3ca6e3527e3aea4d9f26a5f4d7087a0c9545fbcda90ceb3653572736d184678a",
+        "source_checks": {
+          ".strip_prefix(workspace)": true,
+          "url.as_str()": true
+        }
+      },
+      {
+        "git_blob": "2bd2a24a9d9d9c8e9a7e7235a2bf69b0ad2d8d2e",
+        "path": "src/workspace/package_id.rs",
+        "sha256": "fcbd81b400a340ec47438a486391f42abf58b798cd795f22c6e752e1f01c8c3c",
+        "source_checks": {
+          "PackageIdStableHash": true,
+          "pub fn stable_hash": true
+        }
+      },
+      {
+        "git_blob": "139a34b29ed37ac1702bcb056d1b0fd41cbda680",
+        "path": "src/compiler/build_runner/compilation_files.rs",
+        "sha256": "3a55bee4982b9a5393b1cb1f9b91b204a25a3189293721e0255d88ce38fbe561",
+        "source_checks": {
+          ".stable_hash(ws_root)": true,
+          "c_metadata_hasher": true
+        }
+      }
+    ]
+  },
+  "guest_target": "riscv64im-succinct-zkvm-elf",
+  "original_handoff_elf_reproducibility": "UNQUALIFIED",
+  "platform": "darwin/arm64",
+  "public_result": "PAIRED_ELF_MATCH",
+  "run": {
+    "captures": {
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1755,
+        "sha256": "a72f97641bd999ee78eb5b63f2ef3bb3851187eca5d9cf5a648e58cd00d8eda7"
+      }
+    },
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+    "command": {
+      "actual_exit": 0,
+      "output_complete": true,
+      "reason": null,
+      "state": "COMPLETE"
+    },
+    "command_receipt_sha256": "f0310b44b8c1269ce8a755fe8066822d9eb65ad240dd68d18d1aef310fc3d1c3",
+    "companion_revision": "b6767a9991dcce879e2b6a6b36e9c3f724d5b6f5",
+    "historical_elf_check": {
+      "elf": {
+        "byte_order": "little-endian",
+        "bytes": 8516112,
+        "entry": "0x7865c630",
+        "format": "ELF64",
+        "load_segments": 3,
+        "machine": "RISC-V",
+        "sha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc",
+        "type": "EXEC"
+      },
+      "guest_build_receipt_sha256": "bd5109cfd6b56ec8c45b83b1bac13106db1abbab5d41cda6fd9a12b754b0a4da",
+      "guest_build_stdout": {
+        "bytes": 1410,
+        "sha256": "4f325c77eeb2a1873c3d3fb797e5cfa04ae291619e19d2dfd56067ff44249cda"
+      },
+      "guest_lock": {
+        "bytes": 26282,
+        "sha256": "360c3d8aa8321b289406a065eb82039c9e205bb6cc5441a09d651260eb1e8c45"
+      },
+      "toolchain_archive": {
+        "bytes": 313088381,
+        "link_materialization_bytes": 12154416,
+        "links": 5,
+        "regular_file_bytes": 1053397289,
+        "regular_files": 174,
+        "sha256": "a8e9e9695af87d8d1277e7febb8ca238004d634ff489158b32fe04e71fea63b3"
+      }
+    },
+    "observations": [
+      {
+        "metadata_probe": {
+          "nested": [
+            {
+              "identity_dependency": "a5a81ecdf2f8af66",
+              "identity_probe": "5e2411e66d5018a9"
+            },
+            {
+              "identity_dependency": "a5a81ecdf2f8af66",
+              "identity_probe": "5e2411e66d5018a9"
+            }
+          ],
+          "sibling": [
+            {
+              "identity_dependency": "da52d00d0a588f83",
+              "identity_probe": "09df742036f577f1"
+            },
+            {
+              "identity_dependency": "c1569492ab0a6fc8",
+              "identity_probe": "5a48421a7b07aaae"
+            }
+          ]
+        }
+      },
+      {
+        "selected_toolchain": {
+          "alias_clones": 5,
+          "logical_bytes": 690985156,
+          "regular_files": 119
+        }
+      },
+      {
+        "guest_rustc": [
+          "rustc 1.96.0-dev",
+          "binary: rustc",
+          "commit-hash: unknown",
+          "commit-date: unknown",
+          "host: aarch64-apple-darwin",
+          "release: 1.96.0-dev",
+          "LLVM version: 22.1.2"
+        ]
+      },
+      {
+        "workspace_overlay": {
+          "local_dependency_placed_inside_workspace": true,
+          "lock_sha256": "360c3d8aa8321b289406a065eb82039c9e205bb6cc5441a09d651260eb1e8c45",
+          "manifest_sha256": "412c5a4aac5dc8b332bace7d9213c6d5c779970410323a75a48657683c6525e7",
+          "old_manifest_sha256": "35886f59b17bf333f3cb31639fb3dfc3f39f1587da6fc8958d6add04bf5a210d"
+        }
+      },
+      {
+        "cargo_exit": 0,
+        "lane": "build-a"
+      },
+      {
+        "elf": {
+          "bytes": 8515584,
+          "sha256": "270b6470afbe45f9b734ff047fa23b07465ddb521365f03616c6522a374f3ac0"
+        },
+        "lane": "build-a",
+        "matches_archived_elf": false,
+        "metadata": {
+          "zeno_phase1_wasm": "c607c1f910238598",
+          "zeno_settlement_claim": "241a296d2760882e",
+          "zeno_sp1_wasm_guest": "0174dab8044c6241"
+        }
+      },
+      {
+        "cargo_exit": 0,
+        "lane": "build-with-longer-path-b"
+      },
+      {
+        "elf": {
+          "bytes": 8515584,
+          "sha256": "270b6470afbe45f9b734ff047fa23b07465ddb521365f03616c6522a374f3ac0"
+        },
+        "lane": "build-with-longer-path-b",
+        "matches_archived_elf": false,
+        "metadata": {
+          "zeno_phase1_wasm": "c607c1f910238598",
+          "zeno_settlement_claim": "241a296d2760882e",
+          "zeno_sp1_wasm_guest": "0174dab8044c6241"
+        }
+      },
+      {
+        "historical_elf_pin_retained": true,
+        "paired_elf_match": true
+      }
+    ],
+    "quota_bytes": 1310720000,
+    "scope": "Cargo path identity control and paired nested guest builds on Darwin arm64",
+    "source_evidence_sha256": "ced7a3bb86bd359107a08553c6539ee6e47eb6e7a9d292bcb200b3a0651416a5",
+    "task": {
+      "cleanup_recorded": true,
+      "outcome": "SUCCESS",
+      "scratch_present": false,
+      "state": "CLOSED"
+    }
+  },
+  "schema": "zeno:sp1-guest-workspace-identity:v1"
+}

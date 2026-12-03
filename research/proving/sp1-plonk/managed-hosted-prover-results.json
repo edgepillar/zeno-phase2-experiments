@@ -1,0 +1,119 @@
+{
+  "capture": {
+    "actual_exit": 0,
+    "output_complete": true,
+    "reason": null,
+    "state": "COMPLETE",
+    "stderr": {
+      "bytes": 1247,
+      "sha256": "25389db6105c32d2b0fdb53b94415c2d720567a0739940b6e924298baa9a0da2"
+    },
+    "stdout": {
+      "bytes": 75976152,
+      "sha256": "ea3c02ce9396d53a1df7c14224b3ebdf47230abb2ec11c6b9b8f010c9140d107"
+    }
+  },
+  "fixture": {
+    "guest_profile": "relocatable",
+    "inputs": {
+      "digest": {
+        "bytes": 32,
+        "sha256": "d0b8eabc6c086d3a381934e43d02677fa3fcd26f5f42071a803a88f49a9fb7bb"
+      },
+      "elf": {
+        "bytes": 8515584,
+        "sha256": "270b6470afbe45f9b734ff047fa23b07465ddb521365f03616c6522a374f3ac0"
+      },
+      "public": {
+        "bytes": 636,
+        "sha256": "1cf58a8f2138eb3a355e4196017c3de42202b3b8d4a1fe4be604aecdf2423108"
+      },
+      "witness": {
+        "bytes": 3144,
+        "sha256": "d5c4bcf5bfb35cc4edcb1276ebb44d6cbf15564bda75f933a4a468e603c3d94a"
+      }
+    },
+    "prepared_inputs_checked": true,
+    "range": {
+      "batchId": "1",
+      "end": "4",
+      "name": "shortened-tail",
+      "start": "3"
+    },
+    "scope": "SYNTHETIC_CHECKPOINT_POLICY",
+    "setup_stdout": {
+      "bytes": 90,
+      "sha256": "ed7fb2be24886b3371ad4d9e4f878c673093623ff41ff821a84cff35ae35185b"
+    }
+  },
+  "native_compression": "NOT_RUN",
+  "native_plonk_wrap": "NOT_RUN",
+  "producer_build": {
+    "binary": {
+      "bytes": 75976152,
+      "sha256": "ea3c02ce9396d53a1df7c14224b3ebdf47230abb2ec11c6b9b8f010c9140d107"
+    },
+    "cargo_report": {
+      "bytes": 715144,
+      "sha256": "598f7341f145777531bf7bbb079cfeee83e7b45ec499744a341b22ddccc5f6ef"
+    },
+    "configuration": "native-gnark",
+    "example_sha256": "a71e28d6ca597eeba5defd58eca7ee9fa54b046b86a854023a1191ffa416370f",
+    "go_version": "go1.25.14",
+    "hosted": {
+      "archive": {
+        "artifact_id": 15768424238,
+        "bytes": 27819957,
+        "sha256": "8a71ce9fe8db1b1a34726b0c70f2ac1d00644d340856ed846e774df4d86f85c0"
+      },
+      "evidence_sha256": "b7c272b5e32672f646c6d861d51a3df9cb488ae60e9c1c02721717ef1a20d543",
+      "repository": "edgepillar/zeno-docs",
+      "run_attempt": 1,
+      "run_id": 47190877307,
+      "workflow_head": "977f200911d84b4343317a8ab131d6805a46fd75"
+    },
+    "locks": {
+      "Cargo.lock": "fdaff98cd18d8671e7ead0c626dccdf832644d362cbfb9992a45a5e12143bdcd",
+      "crates/recursion/gnark-ffi/go/go.mod": "b1286654011c91fadc9178174fdd3e2475bcfe37d36b9045d79ff3e775cd7d39",
+      "crates/recursion/gnark-ffi/go/go.sum": "5e19d9a86d7a07302aab453b64c6ff5393e082df7c3a146d913ab6f6e6ed862c"
+    },
+    "rustc": {
+      "host": "aarch64-unknown-linux-gnu",
+      "release": "1.99.1"
+    },
+    "sdk_commit": "d83ed91f96701209613720708f36ffce0e98ed33",
+    "target": {
+      "GOARCH": "arm64",
+      "GOOS": "linux"
+    }
+  },
+  "scope": "Managed intake of the reviewed Linux arm64 workspace ELF for a synthetic checkpoint fixture",
+  "target_check": {
+    "actual_exit": 0,
+    "output_complete": true,
+    "reason": null,
+    "state": "COMPLETE",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 1230,
+      "sha256": "7a1663e0295c66df7de7e09cce0ac2b24efda018cf7b08593fa20c2416a469ca"
+    }
+  },
+  "tests": {
+    "hosted_intake": 5,
+    "producer_capture": 5,
+    "proof_runner_controls": 3
+  },
+  "workspace_run": {
+    "conclusion": "success",
+    "event": "push",
+    "head_sha": "977f200911d84b4343317a8ab131d6805a46fd75",
+    "html_url": "https://github.com/edgepillar/zeno-docs/actions/runs/47190877307",
+    "id": 47190877307,
+    "run_attempt": 1,
+    "status": "completed"
+  }
+}

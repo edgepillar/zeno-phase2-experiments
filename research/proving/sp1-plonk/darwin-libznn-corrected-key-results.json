@@ -1,0 +1,159 @@
+{
+  "archive": {
+    "actual_exit": 0,
+    "output_complete": true,
+    "reason": null,
+    "state": "COMPLETE",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 2177630,
+      "sha256": "7bdc23172153b720286eef7bb7dbe7ea14748399530ecb17d1f09fe1f2e70422"
+    }
+  },
+  "artifact_framing": {
+    "exact_recovery": {
+      "actual_exit": 0,
+      "output_complete": true,
+      "reason": null,
+      "state": "COMPLETE",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 35005378,
+        "sha256": "c7ebbe817d160dcb488c7ad59d0db1abc03a2b2b5fc0044cd907e5e454958eed"
+      }
+    },
+    "native_reload": {
+      "actual_exit": 0,
+      "output_complete": true,
+      "reason": null,
+      "state": "COMPLETE",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 241,
+        "sha256": "c16fffe2736e55b54a42c879357e1e94957fb3d7ae99dd4d43355b75a4ca8d3d"
+      }
+    },
+    "native_reload_observation": {
+      "fixture_exit": 0,
+      "sha256": "c7ebbe817d160dcb488c7ad59d0db1abc03a2b2b5fc0044cd907e5e454958eed",
+      "symbols": [
+        "RunNode",
+        "RunNodeWithConfig",
+        "StopNode"
+      ]
+    },
+    "observed_prefix_bytes": 67
+  },
+  "candidate": "42118b499c6f851e60c9098a33a2e96d7a7b0fcd",
+  "command": {
+    "actual_exit": 0,
+    "output_complete": true,
+    "reason": null,
+    "state": "COMPLETE",
+    "stderr": {
+      "bytes": 12120,
+      "sha256": "d55974254ae502e9d2a4d9bbe38797a838546f1597a182345826f14ce5c558fd"
+    },
+    "stdout": {
+      "bytes": 35005445,
+      "sha256": "4b30e55f8a3b5773f10e322eae54ba541e9c2dd666a266ca5ce82f3b99321b01"
+    }
+  },
+  "earlier_source_staging": {
+    "capture": {
+      "actual_exit": -9,
+      "output_complete": false,
+      "reason": "DISK_OR_TASK_QUOTA",
+      "state": "COMPLETE",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "outcome": "FAILURE"
+  },
+  "native": {
+    "build_exit": 0,
+    "cgo": true,
+    "clang": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "exports": [
+      "RunNode",
+      "RunNodeWithConfig",
+      "StopNode"
+    ],
+    "go_archive_inventory": {
+      "bytes": 249944841,
+      "entries": 15718
+    },
+    "go_version": "go version go1.24.1 darwin/arm64",
+    "header_sha256": "af1fd08b84b0ac275a4212984fc10655e7fe3d269f4686bc0b15dd9a91f00f74",
+    "library": {
+      "bytes": 35005378,
+      "format": "Mach-O arm64 dylib",
+      "sha256": "c7ebbe817d160dcb488c7ad59d0db1abc03a2b2b5fc0044cd907e5e454958eed"
+    },
+    "load_exit": 0,
+    "macos_sdk": "27.2",
+    "modules": {
+      "github.com/consensys/gnark": "v0.14.0",
+      "github.com/consensys/gnark-crypto": "v0.19.0",
+      "golang.org/x/crypto": "v0.41.0",
+      "golang.org/x/sys": "v0.35.0"
+    },
+    "node_commit": "a818308382ca23e280bc14e9481889bb13ceb604",
+    "node_files": 635,
+    "node_inventory": {
+      "bytes": 10385949,
+      "entries": 710
+    },
+    "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+    "overlay": {
+      "cmd/libznn/sp1_positive_key.bin": "5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac",
+      "cmd/libznn/sp1_positive_payload.bin": "1e8e0aaa6e7eb0c9dfa7427a888e3f1f026b28f7a8765625a7117125436b95c7",
+      "cmd/libznn/zeno_r4_platform_check.go": "6984631408bb7b99251cf7f82235acb94f2ce9b29f8fbfa09a27fc654ea0662f",
+      "go.mod": "155255cc959e7e2e1879128a18c0e370ace43f5b6befbf7901935dbd62f0e2b2",
+      "go.sum": "8d7624a4eaab0ea566a4dd26978d087dcd8d469326f1093a6da205f90307cdec",
+      "internal/zeno_r4_platform_fixture/verifier.go": "4872ce0f099981f2214e9e475d93cec3c4d9f24cfd5820caeaccfb3749a2435e"
+    },
+    "published_fixture_exit": 0,
+    "revision": "42118b499c6f851e60c9098a33a2e96d7a7b0fcd",
+    "settlement_integration": "NOT_RUN",
+    "xgo_matrix": "NOT_RUN"
+  },
+  "original_build_task_outcome": "FAILURE",
+  "outcome": "SUCCESS",
+  "scratch_retained": false,
+  "source_archive_mode": "Pinned Git commit tree reconstructed from all regular archive files",
+  "state": "CLOSED",
+  "xgo_pin_controls": {
+    "after": {
+      "current_go_sum_sha256_matches": true,
+      "current_verifier_sha256_matches": true,
+      "errors": 0,
+      "failures": 0,
+      "skips": 0,
+      "tests": 8
+    },
+    "before": {
+      "current_go_sum_sha256_matches": true,
+      "current_verifier_sha256_matches": false,
+      "errors": 0,
+      "failures": 0,
+      "skips": 0,
+      "tests": 8
+    }
+  }
+}

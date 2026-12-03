@@ -1,0 +1,206 @@
+{
+  "compiler": {
+    "driver": {
+      "bytes": 1435,
+      "path": "research/proving/sp1-wasm/testdata/executor-compiler-main.go",
+      "sha256": "a4d3a11be71aaef9fa9ad581fd59ed63fa4b320abe1f064d8ed4a563435abb03"
+    },
+    "executor_files": {
+      "go.mod": {
+        "bytes": 1619,
+        "sha256": "16311c969ee02b3a5eb06af1bcf3cbf93eb9bd02664a13a2fbf30222f2968a97"
+      },
+      "go.sum": {
+        "bytes": 16758,
+        "sha256": "3a1dca46796eb11e73aa750157a5cd3175e3488a7320b55ca9b2a16b8a743e9a"
+      },
+      "plugins/wasm/internal/engine/compile.go": {
+        "bytes": 2316,
+        "sha256": "a14948143b84acccbc1de247295aa4961997e007d99b8194168dd9f456f0fdc2"
+      },
+      "plugins/wasm/internal/module/binary.go": {
+        "bytes": 15347,
+        "sha256": "8fed2051ab93d48e30ce0f066571e42601a4df9167d041608e43a5f159441d4e"
+      },
+      "plugins/wasm/internal/module/doc.go": {
+        "bytes": 256,
+        "sha256": "fdc99bfbdd102e6e343975053a760bf8b32e7394103f61b5bf94b76f22709b05"
+      },
+      "plugins/wasm/internal/module/errors.go": {
+        "bytes": 13687,
+        "sha256": "64f4a743833d269e8fc9a7a89471dd0b56425e1860649ec3ae3e4d7311cf95e5"
+      },
+      "plugins/wasm/internal/module/gastable.go": {
+        "bytes": 15240,
+        "sha256": "a1411db8496afddef04b428081c8e5c9b8ac2459f4c79a609a0dd715886b6ebe"
+      },
+      "plugins/wasm/internal/module/instrument.go": {
+        "bytes": 34489,
+        "sha256": "e0c3c6cadcef69e990d6e80ee3a7aaa5e64df10d96a5210c56c34e7a51157fb0"
+      },
+      "plugins/wasm/internal/module/leb128.go": {
+        "bytes": 4030,
+        "sha256": "186c4445e2ef6bc36b5789e54d131893b794571feecbf27e2dce32918c69b18e"
+      },
+      "plugins/wasm/internal/module/validate.go": {
+        "bytes": 22032,
+        "sha256": "55912ea15fad361064edd4cdfb67e2618242248a446984ec8ebe85d675daebcc"
+      },
+      "plugins/wasm/internal/module/wasm-gas-table-v1.json": {
+        "bytes": 19204,
+        "sha256": "1a1cab016d17033fddea289e0e56ba8d382a61f6bf8d65f6b939012b905cbe02"
+      }
+    },
+    "gas_table": "plugins/wasm/internal/module/wasm-gas-table-v1.json",
+    "repository": "Zeno-L2/zeno-executor",
+    "retained_wasm": {
+      "bytes": 5023639,
+      "sha256": "72eb8cf885a7bb95882e0c0e0f39877587268aabad37a7e41893285b20c3aa2c"
+    },
+    "revision": "a14bf0e08dad8eabeb1a0e0add9bbaf1e2adac9f",
+    "target": "wasip1/wasm"
+  },
+  "fresh_elf_rebuild": "NOT_RUN",
+  "guest": {
+    "files": {
+      "research/proving/settlement-claim/Cargo.lock": {
+        "bytes": 2423,
+        "sha256": "196e17a283b523deb6d61b7b56cd48c4e04217304c8b339abc7721b0cba69775"
+      },
+      "research/proving/settlement-claim/Cargo.toml": {
+        "bytes": 190,
+        "sha256": "1510390540e658412e8e8e8f1cba89945ca0e32a2281b4c1ed454c0dd2fd14bd"
+      },
+      "research/proving/settlement-claim/claim.rs": {
+        "bytes": 4679,
+        "sha256": "b65341cf65ca5d0c0dfff215d706ef9f2a83bf12c89966fb0bcd6c93e2b1d5a1"
+      },
+      "research/proving/settlement-claim/prefix.rs": {
+        "bytes": 11950,
+        "sha256": "7854f4c2d1005fb48373a053d03969b48f7dcc5fa20d8733632060cc26627b05"
+      },
+      "research/proving/settlement-claim/replay_witness.rs": {
+        "bytes": 5152,
+        "sha256": "2eb737ae24a3dde497eceff22fb18b81df469bf079be0f171c49c79869b3aba0"
+      },
+      "research/proving/settlement-claim/testdata/admission-claim-v1.hex": {
+        "bytes": 1465,
+        "sha256": "22e4ecb03ae53b1bf42e297a5bcf6c5ea27dd624e7846768de110ddb2d10dd46"
+      },
+      "research/proving/settlement-claim/testdata/admission-prefix-v1.hex": {
+        "bytes": 4895,
+        "sha256": "ec6d6800bad6ebfc09b7402ca5286a1596f87e49629476129347c9352fe5af7a"
+      },
+      "research/proving/settlement-claim/testdata/two-assets.hex": {
+        "bytes": 1465,
+        "sha256": "9956b43f3f4f1dc3ebf38c5f458984adb7cb66aba8398f0cfb7e8ba50e8d9535"
+      },
+      "research/proving/settlement-claim/tests.rs": {
+        "bytes": 7666,
+        "sha256": "ed478e31903162048d0fcd4c487d187904559f105158da4f188d7195373bd236"
+      },
+      "research/proving/sp1-wasm/Cargo.lock": {
+        "bytes": 26282,
+        "sha256": "360c3d8aa8321b289406a065eb82039c9e205bb6cc5441a09d651260eb1e8c45"
+      },
+      "research/proving/sp1-wasm/Cargo.toml": {
+        "bytes": 58,
+        "sha256": "22ce77937b39435f3f763f4d913aae1cec15b6427722ce93c8d3b0ae0471a521"
+      },
+      "research/proving/sp1-wasm/guest/Cargo.toml": {
+        "bytes": 252,
+        "sha256": "617070a25e4ffb4aa3b4ab78b689a907f4663de566e26f9d60ae797019168f1e"
+      },
+      "research/proving/sp1-wasm/guest/src/main.rs": {
+        "bytes": 865,
+        "sha256": "654ec2e42e48db4ee5c4980811c2266c47c6df5e7f99a8956e0096b8b634c867"
+      },
+      "research/proving/sp1-wasm/runtime/Cargo.toml": {
+        "bytes": 517,
+        "sha256": "35886f59b17bf333f3cb31639fb3dfc3f39f1587da6fc8958d6add04bf5a210d"
+      },
+      "research/proving/sp1-wasm/runtime/build.rs": {
+        "bytes": 3702,
+        "sha256": "a2d9d30ec80bd05efe27753f3e83c22b1689e4114f1c53fdcef87a5ae2a7e9fa"
+      },
+      "research/proving/sp1-wasm/runtime/src/admitted.rs": {
+        "bytes": 5053,
+        "sha256": "2a90efd04664862eb4f47a7c07cf8d3553974e3a6083944346695cc98405285a"
+      },
+      "research/proving/sp1-wasm/runtime/src/batch.rs": {
+        "bytes": 11871,
+        "sha256": "56b082fb0a3ed9ccead657b88aad2d50af311bafb2d1ad1eb0a16cee2e58568e"
+      },
+      "research/proving/sp1-wasm/runtime/src/caps.rs": {
+        "bytes": 3006,
+        "sha256": "c70b6872e99b74cef6443b6bbff17165dc82e0f08c10a77687139f2e97f40d73"
+      },
+      "research/proving/sp1-wasm/runtime/src/commitments.rs": {
+        "bytes": 2625,
+        "sha256": "83be7be44b5b4b3c789af0ce99af376f3d35a4417cf1a9e0819fb0a393a8c53b"
+      },
+      "research/proving/sp1-wasm/runtime/src/compiler.rs": {
+        "bytes": 9058,
+        "sha256": "54b0ae7635ec03130d455077549b2eada7b3d38b979add792c4c8efa044e3f3b"
+      },
+      "research/proving/sp1-wasm/runtime/src/da.rs": {
+        "bytes": 3836,
+        "sha256": "8c1d80c27ff7d04b3e7a5b8432660880879ea7d4495b770dda750fa13cfc44e2"
+      },
+      "research/proving/sp1-wasm/runtime/src/deployment.rs": {
+        "bytes": 13411,
+        "sha256": "4e5f8a1c3cd598a5ec569c15eed74ed44819ea7ed00d410430c6e93a4a502d9d"
+      },
+      "research/proving/sp1-wasm/runtime/src/effects.rs": {
+        "bytes": 4941,
+        "sha256": "92000f030f61c2ddf2ae980951c7a48116ef473f281ee5f2b7fd54bca83352fb"
+      },
+      "research/proving/sp1-wasm/runtime/src/host.rs": {
+        "bytes": 5516,
+        "sha256": "56ecb4931e5aae1eb159b9bf2849e1966d53fdaf4d51b428f7f94a0556bfcefc"
+      },
+      "research/proving/sp1-wasm/runtime/src/lib.rs": {
+        "bytes": 6295,
+        "sha256": "068f36fa7d5254673291ba1f6cb750726ed5d5ec2cb8833aabef0d4e5c3bd507"
+      },
+      "research/proving/sp1-wasm/runtime/src/sparse.rs": {
+        "bytes": 5353,
+        "sha256": "92f240a1e3889164f8f89416158134bc3b90b6b24d395bf069be3bf3fcc31a9e"
+      },
+      "research/proving/sp1-wasm/runtime/src/transition.rs": {
+        "bytes": 23831,
+        "sha256": "b3800ea933abcf508a262f0272ab0d93d6665e05f78ddd5ac81b0fa5f46c6313"
+      },
+      "research/proving/sp1-wasm/runtime/src/wire.rs": {
+        "bytes": 5704,
+        "sha256": "e0361e6366912e6410b635e0cd277772dcc488ec34b62ac4bff6144c6e91b6b4"
+      },
+      "research/proving/sp1-wasm/testdata/phase1-transition-cases.txt": {
+        "bytes": 444,
+        "sha256": "4e60e501a11007702d0ecca3392525191ea5d51c9d2f1c5d7203a04c0d6e29fa"
+      }
+    },
+    "network_name": "admission-fixture",
+    "repository": "edgepillar/zeno-docs",
+    "retained_elf": {
+      "bytes": 8516112,
+      "sha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc"
+    },
+    "revision": "d0aa395271bddcd31e141f55d5e35e118c150213",
+    "workspace": "research/proving/sp1-wasm",
+    "workspace_tree": "a9304e78432e6e56f9d49a0c823d446da5124fb0"
+  },
+  "historical_receipts": {
+    "build_exit": 0,
+    "compiler_build_sha256": "393b8d92f2167760fb64223ec309311497962b70699b026f04754844992cc84d",
+    "compiler_exit": 0,
+    "guest_build_sha256": "bd5109cfd6b56ec8c45b83b1bac13106db1abbab5d41cda6fd9a12b754b0a4da",
+    "host_execution_sha256": "15201a7c1fb1326ef2ee0d353dc9fb32323ca7eaa9a4ced46b16b24e3a69d63d",
+    "host_exit": 0,
+    "output_complete": true,
+    "scope": "Retained local build and host execution receipts"
+  },
+  "native_plonk_wrap": "NOT_RUN",
+  "native_seed_regeneration": "NOT_RUN",
+  "schema": "zeno:sp1-checkpoint-tail-guest-source:v1"
+}

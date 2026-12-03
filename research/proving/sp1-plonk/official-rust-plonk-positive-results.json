@@ -1,0 +1,87 @@
+{
+  "embedded_release_key": "MATCHES_PINNED_INPUT",
+  "fixture_pins": {
+    "SP1_PLONK_FIXTURE": {
+      "bytes": 2128,
+      "commit": "79e53c451c8db1acbd82dd22bab19cdd3a36a8d7",
+      "git_blob": "fca972912db1e5cad7a5fadcccccb94000ae4990",
+      "path": "contracts/fixtures/tinyllama.plonk.json",
+      "repository": "AbdelStark/verifiable-inference-ethereum",
+      "sha256": "e27f39ff21309ab408ab7a094c40d0ec0d286baa60c279d16302d1c9e1cb3d16"
+    },
+    "SP1_PLONK_KEY": {
+      "bytes": 34368,
+      "commit": "d454975ac7c1126097e36eceda9bce2cb9899da4",
+      "git_blob": "81510a526f6d332111e36b815d6184a6d5c271f2",
+      "path": "crates/verifier/vk-artifacts/plonk_vk.bin",
+      "repository": "succinctlabs/sp1",
+      "sha256": "5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac"
+    }
+  },
+  "platform": {
+    "arch": "arm64",
+    "system": "Darwin"
+  },
+  "qualification": {
+    "go_full_statement_binding": "NOT_RUN",
+    "native_plonk_wrap": "NOT_RUN",
+    "native_zeno_proof": "NOT_RUN",
+    "official_rust_explicit_sha256": "PASS",
+    "official_rust_wrapper": "PASS"
+  },
+  "registry_archive": {
+    "bytes": 43418,
+    "sha256": "c4afe3f5047f5cff291b41ef80f9815c14b308df399c1c61809b0e7ce6ac7cd6"
+  },
+  "registry_package": "sp1-verifier-6.10.0",
+  "runner_sources": {
+    "Cargo.lock": {
+      "bytes": 26142,
+      "sha256": "bf0fda26de5e40a3e3363c33f8874d09b8b1a8254639ae3a1e307d43c26fd05e"
+    },
+    "Cargo.toml": {
+      "bytes": 275,
+      "sha256": "c5e5c7219b49878ca8e77d5137abdcb5b1dd5eedd1023eee74fd7c9ebe01b232"
+    },
+    "verification.rs": {
+      "bytes": 3908,
+      "sha256": "681a41061cd61983773add562a851697b936588995d26d8a8ab4d392a1ccdeb1"
+    }
+  },
+  "schema": "zeno:r4-official-rust-plonk-release-verifier:v1",
+  "scope": "Two positive verification checks on the unmodified published SP1 v6.1.0 wrapper fixture.",
+  "sha256_of_five_inputs": "336306f515950be167a7fd68834dc76057d783b5e629de7991e628a500ed172d",
+  "test_output": "\nrunning 2 tests\ntest tests::official_sp1_verifier_accepts_the_pinned_sha256_statement ... RELEASE_SHA256_INPUT_WORDS 336306f515950be167a7fd68834dc76057d783b5e629de7991e628a500ed172d\nok\ntest tests::official_sp1_verifier_accepts_the_published_wrapper ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s\n\n",
+  "test_process": {
+    "actual_exit": 0,
+    "output_complete": true,
+    "stdout": {
+      "bytes": 30072,
+      "sha256": "21e1d10133eb899dab6714fc23e0398a37759e7c51c15324b3bc0057f4f6ef56"
+    }
+  },
+  "tests": {
+    "fail": 0,
+    "pass": 2,
+    "skip": 0
+  },
+  "toolchain": {
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
+  },
+  "upstream_source_files": {
+    "src/lib.rs": {
+      "bytes": 1676,
+      "sha256": "e6a0ac1e5a757d3cd616aa4a840d6ae0dcfadf5fd816e932e93db268b3881727"
+    },
+    "src/plonk/mod.rs": {
+      "bytes": 7410,
+      "sha256": "cde61507680c9033386825c41f2fae98060a1dee653e0f4696dd0d3f992fe7c2"
+    },
+    "src/utils.rs": {
+      "bytes": 1441,
+      "sha256": "7a74191f59c54bd1d6f92338776afb12ec689f40520ed19b4d8ac89e17abba3c"
+    }
+  },
+  "upstream_source_revision": "d83ed91f96701209613720708f36ffce0e98ed33"
+}

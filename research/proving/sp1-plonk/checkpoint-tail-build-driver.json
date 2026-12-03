@@ -1,0 +1,114 @@
+{
+  "driver": {
+    "path": "research/proving/sp1-plonk/build_guest.py",
+    "revision": "0f8d93b3f6c7aa4ab2b3788ef58857d3072bf5ec",
+    "sha256": "c1ddba47954d48eeae4b560cd85a6d054beae38db8754d0afdbd9789ef8671a8"
+  },
+  "fresh_go_suite": "NOT_RUN_STORAGE_TASK_LIMIT",
+  "fresh_guest_build": "NOT_RUN",
+  "node": {
+    "after": {
+      "commit": "0f8d93b3f6c7aa4ab2b3788ef58857d3072bf5ec",
+      "counts": {
+        "fail": 0,
+        "pass": 43,
+        "skipped": 0,
+        "tests": 43
+      },
+      "exit": 0,
+      "runtime": "v26.5.0",
+      "stdout_sha256": "2425038da26ac1280bec47b19d81ba431585c7137effc507c620ae4bb28ee9fb"
+    },
+    "before": {
+      "commit": "73984cbc87837160af9121a733ec833582ba32c2",
+      "counts": {
+        "fail": 0,
+        "pass": 43,
+        "skipped": 0,
+        "tests": 43
+      },
+      "exit": 0,
+      "runtime": "v26.5.0",
+      "stdout_sha256": "1b3f00dde55c471d591fd938475c61c04460b063062d938c30a8307e154dbe8a"
+    }
+  },
+  "original_handoff_reproducibility": "UNQUALIFIED",
+  "python": {
+    "after": {
+      "commit": "0f8d93b3f6c7aa4ab2b3788ef58857d3072bf5ec",
+      "fail": 0,
+      "log_sha256": "6b7f5bbe7caeaa38543832b4094217ec42cc116090a3c05da4243ac4eb753f05",
+      "pass": 10,
+      "profiles": [
+        {
+          "actual_exit": null,
+          "archived_elf": {
+            "bytes": 8516112,
+            "sha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc"
+          },
+          "cargo_lock_sha256": "360c3d8aa8321b289406a065eb82039c9e205bb6cc5441a09d651260eb1e8c45",
+          "cargo_version": "cargo 1.99.1 (5f94df478 2026-08-27)",
+          "compiler_wasm": {
+            "bytes": 5023639,
+            "sha256": "72eb8cf885a7bb95882e0c0e0f39877587268aabad37a7e41893285b20c3aa2c"
+          },
+          "expected_elf": {
+            "bytes": 8516112,
+            "sha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc"
+          },
+          "gas_table": {
+            "bytes": 19204,
+            "sha256": "1a1cab016d17033fddea289e0e56ba8d382a61f6bf8d65f6b939012b905cbe02"
+          },
+          "package": "zeno-sp1-wasm-guest",
+          "profile": "archived-layout",
+          "runtime_manifest_sha256": "35886f59b17bf333f3cb31639fb3dfc3f39f1587da6fc8958d6add04bf5a210d",
+          "source_files": 29,
+          "source_revision": "d0aa395271bddcd31e141f55d5e35e118c150213",
+          "source_tree": "a9304e78432e6e56f9d49a0c823d446da5124fb0",
+          "status": "GUEST_BUILD_INPUTS_MATCH",
+          "target": "riscv64im-succinct-zkvm-elf"
+        },
+        {
+          "actual_exit": null,
+          "archived_elf": {
+            "bytes": 8516112,
+            "sha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc"
+          },
+          "cargo_lock_sha256": "360c3d8aa8321b289406a065eb82039c9e205bb6cc5441a09d651260eb1e8c45",
+          "cargo_version": "cargo 1.99.1 (5f94df478 2026-08-27)",
+          "compiler_wasm": {
+            "bytes": 5023639,
+            "sha256": "72eb8cf885a7bb95882e0c0e0f39877587268aabad37a7e41893285b20c3aa2c"
+          },
+          "expected_elf": {
+            "bytes": 8515584,
+            "sha256": "270b6470afbe45f9b734ff047fa23b07465ddb521365f03616c6522a374f3ac0"
+          },
+          "gas_table": {
+            "bytes": 19204,
+            "sha256": "1a1cab016d17033fddea289e0e56ba8d382a61f6bf8d65f6b939012b905cbe02"
+          },
+          "package": "zeno-sp1-wasm-guest",
+          "profile": "relocatable",
+          "runtime_manifest_sha256": "412c5a4aac5dc8b332bace7d9213c6d5c779970410323a75a48657683c6525e7",
+          "source_files": 29,
+          "source_revision": "d0aa395271bddcd31e141f55d5e35e118c150213",
+          "source_tree": "a9304e78432e6e56f9d49a0c823d446da5124fb0",
+          "status": "GUEST_BUILD_INPUTS_MATCH",
+          "target": "riscv64im-succinct-zkvm-elf"
+        }
+      ],
+      "skip": 0
+    },
+    "before": {
+      "commit": "73984cbc87837160af9121a733ec833582ba32c2",
+      "fail": 0,
+      "log_sha256": "9aa496c29239ca6ddfabf8a98d16fdcbee27cf3fc56c5ca7f5b6163b137c3101",
+      "pass": 7,
+      "profiles": [],
+      "skip": 0
+    }
+  },
+  "scope": "Read-only validation of the standalone SP1 guest build driver"
+}

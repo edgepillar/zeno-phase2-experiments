@@ -1,0 +1,303 @@
+{
+  "attempts": [
+    {
+      "actual_exit": 2,
+      "observations": [
+        {
+          "selected_toolchain": {
+            "alias_clones": 5,
+            "logical_bytes": 690985156,
+            "regular_files": 119
+          }
+        },
+        {
+          "guest_rustc": [
+            "rustc 1.96.0-dev",
+            "binary: rustc",
+            "commit-hash: unknown",
+            "commit-date: unknown",
+            "host: aarch64-apple-darwin",
+            "release: 1.96.0-dev",
+            "LLVM version: 22.1.2"
+          ]
+        },
+        {
+          "cargo_build_actual_exit": 0
+        },
+        {
+          "guest_elf": {
+            "bytes": 8516056,
+            "sha256": "ae85aa4753eda6fdf4a2dcabe779b07e7e3b5ea2e7a4f8fea20dcd10edfff7e8"
+          },
+          "matches_retained_elf": false
+        }
+      ],
+      "output_complete": true,
+      "receipt_sha256": "c70f2202b0adf57c5a2cd2785bed0953c48c6a838553821e06cc0c78058e30d7",
+      "storage_task": {
+        "cleanup_recorded": true,
+        "outcome": "FAILURE",
+        "scratch_present": false,
+        "state": "CLOSED"
+      }
+    },
+    {
+      "actual_exit": 2,
+      "observations": [
+        {
+          "selected_toolchain": {
+            "alias_clones": 5,
+            "logical_bytes": 690985156,
+            "regular_files": 119
+          }
+        },
+        {
+          "guest_rustc": [
+            "rustc 1.96.0-dev",
+            "binary: rustc",
+            "commit-hash: unknown",
+            "commit-date: unknown",
+            "host: aarch64-apple-darwin",
+            "release: 1.96.0-dev",
+            "LLVM version: 22.1.2"
+          ]
+        },
+        {
+          "cargo_build_actual_exit": 0
+        },
+        {
+          "guest_elf": {
+            "bytes": 8516080,
+            "sha256": "a40245b382ab6796191a47720c495f8ec7e329ccc53b25ce9434d4c0af1cb608"
+          },
+          "matches_retained_elf": false
+        },
+        {
+          "section_comparison": {
+            "changed_sections": {
+              ".rodata": {
+                "rebuilt": {
+                  "bytes": 5219016,
+                  "sha256": "3bb9c8329c25fb5f5956232d92e99828e39c48eaee15d70253b805ab6a85584b"
+                },
+                "retained": {
+                  "bytes": 5219016,
+                  "sha256": "5d62623a5b3ccc1d988e57fd2131471dbf72e2a91949497db457827189baf61c"
+                }
+              },
+              ".strtab": {
+                "rebuilt": {
+                  "bytes": 1045560,
+                  "sha256": "80e767c1250360fc1d1110a28da414d9a589485892dec7327c57d23d2f87230c"
+                },
+                "retained": {
+                  "bytes": 1045593,
+                  "sha256": "5d0c64189923c21ff9bc6abb5c52caf706c678edff339c966b94ceee20be8841"
+                }
+              },
+              ".symtab": {
+                "rebuilt": {
+                  "bytes": 716760,
+                  "sha256": "6ea16674dbba759437679c8e0cefc27b9f6017ec40ca32f904e1f3736aa7007a"
+                },
+                "retained": {
+                  "bytes": 716760,
+                  "sha256": "3793ab74b043eb20bca14d5ea7866a20156535dfabf7a0e941cc52c4624a5cc0"
+                }
+              },
+              ".text": {
+                "rebuilt": {
+                  "bytes": 1523808,
+                  "sha256": "2b620bc75780d44016ab1fc698734cc171adb5f9d6916aa16fc6b8b3c423b48d"
+                },
+                "retained": {
+                  "bytes": 1523808,
+                  "sha256": "d53d5821046a34d871d203cda431ac012a901150c884b343aa8993171ca8e747"
+                }
+              }
+            },
+            "matching_sections": [
+              ".bss",
+              ".comment",
+              ".data",
+              ".eh_frame",
+              ".riscv.attributes",
+              ".shstrtab"
+            ],
+            "rebuilt_entry": "0x7865c630",
+            "rebuilt_program_headers": 6,
+            "retained_entry": "0x7865c630",
+            "retained_program_headers": 6,
+            "section_counts": [
+              10,
+              10
+            ]
+          }
+        }
+      ],
+      "output_complete": true,
+      "receipt_sha256": "4f8a8c3bdc051575a4586e659776e09c48f115dd2aba15f266b62a11cb400e47",
+      "storage_task": {
+        "cleanup_recorded": true,
+        "outcome": "FAILURE",
+        "scratch_present": true,
+        "state": "CLOSED"
+      }
+    }
+  ],
+  "build_host": "Darwin arm64",
+  "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+  "companion_revision": "e8e8586a72978a066164d48cdc1ecc3e9861b7e2",
+  "fresh_rebuild": {
+    "boundary": null,
+    "capture_sha256": "a47cad1901d70bbe2147c73d082ab24ff5d8cdadb2734d744cc8675288317d22",
+    "command": {
+      "actual_exit": 2,
+      "output_complete": true,
+      "reason": null,
+      "state": "COMPLETE"
+    },
+    "observations": [
+      {
+        "selected_toolchain": {
+          "alias_clones": 5,
+          "logical_bytes": 690985156,
+          "regular_files": 119
+        }
+      },
+      {
+        "guest_rustc": [
+          "rustc 1.96.0-dev",
+          "binary: rustc",
+          "commit-hash: unknown",
+          "commit-date: unknown",
+          "host: aarch64-apple-darwin",
+          "release: 1.96.0-dev",
+          "LLVM version: 22.1.2"
+        ]
+      },
+      {
+        "cargo_build_actual_exit": 0
+      },
+      {
+        "guest_elf": {
+          "bytes": 8516080,
+          "sha256": "a40245b382ab6796191a47720c495f8ec7e329ccc53b25ce9434d4c0af1cb608"
+        },
+        "matches_retained_elf": false
+      },
+      {
+        "section_comparison": {
+          "changed_sections": {
+            ".rodata": {
+              "rebuilt": {
+                "bytes": 5219016,
+                "sha256": "3bb9c8329c25fb5f5956232d92e99828e39c48eaee15d70253b805ab6a85584b"
+              },
+              "retained": {
+                "bytes": 5219016,
+                "sha256": "5d62623a5b3ccc1d988e57fd2131471dbf72e2a91949497db457827189baf61c"
+              }
+            },
+            ".strtab": {
+              "rebuilt": {
+                "bytes": 1045560,
+                "sha256": "80e767c1250360fc1d1110a28da414d9a589485892dec7327c57d23d2f87230c"
+              },
+              "retained": {
+                "bytes": 1045593,
+                "sha256": "5d0c64189923c21ff9bc6abb5c52caf706c678edff339c966b94ceee20be8841"
+              }
+            },
+            ".symtab": {
+              "rebuilt": {
+                "bytes": 716760,
+                "sha256": "6ea16674dbba759437679c8e0cefc27b9f6017ec40ca32f904e1f3736aa7007a"
+              },
+              "retained": {
+                "bytes": 716760,
+                "sha256": "3793ab74b043eb20bca14d5ea7866a20156535dfabf7a0e941cc52c4624a5cc0"
+              }
+            },
+            ".text": {
+              "rebuilt": {
+                "bytes": 1523808,
+                "sha256": "2b620bc75780d44016ab1fc698734cc171adb5f9d6916aa16fc6b8b3c423b48d"
+              },
+              "retained": {
+                "bytes": 1523808,
+                "sha256": "d53d5821046a34d871d203cda431ac012a901150c884b343aa8993171ca8e747"
+              }
+            }
+          },
+          "matching_sections": [
+            ".bss",
+            ".comment",
+            ".data",
+            ".eh_frame",
+            ".riscv.attributes",
+            ".shstrtab"
+          ],
+          "rebuilt_entry": "0x7865c630",
+          "rebuilt_program_headers": 6,
+          "retained_entry": "0x7865c630",
+          "retained_program_headers": 6,
+          "section_counts": [
+            10,
+            10
+          ]
+        }
+      }
+    ],
+    "status": "BUILT_DIGEST_DIFFERS",
+    "storage_task": {
+      "cleanup_recorded": true,
+      "outcome": "FAILURE",
+      "scratch_present": true,
+      "state": "CLOSED"
+    },
+    "streams": {
+      "stderr": {
+        "bytes": 7141,
+        "sha256": "7b3aae579e1daeb345225a91dfca2602f18bbd28ca4124b4196065be40362b3f"
+      },
+      "stdout": {
+        "bytes": 1670,
+        "sha256": "5dbe1a0a87620b3cead4c39f85a9d045520851778ee550e18ecb93f8b72637b3"
+      }
+    }
+  },
+  "guest_target": "riscv64im-succinct-zkvm-elf",
+  "historical_archive": {
+    "elf": {
+      "byte_order": "little-endian",
+      "bytes": 8516112,
+      "entry": "0x7865c630",
+      "format": "ELF64",
+      "load_segments": 3,
+      "machine": "RISC-V",
+      "sha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc",
+      "type": "EXEC"
+    },
+    "guest_build_receipt_sha256": "bd5109cfd6b56ec8c45b83b1bac13106db1abbab5d41cda6fd9a12b754b0a4da",
+    "guest_build_stdout": {
+      "bytes": 1410,
+      "sha256": "4f325c77eeb2a1873c3d3fb797e5cfa04ae291619e19d2dfd56067ff44249cda"
+    },
+    "guest_lock": {
+      "bytes": 26282,
+      "sha256": "360c3d8aa8321b289406a065eb82039c9e205bb6cc5441a09d651260eb1e8c45"
+    },
+    "toolchain_archive": {
+      "bytes": 313088381,
+      "link_materialization_bytes": 12154416,
+      "links": 5,
+      "regular_file_bytes": 1053397289,
+      "regular_files": 174,
+      "sha256": "a8e9e9695af87d8d1277e7febb8ca238004d634ff489158b32fe04e71fea63b3"
+    }
+  },
+  "schema": "zeno:sp1-checkpoint-tail-elf-build:v1",
+  "source_evidence_sha256": "ced7a3bb86bd359107a08553c6539ee6e47eb6e7a9d292bcb200b3a0651416a5",
+  "toolchain_asset": "https://github.com/succinctlabs/rust/releases/download/succinct-1.96.0-64bit-v3/rust-toolchain-aarch64-apple-darwin.tar.gz"
+}

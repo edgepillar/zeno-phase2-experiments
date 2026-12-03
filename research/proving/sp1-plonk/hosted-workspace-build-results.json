@@ -1,0 +1,129 @@
+{
+  "archive": {
+    "artifact_id": 15768424238,
+    "bytes": 27819957,
+    "sha256": "8a71ce9fe8db1b1a34726b0c70f2ac1d00644d340856ed846e774df4d86f85c0"
+  },
+  "build": {
+    "build_packages": [
+      "build-essential=12.10ubuntu1",
+      "libclang-dev=1:18.0-59~exp2",
+      "libssl-dev=3.0.13-0ubuntu3.18",
+      "pkg-config=1.8.1-2build1",
+      "unzip=6.0-28ubuntu4.1"
+    ],
+    "cargo": {
+      "actual_exit": 0,
+      "elapsed_seconds": 572,
+      "output_complete": true,
+      "reason": null,
+      "stderr": {
+        "bytes": 19232,
+        "sha256": "e75cf28a152b49394a8bb5f90c79a53e96e4701caff47337498214a09ae3190b"
+      },
+      "stdout": {
+        "bytes": 715144,
+        "sha256": "598f7341f145777531bf7bbb079cfeee83e7b45ec499744a341b22ddccc5f6ef"
+      }
+    },
+    "example": {
+      "bytes": 75976152,
+      "sha256": "ea3c02ce9396d53a1df7c14224b3ebdf47230abb2ec11c6b9b8f010c9140d107"
+    },
+    "final_free_bytes": 104544370688,
+    "go_version": "go1.25.14",
+    "initial_free_bytes": 113621143552,
+    "overlay_sha256": "a71e28d6ca597eeba5defd58eca7ee9fa54b046b86a854023a1191ffa416370f",
+    "proof_generation": "NOT_RUN",
+    "run_attempt": "1",
+    "run_id": "47190877307",
+    "rustc": {
+      "host": "aarch64-unknown-linux-gnu",
+      "release": "1.99.1"
+    },
+    "scope": "Native SP1 workspace example build",
+    "sdk_revision": "d83ed91f96701209613720708f36ffce0e98ed33",
+    "sdk_tree": "8a6efd6806ce9358a25fef47202d40bdb9b71750",
+    "stage": "complete",
+    "status": "PASSED",
+    "target": {
+      "GOARCH": "arm64",
+      "GOOS": "linux"
+    },
+    "workflow_head": "977f200911d84b4343317a8ab131d6805a46fd75"
+  },
+  "compression": "NOT_RUN",
+  "job": {
+    "conclusion": "success",
+    "id": 144555725322,
+    "labels": [
+      "ubuntu-24.04-arm"
+    ],
+    "name": "Locked native SP1 workspace example",
+    "status": "completed",
+    "steps": {
+      "Build and verify the native Cargo artifact": "success",
+      "Check out the exact qualification revision": "success",
+      "Complete job": "success",
+      "Post Check out the exact qualification revision": "success",
+      "Retain exact build evidence": "success",
+      "Set up job": "success"
+    }
+  },
+  "managed_proof_capture": "NOT_RUN",
+  "plonk_wrap": "NOT_RUN",
+  "run": {
+    "conclusion": "success",
+    "event": "push",
+    "head_sha": "977f200911d84b4343317a8ab131d6805a46fd75",
+    "html_url": "https://github.com/edgepillar/zeno-docs/actions/runs/47190877307",
+    "id": 47190877307,
+    "run_attempt": 1,
+    "status": "completed"
+  },
+  "scope": "Locked native Linux arm64 SP1 workspace example and synthetic checkpoint input check",
+  "synthetic_input_check": {
+    "command": {
+      "actual_exit": 0,
+      "output_complete": true,
+      "reason": null,
+      "state": "COMPLETE",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 474,
+        "sha256": "3a9f60c8a7393beb03863056fe04bf9271cf86e16191663b89a8a6d5fff48331"
+      }
+    },
+    "expected_public": {
+      "bytes": 636,
+      "sha256": "1cf58a8f2138eb3a355e4196017c3de42202b3b8d4a1fe4be604aecdf2423108"
+    },
+    "expected_stdout": {
+      "bytes": 56,
+      "sha256": "b9115a2a41b43621e6250c05f960593c4e1d684a5ef38cd5d4c07d13ef877d89"
+    },
+    "guest": {
+      "bytes": 8515584,
+      "sha256": "270b6470afbe45f9b734ff047fa23b07465ddb521365f03616c6522a374f3ac0"
+    },
+    "guest_markers": [
+      "ZENO_HOSTED_ELF_CHECK_EXIT 0",
+      "ZENO_HOSTED_ELF_CHECK_STDOUT 56",
+      "ZENO_HOSTED_ELF_CHECK_STDERR 0",
+      "ZENO_HOSTED_ELF_CHECK_INPUTS_MATCH",
+      "ZENO_HOSTED_ELF_CHECK_END 0",
+      "ZENO_HOSTED_ELF_VM_EXIT 0"
+    ],
+    "native_binary": {
+      "bytes": 75976152,
+      "sha256": "ea3c02ce9396d53a1df7c14224b3ebdf47230abb2ec11c6b9b8f010c9140d107"
+    },
+    "witness": {
+      "bytes": 3144,
+      "sha256": "d5c4bcf5bfb35cc4edcb1276ebb44d6cbf15564bda75f933a4a468e603c3d94a"
+    }
+  }
+}

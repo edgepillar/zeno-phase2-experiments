@@ -1,0 +1,96 @@
+{
+  "candidate_overlay": {
+    "candidate_exit": 0,
+    "candidate_mod_sha256": "155255cc959e7e2e1879128a18c0e370ace43f5b6befbf7901935dbd62f0e2b2",
+    "candidate_sum_sha256": "96b4acbb8a5d604d66a9bb3eccf1ee697bb98252ec8cc25460d3cad9a1f3d8ed",
+    "fixture_shim_sha256": "6984631408bb7b99251cf7f82235acb94f2ce9b29f8fbfa09a27fc654ea0662f"
+  },
+  "commands": {
+    "baseline_followup_failure": "Temporary candidate staging failed before compiling. The separate candidate run completed.",
+    "baseline_worker_exit": 1,
+    "candidate_capture": {
+      "bytes": 2020,
+      "sha256": "21fd0b7ae764e47987e4705589c508a92dc45ab2163565d8fce9310b2b64eadb"
+    },
+    "candidate_worker_exit": 0
+  },
+  "go_toolchain_archive_sha256": "295581b5619acc92f5106e5bcb05c51869337eb19742fdfa6c8346c18e78ff88",
+  "profiles": {
+    "baseline": {
+      "artifact": {
+        "bytes": 33996594,
+        "sha256": "ace2bc4701ceaaa14c48098e427e38b5c11066759574e1c39f8165f927b8f342"
+      },
+      "build_exit": 0,
+      "c_abi": {
+        "existing_c_exports": [
+          "RunNode",
+          "RunNodeWithConfig",
+          "StopNode"
+        ]
+      },
+      "header_sha256": "0992ab963165baec19d844e321a7e96a9de1d7b02e1f562b780875739329731a",
+      "load_exit": 0,
+      "profile": "baseline"
+    },
+    "candidate": {
+      "artifact": {
+        "bytes": 35005378,
+        "sha256": "3eff766d44aaff40fd9cbf5b09e1d297d775fb18690ae7f240920b355b765118"
+      },
+      "build_exit": 0,
+      "c_abi": {
+        "existing_c_exports": [
+          "RunNode",
+          "RunNodeWithConfig",
+          "StopNode"
+        ],
+        "published_fixture_exit": 0
+      },
+      "header_sha256": "af1fd08b84b0ac275a4212984fc10655e7fe3d269f4686bc0b15dd9a91f00f74",
+      "load_exit": 0,
+      "loader_stdout": {
+        "bytes": 221,
+        "sha256": "77df9437a06360c7bd9a6efa80a823cc768a9c7c8f45ec2b20b669b21396a95c"
+      },
+      "module_version_source": "Go shared-library build metadata",
+      "module_versions": {
+        "github.com/consensys/gnark": "v0.14.0",
+        "github.com/consensys/gnark-crypto": "v0.19.0",
+        "golang.org/x/crypto": "v0.41.0",
+        "golang.org/x/sys": "v0.35.0"
+      },
+      "profile": "candidate"
+    }
+  },
+  "qualification": {
+    "native_shared_library_builds_passed": 2,
+    "native_shared_library_loads_passed": 2,
+    "node_start": "NOT_RUN",
+    "published_release_fixture_calls_passed": 1,
+    "settlement_verification": "NOT_RUN",
+    "xgo_release_matrix": "NOT_RUN"
+  },
+  "schema": "zeno:r4-darwin-libznn-host-compatibility:v1",
+  "scope": "Native Darwin arm64 c-shared baseline and temporary positive-fixture overlay.",
+  "source": {
+    "companion_head": "df1d06d822c3efee9601e04667d7092659777747",
+    "companion_pins": {
+      "research/proving/sp1-plonk/go.sum": "80ae2b862f3f45880e9d3551c6c4b5e1d2d7bf226d674764d7566f226a97a3c7",
+      "research/proving/sp1-plonk/verifier.go": "6d15106b5f6b573f156f445613ebe8ae3ea0ba2768b24fe8a2611f6b832d4617"
+    },
+    "fixture_sha256": "e27f39ff21309ab408ab7a094c40d0ec0d286baa60c279d16302d1c9e1cb3d16",
+    "key_sha256": "5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac",
+    "libznn_blob": "3ac8ec0290c81bc363499e4d37ab91c941f24ec8",
+    "node_go_mod_sha256": "d7236f557a84f8b81e555e9a0e2e3253df09a56603ea241c191cb8883383e1c7",
+    "node_revision": "a818308382ca23e280bc14e9481889bb13ceb604",
+    "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a"
+  },
+  "source_inventory": {
+    "source_bytes": 10385949,
+    "source_entries": 635,
+    "source_revision": "a818308382ca23e280bc14e9481889bb13ceb604",
+    "source_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+    "toolchain": "go version go1.24.1 darwin/arm64"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "archive_setup_evidence": {
+    "bytes": 2309,
+    "path": "research/proving/sp1-plonk/archived-sp1-light-setup-results.json",
+    "revision": "f5dfcafc0462ecb3f3a14b765a6e8afe5157e7c7",
+    "sha256": "55eba4e3733d2eb3b21f4fa5371ea788297b9d980a1482e5d414a78f7336062d"
+  },
+  "archived_fixture_binding": {
+    "bytes": 2534,
+    "path": "research/proving/sp1-plonk/archived-checkpoint-tail-bound-results.json",
+    "revision": "b7fdb3aa5a21171ab59dc3b569eff6ddc897233a",
+    "sha256": "a4f4477932bdf04c05835033ce06397806fea1bf70661e3ec3c97cbefa92a7f1"
+  },
+  "command": {
+    "actual_exit": 0,
+    "output_complete": true,
+    "stdout": {
+      "bytes": 869,
+      "sha256": "dd9877ced64a91088bd7aefe41df75052308ddbf7eeffb7d0c5bc46f647e7672"
+    }
+  },
+  "compared": {
+    "archived_clock_delta_from_prior": 0,
+    "relocatable_clock_delta_from_archived": -30,
+    "witness_and_public_field_difference": "PROGRAM_KEY_ONLY"
+  },
+  "engine": "sp1-core-executor 6.10.0",
+  "inputs": {
+    "archived": {
+      "elf": {
+        "bytes": 8516112,
+        "sha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc"
+      },
+      "input_artifacts": {
+        "shortened-tail.digest": {
+          "bytes": 32,
+          "sha256": "102d26e44120040b77d2c8ef1460a673acd763f0636c430855bb4755483c73c0"
+        },
+        "shortened-tail.public": {
+          "bytes": 636,
+          "sha256": "a7be6609d8c2d553719e77607e2e90a8d727501e976680865b5c2b8fc96d02a5"
+        },
+        "shortened-tail.witness": {
+          "bytes": 3144,
+          "sha256": "3b5cb7941aa72be4f9a8d8dc742a7e60c769fcb6dea74cead561d9cff6b835e6"
+        }
+      },
+      "programVKey": "009c641278503873fc90f85f2cb5e87d7497502b90c8bcd344227d32f24f70c5",
+      "setup_receipt_sha256": "d6f6e1eb30d32105c9f52c0128844e7e90f40524231de2afd1cdbcc4140f76b3"
+    },
+    "relocatable": {
+      "elf": {
+        "bytes": 8515584,
+        "sha256": "270b6470afbe45f9b734ff047fa23b07465ddb521365f03616c6522a374f3ac0"
+      },
+      "input_artifacts": {
+        "shortened-tail.digest": {
+          "bytes": 32,
+          "sha256": "d0b8eabc6c086d3a381934e43d02677fa3fcd26f5f42071a803a88f49a9fb7bb"
+        },
+        "shortened-tail.public": {
+          "bytes": 636,
+          "sha256": "1cf58a8f2138eb3a355e4196017c3de42202b3b8d4a1fe4be604aecdf2423108"
+        },
+        "shortened-tail.witness": {
+          "bytes": 3144,
+          "sha256": "d5c4bcf5bfb35cc4edcb1276ebb44d6cbf15564bda75f933a4a468e603c3d94a"
+        }
+      },
+      "programVKey": "003e5c1214e1968e6d0e6e2010db18eb508f9704797a9e694eb9de097a960fa7",
+      "setup_receipt_sha256": "28104dbb98f84d2ae2b52820f75d2a35740fb5675a130f7cddb3316f1b559393"
+    }
+  },
+  "platform": {
+    "arch": "arm64",
+    "system": "Darwin"
+  },
+  "previous_archive_execution": {
+    "bytes": 2697,
+    "path": "research/proving/sp1-plonk/archived-checkpoint-tail-execution-results.json",
+    "revision": "bdbddf825b123ce09e5d980cc33252077941db89",
+    "sha256": "5c179a8730a8fe8538d5a3faf0f99d001f2b94bd80a0b24eddc294342a0e4b82"
+  },
+  "qualification": {
+    "guest_execution": "BOTH_PASS",
+    "native_plonk_wrap": "NOT_RUN",
+    "native_settlement": "NOT_RUN"
+  },
+  "range": {
+    "batchId": "1",
+    "end": "4",
+    "name": "shortened-tail",
+    "start": "3"
+  },
+  "relocatable_setup_evidence": {
+    "bytes": 4891,
+    "path": "research/proving/sp1-plonk/relocatable-checkpoint-setup-results.json",
+    "revision": "77be56f673054de6d010945d9f624c1b43a202b2",
+    "sha256": "f14689d39a11c386b333cbe01f16a6dfea46764c94d0301b54d48092d9a82d8d"
+  },
+  "results": {
+    "archived": {
+      "clock_units": 10020683,
+      "guest_exit": 0,
+      "masked_digest_sha256": "102d26e44120040b77d2c8ef1460a673acd763f0636c430855bb4755483c73c0",
+      "public_bytes": 636,
+      "public_sha256": "a7be6609d8c2d553719e77607e2e90a8d727501e976680865b5c2b8fc96d02a5"
+    },
+    "relocatable": {
+      "clock_units": 10020653,
+      "guest_exit": 0,
+      "masked_digest_sha256": "d0b8eabc6c086d3a381934e43d02677fa3fcd26f5f42071a803a88f49a9fb7bb",
+      "public_bytes": 636,
+      "public_sha256": "1cf58a8f2138eb3a355e4196017c3de42202b3b8d4a1fe4be604aecdf2423108"
+    }
+  },
+  "schema": "zeno:r4-paired-checkpoint-tail-execution:v1",
+  "scope": "Paired execution of the archived and reproducible guest ELFs on their own bound synthetic checkpoint inputs.",
+  "source_pins": {
+    "Cargo.lock": {
+      "bytes": 71983,
+      "sha256": "7873fc651cb1a70f02098fce912f50a36e372eac23caad04d308a56d273bdfe5"
+    },
+    "Cargo.toml": {
+      "bytes": 222,
+      "sha256": "d60db8964b50ba1e5e8913bb325563c28bab8d21221ecaa295f1fa5fb1c1c9ca"
+    },
+    "execution.rs": {
+      "bytes": 2074,
+      "sha256": "dfc1d080484bc45e74114011ad1819598421fc143f19dfefb5e9812548e6dc05"
+    }
+  },
+  "tests": {
+    "fail": 0,
+    "pass": 2,
+    "skip": 0
+  },
+  "toolchain": {
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+    "rust": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
+  }
+}

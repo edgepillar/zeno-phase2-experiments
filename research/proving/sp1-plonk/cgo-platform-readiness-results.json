@@ -1,0 +1,110 @@
+{
+  "archived_linux_emulated_adapter": {
+    "sp1-fork": {
+      "actual_exit": 0,
+      "binary": {
+        "bytes": 6331931,
+        "sha256": "a155ebbee47554e53095462a3812245eb79e497ddc3c266fed3614327bd73d12"
+      },
+      "build_receipt_sha256": "362d5a36ac457125dc7999975947e44dcf4732e0398a512575e48a08cfc4b4cd",
+      "events": {
+        "FAIL": 0,
+        "PASS": 2,
+        "SKIP": 0
+      },
+      "execution_receipt_sha256": "8f1032a0bbbe6c65936b8948873600be6c9d1885df08e51660fa5f251c458372",
+      "stdout": {
+        "bytes": 457,
+        "sha256": "9db3460ca479a503ab53e9e45a3c572a576d63fc8124ca9d5a23e1000630c408"
+      }
+    },
+    "upstream": {
+      "actual_exit": 0,
+      "binary": {
+        "bytes": 6323414,
+        "sha256": "abf2343adbf8d774d50eed7620927d1f2f6d95891f96e1346f466b1551e9f595"
+      },
+      "build_receipt_sha256": "d6f4aad06e59d44867cc14c5e50ff3ad28473e3f70c876bcea22d4693b0f5315",
+      "events": {
+        "FAIL": 0,
+        "PASS": 2,
+        "SKIP": 0
+      },
+      "execution_receipt_sha256": "676391bba810476efa7972c42588fc8e81c25379fe1e21a307aa7834d8de1bb1",
+      "stdout": {
+        "bytes": 457,
+        "sha256": "23bc06d5ad7c13cfc91569f5b9276025958e931365fac9e9f268055d3fb9ef79"
+      }
+    }
+  },
+  "archived_linux_input_comparison": {
+    "go.mod": {
+      "archived": "42bbd1020456a85264fe9341edc93ac74f93e4b7e5ca05dd455656e09d557b0e",
+      "current": "42bbd1020456a85264fe9341edc93ac74f93e4b7e5ca05dd455656e09d557b0e",
+      "same": true
+    },
+    "go.sum": {
+      "archived": "80ae2b862f3f45880e9d3551c6c4b5e1d2d7bf226d674764d7566f226a97a3c7",
+      "current": "80ae2b862f3f45880e9d3551c6c4b5e1d2d7bf226d674764d7566f226a97a3c7",
+      "same": true
+    },
+    "sp1.mod": {
+      "archived": "8c3dc3aa62d5855f02dc07a916af0be6f6e944c05e9c562e8ca07e318f890099",
+      "current": "8c3dc3aa62d5855f02dc07a916af0be6f6e944c05e9c562e8ca07e318f890099",
+      "same": true
+    },
+    "sp1.sum": {
+      "archived": "589b50aa8dc6dfbfbff21a2a680353898b22f044a9194ed56d1b5b4909a54d2a",
+      "current": "589b50aa8dc6dfbfbff21a2a680353898b22f044a9194ed56d1b5b4909a54d2a",
+      "same": true
+    },
+    "verifier.go": {
+      "archived": "b48ac441c4bf4f552f18a1b686b88b3efe7e6733a195afe8e5035d501bb2e8c5",
+      "current": "6d15106b5f6b573f156f445613ebe8ae3ea0ba2768b24fe8a2611f6b832d4617",
+      "same": false
+    },
+    "verifier_test.go": {
+      "archived": "500cafdfdf5893c886b210804ca371dd1f7ad7ff8fd2af6be82df5575b68aadb",
+      "current": "a986d25764829fda0ab10dccf988e7f224181ba26b55a556a738fe32a00aba22",
+      "same": false
+    }
+  },
+  "candidate_native_shared_library_load": "NOT_RUN",
+  "candidate_xgo_release_matrix": "NOT_RUN",
+  "current_linux_adapter_execution": "NOT_RUN",
+  "local_container_daemon": "UNAVAILABLE",
+  "node": {
+    "libznn_sources": [
+      {
+        "name": "main_libznn.go",
+        "sha": "3ac8ec0290c81bc363499e4d37ab91c941f24ec8",
+        "size": 1235
+      },
+      {
+        "name": "main_libznn_test.go",
+        "sha": "7af1fa446e7d1815db5ca2fb271c80552de441cb",
+        "size": 860
+      },
+      {
+        "name": "test_helpers.go",
+        "sha": "dde3959a36933f3dff1949c38de1d4f4083137e7",
+        "size": 571
+      }
+    ],
+    "module_go": "1.23",
+    "repository": "digitalSloth/go-zenon",
+    "revision": "a818308382ca23e280bc14e9481889bb13ceb604",
+    "source_inventory": {
+      "blobs": 635,
+      "bytes": 10385949,
+      "nonregular": 0,
+      "truncated": false
+    },
+    "tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+    "visible_actions_runs": 0,
+    "visible_check_runs": 0
+  },
+  "observed_at_utc": "2026-12-02T11:18:41+00:00",
+  "schema": "zeno:r4-cgo-platform-readiness:v1",
+  "source_revision": "ad65e921b435049d83cadcfc1f499eb9a3f22ccd"
+}

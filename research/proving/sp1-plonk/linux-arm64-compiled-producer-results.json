@@ -1,0 +1,124 @@
+{
+  "build": {
+    "command_from_sp1_workspace": [
+      "cargo",
+      "build",
+      "--locked",
+      "--offline",
+      "--release",
+      "--message-format=json",
+      "-p",
+      "sp1-sdk",
+      "--features",
+      "sp1-sdk/native-gnark",
+      "--example",
+      "zeno_shortened_batch"
+    ],
+    "compiled_features": [
+      "default",
+      "native-gnark"
+    ],
+    "executable": {
+      "bytes": 75282920,
+      "elf_machine": "AArch64",
+      "sha256": "4ea6a2f374da75c9d5a4ea65383dac80c585a30d8542cf8c7923e545dd6f450b"
+    },
+    "exit_code": 0,
+    "go_module_integrity": "PASS",
+    "lock_sha256": {
+      "Cargo.lock": "fdaff98cd18d8671e7ead0c626dccdf832644d362cbfb9992a45a5e12143bdcd",
+      "crates/recursion/gnark-ffi/go/go.mod": "b1286654011c91fadc9178174fdd3e2475bcfe37d36b9045d79ff3e775cd7d39",
+      "crates/recursion/gnark-ffi/go/go.sum": "5e19d9a86d7a07302aab453b64c6ff5393e082df7c3a146d913ab6f6e6ed862c"
+    },
+    "nested_cargo_configurations_verified": {
+      "fibonacci": {
+        "dependency_packages": 98,
+        "locked_external": 87,
+        "resolution_nodes": 98,
+        "sha256": "a4a30b07fc24d00b98679fb0f0614e3f4427bf105ad809799d86d5a70fc4e28a"
+      },
+      "programs": {
+        "dependency_packages": 358,
+        "locked_external": 302,
+        "resolution_nodes": 358,
+        "sha256": "1d34f8671d916e1f4840a82493ab817f4485b76913e445d077d2589f142500f5"
+      },
+      "trap_exec": {
+        "dependency_packages": 101,
+        "locked_external": 89,
+        "resolution_nodes": 101,
+        "sha256": "f8a251d3354a67beabbab2f45a8c738e8131a6e471816e19dcf4bf0b57021653"
+      },
+      "trap_load_store": {
+        "dependency_packages": 101,
+        "locked_external": 89,
+        "resolution_nodes": 101,
+        "sha256": "9dbe9519417e8fa001c3e5c66f3bda89391324f7c2f3d03c7b912b47422180b7"
+      },
+      "verifier_blake3": {
+        "dependency_packages": 119,
+        "locked_external": 107,
+        "resolution_nodes": 119,
+        "sha256": "38f2607dd845cbc08586806d3e52501ddec5da4500d4dd9d893181894d4075a7"
+      },
+      "verifier_default": {
+        "dependency_packages": 119,
+        "locked_external": 107,
+        "resolution_nodes": 119,
+        "sha256": "d2adafe0d69c9b2745457f4ea5386482823696055dfbbb858c6661dcbdf64b8a"
+      }
+    },
+    "workspace_packages_verified": 875
+  },
+  "environment": {
+    "execution": "Network-isolated Linux ARM64 QEMU guest",
+    "target": "aarch64-unknown-linux-gnu"
+  },
+  "experiment_source_revision": "03cfad5e01fa689d66341f20bff2b65e09b9b1a3",
+  "input_checks": {
+    "failed": 0,
+    "mode": "--check-inputs",
+    "passed": 2,
+    "profiles": {
+      "archived": {
+        "actual_exit": 0,
+        "streams": {
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 53,
+            "sha256": "72752a3cf591e87be1990226f79ada269124879ea7da8ba91e7747700b2e6c9c"
+          }
+        }
+      },
+      "relocatable": {
+        "actual_exit": 0,
+        "streams": {
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 56,
+            "sha256": "b9115a2a41b43621e6250c05f960593c4e1d684a5ef38cd5d4c07d13ef877d89"
+          }
+        }
+      }
+    }
+  },
+  "native_zeno_plonk_wrap": "NOT_RUN",
+  "producer_source": {
+    "bytes": 9475,
+    "path": "research/proving/sp1-plonk/zeno_shortened_batch.rs",
+    "revision": "ffa147c99e3ff6dc4d5c82a3cd8531af753e7636",
+    "sha256": "e083bb9192a1557b951c3f62cb7051f409c366e1a90760d24893155e4d4109c0"
+  },
+  "schema": 1,
+  "sp1_sdk": {
+    "revision": "d83ed91f96701209613720708f36ffce0e98ed33",
+    "tree": "8a6efd6806ce9358a25fef47202d40bdb9b71750",
+    "version": "6.10.0"
+  }
+}

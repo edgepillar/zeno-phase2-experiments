@@ -1,0 +1,78 @@
+{
+  "focused_tests": {
+    "after": {
+      "node": {
+        "commit": "edefeb52c2d330d6fbdb781be9bef1807cc32e8a",
+        "counts": {
+          "fail": 0,
+          "pass": 43,
+          "skipped": 0,
+          "tests": 43
+        },
+        "exit": 0,
+        "runtime": "v26.5.0",
+        "stdout_sha256": "66148f5051fa3ff47e4aa2942cfbb618f8acf779ff0a182986b590b8db8cd422"
+      },
+      "python": {
+        "commit": "edefeb52c2d330d6fbdb781be9bef1807cc32e8a",
+        "fail": 0,
+        "pass": 8,
+        "skip": 0,
+        "stdout_sha256": "c84281845be44d36865be176025cd92be4114c552bf0769c406ba8ca7d459bb3"
+      }
+    },
+    "before": {
+      "node": {
+        "commit": "dc828cb883aa930f82d9d7098d6d4ac06653b022",
+        "counts": {
+          "fail": 0,
+          "pass": 43,
+          "skipped": 0,
+          "tests": 43
+        },
+        "exit": 0,
+        "runtime": "v26.5.0",
+        "stdout_sha256": "00772f7d2b7e167215440a7b2708a9abac826bc21c894a17d2aedf07c8e52561"
+      },
+      "python": {
+        "commit": "dc828cb883aa930f82d9d7098d6d4ac06653b022",
+        "fail": 0,
+        "pass": 7,
+        "skip": 0,
+        "stdout_sha256": "9aa496c29239ca6ddfabf8a98d16fdcbee27cf3fc56c5ca7f5b6163b137c3101"
+      }
+    }
+  },
+  "fresh_go_suite": "NOT_RUN_STORAGE_TASK_LIMIT",
+  "native_plonk_wrap": "NOT_RUN",
+  "report": {
+    "archived_elf": {
+      "bytes": 8516112,
+      "sha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc"
+    },
+    "companion": {
+      "files": 30,
+      "revision": "d0aa395271bddcd31e141f55d5e35e118c150213",
+      "workspace_tree": "a9304e78432e6e56f9d49a0c823d446da5124fb0"
+    },
+    "evidence_revision": "edefeb52c2d330d6fbdb781be9bef1807cc32e8a",
+    "executor": {
+      "files": 11,
+      "revision": "a14bf0e08dad8eabeb1a0e0add9bbaf1e2adac9f"
+    },
+    "fresh_elf_build": "NOT_RUN",
+    "fresh_seed_regeneration": "NOT_RUN",
+    "original_handoff_reproduction": "UNQUALIFIED",
+    "paired_build_candidate": {
+      "bytes": 8515584,
+      "sha256": "270b6470afbe45f9b734ff047fa23b07465ddb521365f03616c6522a374f3ac0"
+    },
+    "status": "GUEST_SOURCE_INPUTS_MATCH"
+  },
+  "scope": "Read-only checkpoint-tail guest source and retained ELF identity preflight",
+  "source": {
+    "path": "research/proving/sp1-plonk/verify_tail_handoff.py",
+    "revision": "edefeb52c2d330d6fbdb781be9bef1807cc32e8a",
+    "sha256": "6a0564827e757dce88fc99b46266f1b2f59ef223e4ff0ed5b4e2767d43cfc380"
+  }
+}

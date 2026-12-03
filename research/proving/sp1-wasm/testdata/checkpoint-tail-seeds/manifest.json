@@ -1,0 +1,59 @@
+{
+  "expected_outputs": {
+    "shortened-tail.draft.public": {
+      "bytes": 636,
+      "sha256": "8bf98c213d4240bbfab9100b22ce485d613a47c45e76aaeb8bf548e088a49297"
+    },
+    "shortened-tail.draft.witness": {
+      "bytes": 3144,
+      "sha256": "91fe1816c033a88314c22a19237d9a1162d6734c5736941f0fba0e791463f37d"
+    }
+  },
+  "generator": {
+    "implementation": "research/proving/sp1-wasm/testdata/reconstruct-shortened-batch-claims.mjs",
+    "implementation_sha256": "0eee9f7163302be8224d4b61e0599c23210c5b5c781f50f037de210bf27e2164",
+    "path": "research/proving/sp1-wasm/testdata/prepare-shortened-batch-replay.mjs",
+    "sha256": "7925f5d000fa277da18a073f8721d5d80ec6cbeb1844be6fab3551a8343db568"
+  },
+  "inputs": {
+    "batch-main.public": {
+      "bytes": 732,
+      "sha256": "ab077fea67823ad0c942adaf0e1fabb9e408c4030775ffb65d82655aec43119d"
+    },
+    "batch-main.witness": {
+      "bytes": 11023,
+      "sha256": "3eedf2a83bb8ea992db6cafd4e6d5048cb52be5d8e6850e049a6c6bba78f5717"
+    },
+    "batch-resume.public": {
+      "bytes": 732,
+      "sha256": "286e488ee8887d047656f8bc23f6f81ac03dffff37745b77ecf961b244cbb285"
+    }
+  },
+  "ordered_input_names": [
+    "batch-main.witness",
+    "batch-main.public",
+    "batch-resume.public"
+  ],
+  "predecessor_recovery_evidence": "56570f48bd27228b40c51ab02f46420055c5dbc4f2a303d36c8d7c9726a4f515",
+  "qualification": {
+    "fresh_native_seed_export": "NOT_RUN",
+    "native_plonk_wrap": "NOT_RUN"
+  },
+  "runtime": {
+    "client": {
+      "repository": "Zeno-L2/zeno-client-ts",
+      "revision": "62e07ed81b1fa561274847bf7e198ce5c7af5aac"
+    },
+    "gas_table_sha256": "1a1cab016d17033fddea289e0e56ba8d382a61f6bf8d65f6b939012b905cbe02",
+    "node": "v26.5.0",
+    "sdk": {
+      "repository": "digitalSloth/znn-typescript-sdk",
+      "revision": "75cd2565bd388c1df6b441bfcc1670e8da483c77"
+    }
+  },
+  "scope": "Retained synthetic CallL2 and Deposit fixture seeds for the checkpoint-tail replay.",
+  "seed_stream": {
+    "bytes": 12487,
+    "sha256": "127856de9b52abcb046c72c771d35a5ed71eecab8be6e7e891bf03766029fd91"
+  }
+}

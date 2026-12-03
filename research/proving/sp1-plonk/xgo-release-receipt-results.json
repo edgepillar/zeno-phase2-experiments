@@ -1,0 +1,60 @@
+{
+  "actual_candidate_cross_build": "NOT_RUN",
+  "actual_candidate_library_load": "NOT_RUN",
+  "fresh_go_suite": "NOT_RUN_STORAGE_TASK_LIMIT",
+  "node": {
+    "after": {
+      "commit": "77f30d47c17fa8cd942d7408cfcc565fd5153dc6",
+      "counts": {
+        "fail": 0,
+        "pass": 45,
+        "skipped": 0,
+        "tests": 45
+      },
+      "exit": 0,
+      "runtime": "v26.5.0",
+      "stdout_sha256": "30073c6179ee39335d5554380e9f753151b71fd733f23ccea3a1de24e114061a"
+    },
+    "before": {
+      "commit": "ff6ccc2f336205165103e05efdbacf7cdfee6489",
+      "counts": {
+        "fail": 0,
+        "pass": 45,
+        "skipped": 0,
+        "tests": 45
+      },
+      "exit": 0,
+      "runtime": "v26.5.0",
+      "stdout_sha256": "24ae542fbaf3721ee250e8f246255dedb8ed74e1f1e0ee978b411e3133aeae7e"
+    }
+  },
+  "python": {
+    "after": {
+      "commit": "77f30d47c17fa8cd942d7408cfcc565fd5153dc6",
+      "fail": 0,
+      "log_sha256": "34f947ef9ec262021963f87f3bb7402e99ca23af33c9d3ad93925e1fa2b8477b",
+      "pass": 11,
+      "skip": 0
+    },
+    "before": {
+      "commit": "ff6ccc2f336205165103e05efdbacf7cdfee6489",
+      "fail": 0,
+      "log_sha256": "ad85798d1443a78e448993a198317bdf5906b83df55f1a223e29596ad35d054b",
+      "pass": 7,
+      "skip": 0
+    }
+  },
+  "scope": "Synthetic checks of xgo and libznn release receipt coverage",
+  "source": {
+    "revision": "77f30d47c17fa8cd942d7408cfcc565fd5153dc6",
+    "sha256": {
+      "research/proving/sp1-plonk/check_xgo_release.py": "5f2c1f2f16d520afb8d1341d555eeed129dc1125b28e4334b54c0d2f565edc33",
+      "research/proving/sp1-plonk/test-check-xgo-release.py": "b7bf3309d37b0deef3551914d89e4457fa35392021b68cb285419355a2025b23"
+    }
+  },
+  "synthetic_coverage": {
+    "cross_builds": 10,
+    "prerequisites": 2,
+    "shared_library_loads": 5
+  }
+}

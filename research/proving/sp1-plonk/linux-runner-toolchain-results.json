@@ -1,0 +1,176 @@
+{
+  "amd64_boot_inputs": {
+    "base_initramfs": {
+      "bytes": 9845700,
+      "sha256": "255d02822102997ba6a01e014bf602a0d6d45b8bca934e4d448f7d3a7540abea"
+    },
+    "guest_init": {
+      "bytes": 1279,
+      "sha256": "0dff504a7c66c86580109fe2f9ff5e774dde04148b067cc7e016a63616a91283"
+    },
+    "initramfs": {
+      "bytes": 41036387,
+      "sha256": "1efe0fc1f7b876e71ea877488096af5368ecf1d55f6ae9a4cbcfdef433420f21"
+    },
+    "kernel": {
+      "bytes": 12649472,
+      "sha256": "1e8ac7aebfab3f0fcb443eae94ad320efbbda51be91b928c32ca1740b44ebe9d"
+    }
+  },
+  "amd64_boot_media": {
+    "bytes": 70254592,
+    "name": "alpine-virt-3.24.4-x86_64.iso",
+    "sha256": "157d353f8e54252cad2d9812a0d56bb7fa2231fc154a110e1d180d7480ef8b4f",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/x86_64/alpine-virt-3.24.4-x86_64.iso"
+  },
+  "amd64_emulation": {
+    "acceleration": "tcg,thread=multi",
+    "memory_mib": 3072,
+    "network": "none",
+    "vcpus": 4,
+    "version": "QEMU emulator version 11.1.1"
+  },
+  "amd64_executables": {
+    "go": {
+      "bytes": 14989108,
+      "interpreter": null,
+      "sha256": "9347e73e5188af1ef4c2046cbc9c985473f0155c187d4005ae44c21b300062eb"
+    },
+    "setup_cli": {
+      "bytes": 59475352,
+      "interpreter": null,
+      "sha256": "b015a9bfc0114814f9a12735d6c4b13b78f2cad59e5e804160734156a3207759"
+    }
+  },
+  "amd64_kernel": "Linux 6.18.60-0-virt x86_64",
+  "amd64_light_setup": {
+    "archived": {
+      "exit": 0,
+      "match": true,
+      "program_key": "009c641278503873fc90f85f2cb5e87d7497502b90c8bcd344227d32f24f70c5",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 90,
+        "sha256": "7c6aea29ea01f42c1790a77990baae5d09d694f1bf519472157a606945a9887f"
+      }
+    },
+    "go": {
+      "exit": 0,
+      "match": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 33,
+        "sha256": "72fbd1d67ca459621672bbf30387af1e39868899b7092da85d764dc5708a3702"
+      }
+    },
+    "relocatable": {
+      "exit": 0,
+      "match": true,
+      "program_key": "003e5c1214e1968e6d0e6e2010db18eb508f9704797a9e694eb9de097a960fa7",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 90,
+        "sha256": "ed7fb2be24886b3371ad4d9e4f878c673093623ff41ff821a84cff35ae35185b"
+      }
+    }
+  },
+  "archive_transport": {
+    "go-amd64": "VERIFIED_TRANSPORT",
+    "go-arm64": "VERIFIED_TRANSPORT",
+    "iso-amd64": "VERIFIED_TRANSPORT",
+    "sp1-amd64": "VERIFIED_TRANSPORT",
+    "sp1-arm64": "VERIFIED_CAS_REUSE"
+  },
+  "binary_release_archives": {
+    "go-amd64": {
+      "bytes": 59909419,
+      "name": "go1.25.14.linux-amd64.tar.gz",
+      "sha256": "a21ae5633a269bcd7e90cf767e48225633795e99d831742cbf3397064fee7712",
+      "url": "https://go.dev/dl/go1.25.14.linux-amd64.tar.gz"
+    },
+    "go-arm64": {
+      "bytes": 57360344,
+      "name": "go1.25.14.linux-arm64.tar.gz",
+      "sha256": "9bf234ea70ffec9347fdf6b22ce4add51717d3386a38a441e8c8743fceb5eaee",
+      "url": "https://go.dev/dl/go1.25.14.linux-arm64.tar.gz"
+    },
+    "sp1-amd64": {
+      "bytes": 21138096,
+      "name": "cargo_prove_v6.10.0_linux_amd64.tar.gz",
+      "sha256": "10394a834a0ab325b3736a74d0b7087274f2c6a66e2b38f96ecf3e9ecdf9e7b5",
+      "url": "https://github.com/succinctlabs/sp1/releases/download/v6.10.0/cargo_prove_v6.10.0_linux_amd64.tar.gz"
+    },
+    "sp1-arm64": {
+      "bytes": 19932290,
+      "name": "cargo_prove_v6.10.0_linux_arm64.tar.gz",
+      "sha256": "d8cf8d08a78e21729f3f86ffc2f20d9af3ecf4bc33ac281befde28942266b38a",
+      "url": "https://github.com/succinctlabs/sp1/releases/download/v6.10.0/cargo_prove_v6.10.0_linux_arm64.tar.gz"
+    }
+  },
+  "go_release": "1.25.14",
+  "linux_toolchains": {
+    "amd64": {
+      "cargo_prove_v6.10.0_linux_amd64.tar.gz": {
+        "bytes": 21138096,
+        "sha256": "10394a834a0ab325b3736a74d0b7087274f2c6a66e2b38f96ecf3e9ecdf9e7b5"
+      },
+      "go1.25.14.linux-amd64.tar.gz": {
+        "bytes": 59909419,
+        "sha256": "a21ae5633a269bcd7e90cf767e48225633795e99d831742cbf3397064fee7712"
+      }
+    },
+    "arm64": {
+      "cargo_prove_v6.10.0_linux_arm64.tar.gz": {
+        "bytes": 19932290,
+        "sha256": "d8cf8d08a78e21729f3f86ffc2f20d9af3ecf4bc33ac281befde28942266b38a"
+      },
+      "go1.25.14.linux-arm64.tar.gz": {
+        "bytes": 57360344,
+        "sha256": "9bf234ea70ffec9347fdf6b22ce4add51717d3386a38a441e8c8743fceb5eaee"
+      }
+    }
+  },
+  "manifest_sha256": "e46baf02d1dcfd5e52fb86290d130d19318a5791e51344ac6d74202de5c3afb4",
+  "native_zeno_plonk_wrap": "NOT_RUN",
+  "prior_arm64_execution": {
+    "path": "research/proving/sp1-plonk/linux-arm64-tool-execution-results.json",
+    "scope": "Go version and archived and relocatable light setup in an offline Linux ARM64 guest",
+    "sha256": "05055c933d08df61f704592df2b57161075a30e557706bc6c627fe8f384b9dd6"
+  },
+  "retained_input_pins": {
+    "guest.elf": {
+      "bytes": 8516112,
+      "sha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc"
+    },
+    "plonk_vk.bin": {
+      "bytes": 34368,
+      "sha256": "5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac"
+    },
+    "shortened-tail.draft.public": {
+      "bytes": 636,
+      "sha256": "8bf98c213d4240bbfab9100b22ce485d613a47c45e76aaeb8bf548e088a49297"
+    },
+    "shortened-tail.draft.witness": {
+      "bytes": 3144,
+      "sha256": "91fe1816c033a88314c22a19237d9a1162d6734c5736941f0fba0e791463f37d"
+    }
+  },
+  "schema": 1,
+  "setup_engine": "light",
+  "sp1_release": "v6.10.0",
+  "sp1_revision": "d83ed91f96701209613720708f36ffce0e98ed33",
+  "verified_handoff_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "verified_source_revision": "539bcaa9fea80127c8c7ce03bef5e2d7c1ea53b1"
+}

@@ -1,0 +1,150 @@
+{
+  "darwin_arm64_archive": {
+    "artifact_id": 15764960891,
+    "bytes": 12434255,
+    "run_attempt": 1,
+    "sha256": "cc4b899b3a1586d24e9dab37ea542d1a9ab5bd87ab804269dc983cb0e40bce1d"
+  },
+  "darwin_arm64_build": {
+    "actual_exit": 0,
+    "artifact": {
+      "bytes": 35024706,
+      "name": "r4-library-darwin-arm64.dylib",
+      "sha256": "f85dab30e0b9a2905379888b309721e232fd5457d52a18648b19031caf415bf6"
+    },
+    "companion_commit": "ec2f094b7ac7f7d96f5db44e28deded8feffa256",
+    "go_version": "go1.24.1",
+    "overlay_files_sha256": "de56aaa799086788d6663ba38eb4b50703c38a215134e7eed63bbc8a19b707fc",
+    "package": "cmd/libznn",
+    "run_attempt": "1",
+    "run_id": "47181892206",
+    "source_revision": "a818308382ca23e280bc14e9481889bb13ceb604",
+    "target": "darwin/arm64"
+  },
+  "darwin_arm64_command": {
+    "actual_exit": 0,
+    "output_complete": true,
+    "reason": null,
+    "state": "COMPLETE",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 403,
+      "sha256": "c12033602306da74291a505df0b1468e057e97f10a2ab3db2f691178bad1ea89"
+    }
+  },
+  "hosted_cross_builds": 10,
+  "hosted_native_loads": 4,
+  "loads": {
+    "darwin/amd64": {
+      "execution": "github-hosted",
+      "job_url": "https://github.com/edgepillar/zeno-docs/actions/runs/47181892206/job/144525740068",
+      "receipt": {
+        "actual_exit": 0,
+        "artifact": {
+          "bytes": 36468344,
+          "name": "r4-library-darwin-amd64.dylib",
+          "sha256": "be03a7a204d4f9216a25a665ce2d8b7439474531d6f7c814da0c51e47f0f4753"
+        },
+        "exports": [
+          "RunNode",
+          "RunNodeWithConfig",
+          "StopNode"
+        ],
+        "published_fixture_exit": 0,
+        "target": "darwin/amd64"
+      }
+    },
+    "darwin/arm64": {
+      "execution": "local Darwin arm64",
+      "github_job_conclusion": "cancelled",
+      "github_job_steps": 0,
+      "receipt": {
+        "actual_exit": 0,
+        "artifact": {
+          "bytes": 35024706,
+          "name": "r4-library-darwin-arm64.dylib",
+          "sha256": "f85dab30e0b9a2905379888b309721e232fd5457d52a18648b19031caf415bf6"
+        },
+        "exports": [
+          "RunNode",
+          "RunNodeWithConfig",
+          "StopNode"
+        ],
+        "published_fixture_exit": 0,
+        "target": "darwin/arm64"
+      }
+    },
+    "linux/amd64": {
+      "execution": "github-hosted",
+      "job_url": "https://github.com/edgepillar/zeno-docs/actions/runs/47181892206/job/144525740010",
+      "receipt": {
+        "actual_exit": 0,
+        "artifact": {
+          "bytes": 40553352,
+          "name": "r4-library-linux-amd64.so",
+          "sha256": "96f9b05cd456d0daeb3b48fab8856bc71751d9097a6fb1358df813acfdc7abe0"
+        },
+        "exports": [
+          "RunNode",
+          "RunNodeWithConfig",
+          "StopNode"
+        ],
+        "published_fixture_exit": 0,
+        "target": "linux/amd64"
+      }
+    },
+    "linux/arm64": {
+      "execution": "github-hosted",
+      "job_url": "https://github.com/edgepillar/zeno-docs/actions/runs/47181892206/job/144525740019",
+      "receipt": {
+        "actual_exit": 0,
+        "artifact": {
+          "bytes": 38792192,
+          "name": "r4-library-linux-arm64.so",
+          "sha256": "095749b3bfab63e5bfdbf16e65845d143e8a098f7386bb0dd7c05150d0f6ce8b"
+        },
+        "exports": [
+          "RunNode",
+          "RunNodeWithConfig",
+          "StopNode"
+        ],
+        "published_fixture_exit": 0,
+        "target": "linux/arm64"
+      }
+    },
+    "windows/amd64": {
+      "execution": "github-hosted",
+      "job_url": "https://github.com/edgepillar/zeno-docs/actions/runs/47181892206/job/144525740030",
+      "receipt": {
+        "actual_exit": 0,
+        "artifact": {
+          "bytes": 36656128,
+          "name": "r4-library-windows-amd64.dll",
+          "sha256": "554f4d54c4416d3d3c5b8d156ce38aad2d8e4683da55ddb508a17a03ba7187f9"
+        },
+        "exports": [
+          "RunNode",
+          "RunNodeWithConfig",
+          "StopNode"
+        ],
+        "published_fixture_exit": 0,
+        "target": "windows/amd64"
+      }
+    }
+  },
+  "local_same_run_native_loads": 1,
+  "native_checkpoint_tail_proof": "NOT_RUN",
+  "run": {
+    "attempt": 1,
+    "conclusion": "failure",
+    "id": 47181892206,
+    "url": "https://github.com/edgepillar/zeno-docs/actions/runs/47181892206"
+  },
+  "scope": "Corrected SP1 v6.1.0 verifier under the pinned Go 1.24.1 xgo build overlay",
+  "settlement_integration": "NOT_ESTABLISHED",
+  "source_revision": "ec2f094b7ac7f7d96f5db44e28deded8feffa256",
+  "verifier_sha256": "4872ce0f099981f2214e9e475d93cec3c4d9f24cfd5820caeaccfb3749a2435e"
+}

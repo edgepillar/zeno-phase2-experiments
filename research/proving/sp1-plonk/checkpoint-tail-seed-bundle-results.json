@@ -1,0 +1,83 @@
+{
+  "historical_output_comparison": {
+    "consolidation_rollup_aggregate_digest_attribution": "UNRESOLVED",
+    "consolidation_rollup_receipt_sha256": "aefda95c3ffc5b9d7f0e27e17e20b1040948f920d5d2a45fd9357eb292749fad",
+    "matching_manifest_receipt_sha256": "7a9825fd336356ac528255b46866223b9385b86a42c6f094943ec1bfaa3b33c8",
+    "matching_stream_receipt_sha256": "9881dd9166778d0e51e9ac7e47a312334b3c832c45b5359297e551679c0d1e52"
+  },
+  "observed_outputs": {
+    "shortened-tail.draft.public": {
+      "bytes": 636,
+      "sha256": "8bf98c213d4240bbfab9100b22ce485d613a47c45e76aaeb8bf548e088a49297"
+    },
+    "shortened-tail.draft.witness": {
+      "bytes": 3144,
+      "sha256": "91fe1816c033a88314c22a19237d9a1162d6734c5736941f0fba0e791463f37d"
+    }
+  },
+  "prepared_companion": "1233dda243df423727657993cdc9fa2046de8b8b",
+  "qualification": {
+    "fresh_native_seed_export": "NOT_RUN",
+    "native_plonk_wrap": "NOT_RUN"
+  },
+  "replay_manifest": {
+    "actual_exit": 0,
+    "bytes": 453,
+    "sha256": "a09e3a8e18a61ba667023b51643fb9e49329dc06a4b6c4aa2681434cb4749407"
+  },
+  "replay_stream": {
+    "actual_exit": 0,
+    "bytes": 3780,
+    "sha256": "cb27faf2c5a44460d405b108fc64e8069b75016919f26c46c6935298e35e3740"
+  },
+  "runtime": {
+    "client": {
+      "repository": "Zeno-L2/zeno-client-ts",
+      "revision": "62e07ed81b1fa561274847bf7e198ce5c7af5aac"
+    },
+    "gas_table_sha256": "1a1cab016d17033fddea289e0e56ba8d382a61f6bf8d65f6b939012b905cbe02",
+    "node": "v26.5.0",
+    "sdk": {
+      "repository": "digitalSloth/znn-typescript-sdk",
+      "revision": "75cd2565bd388c1df6b441bfcc1670e8da483c77"
+    }
+  },
+  "schema": "zeno:r4-checkpoint-tail-seed-bundle-replay:v1",
+  "scope": "Normal Node replay of the retained synthetic seed bundle from pinned Git trees.",
+  "seed_manifest_sha256": "39bd4a21669f13b68fcab185433c83267f823f3c3539809f9a5e1a5142694d3a",
+  "source_trees": {
+    "client": {
+      "bytes": 580938,
+      "files": 55,
+      "tree": "47514d63cd023c33281c9f9a9d199abe09da0679"
+    },
+    "client_deps": {
+      "bytes": 101549700,
+      "files": 6829,
+      "lock_entries": 224
+    },
+    "companion": {
+      "bytes": 4806644,
+      "files": 183,
+      "tree": "1cf3d84447eef66d734be05c1001676803af2680"
+    },
+    "sdk": {
+      "bytes": 1296602,
+      "files": 225,
+      "tree": "979909443a43fc08bf59c07b59559c85ecb0765c"
+    },
+    "sdk_deps": {
+      "bytes": 120872807,
+      "files": 10539,
+      "lock_entries": 362
+    }
+  },
+  "unit_tests": {
+    "actual_exit": 0,
+    "capture_sha256": "9fca1ad48a9d29205f2487d4b367eb050b8c5b759b7b4748cbe1e0f75c6888d8",
+    "fail": 0,
+    "pass": 63,
+    "skipped": 0,
+    "tests": 63
+  }
+}

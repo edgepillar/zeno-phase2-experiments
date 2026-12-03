@@ -1,0 +1,101 @@
+# Reproduce the synthetic SP1 checkpoint tail
+
+## Guest source and compiler inputs
+
+The [guest workspace](research/proving/sp1-wasm) and its
+[settlement-claim dependency](research/proving/settlement-claim)
+contain the 29 files pinned by the retained source inventory. The
+inventory ties the archived ELF to the Rust sources, Cargo locks
+and embedded deployment compiler.
+
+[Source inventory](research/proving/sp1-plonk/checkpoint-tail-guest-source.json) ·
+[Handoff manifest](research/proving/sp1-plonk/checkpoint-tail-handoff.json) ·
+[Earlier isolated build results](research/proving/sp1-plonk/checkpoint-tail-elf-build.json)
+
+Use Go 1.25.14 and an isolated checkout of
+[zeno-executor at a14bf0e](https://github.com/Zeno-L2/zeno-executor/tree/a14bf0e08dad8eabeb1a0e0add9bbaf1e2adac9f).
+Set `EXECUTOR` and `COMPANION` to absolute checkout paths and
+`WORK` to an empty managed build directory. Use the executor gas
+table at `plugins/wasm/internal/module/wasm-gas-table-v1.json`.
+Its SHA-256 is
+`1a1cab016d17033fddea289e0e56ba8d382a61f6bf8d65f6b939012b905cbe02`.
+
+```sh
+export GOWORK=off GOTOOLCHAIN=local
+MODULE="$EXECUTOR/plugins/wasm/internal/module"
+GAS_TABLE="$MODULE/wasm-gas-table-v1.json"
+COMPILER="$WORK/deployment-compiler"
+mkdir -p "$COMPILER/plugins/wasm/internal/module" \
+  "$COMPILER/plugins/wasm/internal/engine" "$COMPILER/plugins/wasm/compiler"
+cp "$EXECUTOR/go.mod" "$EXECUTOR/go.sum" "$COMPILER/"
+for source in "$MODULE"/*.go; do
+  case "$source" in *_test.go) continue ;; esac
+  cp "$source" "$COMPILER/plugins/wasm/internal/module/"
+done
+cp "$GAS_TABLE" "$COMPILER/plugins/wasm/internal/module/wasm-gas-table-v1.json"
+cp "$EXECUTOR/plugins/wasm/internal/engine/compile.go" "$COMPILER/plugins/wasm/internal/engine/"
+cp "$COMPANION/research/proving/sp1-wasm/testdata/executor-compiler-main.go" \
+  "$COMPILER/plugins/wasm/compiler/main.go"
+COMPILER_WASM="$WORK/deploy-compiler.wasm"
+(
+  cd "$COMPILER"
+  GOOS=wasip1 GOARCH=wasm CGO_ENABLED=0 go build -mod=readonly -trimpath -buildvcs=false \
+    -ldflags='-s -w -buildid=' -o "$COMPILER_WASM" ./plugins/wasm/compiler
+)
+```
+
+The pinned compiler output is 5,023,639 bytes with SHA-256
+`72eb8cf885a7bb95882e0c0e0f39877587268aabad37a7e41893285b20c3aa2c`.
+
+## Check the standalone guest inputs
+
+Use the full Git commit ID of this companion checkout as
+`COMPANION_REVISION`. Run the [build driver](research/proving/sp1-plonk/build_guest.py)
+for each profile. The input check verifies source and lockfile
+digests without invoking Cargo.
+
+```sh
+MANIFEST="$COMPANION/research/proving/sp1-plonk/checkpoint-tail-handoff.json"
+MANIFEST_SHA256=e46baf02d1dcfd5e52fb86290d130d19318a5791e51344ac6d74202de5c3afb4
+for profile in archived-layout relocatable; do
+  python3 -B "$COMPANION/research/proving/sp1-plonk/build_guest.py" \
+    "$MANIFEST" "$MANIFEST_SHA256" "$COMPANION" "$COMPANION_REVISION" \
+    "$GAS_TABLE" "$COMPILER_WASM" --profile "$profile" --standalone-sources
+done
+```
+
+The archived layout expects the historical handoff ELF. The
+relocatable layout uses the separately recorded paired-build ELF.
+For an actual Darwin arm64 guest build, use Cargo 1.99.1 and the
+[Succinct Rust toolchain](https://github.com/succinctlabs/rust/releases/tag/succinct-1.96.0-64bit-v3).
+Append `--scratch "$GUEST_WORK" --build-tools "$CARGO_HOST" "$SUCCINCT_TOOLCHAIN/bin/rustc"`
+with an empty managed build directory. Retain the actual Cargo exit,
+ELF byte count and digest for the selected profile.
+
+[Relocatable build evidence](research/proving/sp1-plonk/relocatable-guest-reproduction-results.json) ·
+[Archived execution evidence](research/proving/sp1-plonk/archived-checkpoint-tail-execution-results.json)
+
+## Replay the synthetic checkpoint seeds
+
+Use Node.js 26.5.0 with the pinned dependencies of
+[zeno-client-ts](https://github.com/Zeno-L2/zeno-client-ts/tree/62e07ed81b1fa561274847bf7e198ce5c7af5aac)
+and the [TypeScript SDK](https://github.com/digitalSloth/znn-typescript-sdk/tree/75cd2565bd388c1df6b441bfcc1670e8da483c77).
+Set `CLIENT_CHECKOUT` and `SDK_CHECKOUT` to those checkouts.
+From the companion root, run the generator against the supplied
+synthetic seed files.
+
+```sh
+SEEDS=research/proving/sp1-wasm/testdata/checkpoint-tail-seeds
+node --import "$CLIENT_CHECKOUT/node_modules/tsx/dist/loader.mjs" \
+  research/proving/sp1-wasm/testdata/prepare-shortened-batch-replay.mjs \
+  "$CLIENT_CHECKOUT" "$SDK_CHECKOUT" "$GAS_TABLE" \
+  --checkpoint-tail-draft manifest --seed-files \
+  "$SEEDS/batch-main.witness" "$SEEDS/batch-main.public" "$SEEDS/batch-resume.public"
+```
+
+The retained replay produced the 3,144-byte witness and 636-byte
+public claim recorded in the seed manifest. Native compression and
+a Zeno checkpoint PLONK wrap remain open.
+
+[Seed manifest](research/proving/sp1-wasm/testdata/checkpoint-tail-seeds/manifest.json) ·
+[Replay evidence](research/proving/sp1-plonk/checkpoint-tail-seed-replay.json)

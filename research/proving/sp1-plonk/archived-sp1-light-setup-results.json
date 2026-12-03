@@ -1,0 +1,57 @@
+{
+  "qualification": {
+    "archived_elf_exact_rebuild": "NOT_ESTABLISHED",
+    "archived_guest_setup": "PASS",
+    "native_plonk_wrap": "NOT_RUN",
+    "native_settlement": "NOT_RUN"
+  },
+  "receipt": {
+    "checked_cli_archive": {
+      "bytes": 18135238,
+      "sha256": "250cb4ff9f62f849995e939b3b501d394159fe2dedd9caaf9e73dba19004a462"
+    },
+    "command": {
+      "actual_exit": 0,
+      "output_complete": true,
+      "state": "COMPLETE",
+      "stdout": {
+        "bytes": 90,
+        "sha256": "7c6aea29ea01f42c1790a77990baae5d09d694f1bf519472157a606945a9887f"
+      }
+    },
+    "elf": {
+      "bytes": 8516112,
+      "sha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc"
+    },
+    "executable": {
+      "bytes": 48965616,
+      "sha256": "a2ae8c8c226e59e85aeeaef1677b22b02aa1fcf80a146a105bc302118d03eb09"
+    },
+    "platform": "darwin_arm64",
+    "record_type": "SP1_SETUP_HANDOFF_V1",
+    "release_asset": {
+      "asset_id": 669532969,
+      "bytes": 18135238,
+      "commit": "d83ed91f96701209613720708f36ffce0e98ed33",
+      "platform": "darwin_arm64",
+      "sha256": "250cb4ff9f62f849995e939b3b501d394159fe2dedd9caaf9e73dba19004a462",
+      "tag": "v6.10.0",
+      "url": "https://github.com/succinctlabs/sp1/releases/download/v6.10.0/cargo_prove_v6.10.0_darwin_arm64.tar.gz"
+    },
+    "setup": {
+      "elfSha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc",
+      "programVKey": "009c641278503873fc90f85f2cb5e87d7497502b90c8bcd344227d32f24f70c5"
+    },
+    "setup_engine": "light",
+    "status": "COMPLETE"
+  },
+  "retained_stdout_hex": "566572696669636174696f6e204b657920486173683a0a3078303039633634313237383530333837336663393066383566326362356538376437343937353032623930633862636433343432323764333266323466373063350a",
+  "schema": "zeno:r4-archived-sp1-light-setup-results:v1",
+  "scope": "Official Darwin arm64 SP1 v6.10.0 light setup for the pinned archived synthetic guest.",
+  "source_pins": {
+    "bind_replay.py": "38a70c6c5e1001c5c53e83c286fae77ad997423032ff4209f7271351a6d1bc1c",
+    "program_setup.py": "4ccff12334e30063ab747d834a804a5256040118104b6a79a4bcbba880d1c940",
+    "proof_run.py": "68bc05c784bb0dda09138cb85a08c19a25ffd1c43ce92844d1edf88fbf54c051"
+  },
+  "source_revision": "ca2aa472fb9c1fd8aa4395f0a7419917904e0675"
+}

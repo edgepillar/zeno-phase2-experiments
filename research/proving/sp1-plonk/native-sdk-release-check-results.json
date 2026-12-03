@@ -1,0 +1,193 @@
+{
+  "baseline": {
+    "actual_exit": 101,
+    "failure_stage": "NESTED_CARGO_LAUNCH",
+    "output_complete": true
+  },
+  "cargo_actual_exit": 0,
+  "check_arguments": [
+    "check",
+    "--release",
+    "--locked",
+    "--bin",
+    "zeno_shortened_batch",
+    "--message-format=json"
+  ],
+  "compiler_artifact_events": 728,
+  "features": {
+    "sp1_core_executor_runner": [
+      "default"
+    ],
+    "sp1_recursion_gnark_ffi": [
+      "native"
+    ],
+    "sp1_sdk": [
+      "native-gnark"
+    ],
+    "zeno_shortened_batch": []
+  },
+  "generated_bindings": {
+    "bytes": 153371,
+    "sha256": "6a496fda7e2439994cdcfcf662679508e00999d5878c613f386ab834c16ce50c"
+  },
+  "gnark_ffi": {
+    "archive": {
+      "bytes": 57848,
+      "sha256": "e56340adcfa47da2f24dde5da6b6bfd25bb3a80b3c9deb3b8ad6a518effa6b7f"
+    },
+    "source_commit": "d83ed91f96701209613720708f36ffce0e98ed33",
+    "source_files": {
+      "build.rs": {
+        "bytes": 4838,
+        "sha256": "e3b993e3db0d582756aa4bd1eb4e1cbf310698aafa8a6d3c0c216bc0dcd30cb9"
+      },
+      "go/go.mod": {
+        "bytes": 1197,
+        "sha256": "b1286654011c91fadc9178174fdd3e2475bcfe37d36b9045d79ff3e775cd7d39"
+      },
+      "go/go.sum": {
+        "bytes": 6067,
+        "sha256": "5e19d9a86d7a07302aab453b64c6ff5393e082df7c3a146d913ab6f6e6ed862c"
+      }
+    }
+  },
+  "lock_pin": {
+    "bytes": 135342,
+    "sha256": "7a15aa62af1181054339ded3e53ec1c97c42cf65ba8e731b92df580c6c026ad4"
+  },
+  "native_ffi_archive": {
+    "bytes": 49835720,
+    "sha256": "e99edf112fa99d76ec7cccd3cc51796aca7f6acd30a63af5948ed6502c726ba0"
+  },
+  "native_ffi_header": {
+    "bytes": 3120,
+    "sha256": "c45c0d0b9a3c46e1255ee6702a45a2d660a25e04205e7210745499c2b1f1105e"
+  },
+  "nested_toolchain_smoke": {
+    "actual_exit": 0,
+    "distinct_binary_inodes": true,
+    "regular_tree": true,
+    "stage": "nested_cargo_path_smoke"
+  },
+  "output_complete": true,
+  "preceding_attempt": {
+    "actual_exit": 101,
+    "failure_stage": "PROTOC_NOT_AVAILABLE",
+    "output_complete": true
+  },
+  "producer_source": {
+    "bytes": 9475,
+    "path": "research/proving/sp1-plonk/zeno_shortened_batch.rs",
+    "revision": "ffa147c99e3ff6dc4d5c82a3cd8531af753e7636",
+    "sha256": "e083bb9192a1557b951c3f62cb7051f409c366e1a90760d24893155e4d4109c0"
+  },
+  "profile": "published_sdk_native_gnark_darwin_arm64",
+  "protoc_control": {
+    "actual_exit": 0,
+    "architecture": "arm64",
+    "archive": {
+      "bytes": 2290923,
+      "sha256": "249c2811e9a82b06a8a23a1a8c11e6016fbafd3dbf5a461580d20376f67b865e"
+    },
+    "archive_decoded_bytes": 8760662,
+    "archive_entries": 22,
+    "binary": {
+      "bytes": 8639856,
+      "sha256": "82bc79ec487cafffd7ff7f63265a4549179c38ff10e2eaf98b3b5e842c4ce473"
+    },
+    "descriptor": {
+      "bytes": 372,
+      "sha256": "bd8fcca2ee65423ba6b3d4f11172389ab163b66daa9021baf5b0b97cd930252d"
+    },
+    "stage": "protoc_smoke",
+    "standard_include": {
+      "bytes": 6449,
+      "sha256": "14052c6042c1dd2d0b50245f2812eaab6eaf82db0b6e8ce483eae527f73b6ee8"
+    },
+    "version": "libprotoc 29.4"
+  },
+  "protoc_source": {
+    "bytes": 2290923,
+    "checksum_source": "https://github.com/aspect-build/toolchains_protoc/blob/62147011ad679dfe9ce272458ead6d7569a7070c/protoc/private/versions.bzl",
+    "github_release_asset_id": 239014940,
+    "sha384_sri": "sha384-vMizOzUxo2WTQMAoxFlbQrqsZIwOmWagtSA8zNqZVggryYQPdPiw303gDUdawLMc",
+    "sp1_ci_source": "https://github.com/succinctlabs/sp1/blob/d83ed91f96701209613720708f36ffce0e98ed33/.github/actions/setup/action.yml#L195-L200",
+    "url": "https://github.com/protocolbuffers/protobuf/releases/download/v29.4/protoc-29.4-osx-aarch_64.zip",
+    "version": "29.4"
+  },
+  "qualification": {
+    "embedded_native_runner": "PASS",
+    "linked_prover_binary": "NOT_RUN",
+    "native_plonk_wrap": "NOT_RUN",
+    "native_rust_bindings": "PASS",
+    "nested_cargo_path_smoke": "PASS",
+    "protoc_29_4_smoke": "PASS",
+    "published_sdk_typecheck": "PASS",
+    "sdk_native_go_ffi_archive": "PASS",
+    "upstream_linux_workspace_build": "NOT_RUN"
+  },
+  "qualification_worker_exit": 0,
+  "reused_cargo_lock": {
+    "bytes": 135342,
+    "sha256": "7a15aa62af1181054339ded3e53ec1c97c42cf65ba8e731b92df580c6c026ad4"
+  },
+  "runner": {
+    "archive": {
+      "bytes": 37936,
+      "sha256": "32945178fe9179e404de98f9408ba1153ecc4a6ccf21242a3767b6641e711408"
+    },
+    "source_commit": "d83ed91f96701209613720708f36ffce0e98ed33",
+    "source_files": {
+      "build.rs": {
+        "bytes": 5365,
+        "sha256": "7abd5a34008416f024bc8caecf386fd578e79db30ff2be0d3705895b246ca325"
+      }
+    }
+  },
+  "runner_arch": "arm64",
+  "runner_binary": {
+    "archive": {
+      "bytes": 26206,
+      "sha256": "10dfc42bdc4990b5069bf3911489a3f8d75c6a53b4d5befb012134c30138c484"
+    },
+    "source_commit": "d83ed91f96701209613720708f36ffce0e98ed33",
+    "source_files": {
+      "Cargo.lock": {
+        "bytes": 82395,
+        "sha256": "7f8f62f4965251f5d1b8542191037b64a88453650d23aa31a4386bb9e3fad9ca"
+      },
+      "src/main.rs": {
+        "bytes": 4549,
+        "sha256": "44e10f8f3fa7d4119ffe2cd5fe326fd775511a87e0c5b3045706d40e983d9101"
+      }
+    }
+  },
+  "runner_executable": {
+    "bytes": 466368,
+    "sha256": "2ba7a9fbe83efa739a046577a71d252b1cba372641abe72b0fb9f7278963144d"
+  },
+  "sp1_sdk": {
+    "archive": {
+      "bytes": 215542,
+      "sha256": "699ee2e78537efab20f76aa2049058aa5fa803c804cc6cd4bce25a50ee59c341"
+    },
+    "source_commit": "d83ed91f96701209613720708f36ffce0e98ed33",
+    "source_files": {
+      "Cargo.toml.orig": {
+        "bytes": 3888,
+        "sha256": "1c50e5c02dc18f568b0b1e0995e076b64a9f488229628ca02f37e1eb5db6782d"
+      },
+      "src/lib.rs": {
+        "bytes": 15499,
+        "sha256": "179ffb4c53545ee33237103ed56dfe6fcfaec94b094c40fd42611a724f19a6fc"
+      }
+    }
+  },
+  "versions": {
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+    "clang": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "go": "go version go1.25.14 darwin/arm64",
+    "macos_sdk": "27.2",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
+  }
+}
