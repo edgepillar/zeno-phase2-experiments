@@ -1,0 +1,938 @@
+{
+  "benchmark_date": "2026-11-29",
+  "platform": "Darwin arm64, virtualized Apple M4 Max",
+  "measurement_scope": "single-process in-memory, synthetic pre-sorted roots and membership hash replay",
+  "harness_sha256": {
+    "smt_bench_test.go": "f3801038fac227ef3cb04d6e261b24365fe4b9c58ec5202ef2c9f67078e99e08",
+    "smt-bench.mts": "b6ef0e11857b5e12066e7def5557f6fa4e7b25f78ccedb939a3fe8db03313842"
+  },
+  "recorded_run_receipts": {
+    "go": {
+      "actual_exit": 0,
+      "output_complete": true,
+      "stdout_sha256": "60cae92112a3b46aae3cb4ca3ce79387c0312c00ab4567044ea39575d7ce8ed0"
+    },
+    "typescript": {
+      "actual_exit": 0,
+      "output_complete": true,
+      "stdout_sha256": "d801c3f79123c68b74095cb12dfa798710b720095f5c0f6ff4c227384752b40a"
+    }
+  },
+  "go_runtime": [
+    "go version go1.25.14 darwin/arm64",
+    "golang.org/x/crypto v0.31.0"
+  ],
+  "typescript_runtime": {
+    "node": "v26.5.0",
+    "platform": "darwin",
+    "architecture": "arm64",
+    "noble": "1.8.0"
+  },
+  "sdk_v1_valid_proofs": 17,
+  "model": [
+    {
+      "build": {
+        "leaf_hashes": 1024,
+        "branch_hashes": 252019,
+        "singleton_padding": 250521,
+        "permutations": 253043
+      },
+      "depth_max": 17,
+      "depth_sum": 10559,
+      "fold": {
+        "leaf_hashes": 930,
+        "branch_hashes": 238080,
+        "singleton_padding": 227521,
+        "permutations": 239010
+      },
+      "profile": "full",
+      "root": "a65ef2ca52b26c14f92123888c6582180c4acb0f7168e34b5009362e7af0062b",
+      "size": 1024,
+      "witnesses": 930
+    },
+    {
+      "build": {
+        "leaf_hashes": 1024,
+        "branch_hashes": 1498,
+        "singleton_padding": 0,
+        "permutations": 2522
+      },
+      "depth_max": 17,
+      "depth_sum": 10559,
+      "fold": {
+        "leaf_hashes": 930,
+        "branch_hashes": 10559,
+        "singleton_padding": 0,
+        "permutations": 11489
+      },
+      "profile": "compressed",
+      "root": "45784ddb0bc8891f3a7fd5d0bf99bde1da6f7464803b94000f34eb037216afb8",
+      "size": 1024,
+      "witnesses": 930
+    },
+    {
+      "build": {
+        "leaf_hashes": 4096,
+        "branch_hashes": 999726,
+        "singleton_padding": 993716,
+        "permutations": 1003822
+      },
+      "depth_max": 22,
+      "depth_sum": 12387,
+      "fold": {
+        "leaf_hashes": 930,
+        "branch_hashes": 238080,
+        "singleton_padding": 225693,
+        "permutations": 239010
+      },
+      "profile": "full",
+      "root": "a83327f8bb885f0ce57a5fcc4e94733a88e5a8727423c6a1c1a8c881e8bf87c3",
+      "size": 4096,
+      "witnesses": 930
+    },
+    {
+      "build": {
+        "leaf_hashes": 4096,
+        "branch_hashes": 6010,
+        "singleton_padding": 0,
+        "permutations": 10106
+      },
+      "depth_max": 22,
+      "depth_sum": 12387,
+      "fold": {
+        "leaf_hashes": 930,
+        "branch_hashes": 12387,
+        "singleton_padding": 0,
+        "permutations": 13317
+      },
+      "profile": "compressed",
+      "root": "37f431d6b4d9606b9dae334a4778dc03e4a9283f1caf6673f994940d10709cd8",
+      "size": 4096,
+      "witnesses": 930
+    }
+  ],
+  "timings": [
+    {
+      "language": "go",
+      "workload": "build",
+      "size": 1024,
+      "speedup": 90.59629650965557,
+      "full": {
+        "samples": [
+          {
+            "iterations": 3,
+            "ns_per_op": 70769750,
+            "bytes_per_op": 226944,
+            "allocs_per_op": 3546
+          },
+          {
+            "iterations": 3,
+            "ns_per_op": 71187333,
+            "bytes_per_op": 226944,
+            "allocs_per_op": 3546
+          },
+          {
+            "iterations": 3,
+            "ns_per_op": 70327764,
+            "bytes_per_op": 226944,
+            "allocs_per_op": 3546
+          },
+          {
+            "iterations": 3,
+            "ns_per_op": 71565194,
+            "bytes_per_op": 226944,
+            "allocs_per_op": 3546
+          },
+          {
+            "iterations": 3,
+            "ns_per_op": 69502222,
+            "bytes_per_op": 226944,
+            "allocs_per_op": 3546
+          }
+        ],
+        "median_ns": 70769750,
+        "min_ns": 69502222,
+        "max_ns": 71565194
+      },
+      "compressed": {
+        "samples": [
+          {
+            "iterations": 277,
+            "ns_per_op": 783033,
+            "bytes_per_op": 243328,
+            "allocs_per_op": 3546
+          },
+          {
+            "iterations": 278,
+            "ns_per_op": 775635,
+            "bytes_per_op": 243328,
+            "allocs_per_op": 3546
+          },
+          {
+            "iterations": 273,
+            "ns_per_op": 781155,
+            "bytes_per_op": 243328,
+            "allocs_per_op": 3546
+          },
+          {
+            "iterations": 273,
+            "ns_per_op": 782688,
+            "bytes_per_op": 243328,
+            "allocs_per_op": 3546
+          },
+          {
+            "iterations": 274,
+            "ns_per_op": 776135,
+            "bytes_per_op": 243328,
+            "allocs_per_op": 3546
+          }
+        ],
+        "median_ns": 781155,
+        "min_ns": 775635,
+        "max_ns": 783033
+      }
+    },
+    {
+      "language": "go",
+      "workload": "build",
+      "size": 4096,
+      "speedup": 86.92968111201962,
+      "full": {
+        "samples": [
+          {
+            "iterations": 1,
+            "ns_per_op": 279757416,
+            "bytes_per_op": 908928,
+            "allocs_per_op": 14202
+          },
+          {
+            "iterations": 1,
+            "ns_per_op": 275924625,
+            "bytes_per_op": 908928,
+            "allocs_per_op": 14202
+          },
+          {
+            "iterations": 1,
+            "ns_per_op": 276419000,
+            "bytes_per_op": 908928,
+            "allocs_per_op": 14202
+          },
+          {
+            "iterations": 1,
+            "ns_per_op": 272074708,
+            "bytes_per_op": 908928,
+            "allocs_per_op": 14202
+          },
+          {
+            "iterations": 1,
+            "ns_per_op": 277597417,
+            "bytes_per_op": 908928,
+            "allocs_per_op": 14202
+          }
+        ],
+        "median_ns": 276419000,
+        "min_ns": 272074708,
+        "max_ns": 279757416
+      },
+      "compressed": {
+        "samples": [
+          {
+            "iterations": 69,
+            "ns_per_op": 3183196,
+            "bytes_per_op": 974464,
+            "allocs_per_op": 14202
+          },
+          {
+            "iterations": 78,
+            "ns_per_op": 3231491,
+            "bytes_per_op": 974464,
+            "allocs_per_op": 14202
+          },
+          {
+            "iterations": 61,
+            "ns_per_op": 3179800,
+            "bytes_per_op": 974464,
+            "allocs_per_op": 14202
+          },
+          {
+            "iterations": 67,
+            "ns_per_op": 3159792,
+            "bytes_per_op": 974464,
+            "allocs_per_op": 14202
+          },
+          {
+            "iterations": 73,
+            "ns_per_op": 3169762,
+            "bytes_per_op": 974464,
+            "allocs_per_op": 14202
+          }
+        ],
+        "median_ns": 3179800,
+        "min_ns": 3159792,
+        "max_ns": 3231491
+      }
+    },
+    {
+      "language": "go",
+      "workload": "fold930",
+      "size": 4096,
+      "speedup": 17.997312798483975,
+      "full": {
+        "samples": [
+          {
+            "iterations": 3,
+            "ns_per_op": 65693222,
+            "bytes_per_op": 59520,
+            "allocs_per_op": 930
+          },
+          {
+            "iterations": 3,
+            "ns_per_op": 66697847,
+            "bytes_per_op": 59520,
+            "allocs_per_op": 930
+          },
+          {
+            "iterations": 3,
+            "ns_per_op": 66498667,
+            "bytes_per_op": 59520,
+            "allocs_per_op": 930
+          },
+          {
+            "iterations": 3,
+            "ns_per_op": 66902000,
+            "bytes_per_op": 59520,
+            "allocs_per_op": 930
+          },
+          {
+            "iterations": 3,
+            "ns_per_op": 66480861,
+            "bytes_per_op": 59520,
+            "allocs_per_op": 930
+          }
+        ],
+        "median_ns": 66498667,
+        "min_ns": 65693222,
+        "max_ns": 66902000
+      },
+      "compressed": {
+        "samples": [
+          {
+            "iterations": 54,
+            "ns_per_op": 3694922,
+            "bytes_per_op": 74400,
+            "allocs_per_op": 930
+          },
+          {
+            "iterations": 50,
+            "ns_per_op": 3693441,
+            "bytes_per_op": 74400,
+            "allocs_per_op": 930
+          },
+          {
+            "iterations": 56,
+            "ns_per_op": 3744010,
+            "bytes_per_op": 74400,
+            "allocs_per_op": 930
+          },
+          {
+            "iterations": 57,
+            "ns_per_op": 3708825,
+            "bytes_per_op": 74400,
+            "allocs_per_op": 930
+          },
+          {
+            "iterations": 57,
+            "ns_per_op": 3674221,
+            "bytes_per_op": 74400,
+            "allocs_per_op": 930
+          }
+        ],
+        "median_ns": 3694922,
+        "min_ns": 3674221,
+        "max_ns": 3744010
+      }
+    },
+    {
+      "language": "typescript",
+      "workload": "build",
+      "size": 1024,
+      "speedup": 94.78057121746247,
+      "full": {
+        "samples": [
+          {
+            "sample": 1,
+            "iterations": 1,
+            "ns_per_op": 837798083
+          },
+          {
+            "sample": 2,
+            "iterations": 1,
+            "ns_per_op": 817746834
+          },
+          {
+            "sample": 3,
+            "iterations": 1,
+            "ns_per_op": 817572792
+          },
+          {
+            "sample": 4,
+            "iterations": 1,
+            "ns_per_op": 823530375
+          },
+          {
+            "sample": 5,
+            "iterations": 1,
+            "ns_per_op": 825405625
+          }
+        ],
+        "median_ns": 823530375,
+        "min_ns": 817572792,
+        "max_ns": 837798083
+      },
+      "compressed": {
+        "samples": [
+          {
+            "sample": 1,
+            "iterations": 21,
+            "ns_per_op": 8653476
+          },
+          {
+            "sample": 2,
+            "iterations": 21,
+            "ns_per_op": 8716893
+          },
+          {
+            "sample": 3,
+            "iterations": 21,
+            "ns_per_op": 8688810
+          },
+          {
+            "sample": 4,
+            "iterations": 21,
+            "ns_per_op": 8705260
+          },
+          {
+            "sample": 5,
+            "iterations": 22,
+            "ns_per_op": 8566530
+          }
+        ],
+        "median_ns": 8688810,
+        "min_ns": 8566530,
+        "max_ns": 8716893
+      }
+    },
+    {
+      "language": "typescript",
+      "workload": "build",
+      "size": 4096,
+      "speedup": 93.5155756416005,
+      "full": {
+        "samples": [
+          {
+            "sample": 1,
+            "iterations": 1,
+            "ns_per_op": 3259991541
+          },
+          {
+            "sample": 2,
+            "iterations": 1,
+            "ns_per_op": 3279308708
+          },
+          {
+            "sample": 3,
+            "iterations": 1,
+            "ns_per_op": 3355788958
+          },
+          {
+            "sample": 4,
+            "iterations": 1,
+            "ns_per_op": 3266804292
+          },
+          {
+            "sample": 5,
+            "iterations": 1,
+            "ns_per_op": 3265922250
+          }
+        ],
+        "median_ns": 3266804292,
+        "min_ns": 3259991541,
+        "max_ns": 3355788958
+      },
+      "compressed": {
+        "samples": [
+          {
+            "sample": 1,
+            "iterations": 6,
+            "ns_per_op": 34794403
+          },
+          {
+            "sample": 2,
+            "iterations": 6,
+            "ns_per_op": 34933264
+          },
+          {
+            "sample": 3,
+            "iterations": 6,
+            "ns_per_op": 35049868
+          },
+          {
+            "sample": 4,
+            "iterations": 6,
+            "ns_per_op": 36321861
+          },
+          {
+            "sample": 5,
+            "iterations": 6,
+            "ns_per_op": 34787611
+          }
+        ],
+        "median_ns": 34933264,
+        "min_ns": 34787611,
+        "max_ns": 36321861
+      }
+    },
+    {
+      "language": "typescript",
+      "workload": "fold930",
+      "size": 4096,
+      "speedup": 17.041752677280538,
+      "full": {
+        "samples": [
+          {
+            "sample": 1,
+            "iterations": 1,
+            "ns_per_op": 788053541
+          },
+          {
+            "sample": 2,
+            "iterations": 1,
+            "ns_per_op": 774877167
+          },
+          {
+            "sample": 3,
+            "iterations": 1,
+            "ns_per_op": 779481417
+          },
+          {
+            "sample": 4,
+            "iterations": 1,
+            "ns_per_op": 781103916
+          },
+          {
+            "sample": 5,
+            "iterations": 1,
+            "ns_per_op": 773144875
+          }
+        ],
+        "median_ns": 779481417,
+        "min_ns": 773144875,
+        "max_ns": 788053541
+      },
+      "compressed": {
+        "samples": [
+          {
+            "sample": 1,
+            "iterations": 4,
+            "ns_per_op": 47753333
+          },
+          {
+            "sample": 2,
+            "iterations": 4,
+            "ns_per_op": 45049917
+          },
+          {
+            "sample": 3,
+            "iterations": 4,
+            "ns_per_op": 46239604
+          },
+          {
+            "sample": 4,
+            "iterations": 4,
+            "ns_per_op": 45739510
+          },
+          {
+            "sample": 5,
+            "iterations": 5,
+            "ns_per_op": 44831175
+          }
+        ],
+        "median_ns": 45739510,
+        "min_ns": 44831175,
+        "max_ns": 47753333
+      }
+    }
+  ],
+  "projections": [
+    {
+      "scenario": "64 illustrative inputs",
+      "witnesses": 930,
+      "leaves": 1048576,
+      "mean_terminal_depth": 21.33274669454504,
+      "full_permutations": 239010,
+      "compressed_expected_permutations": 20769.454425926888,
+      "expected_ratio": 11.507764965729647,
+      "expected_padding_removed": 234.66725330545495
+    },
+    {
+      "scenario": "64 high-volume modeled inputs",
+      "witnesses": 369024,
+      "leaves": 2097152,
+      "mean_terminal_depth": 22.33274703848899,
+      "full_permutations": 94839168,
+      "compressed_expected_permutations": 8610343.64313136,
+      "expected_ratio": 11.014562476336826,
+      "expected_padding_removed": 233.667252961511
+    }
+  ],
+  "published_sdk_replay": {
+    "source_commit": "75cd2565bd388c1df6b441bfcc1670e8da483c77",
+    "source_module_count": 7,
+    "fixture_matches_benchmark_candidate": true,
+    "run": "Unmodified TypeScript harness with a memory-only esbuild bundle of the published SDK",
+    "esbuild_version": "0.28.1",
+    "runtime": {
+      "node": "v26.5.0",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "noble": "1.8.0"
+    },
+    "actual_exit": 0,
+    "output_complete": true,
+    "sdk_v1_valid_proofs": 17,
+    "model": [
+      {
+        "size": 1024,
+        "profile": "full",
+        "root": "a65ef2ca52b26c14f92123888c6582180c4acb0f7168e34b5009362e7af0062b",
+        "build": {
+          "leaf_hashes": 1024,
+          "branch_hashes": 252019,
+          "singleton_padding": 250521,
+          "permutations": 253043
+        },
+        "fold": {
+          "leaf_hashes": 930,
+          "branch_hashes": 238080,
+          "singleton_padding": 227521,
+          "permutations": 239010
+        },
+        "witnesses": 930,
+        "depth_sum": 10559,
+        "depth_max": 17
+      },
+      {
+        "size": 1024,
+        "profile": "compressed",
+        "root": "45784ddb0bc8891f3a7fd5d0bf99bde1da6f7464803b94000f34eb037216afb8",
+        "build": {
+          "leaf_hashes": 1024,
+          "branch_hashes": 1498,
+          "singleton_padding": 0,
+          "permutations": 2522
+        },
+        "fold": {
+          "leaf_hashes": 930,
+          "branch_hashes": 10559,
+          "singleton_padding": 0,
+          "permutations": 11489
+        },
+        "witnesses": 930,
+        "depth_sum": 10559,
+        "depth_max": 17
+      },
+      {
+        "size": 4096,
+        "profile": "full",
+        "root": "a83327f8bb885f0ce57a5fcc4e94733a88e5a8727423c6a1c1a8c881e8bf87c3",
+        "build": {
+          "leaf_hashes": 4096,
+          "branch_hashes": 999726,
+          "singleton_padding": 993716,
+          "permutations": 1003822
+        },
+        "fold": {
+          "leaf_hashes": 930,
+          "branch_hashes": 238080,
+          "singleton_padding": 225693,
+          "permutations": 239010
+        },
+        "witnesses": 930,
+        "depth_sum": 12387,
+        "depth_max": 22
+      },
+      {
+        "size": 4096,
+        "profile": "compressed",
+        "root": "37f431d6b4d9606b9dae334a4778dc03e4a9283f1caf6673f994940d10709cd8",
+        "build": {
+          "leaf_hashes": 4096,
+          "branch_hashes": 6010,
+          "singleton_padding": 0,
+          "permutations": 10106
+        },
+        "fold": {
+          "leaf_hashes": 930,
+          "branch_hashes": 12387,
+          "singleton_padding": 0,
+          "permutations": 13317
+        },
+        "witnesses": 930,
+        "depth_sum": 12387,
+        "depth_max": 22
+      }
+    ],
+    "timings": [
+      {
+        "sample": 1,
+        "profile": "full",
+        "size": 1024,
+        "workload": "build",
+        "iterations": 1,
+        "ns_per_op": 900664250
+      },
+      {
+        "sample": 1,
+        "profile": "compressed",
+        "size": 1024,
+        "workload": "build",
+        "iterations": 20,
+        "ns_per_op": 9022588
+      },
+      {
+        "sample": 1,
+        "profile": "full",
+        "size": 4096,
+        "workload": "build",
+        "iterations": 1,
+        "ns_per_op": 3429770666
+      },
+      {
+        "sample": 1,
+        "profile": "full",
+        "size": 4096,
+        "workload": "fold930",
+        "iterations": 1,
+        "ns_per_op": 814831542
+      },
+      {
+        "sample": 1,
+        "profile": "compressed",
+        "size": 4096,
+        "workload": "build",
+        "iterations": 5,
+        "ns_per_op": 36193325
+      },
+      {
+        "sample": 1,
+        "profile": "compressed",
+        "size": 4096,
+        "workload": "fold930",
+        "iterations": 4,
+        "ns_per_op": 48240406
+      },
+      {
+        "sample": 2,
+        "profile": "compressed",
+        "size": 4096,
+        "workload": "fold930",
+        "iterations": 4,
+        "ns_per_op": 47352448
+      },
+      {
+        "sample": 2,
+        "profile": "compressed",
+        "size": 4096,
+        "workload": "build",
+        "iterations": 5,
+        "ns_per_op": 36143042
+      },
+      {
+        "sample": 2,
+        "profile": "full",
+        "size": 4096,
+        "workload": "fold930",
+        "iterations": 1,
+        "ns_per_op": 815817584
+      },
+      {
+        "sample": 2,
+        "profile": "full",
+        "size": 4096,
+        "workload": "build",
+        "iterations": 1,
+        "ns_per_op": 3459699792
+      },
+      {
+        "sample": 2,
+        "profile": "compressed",
+        "size": 1024,
+        "workload": "build",
+        "iterations": 20,
+        "ns_per_op": 9097785
+      },
+      {
+        "sample": 2,
+        "profile": "full",
+        "size": 1024,
+        "workload": "build",
+        "iterations": 1,
+        "ns_per_op": 871465333
+      },
+      {
+        "sample": 3,
+        "profile": "full",
+        "size": 1024,
+        "workload": "build",
+        "iterations": 1,
+        "ns_per_op": 868475333
+      },
+      {
+        "sample": 3,
+        "profile": "compressed",
+        "size": 1024,
+        "workload": "build",
+        "iterations": 20,
+        "ns_per_op": 9414888
+      },
+      {
+        "sample": 3,
+        "profile": "full",
+        "size": 4096,
+        "workload": "build",
+        "iterations": 1,
+        "ns_per_op": 3433954542
+      },
+      {
+        "sample": 3,
+        "profile": "full",
+        "size": 4096,
+        "workload": "fold930",
+        "iterations": 1,
+        "ns_per_op": 880087958
+      },
+      {
+        "sample": 3,
+        "profile": "compressed",
+        "size": 4096,
+        "workload": "build",
+        "iterations": 5,
+        "ns_per_op": 38108825
+      },
+      {
+        "sample": 3,
+        "profile": "compressed",
+        "size": 4096,
+        "workload": "fold930",
+        "iterations": 4,
+        "ns_per_op": 48095917
+      },
+      {
+        "sample": 4,
+        "profile": "compressed",
+        "size": 4096,
+        "workload": "fold930",
+        "iterations": 4,
+        "ns_per_op": 48761750
+      },
+      {
+        "sample": 4,
+        "profile": "compressed",
+        "size": 4096,
+        "workload": "build",
+        "iterations": 5,
+        "ns_per_op": 38513400
+      },
+      {
+        "sample": 4,
+        "profile": "full",
+        "size": 4096,
+        "workload": "fold930",
+        "iterations": 1,
+        "ns_per_op": 817432542
+      },
+      {
+        "sample": 4,
+        "profile": "full",
+        "size": 4096,
+        "workload": "build",
+        "iterations": 1,
+        "ns_per_op": 3435885000
+      },
+      {
+        "sample": 4,
+        "profile": "compressed",
+        "size": 1024,
+        "workload": "build",
+        "iterations": 20,
+        "ns_per_op": 9031392
+      },
+      {
+        "sample": 4,
+        "profile": "full",
+        "size": 1024,
+        "workload": "build",
+        "iterations": 1,
+        "ns_per_op": 854520667
+      },
+      {
+        "sample": 5,
+        "profile": "full",
+        "size": 1024,
+        "workload": "build",
+        "iterations": 1,
+        "ns_per_op": 853450917
+      },
+      {
+        "sample": 5,
+        "profile": "compressed",
+        "size": 1024,
+        "workload": "build",
+        "iterations": 20,
+        "ns_per_op": 9294867
+      },
+      {
+        "sample": 5,
+        "profile": "full",
+        "size": 4096,
+        "workload": "build",
+        "iterations": 1,
+        "ns_per_op": 3482353875
+      },
+      {
+        "sample": 5,
+        "profile": "full",
+        "size": 4096,
+        "workload": "fold930",
+        "iterations": 1,
+        "ns_per_op": 836428625
+      },
+      {
+        "sample": 5,
+        "profile": "compressed",
+        "size": 4096,
+        "workload": "build",
+        "iterations": 5,
+        "ns_per_op": 38344625
+      },
+      {
+        "sample": 5,
+        "profile": "compressed",
+        "size": 4096,
+        "workload": "fold930",
+        "iterations": 4,
+        "ns_per_op": 49009917
+      }
+    ]
+  },
+  "signed_activation_boundary_sample": {
+    "observed_at_utc": "2026-12-01T02:30:23.754Z",
+    "height": 14758756,
+    "version": 1,
+    "momentum_hash": "49aef6ea3ec9818c4d31e8e0828565e90e5059621942f134d3a672e920cc62b1",
+    "state_root_present": false,
+    "matching_rpc_spork_records": 7,
+    "governance_creation_id": "NOT_ESTABLISHED",
+    "checkpoint_ancestry_and_producer_eligibility": "NOT_ESTABLISHED"
+  }
+}

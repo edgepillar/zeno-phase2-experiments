@@ -1,0 +1,117 @@
+{
+  "scope": "Offline synthetic account-store projection from the retained Go audit fixture",
+  "candidate": {
+    "revision": "eb59318b945c4d88d98414aebd3d5f461ee135de",
+    "parent": "34241f8c9e73357f0124e4134a384f8b55b9d78f",
+    "sha256": {
+      "research/proving/r3-smt-bench/smt_bench_test.go": "cca2da66ebed239fb7859c0c55a7bb1848ee2d0b7b98f3f4d71cac2a66a18fba",
+      "research/proving/r3-smt-bench/smt-bench.mts": "43d1cdf7eefe1e30668e054e0137e86d5dfe22c6fa1626a09df31a1a081149a0",
+      "research/proving/r3-smt-bench/checkpoint_reopen_test.go": "ff0ad44bd9aa6847cb514e502335e71eb97dd470e2e86cd65b599e71dfd45e63"
+    }
+  },
+  "retained_audit": {
+    "kind": "synthetic_go_audit",
+    "go_zenon_revision": "1629cf0b550d1429431321dfcd04d6798b02936b",
+    "source_test": "cmd/audit-state-root/main_test.go",
+    "audit_sha256": "9093a8491a95dba744886f0a2fc1d103c843631beb0cf7e2bc056eb9d2db61d5",
+    "checkpoint": {
+      "hash": "1c4a88d90f18586f822bfde78e74709c0a33f9133e5dc1efd585e50d3bde9002",
+      "height": 1
+    },
+    "v1_root": "39d990ce6c650ee62de3d576306ee49c594d9f67eb3485ddf9984192ee513ab1",
+    "leaves": 128,
+    "value_bytes": 4608,
+    "tagged_profiles": [
+      {
+        "format": "zeno:compressed-rebuild:v1",
+        "root": "b871b92ca72f686194418117dad756d2522f8339bd9010e9bfc89135cae39930",
+        "nodes": 301
+      },
+      {
+        "format": "zeno:compressed-value-rebuild:v1",
+        "root": "6f30e7c8a2154e52a5457fe2cae9d37581d871a675ede70ab5c3cb028d45f5ea",
+        "nodes": 301
+      }
+    ]
+  },
+  "profiles": [
+    {
+      "profile": "full",
+      "root": "39d990ce6c650ee62de3d576306ee49c594d9f67eb3485ddf9984192ee513ab1",
+      "entries": 128,
+      "value_bytes": 4608,
+      "membership_checks": 128,
+      "build": {
+        "leaf_hashes": 128,
+        "branch_hashes": 31904,
+        "singleton_padding": 31731,
+        "permutations": 32032
+      }
+    },
+    {
+      "profile": "compressed",
+      "root": "b871b92ca72f686194418117dad756d2522f8339bd9010e9bfc89135cae39930",
+      "entries": 128,
+      "value_bytes": 4608,
+      "membership_checks": 128,
+      "build": {
+        "leaf_hashes": 128,
+        "branch_hashes": 173,
+        "singleton_padding": 0,
+        "permutations": 301
+      }
+    },
+    {
+      "profile": "prehashed",
+      "root": "9d987ffd6b36016ef56cbe7203a411f83684cf826d42b18a71d6588714541f2e",
+      "entries": 128,
+      "value_bytes": 4608,
+      "membership_checks": 128,
+      "build": {
+        "leaf_hashes": 128,
+        "branch_hashes": 173,
+        "singleton_padding": 0,
+        "permutations": 429,
+        "value_hashes": 128
+      }
+    }
+  ],
+  "permutation_scope": "Sorted paths and values. Counts include SHA3 padding and exclude key-to-path hashing.",
+  "go": {
+    "revision": "2835c436b197fece5c76adf4ba8dc1decca2e3ea",
+    "runtime": "go1.25.14 darwin/arm64",
+    "tests": {
+      "pass": 5,
+      "fail": 0,
+      "skip": 0
+    },
+    "stdout": {
+      "bytes": 15079,
+      "sha256": "dad53006ddf277e8352a5a96cbd67797b8446e5b55f4e5f8702c82bc94c1fd96"
+    }
+  },
+  "typescript": {
+    "runtime": {
+      "node": "v26.5.0",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "noble": "1.8.0"
+    },
+    "sdk_revision": "cd98048b302a7f6ffde586438b49f1354f03b013",
+    "valid_sdk_vectors": 17,
+    "typecheck": "PASS",
+    "stdout": {
+      "sha256": "ad3be909766c730e6b53f571d30ee48a6759832de2a09917e680301fefd59cf7",
+      "bytes": 5253
+    },
+    "focused_tests": {
+      "tests": 35,
+      "pass": 35,
+      "fail": 0,
+      "skipped": 0
+    },
+    "focused_stdout_sha256": "10264376f669e2e3a0169856e715f586c2c7f69c66786796acd373240f49ea1a"
+  },
+  "full_signed_native_migration": "NOT_RUN",
+  "state_root_activation": "NOT_ESTABLISHED"
+}

@@ -1,0 +1,52 @@
+{
+  "comparison": {
+    "proposed_root": "9d987ffd6b36016ef56cbe7203a411f83684cf826d42b18a71d6588714541f2e",
+    "rows": 128,
+    "signed_message_sha256": "3b3ca92addeea94b2824c09eb01a8fc6585f3646f4c0b286f7b802f98a4ac948",
+    "v1_root": "39d990ce6c650ee62de3d576306ee49c594d9f67eb3485ddf9984192ee513ab1",
+    "value_bytes": 4608
+  },
+  "go": {
+    "actual_exit": 0,
+    "after": {
+      "fail": 0,
+      "pass": 15,
+      "skip": 0
+    },
+    "before": {
+      "fail": 0,
+      "pass": 14,
+      "skip": 0
+    },
+    "fixture_signature": "VERIFIED",
+    "toolchain": "go version go1.24.1 darwin/arm64",
+    "top_level_after": 9,
+    "top_level_before": 8
+  },
+  "schema": "zeno:r3-cross-runtime-signed-checkpoint:v1",
+  "scope": "Offline signature and root agreement for the synthetic 128-row checkpoint envelope.",
+  "signed_native_activation": "NOT_RUN",
+  "source": {
+    "node_commit": "2835c436b197fece5c76adf4ba8dc1decca2e3ea",
+    "node_tree": "f89d645c7f5be85dfe10dc7a510d80df7965d22f",
+    "revision": "9206e68f1539cd1129898e8d453e22cc6a00440b",
+    "sha256": {
+      "research/proving/r3-smt-bench/signed-checkpoint-fixture.json": "d425472bf80f86aad530bdeaa541638d2bf88a552c273e45c35412b76b2d93d7",
+      "research/proving/r3-smt-bench/signed-checkpoint.test.mts": "ee89389f88da2def62189473414c3a24b2cd1924dd41e82a600221f27d1ba611",
+      "research/proving/r3-smt-bench/signed_checkpoint_test.go": "05d83486a542121982ec4e63a88718f8c871a4662cd3f319f707fb45d198afac",
+      "research/proving/r3-smt-bench/smt_bench_test.go": "2309cb3e5f797799141a5258f673a9b2c5b28cc5e81e14d21f0c89a94ecb8387"
+    }
+  },
+  "typescript": {
+    "actual_exit": 0,
+    "after": {
+      "cancelled": 0,
+      "fail": 0,
+      "pass": 63,
+      "skipped": 0,
+      "tests": 63
+    },
+    "fixture_signature": "VERIFIED",
+    "runtime": "v26.5.0"
+  }
+}

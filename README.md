@@ -23,3 +23,14 @@ The frozen vectors come from `Zeno-L2/zeno-docs` at
 [Reference runner](research/proving/verify-v1-positive-vectors.mjs) ·
 [Field vector](research/proving/v1-negative-vectors.json) ·
 [Retained results](research/proving/v1-positive-roundtrip-results.json)
+
+## Phase 2 R3 SMT benchmarks
+
+The R3 suite compares full-depth V1, compressed raw-value leaves and
+compressed leaves with a value digest. It measures membership and
+neighbor-absence openings on synthetic trees. The benchmark guide
+documents the Go and TypeScript commands and links to the retained
+samples, fixtures and proof-stream digests.
+
+[R3 benchmark guide](research/proving/r3-smt-bench/README.md) ·
+[R3 proposal](https://github.com/Zeno-L2/zeno-docs/pull/5)

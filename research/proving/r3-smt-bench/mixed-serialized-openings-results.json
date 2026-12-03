@@ -1,0 +1,153 @@
+{
+  "counts": [
+    {
+      "large_values": 116,
+      "member": {
+        "branch_hashes": 12387,
+        "leaf_hashes": 930,
+        "permutations": 27237,
+        "singleton_padding": 0
+      },
+      "member_bytes": 2304153,
+      "neighbor": {
+        "branch_hashes": 12387,
+        "leaf_hashes": 930,
+        "permutations": 27237,
+        "singleton_padding": 0
+      },
+      "neighbor_bytes": 2333913,
+      "openings": 930,
+      "profile": "compressed",
+      "root": "4a8a9b2f0a9c859d398126a4920dc2fcc26a601bc84ff692f3348c6662660441",
+      "size": 4096
+    },
+    {
+      "large_values": 116,
+      "member": {
+        "branch_hashes": 12387,
+        "leaf_hashes": 930,
+        "permutations": 28167,
+        "singleton_padding": 0,
+        "value_hashes": 930
+      },
+      "member_bytes": 2304153,
+      "neighbor": {
+        "branch_hashes": 12387,
+        "leaf_hashes": 930,
+        "permutations": 13317,
+        "singleton_padding": 0
+      },
+      "neighbor_bytes": 435221,
+      "openings": 930,
+      "profile": "prehashed",
+      "root": "125b1c0b4c156772c85b34c430712d07123997bf2ee2e01430f4b15e7aa3f5ac",
+      "size": 4096
+    }
+  ],
+  "encoded_streams": [
+    {
+      "member_bytes": 2304153,
+      "member_sha256": "48bfadfae07f4378ae0ec5907187e9a3997f84664817f641eec20fd4c646f3c1",
+      "neighbor_bytes": 2333913,
+      "neighbor_sha256": "609e4ac06a0573819922b373ae47c63a48939e8bc75958ff95039f19ae22c8fb",
+      "openings": 930,
+      "profile": "compressed",
+      "root": "4a8a9b2f0a9c859d398126a4920dc2fcc26a601bc84ff692f3348c6662660441"
+    },
+    {
+      "member_bytes": 2304153,
+      "member_sha256": "205978c09b26e35a6bfdfc7c61ce4b16af3edfad10a641a22919632e41b7e2a3",
+      "neighbor_bytes": 435221,
+      "neighbor_sha256": "0da7d76a0c90677c976576036d15eb72b07472a485a799115ca8bd7a4e23f17a",
+      "openings": 930,
+      "profile": "prehashed",
+      "root": "125b1c0b4c156772c85b34c430712d07123997bf2ee2e01430f4b15e7aa3f5ac"
+    }
+  ],
+  "input_pins": {
+    "benchmark": {
+      "bytes": 26854,
+      "sha256": "ab0f27a4ed74e8bc397f911c075a1c635ab525d2fe30f72f14d66c3023d07b4a"
+    },
+    "revision": "d0749fa0d832ea0d0cd05032166f607cba04c7a6",
+    "sdk_revision": "75cd2565bd388c1df6b441bfcc1670e8da483c77",
+    "sdk_source_files": {
+      "src/crypto/crypto.ts": {
+        "bytes": 2607,
+        "sha256": "f6e4faf5e0e5d8946c3004465a3918627fa005ca70d0b67fb699c309e419fa07"
+      },
+      "src/model/primitives/hash.ts": {
+        "bytes": 1366,
+        "sha256": "812bdf585e668dd4d086b806b3b8157441cdb3c19f98fcb8b5152fb6b69fac66"
+      },
+      "src/state/smt.ts": {
+        "bytes": 6160,
+        "sha256": "8a82d1e61bc1530f8afb7f5badf3200e8251217e59356d3f29c49c585bf99d8d"
+      },
+      "src/utilities/bignumber.ts": {
+        "bytes": 4790,
+        "sha256": "fe3d227d660bf95c5ec69750ca9e657116422463c962fed78def0ba6bdaaed73"
+      },
+      "src/utilities/bytes.ts": {
+        "bytes": 10090,
+        "sha256": "2d299e1611e9972154b55785e3bfc97aa6275d4a16f70ede4d81f46708466834"
+      },
+      "src/utilities/logger.ts": {
+        "bytes": 9672,
+        "sha256": "b018a2c8056106bc54a83459fa78072bf0604a6b0a4247d62a7a221a62eef756"
+      },
+      "src/utilities/utf8.ts": {
+        "bytes": 10005,
+        "sha256": "95982232a00208528a29a10156bb87df90993df4bfad2e3f521d70fa49b69961"
+      }
+    },
+    "vectors": {
+      "bytes": 41255,
+      "sha256": "d57aa52a683b2b768de16e6212058af9079125aca54feb2fdf007e9ba8c5568f"
+    }
+  },
+  "measurement": "Mixed compressed proof bytes emitted by the experimental TypeScript codec and replayed to the fixture root.",
+  "mixed_input": {
+    "large_value_bytes": 16384,
+    "large_values_per_opening_kind": 116,
+    "leaves": 4096,
+    "openings_per_profile_and_kind": 930
+  },
+  "native_go_serialized_parity": "NOT_RUN",
+  "profile_tags": "Local benchmark identifiers.",
+  "runtime": {
+    "architecture": "arm64",
+    "noble": "1.8.0",
+    "node": "v26.5.0",
+    "platform": "darwin"
+  },
+  "source_revision": "d0749fa0d832ea0d0cd05032166f607cba04c7a6",
+  "v1_positive_controls": [
+    {
+      "fold": {
+        "branch_hashes": 238080,
+        "leaf_hashes": 930,
+        "permutations": 252930,
+        "singleton_padding": 225693
+      },
+      "openings": 930,
+      "profile": "full",
+      "proof_bytes": 2389646,
+      "proof_sha256": "41a03918c8bded817876bb071d4239748e546318145be5cac9460c6e9e0960e5",
+      "root": "6472383672766584a2ff197f910b8343bf90ae3f09aef69b1a3d1ac93b5273a5"
+    },
+    {
+      "fold": {
+        "branch_hashes": 238080,
+        "leaf_hashes": 0,
+        "permutations": 238080,
+        "singleton_padding": 0
+      },
+      "openings": 930,
+      "profile": "full",
+      "proof_bytes": 489094,
+      "proof_sha256": "7eb5fe4c35a687c3d55eed9a21ecf3f09ab19636b42a81780fd42a28455d802f",
+      "root": "6472383672766584a2ff197f910b8343bf90ae3f09aef69b1a3d1ac93b5273a5"
+    }
+  ]
+}

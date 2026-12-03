@@ -1,0 +1,736 @@
+{
+  "scope": "Depth-nine synthetic SHA3-256 leaf opening replay timings",
+  "source": {
+    "revision": "d3ef06300ff8e83045cd919de387fccd3563330c",
+    "parent": "4de1ee563b6efe66783a8b1dbbc2ccb93c5efa68",
+    "sha256": {
+      "research/proving/r3-smt-bench/leaf_openings_test.go": "e06d7869fc5dfd8989d4928a11658b0885343095adb247b70df3bc94f204620b",
+      "research/proving/r3-smt-bench/leaf-openings.test.mts": "55c1cb98e6c0d06272dcf9b873790015c15eb939056c00bf5662d09a6085b8f2",
+      "research/proving/r3-smt-bench/leaf-opening-fold.mts": "4e26ea463f716f56a7f3ed502d8899290de633909e8314250adfe68bfa4aff63",
+      "research/proving/r3-smt-bench/leaf-opening-timings.mts": "494704f9026431521902b5bbc3d92afd93d58bbbb3481114e1eafeac2c3f76e5"
+    }
+  },
+  "depth": 9,
+  "encoded_siblings": 2,
+  "samples_per_operation": 5,
+  "go": {
+    "runtime": "go1.25.14 darwin/arm64",
+    "gomaxprocs": 1,
+    "target_sample_ms": 120,
+    "tests": {
+      "pass": 8,
+      "fail": 0,
+      "skip": 0
+    },
+    "capture": {
+      "bytes": 22157,
+      "sha256": "ac089db4990323795d0dc27a36b25a26b3c2f1febff5ec143212e0af6a7baee9"
+    },
+    "timings": {
+      "32/raw/member": {
+        "median_ns": 2114.0,
+        "min_ns": 2090.0,
+        "max_ns": 2186.0,
+        "samples": [
+          {
+            "iterations": 69676,
+            "ns_per_opening": 2114.0,
+            "bytes_allocated_per_opening": 976,
+            "allocations_per_opening": 21
+          },
+          {
+            "iterations": 70729,
+            "ns_per_opening": 2090.0,
+            "bytes_allocated_per_opening": 976,
+            "allocations_per_opening": 21
+          },
+          {
+            "iterations": 69698,
+            "ns_per_opening": 2186.0,
+            "bytes_allocated_per_opening": 976,
+            "allocations_per_opening": 21
+          },
+          {
+            "iterations": 66592,
+            "ns_per_opening": 2110.0,
+            "bytes_allocated_per_opening": 976,
+            "allocations_per_opening": 21
+          },
+          {
+            "iterations": 67008,
+            "ns_per_opening": 2154.0,
+            "bytes_allocated_per_opening": 976,
+            "allocations_per_opening": 21
+          }
+        ]
+      },
+      "32/raw/neighbor": {
+        "median_ns": 2194.0,
+        "min_ns": 2139.0,
+        "max_ns": 2279.0,
+        "samples": [
+          {
+            "iterations": 60476,
+            "ns_per_opening": 2279.0,
+            "bytes_allocated_per_opening": 976,
+            "allocations_per_opening": 21
+          },
+          {
+            "iterations": 67186,
+            "ns_per_opening": 2139.0,
+            "bytes_allocated_per_opening": 976,
+            "allocations_per_opening": 21
+          },
+          {
+            "iterations": 67392,
+            "ns_per_opening": 2184.0,
+            "bytes_allocated_per_opening": 976,
+            "allocations_per_opening": 21
+          },
+          {
+            "iterations": 68733,
+            "ns_per_opening": 2194.0,
+            "bytes_allocated_per_opening": 976,
+            "allocations_per_opening": 21
+          },
+          {
+            "iterations": 67243,
+            "ns_per_opening": 2265.0,
+            "bytes_allocated_per_opening": 976,
+            "allocations_per_opening": 21
+          }
+        ]
+      },
+      "32/prehashed/member": {
+        "median_ns": 2318.0,
+        "min_ns": 2293.0,
+        "max_ns": 2439.0,
+        "samples": [
+          {
+            "iterations": 59924,
+            "ns_per_opening": 2439.0,
+            "bytes_allocated_per_opening": 1032,
+            "allocations_per_opening": 23
+          },
+          {
+            "iterations": 63601,
+            "ns_per_opening": 2293.0,
+            "bytes_allocated_per_opening": 1032,
+            "allocations_per_opening": 23
+          },
+          {
+            "iterations": 61203,
+            "ns_per_opening": 2314.0,
+            "bytes_allocated_per_opening": 1032,
+            "allocations_per_opening": 23
+          },
+          {
+            "iterations": 63157,
+            "ns_per_opening": 2318.0,
+            "bytes_allocated_per_opening": 1032,
+            "allocations_per_opening": 23
+          },
+          {
+            "iterations": 63614,
+            "ns_per_opening": 2330.0,
+            "bytes_allocated_per_opening": 1032,
+            "allocations_per_opening": 23
+          }
+        ]
+      },
+      "32/prehashed/neighbor": {
+        "median_ns": 2143.0,
+        "min_ns": 2123.0,
+        "max_ns": 2158.0,
+        "samples": [
+          {
+            "iterations": 67369,
+            "ns_per_opening": 2129.0,
+            "bytes_allocated_per_opening": 976,
+            "allocations_per_opening": 21
+          },
+          {
+            "iterations": 67717,
+            "ns_per_opening": 2123.0,
+            "bytes_allocated_per_opening": 976,
+            "allocations_per_opening": 21
+          },
+          {
+            "iterations": 69721,
+            "ns_per_opening": 2158.0,
+            "bytes_allocated_per_opening": 976,
+            "allocations_per_opening": 21
+          },
+          {
+            "iterations": 69966,
+            "ns_per_opening": 2148.0,
+            "bytes_allocated_per_opening": 976,
+            "allocations_per_opening": 21
+          },
+          {
+            "iterations": 67969,
+            "ns_per_opening": 2143.0,
+            "bytes_allocated_per_opening": 976,
+            "allocations_per_opening": 21
+          }
+        ]
+      },
+      "16384/raw/member": {
+        "median_ns": 19258.0,
+        "min_ns": 19028.0,
+        "max_ns": 20030.0,
+        "samples": [
+          {
+            "iterations": 7304,
+            "ns_per_opening": 19028.0,
+            "bytes_allocated_per_opening": 976,
+            "allocations_per_opening": 21
+          },
+          {
+            "iterations": 7198,
+            "ns_per_opening": 20030.0,
+            "bytes_allocated_per_opening": 976,
+            "allocations_per_opening": 21
+          },
+          {
+            "iterations": 7122,
+            "ns_per_opening": 19635.0,
+            "bytes_allocated_per_opening": 976,
+            "allocations_per_opening": 21
+          },
+          {
+            "iterations": 7239,
+            "ns_per_opening": 19175.0,
+            "bytes_allocated_per_opening": 976,
+            "allocations_per_opening": 21
+          },
+          {
+            "iterations": 7424,
+            "ns_per_opening": 19258.0,
+            "bytes_allocated_per_opening": 976,
+            "allocations_per_opening": 21
+          }
+        ]
+      },
+      "16384/raw/neighbor": {
+        "median_ns": 19839.0,
+        "min_ns": 19347.0,
+        "max_ns": 19890.0,
+        "samples": [
+          {
+            "iterations": 7284,
+            "ns_per_opening": 19890.0,
+            "bytes_allocated_per_opening": 976,
+            "allocations_per_opening": 21
+          },
+          {
+            "iterations": 6414,
+            "ns_per_opening": 19840.0,
+            "bytes_allocated_per_opening": 976,
+            "allocations_per_opening": 21
+          },
+          {
+            "iterations": 7600,
+            "ns_per_opening": 19347.0,
+            "bytes_allocated_per_opening": 976,
+            "allocations_per_opening": 21
+          },
+          {
+            "iterations": 6585,
+            "ns_per_opening": 19512.0,
+            "bytes_allocated_per_opening": 976,
+            "allocations_per_opening": 21
+          },
+          {
+            "iterations": 7723,
+            "ns_per_opening": 19839.0,
+            "bytes_allocated_per_opening": 976,
+            "allocations_per_opening": 21
+          }
+        ]
+      },
+      "16384/prehashed/member": {
+        "median_ns": 19542.0,
+        "min_ns": 19374.0,
+        "max_ns": 19801.0,
+        "samples": [
+          {
+            "iterations": 7099,
+            "ns_per_opening": 19542.0,
+            "bytes_allocated_per_opening": 1032,
+            "allocations_per_opening": 23
+          },
+          {
+            "iterations": 7425,
+            "ns_per_opening": 19374.0,
+            "bytes_allocated_per_opening": 1032,
+            "allocations_per_opening": 23
+          },
+          {
+            "iterations": 6874,
+            "ns_per_opening": 19419.0,
+            "bytes_allocated_per_opening": 1032,
+            "allocations_per_opening": 23
+          },
+          {
+            "iterations": 7009,
+            "ns_per_opening": 19742.0,
+            "bytes_allocated_per_opening": 1032,
+            "allocations_per_opening": 23
+          },
+          {
+            "iterations": 7344,
+            "ns_per_opening": 19801.0,
+            "bytes_allocated_per_opening": 1032,
+            "allocations_per_opening": 23
+          }
+        ]
+      },
+      "16384/prehashed/neighbor": {
+        "median_ns": 2183.0,
+        "min_ns": 2125.0,
+        "max_ns": 2344.0,
+        "samples": [
+          {
+            "iterations": 68625,
+            "ns_per_opening": 2344.0,
+            "bytes_allocated_per_opening": 976,
+            "allocations_per_opening": 21
+          },
+          {
+            "iterations": 69060,
+            "ns_per_opening": 2132.0,
+            "bytes_allocated_per_opening": 976,
+            "allocations_per_opening": 21
+          },
+          {
+            "iterations": 66712,
+            "ns_per_opening": 2183.0,
+            "bytes_allocated_per_opening": 976,
+            "allocations_per_opening": 21
+          },
+          {
+            "iterations": 66120,
+            "ns_per_opening": 2189.0,
+            "bytes_allocated_per_opening": 976,
+            "allocations_per_opening": 21
+          },
+          {
+            "iterations": 67498,
+            "ns_per_opening": 2125.0,
+            "bytes_allocated_per_opening": 976,
+            "allocations_per_opening": 21
+          }
+        ]
+      }
+    }
+  },
+  "node": {
+    "runtime": {
+      "node": "v26.5.0",
+      "platform": "darwin",
+      "arch": "arm64"
+    },
+    "target_sample_ms": 120,
+    "warmup_openings": 256,
+    "reverses_order": true,
+    "capture": {
+      "bytes": 4060,
+      "sha256": "6264db23a0d05e259cfc9c35a9096ff77ee979c370e6d667ff381b2664460c39"
+    },
+    "tests": {
+      "focused": {
+        "tests": 52,
+        "pass": 52,
+        "fail": 0,
+        "skipped": 0,
+        "stdout_sha256": "6a8328b005c65d9b6ba2546b6a77554b17aba84eb8642df7423539068eb9d3bc"
+      },
+      "proving": {
+        "tests": 241,
+        "pass": 240,
+        "fail": 0,
+        "skipped": 1,
+        "stdout_sha256": "69db310d2058baae44ab87f7c0b41be0aa9e0cc61575dc81aa0e3db128fe8f1a"
+      }
+    },
+    "timings": {
+      "32/raw/member": {
+        "median_ns": 7626,
+        "min_ns": 7456,
+        "max_ns": 8099,
+        "samples": [
+          {
+            "sample": 1,
+            "size": 32,
+            "profile": "raw",
+            "kind": "member",
+            "operations": 14816,
+            "ns_per_opening": 8099
+          },
+          {
+            "sample": 2,
+            "size": 32,
+            "profile": "raw",
+            "kind": "member",
+            "operations": 15072,
+            "ns_per_opening": 7974
+          },
+          {
+            "sample": 3,
+            "size": 32,
+            "profile": "raw",
+            "kind": "member",
+            "operations": 16096,
+            "ns_per_opening": 7456
+          },
+          {
+            "sample": 4,
+            "size": 32,
+            "profile": "raw",
+            "kind": "member",
+            "operations": 15744,
+            "ns_per_opening": 7626
+          },
+          {
+            "sample": 5,
+            "size": 32,
+            "profile": "raw",
+            "kind": "member",
+            "operations": 16128,
+            "ns_per_opening": 7472
+          }
+        ]
+      },
+      "32/raw/neighbor": {
+        "median_ns": 7791,
+        "min_ns": 7662,
+        "max_ns": 9315,
+        "samples": [
+          {
+            "sample": 1,
+            "size": 32,
+            "profile": "raw",
+            "kind": "neighbor",
+            "operations": 15392,
+            "ns_per_opening": 7801
+          },
+          {
+            "sample": 2,
+            "size": 32,
+            "profile": "raw",
+            "kind": "neighbor",
+            "operations": 12928,
+            "ns_per_opening": 9315
+          },
+          {
+            "sample": 3,
+            "size": 32,
+            "profile": "raw",
+            "kind": "neighbor",
+            "operations": 15424,
+            "ns_per_opening": 7791
+          },
+          {
+            "sample": 4,
+            "size": 32,
+            "profile": "raw",
+            "kind": "neighbor",
+            "operations": 15680,
+            "ns_per_opening": 7662
+          },
+          {
+            "sample": 5,
+            "size": 32,
+            "profile": "raw",
+            "kind": "neighbor",
+            "operations": 15520,
+            "ns_per_opening": 7734
+          }
+        ]
+      },
+      "32/prehashed/member": {
+        "median_ns": 8681,
+        "min_ns": 8280,
+        "max_ns": 9040,
+        "samples": [
+          {
+            "sample": 1,
+            "size": 32,
+            "profile": "prehashed",
+            "kind": "member",
+            "operations": 14496,
+            "ns_per_opening": 8280
+          },
+          {
+            "sample": 2,
+            "size": 32,
+            "profile": "prehashed",
+            "kind": "member",
+            "operations": 13280,
+            "ns_per_opening": 9040
+          },
+          {
+            "sample": 3,
+            "size": 32,
+            "profile": "prehashed",
+            "kind": "member",
+            "operations": 14400,
+            "ns_per_opening": 8339
+          },
+          {
+            "sample": 4,
+            "size": 32,
+            "profile": "prehashed",
+            "kind": "member",
+            "operations": 13856,
+            "ns_per_opening": 8681
+          },
+          {
+            "sample": 5,
+            "size": 32,
+            "profile": "prehashed",
+            "kind": "member",
+            "operations": 13632,
+            "ns_per_opening": 8806
+          }
+        ]
+      },
+      "32/prehashed/neighbor": {
+        "median_ns": 7614,
+        "min_ns": 7307,
+        "max_ns": 7901,
+        "samples": [
+          {
+            "sample": 1,
+            "size": 32,
+            "profile": "prehashed",
+            "kind": "neighbor",
+            "operations": 15744,
+            "ns_per_opening": 7622
+          },
+          {
+            "sample": 2,
+            "size": 32,
+            "profile": "prehashed",
+            "kind": "neighbor",
+            "operations": 16448,
+            "ns_per_opening": 7307
+          },
+          {
+            "sample": 3,
+            "size": 32,
+            "profile": "prehashed",
+            "kind": "neighbor",
+            "operations": 15840,
+            "ns_per_opening": 7579
+          },
+          {
+            "sample": 4,
+            "size": 32,
+            "profile": "prehashed",
+            "kind": "neighbor",
+            "operations": 15200,
+            "ns_per_opening": 7901
+          },
+          {
+            "sample": 5,
+            "size": 32,
+            "profile": "prehashed",
+            "kind": "neighbor",
+            "operations": 15776,
+            "ns_per_opening": 7614
+          }
+        ]
+      },
+      "16384/raw/member": {
+        "median_ns": 24532,
+        "min_ns": 23870,
+        "max_ns": 24645,
+        "samples": [
+          {
+            "sample": 1,
+            "size": 16384,
+            "profile": "raw",
+            "kind": "member",
+            "operations": 5056,
+            "ns_per_opening": 23870
+          },
+          {
+            "sample": 2,
+            "size": 16384,
+            "profile": "raw",
+            "kind": "member",
+            "operations": 4896,
+            "ns_per_opening": 24532
+          },
+          {
+            "sample": 3,
+            "size": 16384,
+            "profile": "raw",
+            "kind": "member",
+            "operations": 5024,
+            "ns_per_opening": 23993
+          },
+          {
+            "sample": 4,
+            "size": 16384,
+            "profile": "raw",
+            "kind": "member",
+            "operations": 4896,
+            "ns_per_opening": 24555
+          },
+          {
+            "sample": 5,
+            "size": 16384,
+            "profile": "raw",
+            "kind": "member",
+            "operations": 4896,
+            "ns_per_opening": 24645
+          }
+        ]
+      },
+      "16384/raw/neighbor": {
+        "median_ns": 24064,
+        "min_ns": 23858,
+        "max_ns": 25219,
+        "samples": [
+          {
+            "sample": 1,
+            "size": 16384,
+            "profile": "raw",
+            "kind": "neighbor",
+            "operations": 5024,
+            "ns_per_opening": 24015
+          },
+          {
+            "sample": 2,
+            "size": 16384,
+            "profile": "raw",
+            "kind": "neighbor",
+            "operations": 4800,
+            "ns_per_opening": 25219
+          },
+          {
+            "sample": 3,
+            "size": 16384,
+            "profile": "raw",
+            "kind": "neighbor",
+            "operations": 4992,
+            "ns_per_opening": 24064
+          },
+          {
+            "sample": 4,
+            "size": 16384,
+            "profile": "raw",
+            "kind": "neighbor",
+            "operations": 4992,
+            "ns_per_opening": 24132
+          },
+          {
+            "sample": 5,
+            "size": 16384,
+            "profile": "raw",
+            "kind": "neighbor",
+            "operations": 5056,
+            "ns_per_opening": 23858
+          }
+        ]
+      },
+      "16384/prehashed/member": {
+        "median_ns": 25245,
+        "min_ns": 24013,
+        "max_ns": 25442,
+        "samples": [
+          {
+            "sample": 1,
+            "size": 16384,
+            "profile": "prehashed",
+            "kind": "member",
+            "operations": 4736,
+            "ns_per_opening": 25430
+          },
+          {
+            "sample": 2,
+            "size": 16384,
+            "profile": "prehashed",
+            "kind": "member",
+            "operations": 4736,
+            "ns_per_opening": 25442
+          },
+          {
+            "sample": 3,
+            "size": 16384,
+            "profile": "prehashed",
+            "kind": "member",
+            "operations": 4768,
+            "ns_per_opening": 25245
+          },
+          {
+            "sample": 4,
+            "size": 16384,
+            "profile": "prehashed",
+            "kind": "member",
+            "operations": 5024,
+            "ns_per_opening": 24013
+          },
+          {
+            "sample": 5,
+            "size": 16384,
+            "profile": "prehashed",
+            "kind": "member",
+            "operations": 4800,
+            "ns_per_opening": 25056
+          }
+        ]
+      },
+      "16384/prehashed/neighbor": {
+        "median_ns": 7655,
+        "min_ns": 7443,
+        "max_ns": 7762,
+        "samples": [
+          {
+            "sample": 1,
+            "size": 16384,
+            "profile": "prehashed",
+            "kind": "neighbor",
+            "operations": 15776,
+            "ns_per_opening": 7633
+          },
+          {
+            "sample": 2,
+            "size": 16384,
+            "profile": "prehashed",
+            "kind": "neighbor",
+            "operations": 15488,
+            "ns_per_opening": 7762
+          },
+          {
+            "sample": 3,
+            "size": 16384,
+            "profile": "prehashed",
+            "kind": "neighbor",
+            "operations": 15552,
+            "ns_per_opening": 7724
+          },
+          {
+            "sample": 4,
+            "size": 16384,
+            "profile": "prehashed",
+            "kind": "neighbor",
+            "operations": 15680,
+            "ns_per_opening": 7655
+          },
+          {
+            "sample": 5,
+            "size": 16384,
+            "profile": "prehashed",
+            "kind": "neighbor",
+            "operations": 16128,
+            "ns_per_opening": 7443
+          }
+        ]
+      }
+    }
+  }
+}

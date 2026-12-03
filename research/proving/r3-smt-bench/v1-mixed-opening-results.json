@@ -1,0 +1,71 @@
+{
+  "absence": {
+    "fold": {
+      "branch_hashes": 238080,
+      "leaf_hashes": 0,
+      "permutations": 238080,
+      "singleton_padding": 0
+    },
+    "openings": 930,
+    "profile": "full",
+    "proof_bytes": 489094,
+    "proof_sha256": "7eb5fe4c35a687c3d55eed9a21ecf3f09ab19636b42a81780fd42a28455d802f",
+    "root": "6472383672766584a2ff197f910b8343bf90ae3f09aef69b1a3d1ac93b5273a5"
+  },
+  "comparison": {
+    "native_go_absence_proof_stream": "MATCHES_RETAINED_RUN",
+    "native_go_membership_proof_stream": "NOT_RUN",
+    "unchanged_prior_benchmark_rows": 24
+  },
+  "membership": {
+    "fold": {
+      "branch_hashes": 238080,
+      "leaf_hashes": 930,
+      "permutations": 252930,
+      "singleton_padding": 225693
+    },
+    "openings": 930,
+    "profile": "full",
+    "proof_bytes": 2389646,
+    "proof_sha256": "41a03918c8bded817876bb071d4239748e546318145be5cac9460c6e9e0960e5",
+    "root": "6472383672766584a2ff197f910b8343bf90ae3f09aef69b1a3d1ac93b5273a5"
+  },
+  "scope": "Serialized V1 openings on the 4,096-leaf mixed-value synthetic fixture",
+  "source": {
+    "benchmark": "smt-bench.mts",
+    "node": "v26.5.0",
+    "sdk_fixture_positive_checks": 17,
+    "sdk_pinned_modules": {
+      "src/crypto/crypto.ts": {
+        "bytes": 2607,
+        "sha256": "f6e4faf5e0e5d8946c3004465a3918627fa005ca70d0b67fb699c309e419fa07"
+      },
+      "src/model/primitives/hash.ts": {
+        "bytes": 1366,
+        "sha256": "812bdf585e668dd4d086b806b3b8157441cdb3c19f98fcb8b5152fb6b69fac66"
+      },
+      "src/state/smt.ts": {
+        "bytes": 6160,
+        "sha256": "8a82d1e61bc1530f8afb7f5badf3200e8251217e59356d3f29c49c585bf99d8d"
+      },
+      "src/utilities/bignumber.ts": {
+        "bytes": 4790,
+        "sha256": "fe3d227d660bf95c5ec69750ca9e657116422463c962fed78def0ba6bdaaed73"
+      },
+      "src/utilities/bytes.ts": {
+        "bytes": 10090,
+        "sha256": "2d299e1611e9972154b55785e3bfc97aa6275d4a16f70ede4d81f46708466834"
+      },
+      "src/utilities/logger.ts": {
+        "bytes": 9672,
+        "sha256": "b018a2c8056106bc54a83459fa78072bf0604a6b0a4247d62a7a221a62eef756"
+      },
+      "src/utilities/utf8.ts": {
+        "bytes": 10005,
+        "sha256": "95982232a00208528a29a10156bb87df90993df4bfad2e3f521d70fa49b69961"
+      }
+    },
+    "sdk_revision": "75cd2565bd388c1df6b441bfcc1670e8da483c77",
+    "sha256": "219e3d11063e6e1bfad09467f9dbd99085f42d5a852ca52350cbb7d0311f90d4"
+  }
+}

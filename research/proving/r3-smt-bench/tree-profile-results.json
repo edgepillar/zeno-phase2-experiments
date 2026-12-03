@@ -1,0 +1,947 @@
+{
+  "scope": "Synthetic sorted tree build and 930 membership openings",
+  "source": {
+    "revision": "a493a2a67cf236957eea12535b226fe1fbf06562",
+    "parent": "3a281ce95e238056947c9dbe547eded271317e5c",
+    "sha256": {
+      "research/proving/r3-smt-bench/smt_bench_test.go": "f83ba0465322b9b9802824fc64d8bb2c7df8ecc184ba8f1fd76115d5985722ab",
+      "research/proving/r3-smt-bench/smt-bench.mts": "fb02cce5604744dd92efb16634fb8e3db58c2a85148f03cb3eec6a67e0348317"
+    }
+  },
+  "previous_v1_and_raw_value_counts_and_roots_match": true,
+  "model_agrees_between_go_and_typescript": true,
+  "models": [
+    {
+      "build": {
+        "leaf_hashes": 1024,
+        "branch_hashes": 252019,
+        "singleton_padding": 250521,
+        "permutations": 253043
+      },
+      "depth_max": 17,
+      "depth_sum": 10559,
+      "fold": {
+        "leaf_hashes": 930,
+        "branch_hashes": 238080,
+        "singleton_padding": 227521,
+        "permutations": 239010
+      },
+      "profile": "full",
+      "root": "a65ef2ca52b26c14f92123888c6582180c4acb0f7168e34b5009362e7af0062b",
+      "size": 1024,
+      "witnesses": 930
+    },
+    {
+      "build": {
+        "leaf_hashes": 1024,
+        "branch_hashes": 1498,
+        "singleton_padding": 0,
+        "permutations": 2522
+      },
+      "depth_max": 17,
+      "depth_sum": 10559,
+      "fold": {
+        "leaf_hashes": 930,
+        "branch_hashes": 10559,
+        "singleton_padding": 0,
+        "permutations": 11489
+      },
+      "profile": "compressed",
+      "root": "45784ddb0bc8891f3a7fd5d0bf99bde1da6f7464803b94000f34eb037216afb8",
+      "size": 1024,
+      "witnesses": 930
+    },
+    {
+      "build": {
+        "leaf_hashes": 1024,
+        "value_hashes": 1024,
+        "branch_hashes": 1498,
+        "singleton_padding": 0,
+        "permutations": 3546
+      },
+      "depth_max": 17,
+      "depth_sum": 10559,
+      "fold": {
+        "leaf_hashes": 930,
+        "value_hashes": 930,
+        "branch_hashes": 10559,
+        "singleton_padding": 0,
+        "permutations": 12419
+      },
+      "profile": "prehashed",
+      "root": "72905eb3ab4d571add2bee4c36ab00e58b028ab938d951a32ec9609d1ce7be00",
+      "size": 1024,
+      "witnesses": 930
+    },
+    {
+      "build": {
+        "leaf_hashes": 4096,
+        "branch_hashes": 999726,
+        "singleton_padding": 993716,
+        "permutations": 1003822
+      },
+      "depth_max": 22,
+      "depth_sum": 12387,
+      "fold": {
+        "leaf_hashes": 930,
+        "branch_hashes": 238080,
+        "singleton_padding": 225693,
+        "permutations": 239010
+      },
+      "profile": "full",
+      "root": "a83327f8bb885f0ce57a5fcc4e94733a88e5a8727423c6a1c1a8c881e8bf87c3",
+      "size": 4096,
+      "witnesses": 930
+    },
+    {
+      "build": {
+        "leaf_hashes": 4096,
+        "branch_hashes": 6010,
+        "singleton_padding": 0,
+        "permutations": 10106
+      },
+      "depth_max": 22,
+      "depth_sum": 12387,
+      "fold": {
+        "leaf_hashes": 930,
+        "branch_hashes": 12387,
+        "singleton_padding": 0,
+        "permutations": 13317
+      },
+      "profile": "compressed",
+      "root": "37f431d6b4d9606b9dae334a4778dc03e4a9283f1caf6673f994940d10709cd8",
+      "size": 4096,
+      "witnesses": 930
+    },
+    {
+      "build": {
+        "leaf_hashes": 4096,
+        "value_hashes": 4096,
+        "branch_hashes": 6010,
+        "singleton_padding": 0,
+        "permutations": 14202
+      },
+      "depth_max": 22,
+      "depth_sum": 12387,
+      "fold": {
+        "leaf_hashes": 930,
+        "value_hashes": 930,
+        "branch_hashes": 12387,
+        "singleton_padding": 0,
+        "permutations": 14247
+      },
+      "profile": "prehashed",
+      "root": "8028c7e9e2b0bd04f88fb044c24ae63e546df7af0b7aabff577753386e088aa2",
+      "size": 4096,
+      "witnesses": 930
+    }
+  ],
+  "go": {
+    "runtime": "go1.25.14 darwin/arm64",
+    "x_crypto": "v0.31.0",
+    "go_zenon_revision": "2835c436b197fece5c76adf4ba8dc1decca2e3ea",
+    "tests": {
+      "pass": 1,
+      "fail": 0,
+      "skip": 0
+    },
+    "capture": {
+      "bytes": 20522,
+      "sha256": "fe848eb1dc161b980135652d96f9202a04e0b72468c6642131bb3de093e7fe6e"
+    },
+    "timings": {
+      "build/1024/full": {
+        "median_ns": 71353847.0,
+        "min_ns": 70075792.0,
+        "max_ns": 73200417.0,
+        "samples": [
+          {
+            "iterations": 3,
+            "ns_per_op": 73200417.0,
+            "bytes_allocated_per_op": 226944,
+            "allocations_per_op": 3546
+          },
+          {
+            "iterations": 3,
+            "ns_per_op": 71353847.0,
+            "bytes_allocated_per_op": 226944,
+            "allocations_per_op": 3546
+          },
+          {
+            "iterations": 3,
+            "ns_per_op": 70075792.0,
+            "bytes_allocated_per_op": 226944,
+            "allocations_per_op": 3546
+          },
+          {
+            "iterations": 3,
+            "ns_per_op": 70572514.0,
+            "bytes_allocated_per_op": 226944,
+            "allocations_per_op": 3546
+          },
+          {
+            "iterations": 3,
+            "ns_per_op": 71986889.0,
+            "bytes_allocated_per_op": 226944,
+            "allocations_per_op": 3546
+          }
+        ]
+      },
+      "build/1024/compressed": {
+        "median_ns": 808390.0,
+        "min_ns": 789045.0,
+        "max_ns": 836370.0,
+        "samples": [
+          {
+            "iterations": 270,
+            "ns_per_op": 808390.0,
+            "bytes_allocated_per_op": 243328,
+            "allocations_per_op": 3546
+          },
+          {
+            "iterations": 277,
+            "ns_per_op": 796657.0,
+            "bytes_allocated_per_op": 243328,
+            "allocations_per_op": 3546
+          },
+          {
+            "iterations": 265,
+            "ns_per_op": 814880.0,
+            "bytes_allocated_per_op": 243328,
+            "allocations_per_op": 3546
+          },
+          {
+            "iterations": 266,
+            "ns_per_op": 836370.0,
+            "bytes_allocated_per_op": 243328,
+            "allocations_per_op": 3546
+          },
+          {
+            "iterations": 276,
+            "ns_per_op": 789045.0,
+            "bytes_allocated_per_op": 243328,
+            "allocations_per_op": 3546
+          }
+        ]
+      },
+      "build/1024/prehashed": {
+        "median_ns": 1099126.0,
+        "min_ns": 1083109.0,
+        "max_ns": 1105094.0,
+        "samples": [
+          {
+            "iterations": 195,
+            "ns_per_op": 1105094.0,
+            "bytes_allocated_per_op": 292480,
+            "allocations_per_op": 4570
+          },
+          {
+            "iterations": 195,
+            "ns_per_op": 1099670.0,
+            "bytes_allocated_per_op": 292480,
+            "allocations_per_op": 4570
+          },
+          {
+            "iterations": 196,
+            "ns_per_op": 1098392.0,
+            "bytes_allocated_per_op": 292480,
+            "allocations_per_op": 4570
+          },
+          {
+            "iterations": 195,
+            "ns_per_op": 1099126.0,
+            "bytes_allocated_per_op": 292480,
+            "allocations_per_op": 4570
+          },
+          {
+            "iterations": 200,
+            "ns_per_op": 1083109.0,
+            "bytes_allocated_per_op": 292480,
+            "allocations_per_op": 4570
+          }
+        ]
+      },
+      "build/4096/full": {
+        "median_ns": 279227292.0,
+        "min_ns": 275161750.0,
+        "max_ns": 295259541.0,
+        "samples": [
+          {
+            "iterations": 1,
+            "ns_per_op": 275161750.0,
+            "bytes_allocated_per_op": 908928,
+            "allocations_per_op": 14202
+          },
+          {
+            "iterations": 1,
+            "ns_per_op": 278689958.0,
+            "bytes_allocated_per_op": 908928,
+            "allocations_per_op": 14202
+          },
+          {
+            "iterations": 1,
+            "ns_per_op": 281535833.0,
+            "bytes_allocated_per_op": 908928,
+            "allocations_per_op": 14202
+          },
+          {
+            "iterations": 1,
+            "ns_per_op": 295259541.0,
+            "bytes_allocated_per_op": 908928,
+            "allocations_per_op": 14202
+          },
+          {
+            "iterations": 1,
+            "ns_per_op": 279227292.0,
+            "bytes_allocated_per_op": 908928,
+            "allocations_per_op": 14202
+          }
+        ]
+      },
+      "fold930/4096/full": {
+        "median_ns": 67298903.0,
+        "min_ns": 66461361.0,
+        "max_ns": 106928375.0,
+        "samples": [
+          {
+            "iterations": 3,
+            "ns_per_op": 66461361.0,
+            "bytes_allocated_per_op": 59520,
+            "allocations_per_op": 930
+          },
+          {
+            "iterations": 3,
+            "ns_per_op": 67674361.0,
+            "bytes_allocated_per_op": 59520,
+            "allocations_per_op": 930
+          },
+          {
+            "iterations": 3,
+            "ns_per_op": 67298903.0,
+            "bytes_allocated_per_op": 59520,
+            "allocations_per_op": 930
+          },
+          {
+            "iterations": 3,
+            "ns_per_op": 66653444.0,
+            "bytes_allocated_per_op": 59520,
+            "allocations_per_op": 930
+          },
+          {
+            "iterations": 2,
+            "ns_per_op": 106928375.0,
+            "bytes_allocated_per_op": 59520,
+            "allocations_per_op": 930
+          }
+        ]
+      },
+      "build/4096/compressed": {
+        "median_ns": 3270315.0,
+        "min_ns": 3217864.0,
+        "max_ns": 3376266.0,
+        "samples": [
+          {
+            "iterations": 64,
+            "ns_per_op": 3217864.0,
+            "bytes_allocated_per_op": 974464,
+            "allocations_per_op": 14202
+          },
+          {
+            "iterations": 67,
+            "ns_per_op": 3264504.0,
+            "bytes_allocated_per_op": 974464,
+            "allocations_per_op": 14202
+          },
+          {
+            "iterations": 67,
+            "ns_per_op": 3270315.0,
+            "bytes_allocated_per_op": 974464,
+            "allocations_per_op": 14202
+          },
+          {
+            "iterations": 76,
+            "ns_per_op": 3334201.0,
+            "bytes_allocated_per_op": 974464,
+            "allocations_per_op": 14202
+          },
+          {
+            "iterations": 68,
+            "ns_per_op": 3376266.0,
+            "bytes_allocated_per_op": 974464,
+            "allocations_per_op": 14202
+          }
+        ]
+      },
+      "fold930/4096/compressed": {
+        "median_ns": 3890704.0,
+        "min_ns": 3795433.0,
+        "max_ns": 4114096.0,
+        "samples": [
+          {
+            "iterations": 58,
+            "ns_per_op": 3828134.0,
+            "bytes_allocated_per_op": 74400,
+            "allocations_per_op": 930
+          },
+          {
+            "iterations": 49,
+            "ns_per_op": 4010385.0,
+            "bytes_allocated_per_op": 74400,
+            "allocations_per_op": 930
+          },
+          {
+            "iterations": 54,
+            "ns_per_op": 4114096.0,
+            "bytes_allocated_per_op": 74400,
+            "allocations_per_op": 930
+          },
+          {
+            "iterations": 52,
+            "ns_per_op": 3890704.0,
+            "bytes_allocated_per_op": 74400,
+            "allocations_per_op": 930
+          },
+          {
+            "iterations": 55,
+            "ns_per_op": 3795433.0,
+            "bytes_allocated_per_op": 74400,
+            "allocations_per_op": 930
+          }
+        ]
+      },
+      "build/4096/prehashed": {
+        "median_ns": 4671755.0,
+        "min_ns": 4588444.0,
+        "max_ns": 4754768.0,
+        "samples": [
+          {
+            "iterations": 50,
+            "ns_per_op": 4754768.0,
+            "bytes_allocated_per_op": 1171072,
+            "allocations_per_op": 18298
+          },
+          {
+            "iterations": 51,
+            "ns_per_op": 4641401.0,
+            "bytes_allocated_per_op": 1171072,
+            "allocations_per_op": 18298
+          },
+          {
+            "iterations": 48,
+            "ns_per_op": 4671755.0,
+            "bytes_allocated_per_op": 1171072,
+            "allocations_per_op": 18298
+          },
+          {
+            "iterations": 44,
+            "ns_per_op": 4693027.0,
+            "bytes_allocated_per_op": 1171072,
+            "allocations_per_op": 18298
+          },
+          {
+            "iterations": 48,
+            "ns_per_op": 4588444.0,
+            "bytes_allocated_per_op": 1171072,
+            "allocations_per_op": 18298
+          }
+        ]
+      },
+      "fold930/4096/prehashed": {
+        "median_ns": 4109884.0,
+        "min_ns": 4090646.0,
+        "max_ns": 4249152.0,
+        "samples": [
+          {
+            "iterations": 51,
+            "ns_per_op": 4119063.0,
+            "bytes_allocated_per_op": 119040,
+            "allocations_per_op": 1860
+          },
+          {
+            "iterations": 49,
+            "ns_per_op": 4109884.0,
+            "bytes_allocated_per_op": 119040,
+            "allocations_per_op": 1860
+          },
+          {
+            "iterations": 55,
+            "ns_per_op": 4249152.0,
+            "bytes_allocated_per_op": 119040,
+            "allocations_per_op": 1860
+          },
+          {
+            "iterations": 51,
+            "ns_per_op": 4090646.0,
+            "bytes_allocated_per_op": 119040,
+            "allocations_per_op": 1860
+          },
+          {
+            "iterations": 51,
+            "ns_per_op": 4102690.0,
+            "bytes_allocated_per_op": 119040,
+            "allocations_per_op": 1860
+          }
+        ]
+      }
+    },
+    "command_exit": 0,
+    "original_task_outcome": "FAILURE",
+    "capture_reconciled": true
+  },
+  "node": {
+    "runtime": {
+      "node": "v26.5.0",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "noble": "1.8.0"
+    },
+    "sdk_revision": "cd98048b302a7f6ffde586438b49f1354f03b013",
+    "typecheck": "PASS",
+    "positive_sdk_vectors": 17,
+    "tests": {
+      "focused": {
+        "tests": 52,
+        "pass": 52,
+        "fail": 0,
+        "skipped": 0,
+        "sha256": "335c9a3316c7c07b04ab815139bc9e09a441968d86ad4cbedc35b0532a5542c8"
+      },
+      "proving": {
+        "tests": 241,
+        "pass": 240,
+        "fail": 0,
+        "skipped": 1,
+        "sha256": "8ba86c906722c44a46932d3ceb037c72a6fe152f50eec74758073fdb2300e217"
+      }
+    },
+    "capture": {
+      "sha256": "2051ea3a31b189fecbe208b4e6f0c0ce63fe702137f9457a9ab50c8b9c5a6703",
+      "bytes": 7525
+    },
+    "timings": {
+      "build/1024/full": {
+        "median_ns": 820606583,
+        "min_ns": 815246584,
+        "max_ns": 831835542,
+        "samples": [
+          {
+            "sample": 1,
+            "profile": "full",
+            "size": 1024,
+            "workload": "build",
+            "iterations": 1,
+            "ns_per_op": 815246584
+          },
+          {
+            "sample": 2,
+            "profile": "full",
+            "size": 1024,
+            "workload": "build",
+            "iterations": 1,
+            "ns_per_op": 831835542
+          },
+          {
+            "sample": 3,
+            "profile": "full",
+            "size": 1024,
+            "workload": "build",
+            "iterations": 1,
+            "ns_per_op": 815271875
+          },
+          {
+            "sample": 4,
+            "profile": "full",
+            "size": 1024,
+            "workload": "build",
+            "iterations": 1,
+            "ns_per_op": 824083667
+          },
+          {
+            "sample": 5,
+            "profile": "full",
+            "size": 1024,
+            "workload": "build",
+            "iterations": 1,
+            "ns_per_op": 820606583
+          }
+        ]
+      },
+      "build/1024/compressed": {
+        "median_ns": 8477915,
+        "min_ns": 8368398,
+        "max_ns": 8656575,
+        "samples": [
+          {
+            "sample": 1,
+            "profile": "compressed",
+            "size": 1024,
+            "workload": "build",
+            "iterations": 22,
+            "ns_per_op": 8477915
+          },
+          {
+            "sample": 2,
+            "profile": "compressed",
+            "size": 1024,
+            "workload": "build",
+            "iterations": 22,
+            "ns_per_op": 8387551
+          },
+          {
+            "sample": 3,
+            "profile": "compressed",
+            "size": 1024,
+            "workload": "build",
+            "iterations": 22,
+            "ns_per_op": 8368398
+          },
+          {
+            "sample": 4,
+            "profile": "compressed",
+            "size": 1024,
+            "workload": "build",
+            "iterations": 21,
+            "ns_per_op": 8656575
+          },
+          {
+            "sample": 5,
+            "profile": "compressed",
+            "size": 1024,
+            "workload": "build",
+            "iterations": 22,
+            "ns_per_op": 8531818
+          }
+        ]
+      },
+      "build/1024/prehashed": {
+        "median_ns": 11904313,
+        "min_ns": 11776487,
+        "max_ns": 12160306,
+        "samples": [
+          {
+            "sample": 1,
+            "profile": "prehashed",
+            "size": 1024,
+            "workload": "build",
+            "iterations": 16,
+            "ns_per_op": 11945875
+          },
+          {
+            "sample": 2,
+            "profile": "prehashed",
+            "size": 1024,
+            "workload": "build",
+            "iterations": 16,
+            "ns_per_op": 11776487
+          },
+          {
+            "sample": 3,
+            "profile": "prehashed",
+            "size": 1024,
+            "workload": "build",
+            "iterations": 16,
+            "ns_per_op": 11904313
+          },
+          {
+            "sample": 4,
+            "profile": "prehashed",
+            "size": 1024,
+            "workload": "build",
+            "iterations": 16,
+            "ns_per_op": 11812385
+          },
+          {
+            "sample": 5,
+            "profile": "prehashed",
+            "size": 1024,
+            "workload": "build",
+            "iterations": 15,
+            "ns_per_op": 12160306
+          }
+        ]
+      },
+      "build/4096/full": {
+        "median_ns": 3267124375,
+        "min_ns": 3235012334,
+        "max_ns": 3308600750,
+        "samples": [
+          {
+            "sample": 1,
+            "profile": "full",
+            "size": 4096,
+            "workload": "build",
+            "iterations": 1,
+            "ns_per_op": 3246155958
+          },
+          {
+            "sample": 2,
+            "profile": "full",
+            "size": 4096,
+            "workload": "build",
+            "iterations": 1,
+            "ns_per_op": 3306902083
+          },
+          {
+            "sample": 3,
+            "profile": "full",
+            "size": 4096,
+            "workload": "build",
+            "iterations": 1,
+            "ns_per_op": 3235012334
+          },
+          {
+            "sample": 4,
+            "profile": "full",
+            "size": 4096,
+            "workload": "build",
+            "iterations": 1,
+            "ns_per_op": 3267124375
+          },
+          {
+            "sample": 5,
+            "profile": "full",
+            "size": 4096,
+            "workload": "build",
+            "iterations": 1,
+            "ns_per_op": 3308600750
+          }
+        ]
+      },
+      "fold930/4096/full": {
+        "median_ns": 784096334,
+        "min_ns": 774030333,
+        "max_ns": 864724250,
+        "samples": [
+          {
+            "sample": 1,
+            "profile": "full",
+            "size": 4096,
+            "workload": "fold930",
+            "iterations": 1,
+            "ns_per_op": 774030333
+          },
+          {
+            "sample": 2,
+            "profile": "full",
+            "size": 4096,
+            "workload": "fold930",
+            "iterations": 1,
+            "ns_per_op": 864724250
+          },
+          {
+            "sample": 3,
+            "profile": "full",
+            "size": 4096,
+            "workload": "fold930",
+            "iterations": 1,
+            "ns_per_op": 801836125
+          },
+          {
+            "sample": 4,
+            "profile": "full",
+            "size": 4096,
+            "workload": "fold930",
+            "iterations": 1,
+            "ns_per_op": 784096334
+          },
+          {
+            "sample": 5,
+            "profile": "full",
+            "size": 4096,
+            "workload": "fold930",
+            "iterations": 1,
+            "ns_per_op": 782402708
+          }
+        ]
+      },
+      "build/4096/compressed": {
+        "median_ns": 34027014,
+        "min_ns": 33809333,
+        "max_ns": 35864048,
+        "samples": [
+          {
+            "sample": 1,
+            "profile": "compressed",
+            "size": 4096,
+            "workload": "build",
+            "iterations": 6,
+            "ns_per_op": 33937882
+          },
+          {
+            "sample": 2,
+            "profile": "compressed",
+            "size": 4096,
+            "workload": "build",
+            "iterations": 6,
+            "ns_per_op": 33809333
+          },
+          {
+            "sample": 3,
+            "profile": "compressed",
+            "size": 4096,
+            "workload": "build",
+            "iterations": 6,
+            "ns_per_op": 35096625
+          },
+          {
+            "sample": 4,
+            "profile": "compressed",
+            "size": 4096,
+            "workload": "build",
+            "iterations": 6,
+            "ns_per_op": 34027014
+          },
+          {
+            "sample": 5,
+            "profile": "compressed",
+            "size": 4096,
+            "workload": "build",
+            "iterations": 6,
+            "ns_per_op": 35864048
+          }
+        ]
+      },
+      "fold930/4096/compressed": {
+        "median_ns": 45271625,
+        "min_ns": 45053229,
+        "max_ns": 46075219,
+        "samples": [
+          {
+            "sample": 1,
+            "profile": "compressed",
+            "size": 4096,
+            "workload": "fold930",
+            "iterations": 4,
+            "ns_per_op": 45053229
+          },
+          {
+            "sample": 2,
+            "profile": "compressed",
+            "size": 4096,
+            "workload": "fold930",
+            "iterations": 4,
+            "ns_per_op": 45099813
+          },
+          {
+            "sample": 3,
+            "profile": "compressed",
+            "size": 4096,
+            "workload": "fold930",
+            "iterations": 4,
+            "ns_per_op": 46075219
+          },
+          {
+            "sample": 4,
+            "profile": "compressed",
+            "size": 4096,
+            "workload": "fold930",
+            "iterations": 4,
+            "ns_per_op": 45271625
+          },
+          {
+            "sample": 5,
+            "profile": "compressed",
+            "size": 4096,
+            "workload": "fold930",
+            "iterations": 4,
+            "ns_per_op": 45820073
+          }
+        ]
+      },
+      "build/4096/prehashed": {
+        "median_ns": 47276916,
+        "min_ns": 47077625,
+        "max_ns": 50423052,
+        "samples": [
+          {
+            "sample": 1,
+            "profile": "prehashed",
+            "size": 4096,
+            "workload": "build",
+            "iterations": 4,
+            "ns_per_op": 47276916
+          },
+          {
+            "sample": 2,
+            "profile": "prehashed",
+            "size": 4096,
+            "workload": "build",
+            "iterations": 4,
+            "ns_per_op": 47092323
+          },
+          {
+            "sample": 3,
+            "profile": "prehashed",
+            "size": 4096,
+            "workload": "build",
+            "iterations": 4,
+            "ns_per_op": 50423052
+          },
+          {
+            "sample": 4,
+            "profile": "prehashed",
+            "size": 4096,
+            "workload": "build",
+            "iterations": 4,
+            "ns_per_op": 47077625
+          },
+          {
+            "sample": 5,
+            "profile": "prehashed",
+            "size": 4096,
+            "workload": "build",
+            "iterations": 4,
+            "ns_per_op": 50367188
+          }
+        ]
+      },
+      "fold930/4096/prehashed": {
+        "median_ns": 49189021,
+        "min_ns": 47594437,
+        "max_ns": 50751146,
+        "samples": [
+          {
+            "sample": 1,
+            "profile": "prehashed",
+            "size": 4096,
+            "workload": "fold930",
+            "iterations": 4,
+            "ns_per_op": 48642562
+          },
+          {
+            "sample": 2,
+            "profile": "prehashed",
+            "size": 4096,
+            "workload": "fold930",
+            "iterations": 4,
+            "ns_per_op": 47594437
+          },
+          {
+            "sample": 3,
+            "profile": "prehashed",
+            "size": 4096,
+            "workload": "fold930",
+            "iterations": 4,
+            "ns_per_op": 50751146
+          },
+          {
+            "sample": 4,
+            "profile": "prehashed",
+            "size": 4096,
+            "workload": "fold930",
+            "iterations": 4,
+            "ns_per_op": 49792302
+          },
+          {
+            "sample": 5,
+            "profile": "prehashed",
+            "size": 4096,
+            "workload": "fold930",
+            "iterations": 4,
+            "ns_per_op": 49189021
+          }
+        ]
+      }
+    }
+  }
+}

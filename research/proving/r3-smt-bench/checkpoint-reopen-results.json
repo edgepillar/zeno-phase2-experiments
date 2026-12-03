@@ -1,0 +1,127 @@
+{
+  "scope": "Synthetic pre-hashed SMT checkpoint persistence and restart rehearsal",
+  "source": {
+    "revision": "2bb3306aa851326b3407c12b8fbbe8c59408860d",
+    "parent": "295726cf9cacadd7a520dc75be7e21690b4f832e",
+    "sha256": {
+      "research/proving/r3-smt-bench/smt_bench_test.go": "0ed25401aaf93c0f511a2ee5afa3a229266433440baa3cf672fc5bac4002b78b",
+      "research/proving/r3-smt-bench/smt-bench.mts": "97c605a2766d77ed4d76439f83530b36837d729b1dc915db8ee0920c0bef2f1c",
+      "research/proving/r3-smt-bench/checkpoint_reopen_test.go": "ff0ad44bd9aa6847cb514e502335e71eb97dd470e2e86cd65b599e71dfd45e63"
+    }
+  },
+  "database": "LevelDB",
+  "leveldb_module_pin": "v1.0.1-0.20210819022825-2ae1ddf74ef7",
+  "execution": "Linked Go test starts a fresh read-only child for each stage",
+  "pending_rows": 2048,
+  "fresh_process_reads": 7,
+  "published_roots_agree_with_typescript_model": true,
+  "stages": [
+    {
+      "checkpoint": {
+        "Height": 1,
+        "Identity": "1c3b80bd480c579086496868310d411983105da2a76de1ba175297485f728d50",
+        "Root": "8028c7e9e2b0bd04f88fb044c24ae63e546df7af0b7aabff577753386e088aa2",
+        "Rows": 4096
+      },
+      "stage": "open-base"
+    },
+    {
+      "checkpoint": {
+        "Height": 1,
+        "Identity": "1c3b80bd480c579086496868310d411983105da2a76de1ba175297485f728d50",
+        "Root": "8028c7e9e2b0bd04f88fb044c24ae63e546df7af0b7aabff577753386e088aa2",
+        "Rows": 4096
+      },
+      "stage": "open-with-unpublished-rows"
+    },
+    {
+      "checkpoint": {
+        "Height": 2,
+        "Identity": "5c4f7bc9419eda2ce0954a4a7ed1b0640d837d9f7151172f8a41574af96046e5",
+        "Root": "bc8b948b996f97c7925ea4985e9c2302203101acf51d6c485954994646065cd7",
+        "Rows": 4096
+      },
+      "stage": "open-after-publish"
+    },
+    {
+      "checkpoint": {
+        "Height": 2,
+        "Identity": "e306db772814e6a7981036d6a1c3c27964dd805718e8d6b9b7f46844c9d7b00c",
+        "Root": "869cf1561e506aed0a0284433b04e201b4ad9366bbbb9adf39cfc2ea41626558",
+        "Rows": 4095
+      },
+      "stage": "open-same-height-replacement"
+    },
+    {
+      "checkpoint": {
+        "Height": 2,
+        "Identity": "5c4f7bc9419eda2ce0954a4a7ed1b0640d837d9f7151172f8a41574af96046e5",
+        "Root": "bc8b948b996f97c7925ea4985e9c2302203101acf51d6c485954994646065cd7",
+        "Rows": 4096
+      },
+      "stage": "open-historical-sibling"
+    },
+    {
+      "checkpoint": {
+        "Height": 1,
+        "Identity": "1c3b80bd480c579086496868310d411983105da2a76de1ba175297485f728d50",
+        "Root": "8028c7e9e2b0bd04f88fb044c24ae63e546df7af0b7aabff577753386e088aa2",
+        "Rows": 4096
+      },
+      "stage": "open-restored-frontier"
+    },
+    {
+      "checkpoint": {
+        "Height": 2,
+        "Identity": "e306db772814e6a7981036d6a1c3c27964dd805718e8d6b9b7f46844c9d7b00c",
+        "Root": "869cf1561e506aed0a0284433b04e201b4ad9366bbbb9adf39cfc2ea41626558",
+        "Rows": 4095
+      },
+      "stage": "open-replacement-after-restore"
+    }
+  ],
+  "go": {
+    "runtime": "go1.25.14 darwin/arm64",
+    "go_zenon_revision": "2835c436b197fece5c76adf4ba8dc1decca2e3ea",
+    "tests": {
+      "pass": 4,
+      "fail": 0,
+      "skip": 0
+    },
+    "capture": {
+      "bytes": 13107,
+      "sha256": "950803dc6a1249c1187cf58aa4522fa5768d04ed5d58e6e58824440787e00d6f"
+    }
+  },
+  "node": {
+    "runtime": {
+      "node": "v26.5.0",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "noble": "1.8.0"
+    },
+    "sdk_revision": "cd98048b302a7f6ffde586438b49f1354f03b013",
+    "strict_typecheck": "PASS",
+    "positive_sdk_vectors": 17,
+    "tests": {
+      "focused": {
+        "tests": 52,
+        "pass": 52,
+        "fail": 0,
+        "skipped": 0,
+        "sha256": "8280915ccc794b9d2eee449f0c1c1d36114fa87944faad1726a347f14c173b11"
+      },
+      "proving": {
+        "tests": 241,
+        "pass": 240,
+        "fail": 0,
+        "skipped": 1,
+        "sha256": "5d2ee8020e0f69f98c60f5eba220f05c7eb920b0ff5cdd9b0d63a876959b88f9"
+      }
+    },
+    "capture": {
+      "sha256": "69d83177fc2b3845811d5cd5ca6ede903091a2ea49b95697033104f328db02ed",
+      "bytes": 4438
+    }
+  }
+}

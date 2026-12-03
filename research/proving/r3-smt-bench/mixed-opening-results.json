@@ -1,0 +1,442 @@
+{
+  "scope": "Synthetic 4096-leaf tree with mixed 32-byte and 16 KiB values",
+  "source": {
+    "revision": "a33dd1ddbb11d199e3a61d34894a02439cda9377",
+    "parent": "25212a5cf7fbb7c8e8067c1378d74d09c775be20",
+    "sha256": {
+      "research/proving/r3-smt-bench/smt_bench_test.go": "83a64a924c534ce3476dea0386db26089f7ffe192ead55df6ba63dd1625569f0",
+      "research/proving/r3-smt-bench/smt-bench.mts": "7fde3fb60ca0003b25068ee6ea8d764164af481573d4205ca0bc1078846b99f0"
+    }
+  },
+  "large_value_frequency": "Every eighth sorted leaf",
+  "previous_uniform_value_models_match": true,
+  "mixed_models_match_between_go_and_typescript": true,
+  "models": {
+    "compressed": {
+      "large_values": 116,
+      "member": {
+        "leaf_hashes": 930,
+        "branch_hashes": 12387,
+        "singleton_padding": 0,
+        "permutations": 27237
+      },
+      "member_bytes": 2304153,
+      "neighbor": {
+        "leaf_hashes": 930,
+        "branch_hashes": 12387,
+        "singleton_padding": 0,
+        "permutations": 27237
+      },
+      "neighbor_bytes": 2333913,
+      "openings": 930,
+      "profile": "compressed",
+      "root": "4a8a9b2f0a9c859d398126a4920dc2fcc26a601bc84ff692f3348c6662660441",
+      "size": 4096
+    },
+    "prehashed": {
+      "large_values": 116,
+      "member": {
+        "leaf_hashes": 930,
+        "value_hashes": 930,
+        "branch_hashes": 12387,
+        "singleton_padding": 0,
+        "permutations": 28167
+      },
+      "member_bytes": 2304153,
+      "neighbor": {
+        "leaf_hashes": 930,
+        "branch_hashes": 12387,
+        "singleton_padding": 0,
+        "permutations": 13317
+      },
+      "neighbor_bytes": 435221,
+      "openings": 930,
+      "profile": "prehashed",
+      "root": "125b1c0b4c156772c85b34c430712d07123997bf2ee2e01430f4b15e7aa3f5ac",
+      "size": 4096
+    }
+  },
+  "go": {
+    "runtime": "go1.25.14 darwin/arm64",
+    "go_zenon_revision": "2835c436b197fece5c76adf4ba8dc1decca2e3ea",
+    "unit_tests": {
+      "pass": 2,
+      "fail": 0,
+      "skip": 0
+    },
+    "capture": {
+      "bytes": 32022,
+      "sha256": "5627248ce638b7978957d03ed40a15b72071abc589082dfe15b386423ac39a85"
+    },
+    "timings": {
+      "mixedMember930/4096/compressed": {
+        "median_ns": 7453193.0,
+        "min_ns": 7430090.0,
+        "max_ns": 7579596.0,
+        "samples": [
+          {
+            "iterations": 28,
+            "ns_per_op": 7432326.0,
+            "bytes_allocated_per_op": 2203232,
+            "allocations_per_op": 930
+          },
+          {
+            "iterations": 30,
+            "ns_per_op": 7430090.0,
+            "bytes_allocated_per_op": 2203232,
+            "allocations_per_op": 930
+          },
+          {
+            "iterations": 28,
+            "ns_per_op": 7459604.0,
+            "bytes_allocated_per_op": 2203232,
+            "allocations_per_op": 930
+          },
+          {
+            "iterations": 27,
+            "ns_per_op": 7579596.0,
+            "bytes_allocated_per_op": 2203232,
+            "allocations_per_op": 930
+          },
+          {
+            "iterations": 27,
+            "ns_per_op": 7453193.0,
+            "bytes_allocated_per_op": 2203232,
+            "allocations_per_op": 930
+          }
+        ]
+      },
+      "mixedNeighbor930/4096/compressed": {
+        "median_ns": 7626171.0,
+        "min_ns": 7511385.0,
+        "max_ns": 7917974.0,
+        "samples": [
+          {
+            "iterations": 27,
+            "ns_per_op": 7626171.0,
+            "bytes_allocated_per_op": 2203232,
+            "allocations_per_op": 930
+          },
+          {
+            "iterations": 27,
+            "ns_per_op": 7626370.0,
+            "bytes_allocated_per_op": 2203232,
+            "allocations_per_op": 930
+          },
+          {
+            "iterations": 24,
+            "ns_per_op": 7917974.0,
+            "bytes_allocated_per_op": 2203232,
+            "allocations_per_op": 930
+          },
+          {
+            "iterations": 27,
+            "ns_per_op": 7618071.0,
+            "bytes_allocated_per_op": 2203232,
+            "allocations_per_op": 930
+          },
+          {
+            "iterations": 28,
+            "ns_per_op": 7511385.0,
+            "bytes_allocated_per_op": 2203232,
+            "allocations_per_op": 930
+          }
+        ]
+      },
+      "mixedMember930/4096/prehashed": {
+        "median_ns": 7963721.0,
+        "min_ns": 7709897.0,
+        "max_ns": 8563652.0,
+        "samples": [
+          {
+            "iterations": 28,
+            "ns_per_op": 7789899.0,
+            "bytes_allocated_per_op": 2251584,
+            "allocations_per_op": 1860
+          },
+          {
+            "iterations": 27,
+            "ns_per_op": 7709897.0,
+            "bytes_allocated_per_op": 2251584,
+            "allocations_per_op": 1860
+          },
+          {
+            "iterations": 26,
+            "ns_per_op": 8307285.0,
+            "bytes_allocated_per_op": 2251584,
+            "allocations_per_op": 1860
+          },
+          {
+            "iterations": 26,
+            "ns_per_op": 8563652.0,
+            "bytes_allocated_per_op": 2251584,
+            "allocations_per_op": 1860
+          },
+          {
+            "iterations": 26,
+            "ns_per_op": 7963721.0,
+            "bytes_allocated_per_op": 2251584,
+            "allocations_per_op": 1860
+          }
+        ]
+      },
+      "mixedNeighbor930/4096/prehashed": {
+        "median_ns": 3869319.0,
+        "min_ns": 3800187.0,
+        "max_ns": 3919565.0,
+        "samples": [
+          {
+            "iterations": 55,
+            "ns_per_op": 3800187.0,
+            "bytes_allocated_per_op": 74400,
+            "allocations_per_op": 930
+          },
+          {
+            "iterations": 54,
+            "ns_per_op": 3919565.0,
+            "bytes_allocated_per_op": 74400,
+            "allocations_per_op": 930
+          },
+          {
+            "iterations": 52,
+            "ns_per_op": 3869319.0,
+            "bytes_allocated_per_op": 74400,
+            "allocations_per_op": 930
+          },
+          {
+            "iterations": 55,
+            "ns_per_op": 3906011.0,
+            "bytes_allocated_per_op": 74400,
+            "allocations_per_op": 930
+          },
+          {
+            "iterations": 54,
+            "ns_per_op": 3805338.0,
+            "bytes_allocated_per_op": 74400,
+            "allocations_per_op": 930
+          }
+        ]
+      }
+    }
+  },
+  "node": {
+    "runtime": {
+      "node": "v26.5.0",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "noble": "1.8.0"
+    },
+    "sdk_revision": "cd98048b302a7f6ffde586438b49f1354f03b013",
+    "positive_sdk_vectors": 17,
+    "capture": {
+      "sha256": "da03064f15a35976b6ba831b1a6eb593e1582ac87a0e2dcff528741e11f89ba4",
+      "bytes": 10818
+    },
+    "tests": {
+      "focused": {
+        "tests": 52,
+        "pass": 52,
+        "fail": 0,
+        "skipped": 0,
+        "sha256": "0d172f506a13dfc31554d1b089baf4b3aacb84477c4f9aabc1977a95271db367"
+      },
+      "proving": {
+        "tests": 241,
+        "pass": 240,
+        "fail": 0,
+        "skipped": 1,
+        "sha256": "302ee415edf69148939d824e86740c3ae187c63754c73bb34afee203f2284b4c"
+      }
+    },
+    "timings": {
+      "mixedMember930/4096/compressed": {
+        "median_ns": 88528847,
+        "min_ns": 87875167,
+        "max_ns": 94081541,
+        "samples": [
+          {
+            "sample": 1,
+            "profile": "compressed",
+            "size": 4096,
+            "workload": "mixedMember930",
+            "iterations": 2,
+            "ns_per_op": 94081541
+          },
+          {
+            "sample": 2,
+            "profile": "compressed",
+            "size": 4096,
+            "workload": "mixedMember930",
+            "iterations": 2,
+            "ns_per_op": 90622146
+          },
+          {
+            "sample": 3,
+            "profile": "compressed",
+            "size": 4096,
+            "workload": "mixedMember930",
+            "iterations": 3,
+            "ns_per_op": 88104917
+          },
+          {
+            "sample": 4,
+            "profile": "compressed",
+            "size": 4096,
+            "workload": "mixedMember930",
+            "iterations": 3,
+            "ns_per_op": 87875167
+          },
+          {
+            "sample": 5,
+            "profile": "compressed",
+            "size": 4096,
+            "workload": "mixedMember930",
+            "iterations": 3,
+            "ns_per_op": 88528847
+          }
+        ]
+      },
+      "mixedNeighbor930/4096/compressed": {
+        "median_ns": 88808958,
+        "min_ns": 87807528,
+        "max_ns": 92119437,
+        "samples": [
+          {
+            "sample": 1,
+            "profile": "compressed",
+            "size": 4096,
+            "workload": "mixedNeighbor930",
+            "iterations": 2,
+            "ns_per_op": 92119437
+          },
+          {
+            "sample": 2,
+            "profile": "compressed",
+            "size": 4096,
+            "workload": "mixedNeighbor930",
+            "iterations": 3,
+            "ns_per_op": 90774347
+          },
+          {
+            "sample": 3,
+            "profile": "compressed",
+            "size": 4096,
+            "workload": "mixedNeighbor930",
+            "iterations": 3,
+            "ns_per_op": 87807528
+          },
+          {
+            "sample": 4,
+            "profile": "compressed",
+            "size": 4096,
+            "workload": "mixedNeighbor930",
+            "iterations": 3,
+            "ns_per_op": 88808958
+          },
+          {
+            "sample": 5,
+            "profile": "compressed",
+            "size": 4096,
+            "workload": "mixedNeighbor930",
+            "iterations": 3,
+            "ns_per_op": 88178847
+          }
+        ]
+      },
+      "mixedMember930/4096/prehashed": {
+        "median_ns": 91065000,
+        "min_ns": 90030056,
+        "max_ns": 92050209,
+        "samples": [
+          {
+            "sample": 1,
+            "profile": "prehashed",
+            "size": 4096,
+            "workload": "mixedMember930",
+            "iterations": 2,
+            "ns_per_op": 91065000
+          },
+          {
+            "sample": 2,
+            "profile": "prehashed",
+            "size": 4096,
+            "workload": "mixedMember930",
+            "iterations": 2,
+            "ns_per_op": 92050209
+          },
+          {
+            "sample": 3,
+            "profile": "prehashed",
+            "size": 4096,
+            "workload": "mixedMember930",
+            "iterations": 2,
+            "ns_per_op": 90849250
+          },
+          {
+            "sample": 4,
+            "profile": "prehashed",
+            "size": 4096,
+            "workload": "mixedMember930",
+            "iterations": 3,
+            "ns_per_op": 90030056
+          },
+          {
+            "sample": 5,
+            "profile": "prehashed",
+            "size": 4096,
+            "workload": "mixedMember930",
+            "iterations": 2,
+            "ns_per_op": 91612375
+          }
+        ]
+      },
+      "mixedNeighbor930/4096/prehashed": {
+        "median_ns": 46358375,
+        "min_ns": 45538188,
+        "max_ns": 49633990,
+        "samples": [
+          {
+            "sample": 1,
+            "profile": "prehashed",
+            "size": 4096,
+            "workload": "mixedNeighbor930",
+            "iterations": 4,
+            "ns_per_op": 46358375
+          },
+          {
+            "sample": 2,
+            "profile": "prehashed",
+            "size": 4096,
+            "workload": "mixedNeighbor930",
+            "iterations": 4,
+            "ns_per_op": 45741521
+          },
+          {
+            "sample": 3,
+            "profile": "prehashed",
+            "size": 4096,
+            "workload": "mixedNeighbor930",
+            "iterations": 4,
+            "ns_per_op": 49102521
+          },
+          {
+            "sample": 4,
+            "profile": "prehashed",
+            "size": 4096,
+            "workload": "mixedNeighbor930",
+            "iterations": 4,
+            "ns_per_op": 49633990
+          },
+          {
+            "sample": 5,
+            "profile": "prehashed",
+            "size": 4096,
+            "workload": "mixedNeighbor930",
+            "iterations": 4,
+            "ns_per_op": 45538188
+          }
+        ]
+      }
+    }
+  }
+}

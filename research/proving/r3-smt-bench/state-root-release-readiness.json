@@ -1,0 +1,99 @@
+{
+  "governance_creation_id": "NOT_ESTABLISHED",
+  "mainnet": {
+    "actual_exit": 0,
+    "canonicality_finality_producer_eligibility": "NOT_ESTABLISHED",
+    "governance_identifier": "NOT_ESTABLISHED",
+    "node": "v26.5.0",
+    "observation_sha256": "ec6763705918f7ad0f2eb7afc6f5fec4a1513aeef3b87cf931029c3ac855c829",
+    "read_only_verifier_source_sha256": "fdefcdba840617dc619aec6ca8bc69ef56943e87929881fc8a1421e3397c35fa",
+    "registry": {
+      "blob": "d32ad652781df575845ea11944aa7bfc9da5c4c3",
+      "revision": "a4a368c6320047c4cf1ac751b6b0fa8cb2471b48"
+    },
+    "scope": "Agreeing signed headers and reported spork snapshot from two registered mainnet RPCs",
+    "sdk_revision": "cd98048b302a7f6ffde586438b49f1354f03b013",
+    "verification": {
+      "attempt": 1,
+      "checkedHeaders": 4,
+      "head": {
+        "hash": "afa109206e1184dd0cc59a9a07447088ac593df2dfd0d346485f7df6a7e70021",
+        "height": 14766252,
+        "stateRootPresent": false,
+        "timestamp": 1796204650,
+        "version": 1
+      },
+      "observedAgeSeconds": 2,
+      "observedAt": "2026-12-02T09:44:11.533Z",
+      "placeholderListed": false,
+      "sporkCount": 7,
+      "stateRootNamedRecords": 0
+    }
+  },
+  "native_activation_historical_proof_service": "UNQUALIFIED",
+  "observed_at_utc": "2026-12-02T09:45:00+00:00",
+  "scope": "Published Go release, development branch and bounded signed mainnet observations for the R3 rollout",
+  "source_checks": {
+    "stable_release": {
+      "declared_state_root_header_field": false,
+      "declared_state_root_spork": false,
+      "files": [
+        {
+          "bytes": 718,
+          "path": "common/types/spork.go",
+          "sha256": "cd94ffc31e19fc4afdfb4af4f07bc6ebaafa68043bc023cabb7817020b3b1ad2"
+        },
+        {
+          "bytes": 3925,
+          "path": "chain/nom/momentum.go",
+          "sha256": "821132b1c6cdebfff206dde913e928ec7a426d3d39491b343426b65bdba9ca5a"
+        }
+      ],
+      "repository": "zenon-network/go-zenon",
+      "revision": "e8986a63f164259053e0342ceaf9a68cb85d649e",
+      "state_root_version_gate_in_header_source": false
+    },
+    "upstream_dev": {
+      "declared_state_root_header_field": false,
+      "declared_state_root_spork": false,
+      "files": [
+        {
+          "bytes": 5756,
+          "path": "common/types/spork.go",
+          "sha256": "d970a5f48f95d909073c737bc0bc85966e71fd439ce5aee5c06052bbcdda5401"
+        },
+        {
+          "bytes": 8292,
+          "path": "chain/nom/momentum.go",
+          "sha256": "a36c978b7f1c53c0566be23237175d09508c195fd17f992a9c7b691df9aa0f24"
+        }
+      ],
+      "repository": "zenon-network/go-zenon",
+      "revision": "e4d3b59dc1a1edc8db43a4abc7bcb93bf8dc1254",
+      "state_root_version_gate_in_header_source": false
+    },
+    "zeno_source": {
+      "declared_state_root_header_field": true,
+      "declared_state_root_spork": true,
+      "files": [
+        {
+          "bytes": 8552,
+          "path": "common/types/spork.go",
+          "sha256": "dfe61516915eabcb479486c2f516e92b273d144dcf0993da6611a805cd829050"
+        },
+        {
+          "bytes": 9309,
+          "path": "chain/nom/momentum.go",
+          "sha256": "ace3ca89393b4cbfd2745a578af1924aa79a17c997e31452fb32bdc45807be6b"
+        }
+      ],
+      "repository": "digitalSloth/go-zenon",
+      "revision": "a818308382ca23e280bc14e9481889bb13ceb604",
+      "state_root_spork_configuration": "PLACEHOLDER",
+      "state_root_version_gate_in_header_source": false,
+      "supported_sporks_contains_state_root": true
+    }
+  },
+  "stable_release_published_at": "2026-11-17T00:49:47Z",
+  "stable_release_tag": "v0.0.10-alphanet"
+}

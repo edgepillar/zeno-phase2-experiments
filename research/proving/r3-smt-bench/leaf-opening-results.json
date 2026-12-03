@@ -1,0 +1,72 @@
+{
+  "scope": "Synthetic depth-nine SMT opening size and SHA3-256 permutation counts",
+  "source": {
+    "revision": "480da658196383b569354df1532d7cd948fa6074",
+    "parent": "b76b7cb974547d834eec9dc79011c40385761169",
+    "sha256": {
+      "research/proving/r3-smt-bench/leaf-openings.test.mts": "ec9fc38a5df5b1c1d31239764e197cfd96a8cf38260088659543cb6be1ff3371",
+      "research/proving/r3-smt-bench/leaf_openings_test.go": "ae5dc6721b805396338eaca292e1116d470cec0428df06b67cae564a7da75f6b"
+    }
+  },
+  "depth": 9,
+  "sibling_bitmap_bytes": 2,
+  "encoded_siblings": 2,
+  "go": {
+    "runtime": "go1.25.14 darwin/arm64",
+    "pass": 8,
+    "fail": 0,
+    "skip": 0,
+    "stdout_sha256": "d2dbb188ea9f9ca4d64b214993c275cbe51b8395b044dc08f134d477d48cc5e5"
+  },
+  "node": {
+    "runtime": "Node.js 26.5.0",
+    "focused": {
+      "tests": 52,
+      "pass": 52,
+      "fail": 0,
+      "skipped": 0,
+      "stdout_sha256": "216b18b2fc0736ceb068206f1f754fd2e505a4f0ba9f15532e5d096c5302f1b9"
+    },
+    "proving": {
+      "tests": 241,
+      "pass": 240,
+      "fail": 0,
+      "skipped": 1,
+      "stdout_sha256": "3739a8b0d7356294ac703d10023a3ddba026814cdb29943f3b7fcc62cace7d66"
+    }
+  },
+  "opening_costs": [
+    {
+      "value_bytes": 32,
+      "opening": "member",
+      "raw_bytes": 107,
+      "prehashed_bytes": 107,
+      "raw_permutations": 10,
+      "prehashed_permutations": 11
+    },
+    {
+      "value_bytes": 32,
+      "opening": "neighbor absence",
+      "raw_bytes": 139,
+      "prehashed_bytes": 137,
+      "raw_permutations": 10,
+      "prehashed_permutations": 10
+    },
+    {
+      "value_bytes": 16384,
+      "opening": "member",
+      "raw_bytes": 16459,
+      "prehashed_bytes": 16459,
+      "raw_permutations": 130,
+      "prehashed_permutations": 131
+    },
+    {
+      "value_bytes": 16384,
+      "opening": "neighbor absence",
+      "raw_bytes": 16491,
+      "prehashed_bytes": 137,
+      "raw_permutations": 130,
+      "prehashed_permutations": 10
+    }
+  ]
+}

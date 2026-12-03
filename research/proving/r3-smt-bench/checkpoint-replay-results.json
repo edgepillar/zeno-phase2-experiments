@@ -1,0 +1,113 @@
+{
+  "scope": "Synthetic in-memory SMT checkpoint reconstruction and replay",
+  "source": {
+    "revision": "e93dbed1624cae5dd59dc5ce96f2c56840e44c3b",
+    "parent": "9842b3af9cd16ea2460d3dfddf3a9c4fe19f1a90",
+    "sha256": {
+      "research/proving/r3-smt-bench/smt_bench_test.go": "0ed25401aaf93c0f511a2ee5afa3a229266433440baa3cf672fc5bac4002b78b",
+      "research/proving/r3-smt-bench/smt-bench.mts": "97c605a2766d77ed4d76439f83530b36837d729b1dc915db8ee0920c0bef2f1c"
+    }
+  },
+  "initial_entries": 4096,
+  "initial_insert_order": "Reverse sorted path order",
+  "modeled_profile": "Pre-hashed values under the tag-0 leaf commitment",
+  "uniform_and_mixed_cost_controls_reproduced": true,
+  "rebuild_and_incremental_roots_match_in_both_runtimes": true,
+  "shared_prefix_split_terminal_depth": 256,
+  "states": [
+    {
+      "case": "reverse-insert-checkpoint",
+      "entries": 4096,
+      "root": "8028c7e9e2b0bd04f88fb044c24ae63e546df7af0b7aabff577753386e088aa2"
+    },
+    {
+      "case": "overwrite-16-kib",
+      "entries": 4096,
+      "root": "bc8b948b996f97c7925ea4985e9c2302203101acf51d6c485954994646065cd7"
+    },
+    {
+      "case": "split-at-bit-255",
+      "entries": 4097,
+      "root": "f41f9367f017c6e9a9c710fbd96fa394411f7ac0d9a827df58a842a8fb7e38a6"
+    },
+    {
+      "case": "lift-surviving-singleton",
+      "entries": 4096,
+      "root": "bc8b948b996f97c7925ea4985e9c2302203101acf51d6c485954994646065cd7"
+    },
+    {
+      "case": "delete-member",
+      "entries": 4095,
+      "root": "869cf1561e506aed0a0284433b04e201b4ad9366bbbb9adf39cfc2ea41626558"
+    },
+    {
+      "case": "absent-delete",
+      "entries": 4095,
+      "root": "869cf1561e506aed0a0284433b04e201b4ad9366bbbb9adf39cfc2ea41626558"
+    },
+    {
+      "case": "restore-checkpoint",
+      "entries": 4096,
+      "root": "8028c7e9e2b0bd04f88fb044c24ae63e546df7af0b7aabff577753386e088aa2"
+    },
+    {
+      "case": "alternate-present-empty",
+      "entries": 4096,
+      "root": "b6c3fd50f589914ab11554d72c2308299f989515700b3dae49b60df69547060e"
+    },
+    {
+      "case": "alternate-neighbor",
+      "entries": 4097,
+      "root": "e283222676192c15da65e217ef0ade8ae8b5f3307c9d9bd132d41674b300dc45"
+    },
+    {
+      "case": "alternate-delete-member",
+      "entries": 4096,
+      "root": "a3295a08c84bfa2757533ad44725eaf7ef2db1bf6ef5097d4d11ed4ebf2910e6"
+    }
+  ],
+  "go": {
+    "runtime": "go1.25.14 darwin/arm64",
+    "go_zenon_revision": "2835c436b197fece5c76adf4ba8dc1decca2e3ea",
+    "tests": {
+      "pass": 3,
+      "fail": 0,
+      "skip": 0
+    },
+    "capture": {
+      "bytes": 9680,
+      "sha256": "499e54880c6ec5e67fe6bdef3f8f98232913808aef7ee473e849350657fc5914"
+    }
+  },
+  "node": {
+    "runtime": {
+      "node": "v26.5.0",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "noble": "1.8.0"
+    },
+    "sdk_revision": "cd98048b302a7f6ffde586438b49f1354f03b013",
+    "positive_sdk_vectors": 17,
+    "strict_typecheck": "PASS",
+    "tests": {
+      "focused": {
+        "tests": 52,
+        "pass": 52,
+        "fail": 0,
+        "skipped": 0,
+        "sha256": "aad3b1a540812028b261d0e9f411f8a8e6f1849a3e426778de1edffb3425648d"
+      },
+      "proving": {
+        "tests": 241,
+        "pass": 240,
+        "fail": 0,
+        "skipped": 1,
+        "sha256": "8a393e463e6a643b94ccd22bf3c7de9551a233fa3b0bff4946fc7839745ced4d"
+      }
+    },
+    "capture": {
+      "sha256": "69d83177fc2b3845811d5cd5ca6ede903091a2ea49b95697033104f328db02ed",
+      "bytes": 4438
+    }
+  }
+}

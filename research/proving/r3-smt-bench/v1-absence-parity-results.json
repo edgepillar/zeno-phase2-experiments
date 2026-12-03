@@ -1,0 +1,110 @@
+{
+  "comparison": {
+    "compressed_bytes_scope": "MODELED",
+    "compressed_fixture_metrics_match": true,
+    "fresh_v1_timing": "NOT_RUN",
+    "proof_stream_matches_in_query_order": true,
+    "v1_bytes_scope": "SERIALIZED"
+  },
+  "compressed_models": {
+    "compressed": {
+      "large_values": 116,
+      "member": {
+        "branch_hashes": 12387,
+        "leaf_hashes": 930,
+        "permutations": 27237,
+        "singleton_padding": 0
+      },
+      "member_bytes": 2304153,
+      "neighbor": {
+        "branch_hashes": 12387,
+        "leaf_hashes": 930,
+        "permutations": 27237,
+        "singleton_padding": 0
+      },
+      "neighbor_bytes": 2333913,
+      "openings": 930,
+      "profile": "compressed",
+      "root": "4a8a9b2f0a9c859d398126a4920dc2fcc26a601bc84ff692f3348c6662660441",
+      "size": 4096
+    },
+    "prehashed": {
+      "large_values": 116,
+      "member": {
+        "branch_hashes": 12387,
+        "leaf_hashes": 930,
+        "permutations": 28167,
+        "singleton_padding": 0,
+        "value_hashes": 930
+      },
+      "member_bytes": 2304153,
+      "neighbor": {
+        "branch_hashes": 12387,
+        "leaf_hashes": 930,
+        "permutations": 13317,
+        "singleton_padding": 0
+      },
+      "neighbor_bytes": 435221,
+      "openings": 930,
+      "profile": "prehashed",
+      "root": "125b1c0b4c156772c85b34c430712d07123997bf2ee2e01430f4b15e7aa3f5ac",
+      "size": 4096
+    }
+  },
+  "go": {
+    "baseline_commit": "2835c436b197fece5c76adf4ba8dc1decca2e3ea",
+    "baseline_file_sha256": {
+      "common/trie/compact.go": "e64c175d68486505938dfabfebcb7a0ff529fd1414d7cffaa8a432ef0b8b67b6",
+      "common/trie/proof.go": "1f65a2264c22006177e941c65ee3a49afd6c2130f41e26f30d138ad39762e540",
+      "go.mod": "ac08476abe3df0bc67f1c5c6868f04889b864310f16a37b0d51a6598b9017a45"
+    },
+    "baseline_tree": "f89d645c7f5be85dfe10dc7a510d80df7965d22f",
+    "exit": 0,
+    "harness_revision": "587027ba7b3e78bc10cc2438bf1a21f9de9fd7c5",
+    "harness_sha256": "e701b2d0ca553f2e38e170bbd89853e6cbd0832023e3ecca681b3c172ffe0143",
+    "runtime": "go1.24.1 darwin/arm64",
+    "test_counts": {
+      "fail": 0,
+      "pass": 4,
+      "skip": 0
+    },
+    "test_stdout": {
+      "bytes": 11010,
+      "sha256": "7f945f8b70c5ee3ee7bd34b19fd234636411e76cb7943227b2f76ac3d778e897"
+    },
+    "tests": [
+      "TestMixedNeighborOpenings",
+      "TestPhase3Model",
+      "TestPrehashedCheckpointReplay",
+      "TestV1MixedNeighborOpenings"
+    ]
+  },
+  "schema": "zeno:r3-native-v1-absence-parity:v1",
+  "scope": "Valid synthetic last-bit V1 absence proofs under the pinned Go node and TypeScript SDK.",
+  "typescript": {
+    "capture_sha256": "06bba32490283a66201c2bffef773e314c9b7e5218ba8a2451ac76a15dda4f36",
+    "exit": 0,
+    "harness_revision": "108743c5411237dbd020eb60c2c8d2685362c632",
+    "harness_sha256": "9caea61836b3c5baf7c0091e390d14b1c3bcc1746e1edd5eaeb4ba4f6ac55a84",
+    "runtime": {
+      "architecture": "arm64",
+      "noble": "1.8.0",
+      "node": "v26.5.0",
+      "platform": "darwin"
+    },
+    "sdk_revision": "75cd2565bd388c1df6b441bfcc1670e8da483c77"
+  },
+  "v1": {
+    "fold": {
+      "branch_hashes": 238080,
+      "leaf_hashes": 0,
+      "permutations": 238080,
+      "singleton_padding": 0
+    },
+    "openings": 930,
+    "profile": "full",
+    "proof_bytes": 489094,
+    "proof_sha256": "7eb5fe4c35a687c3d55eed9a21ecf3f09ab19636b42a81780fd42a28455d802f",
+    "root": "6472383672766584a2ff197f910b8343bf90ae3f09aef69b1a3d1ac93b5273a5"
+  }
+}

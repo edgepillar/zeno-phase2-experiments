@@ -1,0 +1,65 @@
+{
+  "scope": "Offline synthetic R3 checkpoint commitment rehearsal",
+  "fixture": {
+    "height": 1,
+    "identity": "1c4a88d90f18586f822bfde78e74709c0a33f9133e5dc1efd585e50d3bde9002",
+    "rows": 128,
+    "value_bytes": 4608,
+    "archived_v1_root": "39d990ce6c650ee62de3d576306ee49c594d9f67eb3485ddf9984192ee513ab1",
+    "proposed_value_hashed_root": "9d987ffd6b36016ef56cbe7203a411f83684cf826d42b18a71d6588714541f2e"
+  },
+  "reference_projection": {
+    "revision": "28e883d29ab00c39586db56b71690c3100790b2a",
+    "path": "research/proving/r3-smt-bench/node-projection-results.json",
+    "sha256": "c5fb39c907de2fc21a19b0618bcb484c815102c5ee328bf89a9c1802d395fe08",
+    "agreement": [
+      "Go",
+      "TypeScript"
+    ]
+  },
+  "source": {
+    "commit": "d8d6a457d6e1a08540952192533eeadda57d6376",
+    "sha256": {
+      "research/proving/r3-smt-bench/signed-checkpoint.test.mts": "72e985aad9be84e9a832d801915b2d4489d841d342b0b1606daa331022f704ef",
+      "research/proving/r3-smt-bench/leaf-opening-fold.mts": "4e26ea463f716f56a7f3ed502d8899290de633909e8314250adfe68bfa4aff63",
+      "research/proving/full-depth-state-root.mts": "f10f535f85afbffcaa88d2101af5ce15c0fb52f61ad0c3908d28fd0bcd6e0a9a",
+      "research/proving/election-state-projection.mts": "6280271024457e3f96e78c509498016b5cfde6df1b50795d7fc4a3e9d4e8e7f0",
+      "research/proving/election-roster.mts": "9eaf4b4d983e0ffd6d6bd6918585f211bc1470561ef519f67b18157597cfa5be"
+    }
+  },
+  "checks": {
+    "fixture_ed25519_signature": "PASS",
+    "archived_root_reconstruction": "PASS",
+    "proposed_root_matches_prior_paired_projection": "PASS",
+    "archive_bytes_preserved": "PASS"
+  },
+  "focus": {
+    "before": {
+      "commit": "28e883d29ab00c39586db56b71690c3100790b2a",
+      "exit": 0,
+      "runtime": "v26.5.0",
+      "counts": {
+        "tests": 42,
+        "pass": 42,
+        "fail": 0,
+        "skipped": 0
+      },
+      "stdout_sha256": "5ee5c4fd197b040a65e42fef5e1fb68886dab0ab8e878fc962c067b091fda780"
+    },
+    "after": {
+      "commit": "d8d6a457d6e1a08540952192533eeadda57d6376",
+      "exit": 0,
+      "runtime": "v26.5.0",
+      "counts": {
+        "tests": 43,
+        "pass": 43,
+        "fail": 0,
+        "skipped": 0
+      },
+      "stdout_sha256": "d45e593054912b5c692897c0ca2e868f9f9777c90253d03589c92f82a6176132"
+    }
+  },
+  "focus_source_loading": "Read-only Git blob loader; the added test was launched through a same-directory CLI alias.",
+  "fresh_go_suite": "NOT_RUN_STORAGE_TASK_LIMIT",
+  "native_signed_activation": "UNQUALIFIED"
+}
