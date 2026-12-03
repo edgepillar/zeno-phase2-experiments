@@ -212,6 +212,11 @@ jobs:
           (cd client && npm ci --ignore-scripts --no-audit --no-fund)
           (cd sdk && npm ci --ignore-scripts --no-audit --no-fund && npm run build:esm)
           printf '%s  sdk/dist/index.js\n' b418fef9d3a18ed70f31b738c383ec308044c0ce7fae0982ecc5c438e9316d53 | sha256sum --check
+          CLIENT_SDK=client/node_modules/znn-typescript-sdk
+          test -d "$CLIENT_SDK"
+          mkdir -p "$CLIENT_SDK/dist"
+          cp -R sdk/dist/. "$CLIENT_SDK/dist/"
+          cmp sdk/dist/index.js "$CLIENT_SDK/dist/index.js"
           SEEDS="$GITHUB_WORKSPACE/companion/research/proving/sp1-wasm/testdata/checkpoint-tail-seeds"
           (
             cd companion
