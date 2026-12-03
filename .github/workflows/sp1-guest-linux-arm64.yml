@@ -1,4 +1,4 @@
-name: Build the published SP1 guest on Linux arm64
+name: Execute the rebuilt SP1 guest on Linux arm64
 
 'on':
   push:
@@ -9,13 +9,9 @@ permissions:
 
 jobs:
   guest:
-    name: Archived-layout guest · replica ${{ matrix.replica }}
+    name: Linux guest execution and setup
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 18
-    strategy:
-      fail-fast: false
-      matrix:
-        replica: [a, b]
+    timeout-minutes: 26
     env:
       COMPANION_SHA: 80431143707ddbff20ea1420bd9f5911f194b857
       EXECUTOR_SHA: a14bf0e08dad8eabeb1a0e0add9bbaf1e2adac9f
@@ -180,3 +176,162 @@ jobs:
           )
           print("GUEST_LINUX_BUILD " + json.dumps(report, sort_keys=True), flush=True)
           PY
+      - name: Pin the rebuilt guest before execution
+        shell: bash
+        run: |
+          test "$(wc -c < "$GUEST_WORK/candidate.elf")" -eq 8517544
+          printf '%s  %s\n' 1df75c502358f04309fa002df6890b87233d2aa3266e8582fe6190fa32307ba5 "$GUEST_WORK/candidate.elf" | sha256sum --check
+      - name: Check out the pinned client seed generator inputs
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: Zeno-L2/zeno-client-ts
+          ref: 62e07ed81b1fa561274847bf7e198ce5c7af5aac
+          path: client
+          persist-credentials: false
+      - name: Check out the pinned SDK seed generator inputs
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: digitalSloth/znn-typescript-sdk
+          ref: 75cd2565bd388c1df6b441bfcc1670e8da483c77
+          path: sdk
+          persist-credentials: false
+      - name: Install the pinned Node runtime for seed replay
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '26.5.0'
+      - name: Reconstruct the unbound checkpoint witness and public claim
+        shell: bash
+        run: |
+          test "$(node --version)" = v26.5.0
+          test "$(git -C client rev-parse HEAD)" = 62e07ed81b1fa561274847bf7e198ce5c7af5aac
+          test "$(git -C sdk rev-parse HEAD)" = 75cd2565bd388c1df6b441bfcc1670e8da483c77
+          sha256sum --check <<'CHECKSUMS'
+          10e542f28259a48a39791306c817abb2625b947bd94e4d5b40a681c27ffd9ffa  client/package-lock.json
+          3adca8ae74a5435dfad4a4150b040088b88fa7c68a148785a47bc1c8b3836caf  sdk/package-lock.json
+          CHECKSUMS
+          (cd client && npm ci --ignore-scripts --no-audit --no-fund)
+          (cd sdk && npm ci --ignore-scripts --no-audit --no-fund && npm run build:esm)
+          printf '%s  sdk/dist/index.js\n' b418fef9d3a18ed70f31b738c383ec308044c0ce7fae0982ecc5c438e9316d53 | sha256sum --check
+          SEEDS="$GITHUB_WORKSPACE/companion/research/proving/sp1-wasm/testdata/checkpoint-tail-seeds"
+          (
+            cd companion
+            node --import "$GITHUB_WORKSPACE/client/node_modules/tsx/dist/loader.mjs" \
+              research/proving/sp1-wasm/testdata/prepare-shortened-batch-replay.mjs \
+              "$GITHUB_WORKSPACE/client" "$GITHUB_WORKSPACE/sdk" "$GAS_TABLE" \
+              --checkpoint-tail-draft stream --seed-files \
+              "$SEEDS/batch-main.witness" "$SEEDS/batch-main.public" "$SEEDS/batch-resume.public"
+          ) > "$GUEST_WORK/draft.bin"
+          test "$(wc -c < "$GUEST_WORK/draft.bin")" -eq 3780
+      - name: Derive the rebuilt guest program key and prepare positive fixtures
+        shell: bash
+        run: |
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+            --max-time 120 --max-filesize 19932290 \
+            'https://github.com/succinctlabs/sp1/releases/download/v6.10.0/cargo_prove_v6.10.0_linux_arm64.tar.gz' \
+            --output "$GUEST_WORK/cargo-prove.tgz"
+          python3 -B - <<'PY'
+          import hashlib
+          import io
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          harness = Path("companion/research/proving/sp1-plonk").resolve()
+          sys.path.insert(0, str(harness))
+          from bind_replay import bind_tail, read_regular, read_tail_draft_stream
+          from program_setup import decode_cli_archive, release_asset
+          from proof_run import FIXTURE_CLAIM_BYTES, FIXTURE_EPOCH, FIXTURE_REGISTRY_ID
+          from proof_run import FIXTURES_BY_SCOPE, SCALAR_MODULUS, fixture_parts
+
+          work = Path(os.environ["GUEST_WORK"])
+          asset = release_asset("Linux", "aarch64")
+          archive = read_regular(work / "cargo-prove.tgz", asset["bytes"], exact=True)
+          sha256 = lambda data: hashlib.sha256(data).hexdigest()
+          assert sha256(archive) == asset["sha256"]
+          elf = work / "candidate.elf"
+          expected_elf = "1df75c502358f04309fa002df6890b87233d2aa3266e8582fe6190fa32307ba5"
+          assert sha256(read_regular(elf, 8517544, exact=True)) == expected_elf
+          tool = work / "cargo-prove"
+          with tool.open("xb") as stream:
+              stream.write(decode_cli_archive(io.BytesIO(archive)))
+          tool.chmod(0o700)
+          with (work / "setup.stdout").open("xb") as output:
+              setup = subprocess.run(
+                  [str(tool), "prove", "vkey", "--elf", str(elf)],
+                  env={"SP1_PROVER": "light", "RUST_LOG": "off", "TMPDIR": str(work)},
+                  stdout=output, check=True, timeout=420,
+              )
+          stdout = read_regular(work / "setup.stdout", 4096)
+          match = re.fullmatch(rb"Verification Key Hash:\n0x([0-9a-f]{64})\n", stdout)
+          assert match is not None, "Unexpected setup output"
+          linux_key = match.group(1).decode("ascii")
+          assert 0 < int(linux_key, 16) < SCALAR_MODULUS
+
+          with (work / "draft.bin").open("rb") as draft:
+              witness, public = read_tail_draft_stream(draft, 3144, FIXTURE_CLAIM_BYTES)
+          assert sha256(witness) == "91fe1816c033a88314c22a19237d9a1162d6734c5736941f0fba0e791463f37d"
+          assert sha256(public) == "8bf98c213d4240bbfab9100b22ce485d613a47c45e76aaeb8bf548e088a49297"
+          handoff = json.loads(read_regular(harness / "checkpoint-tail-handoff.json", 65536))
+          receipt = json.loads(read_regular(harness / "archived-sp1-light-setup-results.json", 65536))["receipt"]
+          historical, legacy_files = bind_tail(receipt, witness, public, batch_id="1", guest_profile="archived")
+          assert historical["artifacts"] == handoff["bound_checkpoint_tail"]["artifacts"]
+          assert linux_key != historical["programVKey"]
+
+          binding = bytes.fromhex(linux_key + FIXTURE_REGISTRY_ID) + FIXTURE_EPOCH.to_bytes(8, "big")
+          retained = FIXTURES_BY_SCOPE["SYNTHETIC_CHECKPOINT_POLICY"]["shortened-tail"]
+          linux_files = {}
+          for name, data in (("witness", witness), ("public", public)):
+              prefix, suffix = fixture_parts(data, name, "shortened-tail", retained)
+              linux_files[name] = prefix + binding + suffix
+              assert len(linux_files[name]) == len(legacy_files[name])
+          digest = bytearray(hashlib.sha256(linux_files["public"]).digest())
+          digest[0] &= 0x1f
+          linux_files["digest"] = bytes(digest)
+          for label, files in (("archived", legacy_files), ("linux", linux_files)):
+              for name, data in files.items():
+                  with (work / f"{label}.{name}").open("xb") as output:
+                      output.write(data)
+          def pins(files):
+              return {name: {"bytes": len(data), "sha256": sha256(data)} for name, data in files.items()}
+          print("LINUX_SETUP " + json.dumps({
+              "sdk": asset["tag"], "sdk_revision": asset["commit"], "elf_sha256": expected_elf,
+              "program_vkey": linux_key, "setup_exit": setup.returncode, "stdout_sha256": sha256(stdout),
+              "archived_fixture": pins(legacy_files), "linux_fixture": pins(linux_files),
+              "linux_wrapped_digest": linux_files["digest"].hex(),
+          }, sort_keys=True), flush=True)
+          PY
+      - name: Execute both positive checkpoint fixtures and compare public bytes
+        shell: bash
+        env:
+          CARGO_PROFILE_TEST_DEBUG: '0'
+          CARGO_INCREMENTAL: '0'
+        run: |
+          cp -R companion/research/proving/sp1-plonk/execution-check "$GUEST_WORK/execution-check"
+          cd "$GUEST_WORK/execution-check"
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path("execution.rs")
+          source = path.read_text()
+          anchor = '    #[test]\n    fn archived_checkpoint_tail_commits_expected_public_values() {'
+          assert source.count(anchor) == 1
+          tests = (
+              '    #[test]\n'
+              '    fn linux_rebuilt_checkpoint_tail_matches_archived_fixture() {\n'
+              '        check_checkpoint_tail("linux-archive-input", "LINUX_ARCHIVE");\n'
+              '    }\n\n'
+              '    #[test]\n'
+              '    fn linux_rebuilt_checkpoint_tail_matches_own_bound_fixture() {\n'
+              '        check_checkpoint_tail("linux-own-key", "LINUX_OWN");\n'
+              '    }\n\n'
+          )
+          path.write_text(source.replace(anchor, tests + anchor))
+          PY
+          export LINUX_ARCHIVE_ELF="$GUEST_WORK/candidate.elf" LINUX_OWN_ELF="$GUEST_WORK/candidate.elf"
+          export LINUX_ARCHIVE_WITNESS="$GUEST_WORK/archived.witness" LINUX_OWN_WITNESS="$GUEST_WORK/linux.witness"
+          export LINUX_ARCHIVE_PUBLIC="$GUEST_WORK/archived.public" LINUX_OWN_PUBLIC="$GUEST_WORK/linux.public"
+          export LINUX_ARCHIVE_DIGEST="$GUEST_WORK/archived.digest" LINUX_OWN_DIGEST="$GUEST_WORK/linux.digest"
+          cargo +1.99.1 test --locked --lib linux_rebuilt_checkpoint_tail_ -- --nocapture --test-threads=1
