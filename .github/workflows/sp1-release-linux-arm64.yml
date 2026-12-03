@@ -1,0 +1,77 @@
+name: SP1 release fixture on Linux arm64
+
+'on':
+  push:
+    branches: [qualification/sp1-release-linux-arm64]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Go 1.25.14 · ${{ matrix.modfile }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        modfile: [go.mod, sp1.mod]
+    env:
+      CGO_ENABLED: '0'
+      GOWORK: 'off'
+      GOTOOLCHAIN: local
+      MODFILE: ${{ matrix.modfile }}
+      RELEASE_SHA: 80431143707ddbff20ea1420bd9f5911f194b857
+
+    steps:
+      - name: Check out the published verifier
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: 80431143707ddbff20ea1420bd9f5911f194b857
+          persist-credentials: false
+      - name: Install the pinned Go toolchain
+        uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5
+        with:
+          go-version: '1.25.14'
+          cache: false
+      - name: Authenticate the published proof and verification key
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$RELEASE_SHA"
+          test "$(go env GOOS)/$(go env GOARCH)" = linux/arm64
+          go version
+
+          inputs="$(mktemp -d "$RUNNER_TEMP/release-fixture.XXXXXX")"
+          curl --fail --show-error --silent --proto '=https' --max-time 30 \
+            --max-filesize 2128 \
+            'https://raw.githubusercontent.com/AbdelStark/verifiable-inference-ethereum/79e53c451c8db1acbd82dd22bab19cdd3a36a8d7/contracts/fixtures/tinyllama.plonk.json' \
+            --output "$inputs/proof.json"
+          curl --fail --show-error --silent --proto '=https' --max-time 30 \
+            --max-filesize 34368 \
+            'https://raw.githubusercontent.com/succinctlabs/sp1/d454975ac7c1126097e36eceda9bce2cb9899da4/crates/verifier/vk-artifacts/plonk_vk.bin' \
+            --output "$inputs/plonk_vk.bin"
+          (
+            cd "$inputs"
+            sha256sum --check <<'CHECKSUMS'
+          e27f39ff21309ab408ab7a094c40d0ec0d286baa60c279d16302d1c9e1cb3d16  proof.json
+          5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac  plonk_vk.bin
+          CHECKSUMS
+          )
+          printf 'SP1_PLONK_FIXTURE=%s\nSP1_PLONK_KEY=%s\n' \
+            "$inputs/proof.json" "$inputs/plonk_vk.bin" >> "$GITHUB_ENV"
+      - name: Run module tests
+        working-directory: research/proving/sp1-plonk
+        shell: bash
+        run: go test -mod=readonly -modfile="$MODFILE" -count=1 -json ./...
+      - name: Verify the released proof with the prepared-proof build tag
+        working-directory: research/proving/sp1-plonk
+        shell: bash
+        run: |
+          go test -mod=readonly -modfile="$MODFILE" -count=1 -json \
+            -tags sp1_prepared_proof -run '^TestPublishedProof$' .
+      - name: Measure verification of the released proof
+        working-directory: research/proving/sp1-plonk
+        shell: bash
+        run: |
+          go test -mod=readonly -modfile="$MODFILE" -run '^$' \
+            -bench '^BenchmarkVerifyWrappedProof$' -benchmem -benchtime=200ms -count=5 -cpu=1 .
