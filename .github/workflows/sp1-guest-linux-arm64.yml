@@ -49,7 +49,8 @@ jobs:
           test "$(git -C companion rev-parse HEAD)" = "$COMPANION_SHA"
           test "$(git -C executor rev-parse HEAD)" = "$EXECUTOR_SHA"
           test "$(go env GOOS)/$(go env GOARCH)" = linux/arm64
-          work="$(mktemp -d "$RUNNER_TEMP/zeno-guest.XXXXXX")"
+          work=/tmp/zeno-sp1-guest-release
+          mkdir -m 700 "$work"
           compiler="$work/deployment-compiler"
           wasm="$GITHUB_WORKSPACE/executor/plugins/wasm"
           table="$wasm/internal/module/wasm-gas-table-v1.json"
@@ -111,6 +112,7 @@ jobs:
               TARGET, build_environment, guest_inputs, read_regular, run_guest_cargo, sha256, verify_input,
           )
           from inspect_guest_elf import elf_section_records
+          from compare_guest_code import archival_crate_identity
 
           profile = "archived-layout"
           manifest = harness / "checkpoint-tail-handoff.json"
@@ -173,6 +175,7 @@ jobs:
               cargo_lock_sha256=pins["cargo_lock_sha256"], compiler_wasm=pins["compiler_wasm"],
               toolchain_sha256=os.environ["TOOLCHAIN_SHA"], cargo=cargo_version, rustc=rustc_version,
               elf=observed, archived_elf=pins["archived_elf"], matches_archived=observed == pins["archived_elf"],
+              crate_identity=archival_crate_identity(candidate),
               section_sha256={name: sha256(sections[name][1]) for name in (".text", ".rodata")},
           )
           print("GUEST_LINUX_BUILD " + json.dumps(report, sort_keys=True), flush=True)
