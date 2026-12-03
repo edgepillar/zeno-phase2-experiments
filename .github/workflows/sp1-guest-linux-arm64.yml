@@ -1,0 +1,163 @@
+name: Build the published SP1 guest on Linux arm64
+
+'on':
+  push:
+    branches: [qualification/sp1-guest-linux-arm64]
+
+permissions:
+  contents: read
+
+jobs:
+  guest:
+    name: Archived-layout guest · replica ${{ matrix.replica }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        replica: [a, b]
+    env:
+      COMPANION_SHA: 80431143707ddbff20ea1420bd9f5911f194b857
+      EXECUTOR_SHA: a14bf0e08dad8eabeb1a0e0add9bbaf1e2adac9f
+      MANIFEST_SHA: e46baf02d1dcfd5e52fb86290d130d19318a5791e51344ac6d74202de5c3afb4
+      TOOLCHAIN_SHA: 0feb8467a2f3452873f95d03d02f8e1e4b615ae3e0648d59af9307ad8f625adb
+      GOTOOLCHAIN: local
+      GOWORK: 'off'
+
+    steps:
+      - name: Check out the published guest sources
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: 80431143707ddbff20ea1420bd9f5911f194b857
+          path: companion
+          persist-credentials: false
+      - name: Check out the pinned deployment compiler inputs
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: Zeno-L2/zeno-executor
+          ref: a14bf0e08dad8eabeb1a0e0add9bbaf1e2adac9f
+          path: executor
+          persist-credentials: false
+      - name: Install Go for the deployment compiler
+        uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5
+        with:
+          go-version: '1.25.14'
+          cache: false
+      - name: Rebuild and check the embedded deployment compiler
+        shell: bash
+        run: |
+          test "$(git -C companion rev-parse HEAD)" = "$COMPANION_SHA"
+          test "$(git -C executor rev-parse HEAD)" = "$EXECUTOR_SHA"
+          test "$(go env GOOS)/$(go env GOARCH)" = linux/arm64
+          work="$(mktemp -d "$RUNNER_TEMP/zeno-guest.XXXXXX")"
+          compiler="$work/deployment-compiler"
+          wasm="$GITHUB_WORKSPACE/executor/plugins/wasm"
+          table="$wasm/internal/module/wasm-gas-table-v1.json"
+          mkdir -p "$compiler/plugins/wasm/"{internal/module,internal/engine,compiler}
+          cp executor/go.mod executor/go.sum "$compiler/"
+          for file in "$wasm/internal/module/"*.go; do
+            case "$file" in
+              *_test.go) continue ;;
+            esac
+            cp "$file" "$compiler/plugins/wasm/internal/module/"
+          done
+          cp "$table" "$compiler/plugins/wasm/internal/module/wasm-gas-table-v1.json"
+          cp "$wasm/internal/engine/compile.go" "$compiler/plugins/wasm/internal/engine/"
+          cp companion/research/proving/sp1-wasm/testdata/executor-compiler-main.go \
+            "$compiler/plugins/wasm/compiler/main.go"
+          (
+            cd "$compiler"
+            GOOS=wasip1 GOARCH=wasm CGO_ENABLED=0 go build -mod=readonly -trimpath \
+              -buildvcs=false -ldflags='-s -w -buildid=' \
+              -o "$work/deploy-compiler.wasm" ./plugins/wasm/compiler
+          )
+          printf 'GUEST_WORK=%s\nGAS_TABLE=%s\n' "$work" "$table" >> "$GITHUB_ENV"
+      - name: Authenticate the Linux Succinct compiler and install Cargo
+        shell: bash
+        run: |
+          rustup toolchain install 1.99.1 --profile minimal
+          asset="$GUEST_WORK/succinct-linux.tgz"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+            --max-time 120 --max-filesize 392952568 \
+            'https://github.com/succinctlabs/rust/releases/download/succinct-1.96.0-64bit-v3/rust-toolchain-aarch64-unknown-linux-gnu.tar.gz' \
+            --output "$asset"
+          test "$(wc -c < "$asset")" -eq 392952568
+          printf '%s  %s\n' "$TOOLCHAIN_SHA" "$asset" | sha256sum --check
+          mkdir "$GUEST_WORK/toolchain"
+          tar -xzf "$asset" --no-same-owner --no-same-permissions -C "$GUEST_WORK/toolchain"
+          test -x "$GUEST_WORK/toolchain/bin/rustc"
+          (
+            cd "$GUEST_WORK/toolchain"
+            printf '%s  bin/rustc\n' 630c39503038b55c78a47fdab9f708aa190d8aa71f4ef4849cb32d59a73b8b93 | sha256sum --check
+          )
+          printf 'HOST_CARGO=%s\n' "$(rustup which --toolchain 1.99.1 cargo)" >> "$GITHUB_ENV"
+      - name: Build the authenticated guest and report the ELF digest
+        shell: bash
+        run: |
+          python3 -B - <<'PY'
+          import json
+          import os
+          import struct
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          checkout = Path("companion").resolve()
+          harness = checkout / "research/proving/sp1-plonk"
+          sys.path.insert(0, str(harness))
+          from build_guest import (
+              CARGO_VERSION, MAX_GUEST_ELF_BYTES, MAX_MANIFEST_BYTES, PACKAGE, RUSTC_VERBOSE,
+              TARGET, build_environment, guest_inputs, read_regular, run_guest_cargo, sha256, verify_input,
+          )
+          from inspect_guest_elf import elf_section_records
+
+          profile = "archived-layout"
+          manifest = harness / "checkpoint-tail-handoff.json"
+          pins, source = guest_inputs(
+              read_regular(manifest, MAX_MANIFEST_BYTES), os.environ["MANIFEST_SHA"],
+              checkout, os.environ["COMPANION_SHA"], profile, standalone_sources=True,
+          )
+          work = Path(os.environ["GUEST_WORK"])
+          gas = Path(os.environ["GAS_TABLE"])
+          wasm = work / "deploy-compiler.wasm"
+          verify_input(gas, pins["gas_table"])
+          verify_input(wasm, pins["compiler_wasm"])
+
+          cargo = Path(os.environ["HOST_CARGO"])
+          rustc = work / "toolchain/bin/rustc"
+          cargo_version = subprocess.check_output([cargo, "--version"], text=True, timeout=15).strip()
+          rustc_version = subprocess.check_output([rustc, "--version", "--verbose"], text=True, timeout=15).splitlines()
+          expected = tuple(
+              "host: aarch64-unknown-linux-gnu" if line.startswith("host: ") else line
+              for line in RUSTC_VERBOSE
+          )
+          assert cargo_version == CARGO_VERSION, cargo_version
+          assert tuple(rustc_version) == expected, rustc_version
+
+          scratch = work / "build"
+          for name in ("tmp", "cargo", "target-guest"):
+              (scratch / name).mkdir(parents=True)
+          for name, data in source.items():
+              path = scratch / "source" / name
+              path.parent.mkdir(parents=True, exist_ok=True)
+              with path.open("xb") as stream:
+                  stream.write(data)
+          environment = build_environment(scratch, rustc, gas, wasm, profile)
+          actual_exit, _ = run_guest_cargo(cargo, scratch / "source/sp1-wasm", environment, rustc, False)
+          print(f"GUEST_CARGO_EXIT {actual_exit}", flush=True)
+          if actual_exit:
+              raise SystemExit(actual_exit)
+          candidate = read_regular(scratch / "target-guest" / TARGET / "release" / PACKAGE, MAX_GUEST_ELF_BYTES)
+          assert candidate[:6] == b"\x7fELF\x02\x01" and struct.unpack_from("<H", candidate, 18) == (243,)
+          observed = {"bytes": len(candidate), "sha256": sha256(candidate)}
+          sections = elf_section_records(candidate)
+          report = dict(
+              actual_exit=actual_exit, host="linux/arm64", target=TARGET, profile=profile,
+              source_revision=pins["source_blob_revision"], source_files=pins["source_files"],
+              cargo_lock_sha256=pins["cargo_lock_sha256"], compiler_wasm=pins["compiler_wasm"],
+              toolchain_sha256=os.environ["TOOLCHAIN_SHA"], cargo=cargo_version, rustc=rustc_version,
+              elf=observed, archived_elf=pins["archived_elf"], matches_archived=observed == pins["archived_elf"],
+              section_sha256={name: sha256(sections[name][1]) for name in (".text", ".rodata")},
+          )
+          print("GUEST_LINUX_BUILD " + json.dumps(report, sort_keys=True), flush=True)
+          PY
