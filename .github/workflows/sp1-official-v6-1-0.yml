@@ -1,0 +1,117 @@
+name: Official SP1 v6.1.0 release check
+
+'on':
+  push:
+    branches: [qualification/sp1-official-v6-1-0]
+
+permissions:
+  contents: read
+
+jobs:
+  official-verifier:
+    name: Official verifier · Linux arm64
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    env:
+      COMPANION_SHA: 80431143707ddbff20ea1420bd9f5911f194b857
+      UPSTREAM_SHA: d454975ac7c1126097e36eceda9bce2cb9899da4
+      TOOLCHAIN: '1.99.1'
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+      CARGO_NET_RETRY: '2'
+
+    steps:
+      - name: Check out the published release tests
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: 80431143707ddbff20ea1420bd9f5911f194b857
+          path: companion
+          persist-credentials: false
+      - name: Check out the official v6.1.0 release
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: succinctlabs/sp1
+          ref: d454975ac7c1126097e36eceda9bce2cb9899da4
+          path: sp1-release
+          persist-credentials: false
+      - name: Install the pinned host compiler
+        shell: bash
+        run: |
+          test "$(uname -m)" = aarch64
+          rustup toolchain install "$TOOLCHAIN" --profile minimal
+          rustc +"$TOOLCHAIN" --version --verbose
+      - name: Prepare the locked positive-only test crate
+        shell: bash
+        run: |
+          test "$(git -C companion rev-parse HEAD)" = "$COMPANION_SHA"
+          test "$(git -C sp1-release rev-parse HEAD)" = "$UPSTREAM_SHA"
+          test "$(git -C sp1-release hash-object Cargo.lock)" = 45abb1bc65e0d71203ab91f31b097b5cadc637f2
+          check="$(mktemp -d "$RUNNER_TEMP/official-sp1.XXXXXX")"
+          cp companion/research/proving/sp1-plonk/release-verifier-check/verification.rs "$check/verification.rs"
+          cp sp1-release/Cargo.lock "$check/Cargo.lock"
+          export CHECK_DIR="$check"
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          check = Path(os.environ["CHECK_DIR"])
+          release = Path(os.environ["GITHUB_WORKSPACE"]) / "sp1-release"
+          verifier = json.dumps(str(release / "crates" / "verifier"))
+          (check / "Cargo.toml").write_text(
+              '[package]\nname = "zeno-sp1-release-verifier-check"\n'
+              'version = "0.1.0"\nedition = "2024"\npublish = false\n'
+              '\n[lib]\npath = "verification.rs"\n'
+              '\n[dev-dependencies]\nhex = "=0.4.3"\n'
+              'serde_json = "=1.0.149"\nsha2 = "=0.10.9"\n'
+              f'sp1-verifier = {{ path = {verifier}, version = "=6.1.0", default-features = false }}\n'
+          )
+          PY
+          printf 'CHECK_DIR=%s\n' "$check" >> "$GITHUB_ENV"
+      - name: Check the resolved dependency graph against the release lock
+        shell: bash
+        run: |
+          cd "$CHECK_DIR"
+          cargo +"$TOOLCHAIN" metadata --format-version 1 > metadata.json
+          python3 - <<'PY'
+          import json
+          import os
+          import tomllib
+          from pathlib import Path
+
+          release = Path(os.environ["GITHUB_WORKSPACE"]) / "sp1-release"
+          allowed = tomllib.loads((release / "Cargo.lock").read_text())["package"]
+          selected = tomllib.loads(Path("Cargo.lock").read_text())["package"]
+          def identity(p):
+              return p["name"], p["version"], p.get("source"), p.get("checksum")
+          pinned = {identity(p) for p in allowed}
+          outside = [identity(p) for p in selected if identity(p) not in pinned]
+          assert outside == [("zeno-sp1-release-verifier-check", "0.1.0", None, None)], outside
+
+          packages = json.loads(Path("metadata.json").read_text())["packages"]
+          sdk = [p for p in packages if p["name"] == "sp1-verifier"]
+          assert len(sdk) == 1 and sdk[0]["version"] == "6.1.0", sdk
+          assert Path(sdk[0]["manifest_path"]) == release / "crates" / "verifier" / "Cargo.toml"
+          print(f"RELEASE_LOCK_PACKAGES {len(selected) - 1}")
+          PY
+          sha256sum Cargo.lock
+      - name: Authenticate the unchanged published proof and verification key
+        shell: bash
+        run: |
+          cd "$CHECK_DIR"
+          curl --fail --silent --show-error --proto '=https' --max-time 30 \
+            --max-filesize 2128 \
+            'https://raw.githubusercontent.com/AbdelStark/verifiable-inference-ethereum/79e53c451c8db1acbd82dd22bab19cdd3a36a8d7/contracts/fixtures/tinyllama.plonk.json' \
+            --output proof.json
+          cp "$GITHUB_WORKSPACE/sp1-release/crates/verifier/vk-artifacts/plonk_vk.bin" plonk_vk.bin
+          sha256sum --check <<'CHECKSUMS'
+          e27f39ff21309ab408ab7a094c40d0ec0d286baa60c279d16302d1c9e1cb3d16  proof.json
+          5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac  plonk_vk.bin
+          CHECKSUMS
+          printf 'SP1_PLONK_FIXTURE=%s/proof.json\nSP1_PLONK_KEY=%s/plonk_vk.bin\n' \
+            "$CHECK_DIR" "$CHECK_DIR" >> "$GITHUB_ENV"
+      - name: Run the wrapper and explicit SHA-256 positive tests
+        shell: bash
+        run: |
+          cd "$CHECK_DIR"
+          cargo +"$TOOLCHAIN" test --locked --lib -- --nocapture
