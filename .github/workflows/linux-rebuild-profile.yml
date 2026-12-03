@@ -1,0 +1,446 @@
+name: Qualify the pinned Linux checkpoint profile
+
+'on':
+  push:
+    branches: [qualification/linux-rebuild-profile]
+
+permissions:
+  contents: read
+
+jobs:
+  guest:
+    name: Linux checkpoint producer input
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 26
+    env:
+      COMPANION_SHA: 35006f185674ddb4ce0d19ee5a236544025982a2
+      EXECUTOR_SHA: a14bf0e08dad8eabeb1a0e0add9bbaf1e2adac9f
+      MANIFEST_SHA: e46baf02d1dcfd5e52fb86290d130d19318a5791e51344ac6d74202de5c3afb4
+      TOOLCHAIN_SHA: 0feb8467a2f3452873f95d03d02f8e1e4b615ae3e0648d59af9307ad8f625adb
+      GOTOOLCHAIN: local
+      GOWORK: 'off'
+
+    steps:
+      - name: Check out the published guest sources
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: 35006f185674ddb4ce0d19ee5a236544025982a2
+          path: companion
+          persist-credentials: false
+      - name: Check out the pinned deployment compiler inputs
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: Zeno-L2/zeno-executor
+          ref: a14bf0e08dad8eabeb1a0e0add9bbaf1e2adac9f
+          path: executor
+          persist-credentials: false
+      - name: Install Go for the deployment compiler
+        uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5
+        with:
+          go-version: '1.25.14'
+          cache: false
+      - name: Rebuild and check the embedded deployment compiler
+        shell: bash
+        run: |
+          test "$(git -C companion rev-parse HEAD)" = "$COMPANION_SHA"
+          test "$(git -C executor rev-parse HEAD)" = "$EXECUTOR_SHA"
+          test "$(go env GOOS)/$(go env GOARCH)" = linux/arm64
+          work=/tmp/zeno-sp1-guest-release
+          mkdir -m 700 "$work"
+          compiler="$work/deployment-compiler"
+          wasm="$GITHUB_WORKSPACE/executor/plugins/wasm"
+          table="$wasm/internal/module/wasm-gas-table-v1.json"
+          mkdir -p "$compiler/plugins/wasm/"{internal/module,internal/engine,compiler}
+          cp executor/go.mod executor/go.sum "$compiler/"
+          for file in "$wasm/internal/module/"*.go; do
+            case "$file" in
+              *_test.go) continue ;;
+            esac
+            cp "$file" "$compiler/plugins/wasm/internal/module/"
+          done
+          cp "$table" "$compiler/plugins/wasm/internal/module/wasm-gas-table-v1.json"
+          cp "$wasm/internal/engine/compile.go" "$compiler/plugins/wasm/internal/engine/"
+          cp companion/research/proving/sp1-wasm/testdata/executor-compiler-main.go \
+            "$compiler/plugins/wasm/compiler/main.go"
+          (
+            cd "$compiler"
+            GOOS=wasip1 GOARCH=wasm CGO_ENABLED=0 go build -mod=readonly -trimpath \
+              -buildvcs=false -ldflags='-s -w -buildid=' \
+              -o "$work/deploy-compiler.wasm" ./plugins/wasm/compiler
+          )
+          printf 'GUEST_WORK=%s\nGAS_TABLE=%s\n' "$work" "$table" >> "$GITHUB_ENV"
+      - name: Authenticate the Linux Succinct compiler and install Cargo
+        shell: bash
+        run: |
+          rustup toolchain install 1.99.1 --profile minimal
+          asset="$GUEST_WORK/succinct-linux.tgz"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+            --max-time 120 --max-filesize 392952568 \
+            'https://github.com/succinctlabs/rust/releases/download/succinct-1.96.0-64bit-v3/rust-toolchain-aarch64-unknown-linux-gnu.tar.gz' \
+            --output "$asset"
+          test "$(wc -c < "$asset")" -eq 392952568
+          printf '%s  %s\n' "$TOOLCHAIN_SHA" "$asset" | sha256sum --check
+          mkdir "$GUEST_WORK/toolchain"
+          tar -xzf "$asset" --no-same-owner --no-same-permissions -C "$GUEST_WORK/toolchain"
+          test -x "$GUEST_WORK/toolchain/bin/rustc"
+          (
+            cd "$GUEST_WORK/toolchain"
+            printf '%s  bin/rustc\n' 630c39503038b55c78a47fdab9f708aa190d8aa71f4ef4849cb32d59a73b8b93 | sha256sum --check
+          )
+          printf 'HOST_CARGO=%s\n' "$(rustup which --toolchain 1.99.1 cargo)" >> "$GITHUB_ENV"
+      - name: Build the authenticated guest and report the ELF digest
+        shell: bash
+        run: |
+          python3 -B - <<'PY'
+          import json
+          import os
+          import struct
+          import stat
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          checkout = Path("companion").resolve()
+          harness = checkout / "research/proving/sp1-plonk"
+          sys.path.insert(0, str(harness))
+          from build_guest import (
+              CARGO_VERSION, MAX_GUEST_ELF_BYTES, MAX_MANIFEST_BYTES, PACKAGE, RUSTC_VERBOSE,
+              TARGET, build_environment, guest_inputs, read_regular, run_guest_cargo, sha256, verify_input,
+          )
+          from inspect_guest_elf import elf_section_records
+          from compare_guest_code import archival_crate_identity
+
+          profile = "archived-layout"
+          manifest = harness / "checkpoint-tail-handoff.json"
+          pins, source = guest_inputs(
+              read_regular(manifest, MAX_MANIFEST_BYTES), os.environ["MANIFEST_SHA"],
+              checkout, os.environ["COMPANION_SHA"], profile, standalone_sources=True,
+          )
+          work = Path(os.environ["GUEST_WORK"])
+          gas = Path(os.environ["GAS_TABLE"])
+          wasm = work / "deploy-compiler.wasm"
+          verify_input(gas, pins["gas_table"])
+          verify_input(wasm, pins["compiler_wasm"])
+
+          cargo = Path(os.environ["HOST_CARGO"])
+          rustc = work / "toolchain/bin/rustc"
+          cargo_version = subprocess.check_output([cargo, "--version"], text=True, timeout=15).strip()
+          rustc_version = subprocess.check_output([rustc, "--version", "--verbose"], text=True, timeout=15).splitlines()
+          expected = tuple(
+              "host: aarch64-unknown-linux-gnu" if line.startswith("host: ") else line
+              for line in RUSTC_VERBOSE
+          )
+          assert cargo_version == CARGO_VERSION, cargo_version
+          assert tuple(rustc_version) == expected, rustc_version
+
+          scratch = work / "build"
+          for name in ("tmp", "cargo", "target-guest"):
+              (scratch / name).mkdir(parents=True)
+          for name, data in source.items():
+              path = scratch / "source" / name
+              path.parent.mkdir(parents=True, exist_ok=True)
+              with path.open("xb") as stream:
+                  stream.write(data)
+          environment = build_environment(scratch, rustc, gas, wasm, profile)
+          actual_exit, _ = run_guest_cargo(cargo, scratch / "source/sp1-wasm", environment, rustc, False)
+          print(f"GUEST_CARGO_EXIT {actual_exit}", flush=True)
+          if actual_exit:
+              raise SystemExit(actual_exit)
+          cargo_elf = scratch / "target-guest" / TARGET / "release" / PACKAGE
+          detached = work / "candidate.elf"
+          fd = os.open(cargo_elf, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+          with os.fdopen(fd, "rb") as stream:
+              info = os.fstat(stream.fileno())
+              if not stat.S_ISREG(info.st_mode) or not 0 < info.st_size <= MAX_GUEST_ELF_BYTES:
+                  raise ValueError(f"Unexpected Cargo output size or type ({info.st_size} bytes)")
+              payload = stream.read(MAX_GUEST_ELF_BYTES + 1)
+              end = os.fstat(stream.fileno())
+              if len(payload) != info.st_size or (info.st_size, info.st_mtime_ns) != (end.st_size, end.st_mtime_ns):
+                  raise ValueError("Cargo output changed during the bounded read")
+          with detached.open("xb") as stream:
+              stream.write(payload)
+          print(f"GUEST_OUTPUT_BYTES {info.st_size} CARGO_OUTPUT_LINKS {info.st_nlink}", flush=True)
+          candidate = read_regular(detached, MAX_GUEST_ELF_BYTES)
+          assert candidate[:6] == b"\x7fELF\x02\x01" and struct.unpack_from("<H", candidate, 18) == (243,)
+          observed = {"bytes": len(candidate), "sha256": sha256(candidate)}
+          sections = elf_section_records(candidate)
+          assert sections[".rodata"][1].count(read_regular(wasm, pins["compiler_wasm"]["bytes"], exact=True)) == 1
+          report = dict(
+              actual_exit=actual_exit, host="linux/arm64", target=TARGET, profile=profile,
+              source_revision=pins["source_blob_revision"], source_files=pins["source_files"],
+              cargo_lock_sha256=pins["cargo_lock_sha256"], compiler_wasm=pins["compiler_wasm"],
+              toolchain_sha256=os.environ["TOOLCHAIN_SHA"], cargo=cargo_version, rustc=rustc_version,
+              elf=observed, archived_elf=pins["archived_elf"], matches_archived=observed == pins["archived_elf"],
+              crate_identity=archival_crate_identity(candidate),
+              section_sha256={name: sha256(sections[name][1]) for name in (".text", ".rodata")},
+          )
+          print("GUEST_LINUX_BUILD " + json.dumps(report, sort_keys=True), flush=True)
+          PY
+      - name: Pin the rebuilt guest before execution
+        shell: bash
+        run: |
+          test "$(wc -c < "$GUEST_WORK/candidate.elf")" -eq 8517544
+          printf '%s  %s\n' 1df75c502358f04309fa002df6890b87233d2aa3266e8582fe6190fa32307ba5 "$GUEST_WORK/candidate.elf" | sha256sum --check
+      - name: Check out the pinned client seed generator inputs
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: Zeno-L2/zeno-client-ts
+          ref: 62e07ed81b1fa561274847bf7e198ce5c7af5aac
+          path: client
+          persist-credentials: false
+      - name: Check out the pinned SDK seed generator inputs
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: digitalSloth/znn-typescript-sdk
+          ref: 75cd2565bd388c1df6b441bfcc1670e8da483c77
+          path: sdk
+          persist-credentials: false
+      - name: Install the pinned Node runtime for seed replay
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '26.5.0'
+      - name: Reconstruct the unbound checkpoint witness and public claim
+        shell: bash
+        run: |
+          test "$(node --version)" = v26.5.0
+          test "$(git -C client rev-parse HEAD)" = 62e07ed81b1fa561274847bf7e198ce5c7af5aac
+          test "$(git -C sdk rev-parse HEAD)" = 75cd2565bd388c1df6b441bfcc1670e8da483c77
+          sha256sum --check <<'CHECKSUMS'
+          10e542f28259a48a39791306c817abb2625b947bd94e4d5b40a681c27ffd9ffa  client/package-lock.json
+          3adca8ae74a5435dfad4a4150b040088b88fa7c68a148785a47bc1c8b3836caf  sdk/package-lock.json
+          CHECKSUMS
+          (cd client && npm ci --ignore-scripts --no-audit --no-fund)
+          (cd sdk && npm ci --ignore-scripts --no-audit --no-fund && npm run build:esm)
+          printf '%s  sdk/dist/index.js\n' b418fef9d3a18ed70f31b738c383ec308044c0ce7fae0982ecc5c438e9316d53 | sha256sum --check
+          CLIENT_SDK=client/node_modules/znn-typescript-sdk
+          test -d "$CLIENT_SDK"
+          mkdir -p "$CLIENT_SDK/dist"
+          cp -R sdk/dist/. "$CLIENT_SDK/dist/"
+          cmp sdk/dist/index.js "$CLIENT_SDK/dist/index.js"
+          SEEDS="$GITHUB_WORKSPACE/companion/research/proving/sp1-wasm/testdata/checkpoint-tail-seeds"
+          (
+            cd companion
+            node --import "$GITHUB_WORKSPACE/client/node_modules/tsx/dist/loader.mjs" \
+              research/proving/sp1-wasm/testdata/prepare-shortened-batch-replay.mjs \
+              "$GITHUB_WORKSPACE/client" "$GITHUB_WORKSPACE/sdk" "$GAS_TABLE" \
+              --checkpoint-tail-draft stream --seed-files \
+              "$SEEDS/batch-main.witness" "$SEEDS/batch-main.public" "$SEEDS/batch-resume.public"
+          ) > "$GUEST_WORK/draft.bin"
+          test "$(wc -c < "$GUEST_WORK/draft.bin")" -eq 3780
+      - name: Derive the rebuilt guest program key and prepare positive fixtures
+        shell: bash
+        run: |
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+            --max-time 120 --max-filesize 19932290 \
+            'https://github.com/succinctlabs/sp1/releases/download/v6.10.0/cargo_prove_v6.10.0_linux_arm64.tar.gz' \
+            --output "$GUEST_WORK/cargo-prove.tgz"
+          python3 -B - <<'PY'
+          import hashlib
+          import io
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          harness = Path("companion/research/proving/sp1-plonk").resolve()
+          sys.path.insert(0, str(harness))
+          from bind_replay import bind_tail, read_regular, read_tail_draft_stream
+          from program_setup import decode_cli_archive, release_asset
+          from proof_run import FIXTURE_CLAIM_BYTES, FIXTURE_EPOCH, FIXTURE_REGISTRY_ID
+          from proof_run import FIXTURES_BY_SCOPE, SCALAR_MODULUS, fixture_parts
+
+          work = Path(os.environ["GUEST_WORK"])
+          asset = release_asset("Linux", "aarch64")
+          archive = read_regular(work / "cargo-prove.tgz", asset["bytes"], exact=True)
+          sha256 = lambda data: hashlib.sha256(data).hexdigest()
+          assert sha256(archive) == asset["sha256"]
+          elf = work / "candidate.elf"
+          expected_elf = "1df75c502358f04309fa002df6890b87233d2aa3266e8582fe6190fa32307ba5"
+          assert sha256(read_regular(elf, 8517544, exact=True)) == expected_elf
+          tool = work / "cargo-prove"
+          with tool.open("xb") as stream:
+              stream.write(decode_cli_archive(io.BytesIO(archive)))
+          tool.chmod(0o700)
+          with (work / "setup.stdout").open("xb") as output:
+              setup = subprocess.run(
+                  [str(tool), "prove", "vkey", "--elf", str(elf)],
+                  env={"SP1_PROVER": "light", "RUST_LOG": "off", "TMPDIR": str(work)},
+                  stdout=output, check=True, timeout=420,
+              )
+          stdout = read_regular(work / "setup.stdout", 4096)
+          match = re.fullmatch(rb"Verification Key Hash:\n0x([0-9a-f]{64})\n", stdout)
+          assert match is not None, "Unexpected setup output"
+          linux_key = match.group(1).decode("ascii")
+          assert 0 < int(linux_key, 16) < SCALAR_MODULUS
+
+          with (work / "draft.bin").open("rb") as draft:
+              witness, public = read_tail_draft_stream(draft, 3144, FIXTURE_CLAIM_BYTES)
+          assert sha256(witness) == "91fe1816c033a88314c22a19237d9a1162d6734c5736941f0fba0e791463f37d"
+          assert sha256(public) == "8bf98c213d4240bbfab9100b22ce485d613a47c45e76aaeb8bf548e088a49297"
+          handoff = json.loads(read_regular(harness / "checkpoint-tail-handoff.json", 65536))
+          receipt = json.loads(read_regular(harness / "archived-sp1-light-setup-results.json", 65536))["receipt"]
+          historical, legacy_files = bind_tail(receipt, witness, public, batch_id="1", guest_profile="archived")
+          assert historical["artifacts"] == handoff["bound_checkpoint_tail"]["artifacts"]
+          assert linux_key != historical["programVKey"]
+
+          binding = bytes.fromhex(linux_key + FIXTURE_REGISTRY_ID) + FIXTURE_EPOCH.to_bytes(8, "big")
+          retained = FIXTURES_BY_SCOPE["SYNTHETIC_CHECKPOINT_POLICY"]["shortened-tail"]
+          linux_files = {}
+          for name, data in (("witness", witness), ("public", public)):
+              prefix, suffix = fixture_parts(data, name, "shortened-tail", retained)
+              linux_files[name] = prefix + binding + suffix
+              assert len(linux_files[name]) == len(legacy_files[name])
+          digest = bytearray(hashlib.sha256(linux_files["public"]).digest())
+          digest[0] &= 0x1f
+          linux_files["digest"] = bytes(digest)
+          for label, files in (("archived", legacy_files), ("linux", linux_files)):
+              for name, data in files.items():
+                  with (work / f"{label}.{name}").open("xb") as output:
+                      output.write(data)
+          def pins(files):
+              return {name: {"bytes": len(data), "sha256": sha256(data)} for name, data in files.items()}
+          print("LINUX_SETUP " + json.dumps({
+              "sdk": asset["tag"], "sdk_revision": asset["commit"], "elf_sha256": expected_elf,
+              "program_vkey": linux_key, "setup_exit": setup.returncode, "stdout_sha256": sha256(stdout),
+              "archived_fixture": pins(legacy_files), "linux_fixture": pins(linux_files),
+              "linux_wrapped_digest": linux_files["digest"].hex(),
+          }, sort_keys=True), flush=True)
+          PY
+      - name: Bind and check the actual Linux fixture with the companion APIs
+        shell: bash
+        run: |
+          python3 -B - <<'PY'
+          import hashlib
+          import json
+          import os
+          import sys
+          from pathlib import Path
+
+          work = Path(os.environ["GUEST_WORK"])
+          sys.path.insert(0, str(Path("companion/research/proving/sp1-plonk").resolve()))
+          from bind_replay import bind_tail, read_regular, read_tail_draft_stream
+          from program_setup import setup_from_stdout
+          from proof_run import LINUX_REBUILD_PROFILE, check_prepared_inputs, prepared_input_pins
+
+          setup_stdout = read_regular(work / "setup.stdout", 4096)
+          command = dict(state="COMPLETE", actual_exit=0, output_complete=True, stdout={
+              "bytes": len(setup_stdout), "sha256": hashlib.sha256(setup_stdout).hexdigest(),
+          })
+          profile = LINUX_REBUILD_PROFILE
+          setup = dict(status="COMPLETE", command=command,
+                       setup=setup_from_stdout(command, setup_stdout, guest_profile=profile))
+          with (work / "draft.bin").open("rb") as stream:
+              witness, public = read_tail_draft_stream(stream, 3144, 636)
+          manifest, prepared = bind_tail(setup, witness, public, batch_id="1", guest_profile=profile)
+          files = {"elf": work / "candidate.elf"}
+          for name, payload in prepared.items():
+              path = work / ("linux." + name)
+              assert read_regular(path, len(payload), exact=True) == payload
+              files[name] = path
+          key, _, pins = check_prepared_inputs(setup, manifest, "shortened-tail", files, guest_profile=profile)
+
+          invalid = dict(manifest, artifacts=manifest["artifacts"].copy())
+          invalid["artifacts"]["shortened-tail.digest"] = dict(pins["digest"], sha256="0" * 64)
+          try:
+              prepared_input_pins(setup, invalid, "shortened-tail", guest_profile=profile)
+          except ValueError as e:
+              assert str(e) == "Prepared inputs differ from the pinned Linux checkpoint"
+          else:
+              raise AssertionError("Different digest pin was accepted")
+
+          (work / "program.key").write_text(key)
+          print("LINUX_PROFILE_INPUTS " + json.dumps({"profile": profile, "pins": pins, "program_key": key}), flush=True)
+          PY
+      - name: Run Rust unit tests and the real input preflight
+        shell: bash
+        run: |
+          manifest=companion/research/proving/sp1-plonk/producer-input-check/Cargo.toml
+          cargo +1.99.1 test --locked --manifest-path "$manifest"
+          export ZENO_PRODUCER_LINUX_REBUILD_ELF="$GUEST_WORK/candidate.elf"
+          export ZENO_PRODUCER_LINUX_REBUILD_WITNESS="$GUEST_WORK/linux.witness"
+          export ZENO_PRODUCER_LINUX_REBUILD_PUBLIC="$GUEST_WORK/linux.public"
+          export ZENO_PRODUCER_LINUX_REBUILD_PROGRAM_KEY="$(cat "$GUEST_WORK/program.key")"
+          cargo +1.99.1 test --locked --manifest-path "$manifest" \
+            checks_linux_rebuild_checkpoint_inputs -- --ignored --nocapture
+      - name: Check the real fixtures through the compiled SDK producer
+        shell: bash
+        env:
+          CARGO_INCREMENTAL: '0'
+          CARGO_PROFILE_RELEASE_DEBUG: '0'
+          ZENO_GUEST_PROFILE: linux-rebuild
+          RUST_LOG: 'off'
+        run: |
+          manifest=companion/research/proving/sp1-plonk/native-sdk-release-check/Cargo.toml
+          cargo +1.99.1 run --locked --manifest-path "$manifest" --release --bin zeno_shortened_batch -- \
+              --check-inputs "$GUEST_WORK/candidate.elf" "$GUEST_WORK/linux.witness" "$GUEST_WORK/linux.public" \
+              "$(cat "$GUEST_WORK/program.key")" | tee "$GUEST_WORK/native-preflight.stdout"
+          printf 'prepared fixture inputs match guest profile linux-rebuild\n' | cmp - "$GUEST_WORK/native-preflight.stdout"
+
+  regressions:
+    name: Node, Python and Go regressions
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 14
+    env:
+      GOWORK: 'off'
+      GOTOOLCHAIN: local
+      CGO_ENABLED: '0'
+    steps:
+      - name: Check out the pinned companion changes
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: 35006f185674ddb4ce0d19ee5a236544025982a2
+          persist-credentials: false
+      - name: Install pinned Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '26.5.0'
+      - name: Run the standalone Node suites
+        shell: bash
+        run: |
+          mapfile -t files < <(find . -name '*.test.mts' -type f | sort)
+          node --test --test-reporter=tap "${files[@]}" \
+            research/proving/sp1-plonk/circuit-archive.test.mjs research/proving/sp1-plonk/test-statement.mjs
+          node research/proving/verify-v1-positive-vectors.mjs
+      - name: Run the Python harness suites
+        shell: bash
+        run: |
+          cd research/proving/sp1-plonk
+          for file in test-*.py; do
+            printf 'PYTHON_SUITE %s\n' "$file"
+            python3 -B "$file"
+          done
+      - name: Install pinned Go
+        uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5
+        with:
+          go-version: '1.25.14'
+          cache: false
+      - name: Authenticate the published proof and verification key
+        shell: bash
+        run: |
+          inputs="$(mktemp -d "$RUNNER_TEMP/published-proof.XXXXXX")"
+          curl --fail --silent --show-error --proto '=https' --max-time 30 --max-filesize 2128 \
+            'https://raw.githubusercontent.com/AbdelStark/verifiable-inference-ethereum/79e53c451c8db1acbd82dd22bab19cdd3a36a8d7/contracts/fixtures/tinyllama.plonk.json' \
+            --output "$inputs/proof.json"
+          curl --fail --silent --show-error --proto '=https' --max-time 30 --max-filesize 34368 \
+            'https://raw.githubusercontent.com/succinctlabs/sp1/d454975ac7c1126097e36eceda9bce2cb9899da4/crates/verifier/vk-artifacts/plonk_vk.bin' \
+            --output "$inputs/plonk_vk.bin"
+          (
+            cd "$inputs"
+            sha256sum --check <<'CHECKSUMS'
+          e27f39ff21309ab408ab7a094c40d0ec0d286baa60c279d16302d1c9e1cb3d16  proof.json
+          5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac  plonk_vk.bin
+          CHECKSUMS
+          )
+          printf 'SP1_PLONK_FIXTURE=%s\nSP1_PLONK_KEY=%s\n' "$inputs/proof.json" "$inputs/plonk_vk.bin" >> "$GITHUB_ENV"
+      - name: Run the two Go module profiles
+        shell: bash
+        working-directory: research/proving/sp1-plonk
+        run: |
+          for modfile in go.mod sp1.mod; do
+            printf 'GO_PROFILE %s\n' "$modfile"
+            go test -mod=readonly -modfile="$modfile" -count=1 -v ./...
+            go test -mod=readonly -modfile="$modfile" -count=1 -v \
+              -tags sp1_prepared_proof -run '^TestPublishedProof$' .
+          done
