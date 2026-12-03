@@ -70,6 +70,10 @@ the draft witness and public claim from the published checkpoint seeds.
 Bind the draft with `bind_replay.py --guest-profile linux-rebuild
 --batch-id 1`, using the setup receipt from that ELF. The producer
 independently checks the expected program key and byte digests.
+Set `guest_profile="linux-rebuild"` in each managed stage.
+Build the producer from this source revision for this profile.
+The reviewed historical hosted producer supports `archived` and
+`relocatable`.
 [Fixed-path build](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47224181325/attempts/1) ·
 [Linux setup and execution](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47226297963/attempts/1)
 
