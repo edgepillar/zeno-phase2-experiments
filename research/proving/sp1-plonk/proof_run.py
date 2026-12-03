@@ -23,7 +23,28 @@ ELF = {
     "bytes": 8_516_112,
     "sha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc",
 }
+LINUX_REBUILD_PROFILE = "linux-rebuild"
+LINUX_REBUILD_PROGRAM_KEY = "00328e6c6e2ee28f00c0d738dea997989698495545ea906cd27d3f192e7bd1e6"
+LINUX_REBUILD_INPUT_PINS = {
+    "witness": {
+        "bytes": 3_144,
+        "sha256": "6a95676b545d3c3c631119d0aa73c98f96fd31b002b41a6fdb28023bb9121a8d",
+    },
+    "public": {
+        "bytes": 636,
+        "sha256": "ff7ac5df342e19bb5fb0211c41d0b9e82c174c7707a7d48e7d0708f683b0df4e",
+    },
+    "digest": {
+        "bytes": 32,
+        "sha256": "5de42e5ed70f3e1589748ba5442e858be84556c017be00179cb3fd55c55c72a9",
+    },
+}
+CHECKPOINT_ONLY_GUEST_PROFILES = {"relocatable", LINUX_REBUILD_PROFILE}
 GUEST_ELF_PROFILES = {
+    LINUX_REBUILD_PROFILE: {
+        "bytes": 8_517_544,
+        "sha256": "1df75c502358f04309fa002df6890b87233d2aa3266e8582fe6190fa32307ba5",
+    },
     "archived": ELF,
     "relocatable": {
         "bytes": 8_515_584,
@@ -137,6 +158,11 @@ def guest_elf_pin(profile):
     return ELF if profile == "archived" else GUEST_ELF_PROFILES[profile]
 
 
+def check_guest_program_key(profile, key):
+    if profile == LINUX_REBUILD_PROFILE and key != LINUX_REBUILD_PROGRAM_KEY:
+        raise ValueError("Program key differs from the pinned Linux guest")
+
+
 def setup_program_key(setup_receipt, *, guest_profile="archived"):
     elf_pin = guest_elf_pin(guest_profile)
     command = setup_receipt.get("command", {})
@@ -150,6 +176,7 @@ def setup_program_key(setup_receipt, *, guest_profile="archived"):
     stdout = SETUP_KEY_PREFIX + key.encode("ascii") + b"\n"
     if command.get("stdout") != {"bytes": len(stdout), "sha256": hashlib.sha256(stdout).hexdigest()}:
         raise ValueError("Program key differs from the captured SP1 setup output")
+    check_guest_program_key(guest_profile, key)
     return key
 
 
@@ -164,8 +191,9 @@ def prepared_input_pins(setup_receipt, manifest, batch, *, guest_profile="archiv
     key = setup_program_key(setup_receipt, guest_profile=guest_profile)
     if manifest["guestElfSha256"] != guest_elf_pin(guest_profile)["sha256"] or key != manifest["programVKey"]:
         raise ValueError("Prepared claim and setup must use the same authorized program")
-    if guest_profile == "relocatable" and (manifest["scope"], batch) != ("SYNTHETIC_CHECKPOINT_POLICY", "shortened-tail"):
-        raise ValueError("The relocatable producer uses the batch-1 checkpoint tail")
+    if (guest_profile in CHECKPOINT_ONLY_GUEST_PROFILES
+            and (manifest["scope"], batch) != ("SYNTHETIC_CHECKPOINT_POLICY", "shortened-tail")):
+        raise ValueError(f"The {guest_profile} producer uses the batch-1 checkpoint tail")
     fixture = FIXTURES_BY_SCOPE.get(manifest["scope"], {}).get(batch)
     if fixture is None:
         raise ValueError("Expected a prepared version 2 fixture")
@@ -178,6 +206,8 @@ def prepared_input_pins(setup_receipt, manifest, batch, *, guest_profile="archiv
     if (pins["public"]["bytes"] != FIXTURE_CLAIM_BYTES or pins["digest"]["bytes"] != 32
             or pins["witness"]["bytes"] != fixture["witness_bytes"]):
         raise ValueError("Prepared fixture sizes differ from the version 2 profile")
+    if guest_profile == LINUX_REBUILD_PROFILE and pins != LINUX_REBUILD_INPUT_PINS:
+        raise ValueError("Prepared inputs differ from the pinned Linux checkpoint")
     return key, fixture, pins
 
 
@@ -446,11 +476,11 @@ def run_prepared_proof(task, *, transfer, setup_receipt, manifest, batch, inputs
     prover = str(executions["prover"])
     if include_witness:
         arguments = [str(files["elf"]), str(files["witness"]), str(files["public"]), key]
-        if guest_profile == "relocatable":
-            message = b"prepared fixture inputs match guest profile relocatable\n"
+        if guest_profile in CHECKPOINT_ONLY_GUEST_PROFILES:
+            message = f"prepared fixture inputs match guest profile {guest_profile}\n".encode("ascii")
             preflight = task.run([*env, prover, "--check-inputs", *arguments], timeout=30, stdout_limit=4096)
             if not complete(preflight) or preflight.get("stdout") != _bytes_pin(message):
-                raise ValueError("Native producer did not confirm the pinned relocatable inputs")
+                raise ValueError(f"Native producer did not confirm the pinned {guest_profile} inputs")
             task.record("producer-input-preflight.json", preflight)
     else:
         arguments = _check_compressed_record(

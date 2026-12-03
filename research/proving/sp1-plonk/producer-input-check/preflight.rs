@@ -19,7 +19,7 @@ mod tests {
     }
 
     fn inputs(profile: &str) -> Vec<OsString> {
-        let prefix = format!("ZENO_PRODUCER_{}", profile.to_ascii_uppercase());
+        let prefix = format!("ZENO_PRODUCER_{}", profile.replace('-', "_").to_ascii_uppercase());
         ["ELF", "WITNESS", "PUBLIC", "PROGRAM_KEY"]
             .into_iter()
             .map(|name| env::var_os(format!("{prefix}_{name}")).expect("pinned fixture input"))
@@ -121,6 +121,10 @@ mod tests {
     #[test]
     fn refuses_an_unknown_profile() {
         assert!(select_profile(Some(OsStr::new("other"))).is_err());
+        assert_eq!(
+            select_profile(Some(OsStr::new("linux-rebuild"))).unwrap().name,
+            "linux-rebuild"
+        );
     }
 
     #[test]
@@ -150,6 +154,18 @@ mod tests {
                 fixture.public.len(),
                 fixture.program.len()
             ),
+            (3144, 636, 32)
+        );
+        Ok(())
+    }
+
+    #[test]
+    #[ignore = "requires the pinned Linux rebuild fixture"]
+    fn checks_linux_rebuild_checkpoint_inputs() -> Result<()> {
+        let fixture = check_fixture("linux-rebuild")?;
+        assert_eq!(fixture.elf.len(), 8_517_544);
+        assert_eq!(
+            (fixture.witness.len(), fixture.public.len(), fixture.program.len()),
             (3144, 636, 32)
         );
         Ok(())

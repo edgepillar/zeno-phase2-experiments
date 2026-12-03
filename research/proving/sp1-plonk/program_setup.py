@@ -9,7 +9,10 @@ import sys
 import tarfile
 
 from bind_replay import MAX_SETUP_RECEIPT_BYTES, read_regular
-from proof_run import GUEST_ELF_PROFILES, SCALAR_MODULUS, SETUP_KEY_PREFIX, checked_file, complete, guest_elf_pin
+from proof_run import (
+    GUEST_ELF_PROFILES, SCALAR_MODULUS, SETUP_KEY_PREFIX, check_guest_program_key, checked_file,
+    complete, guest_elf_pin,
+)
 
 
 SDK_TAG = "v6.10.0"
@@ -71,7 +74,9 @@ def setup_from_stdout(command, stdout, *, guest_profile="archived"):
     match = re.fullmatch(re.escape(SETUP_KEY_PREFIX) + rb"([0-9a-f]{64})\n", stdout)
     if match is None or not 0 < int(match[1], 16) < SCALAR_MODULUS:
         raise ValueError("SP1 setup did not return one canonical program key")
-    return {"elfSha256": guest_elf_pin(guest_profile)["sha256"], "programVKey": match[1].decode("ascii")}
+    key = match[1].decode("ascii")
+    check_guest_program_key(guest_profile, key)
+    return {"elfSha256": guest_elf_pin(guest_profile)["sha256"], "programVKey": key}
 
 
 def runner_setup_receipt(record, stdout, *, cli_archive=None, guest_profile="archived"):
@@ -219,7 +224,7 @@ def main():
             raise SystemExit(
                 "Use --pin, --runner-receipt SETUP_RESULT SETUP_STDOUT [CLI_ARCHIVE], or "
                 "--capture-receipt ARCH CLI_ARCHIVE GUEST_ELF SETUP_CAPTURE SETUP_STDOUT. "
-                "Prefix with --guest-profile relocatable to select that pinned guest."
+                "Prefix with --guest-profile relocatable or --guest-profile linux-rebuild to select a pinned guest."
             )
     except OSError as error:
         raise SystemExit(f"Setup evidence read failed: {error.strerror}") from None

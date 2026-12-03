@@ -58,6 +58,25 @@ cargo build --manifest-path native-sdk-release-check/Cargo.toml \
   --release --locked --bin zeno_shortened_batch
 ```
 
+### Linux rebuild profile
+
+`GUEST_PROFILE=linux-rebuild` selects the reproducible Linux arm64
+guest and checkpoint-tail batch 1, range `[3, 4)`. Use the fixed-path
+build with the pinned companion sources to regenerate the candidate
+ELF. Its SHA-256 is
+`1df75c502358f04309fa002df6890b87233d2aa3266e8582fe6190fa32307ba5`.
+Use the light setup with `guest_profile="linux-rebuild"` and regenerate
+the draft witness and public claim from the published checkpoint seeds.
+Bind the draft with `bind_replay.py --guest-profile linux-rebuild
+--batch-id 1`, using the setup receipt from that ELF. The producer
+independently checks the expected program key and byte digests.
+[Fixed-path build](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47224181325/attempts/1) ·
+[Linux setup and execution](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47226297963/attempts/1)
+
+Native proof compression and PLONK wrapping for this profile remain open.
+
+### Direct invocation
+
 For direct invocation, set `PROVER` to the executable for the
 selected profile. Use the same guest profile, ELF, expected public
 claim and program key for both jobs. On the first job, prepare the

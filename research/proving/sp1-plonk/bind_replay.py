@@ -7,8 +7,11 @@ import os
 import stat
 import sys
 
-from proof_run import (FIXTURE_CLAIM_BYTES, FIXTURE_EPOCH, FIXTURE_REGISTRY_ID, FIXTURES_BY_SCOPE,
-                       GUEST_ELF_PROFILES, fixture_parts, fixture_range, guest_elf_pin, setup_program_key)
+from proof_run import (
+    CHECKPOINT_ONLY_GUEST_PROFILES, FIXTURE_CLAIM_BYTES, FIXTURE_EPOCH, FIXTURE_REGISTRY_ID,
+    FIXTURES_BY_SCOPE, GUEST_ELF_PROFILES, LINUX_REBUILD_PROFILE, fixture_parts, fixture_range,
+    guest_elf_pin, prepared_input_pins, setup_program_key,
+)
 
 
 BATCH = "shortened-tail"
@@ -66,14 +69,16 @@ def bind_fixture(setup_receipt, witness, public, *, scope, batch, guest_profile=
             for name, data in files.items()
         },
     }
+    if guest_profile == LINUX_REBUILD_PROFILE:
+        prepared_input_pins(setup_receipt, manifest, batch, guest_profile=guest_profile)
     return manifest, files
 
 
 def bind_tail(setup_receipt, witness, public, *, batch_id="13", guest_profile="archived"):
     if batch_id not in TAIL_SCOPES:
         raise ValueError("Unsupported shortened-tail batch ID")
-    if guest_profile == "relocatable" and batch_id != "1":
-        raise ValueError("The relocatable guest profile uses checkpoint-tail batch 1")
+    if guest_profile in CHECKPOINT_ONLY_GUEST_PROFILES and batch_id != "1":
+        raise ValueError(f"The {guest_profile} guest profile uses checkpoint-tail batch 1")
     return bind_fixture(setup_receipt, witness, public, scope=TAIL_SCOPES[batch_id], batch=BATCH,
                         guest_profile=guest_profile)
 

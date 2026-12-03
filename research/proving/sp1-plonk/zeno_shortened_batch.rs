@@ -57,6 +57,18 @@ const RELOCATABLE: GuestProfile = GuestProfile {
     }),
 };
 
+const LINUX_REBUILD: GuestProfile = GuestProfile {
+    name: "linux-rebuild",
+    elf_bytes: 8_517_544,
+    elf_sha256: "1df75c502358f04309fa002df6890b87233d2aa3266e8582fe6190fa32307ba5",
+    bound: Some(BoundPins {
+        program_key: "00328e6c6e2ee28f00c0d738dea997989698495545ea906cd27d3f192e7bd1e6",
+        witness_bytes: 3_144,
+        witness_sha256: "6a95676b545d3c3c631119d0aa73c98f96fd31b002b41a6fdb28023bb9121a8d",
+        public_sha256: "ff7ac5df342e19bb5fb0211c41d0b9e82c174c7707a7d48e7d0708f683b0df4e",
+    }),
+};
+
 const SDK_COMMIT: &str = "d83ed91f96701209613720708f36ffce0e98ed33";
 const CIRCUIT_VERSION: &str = "v6.1.0";
 #[cfg(not(test))]
@@ -158,6 +170,7 @@ pub(crate) fn select_profile(value: Option<&OsStr>) -> Result<&'static GuestProf
     match value.unwrap_or_else(|| OsStr::new("archived")).to_str() {
         Some("archived") => Ok(&ARCHIVED),
         Some("relocatable") => Ok(&RELOCATABLE),
+        Some("linux-rebuild") => Ok(&LINUX_REBUILD),
         _ => bail!("unknown Zeno guest profile"),
     }
 }
@@ -197,7 +210,8 @@ fn read_claim(
         ensure!(
             hex::encode(&program) == pins.program_key
                 && hex::encode(hash(&public)) == pins.public_sha256,
-            "prepared claim differs from the pinned relocatable checkpoint"
+            "prepared claim differs from the pinned {} checkpoint",
+            profile.name
         );
     }
     Ok(PreparedClaim {
@@ -231,7 +245,8 @@ pub(crate) fn read_fixture(
         ensure!(
             witness.len() == pins.witness_bytes
                 && hex::encode(hash(&witness)) == pins.witness_sha256,
-            "prepared witness differs from the pinned relocatable checkpoint"
+            "prepared witness differs from the pinned {} checkpoint",
+            profile.name
         );
     }
     Ok(PreparedFixture {
