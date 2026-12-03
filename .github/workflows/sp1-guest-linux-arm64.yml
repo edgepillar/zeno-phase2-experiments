@@ -98,6 +98,7 @@ jobs:
           import json
           import os
           import struct
+          import stat
           import subprocess
           import sys
           from pathlib import Path
@@ -147,10 +148,25 @@ jobs:
           print(f"GUEST_CARGO_EXIT {actual_exit}", flush=True)
           if actual_exit:
               raise SystemExit(actual_exit)
-          candidate = read_regular(scratch / "target-guest" / TARGET / "release" / PACKAGE, MAX_GUEST_ELF_BYTES)
+          cargo_elf = scratch / "target-guest" / TARGET / "release" / PACKAGE
+          detached = work / "candidate.elf"
+          fd = os.open(cargo_elf, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+          with os.fdopen(fd, "rb") as stream:
+              info = os.fstat(stream.fileno())
+              if not stat.S_ISREG(info.st_mode) or not 0 < info.st_size <= MAX_GUEST_ELF_BYTES:
+                  raise ValueError(f"Unexpected Cargo output size or type ({info.st_size} bytes)")
+              payload = stream.read(MAX_GUEST_ELF_BYTES + 1)
+              end = os.fstat(stream.fileno())
+              if len(payload) != info.st_size or (info.st_size, info.st_mtime_ns) != (end.st_size, end.st_mtime_ns):
+                  raise ValueError("Cargo output changed during the bounded read")
+          with detached.open("xb") as stream:
+              stream.write(payload)
+          print(f"GUEST_OUTPUT_BYTES {info.st_size} CARGO_OUTPUT_LINKS {info.st_nlink}", flush=True)
+          candidate = read_regular(detached, MAX_GUEST_ELF_BYTES)
           assert candidate[:6] == b"\x7fELF\x02\x01" and struct.unpack_from("<H", candidate, 18) == (243,)
           observed = {"bytes": len(candidate), "sha256": sha256(candidate)}
           sections = elf_section_records(candidate)
+          assert sections[".rodata"][1].count(read_regular(wasm, pins["compiler_wasm"]["bytes"], exact=True)) == 1
           report = dict(
               actual_exit=actual_exit, host="linux/arm64", target=TARGET, profile=profile,
               source_revision=pins["source_blob_revision"], source_files=pins["source_files"],
