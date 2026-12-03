@@ -1,0 +1,48 @@
+{
+  "after": {
+    "actual_exit": 0,
+    "capture": {
+      "bytes": 14311,
+      "sha256": "c1f7b0ecca94cf37e9d87cbd17481681326822bf76cf22386e5eae9099661e3b"
+    },
+    "counts": {
+      "cancelled": 0,
+      "fail": 0,
+      "pass": 66,
+      "skipped": 0,
+      "tests": 66
+    },
+    "tests": [
+      "ok 64 - checks witness byte bounds during activation of an empty queue",
+      "ok 65 - checks the supplied witness byte limit in a bounded audit of an empty queue",
+      "ok 66 - requires a new activation audit when the admitted tip advances at the same checkpoint"
+    ]
+  },
+  "before": {
+    "actual_exit": 1,
+    "capture": {
+      "bytes": 15933,
+      "sha256": "9c074c3b52c8c1d17d433b52b42a89ad0128cbef73969a5898367a482c4aa369"
+    },
+    "counts": {
+      "cancelled": 0,
+      "fail": 2,
+      "pass": 64,
+      "skipped": 0,
+      "tests": 66
+    },
+    "tests": [
+      "not ok 64 - checks witness byte bounds during activation of an empty queue",
+      "not ok 65 - checks the supplied witness byte limit in a bounded audit of an empty queue",
+      "ok 66 - requires a new activation audit when the admitted tip advances at the same checkpoint"
+    ]
+  },
+  "cases": [
+    "paged activation validates witness byte limits before returning policy",
+    "bounded audit validates supplied witness byte limit on an empty checkpoint",
+    "an advancing admitted tip requires a new audit at the same checkpoint"
+  ],
+  "code_revision": "ac2a0538a802d347214327832441547b8c6b50e1",
+  "fixture": "Synthetic activation at an empty authenticated queue",
+  "native_settlement_activation": "NOT_RUN"
+}

@@ -1,0 +1,130 @@
+{
+  "fixture": {
+    "after": {
+      "actual_exit": 0,
+      "fixture": {
+        "activation": "MATCH",
+        "fits": true,
+        "inputs": 4,
+        "pages": [
+          {
+            "end": 3,
+            "sha256": "df2c679fa3fe61319b817215f921045a29159673232177da1d8086950073835d",
+            "start": 0
+          },
+          {
+            "end": 4,
+            "sha256": "6e2a814cec144a018dc3a1e5d9f4c9c4f0e794c5f46c70a5e101ecda59b0f9ff",
+            "start": 3
+          }
+        ],
+        "policy": {
+          "maxAuthorizedInputGas": 10000000,
+          "maxBatchGas": 10001750
+        },
+        "range": [
+          0,
+          4
+        ],
+        "reads": 2
+      },
+      "revision": "b31220dbae17d7ac5cdad6f1f85e133e3da6c5d9",
+      "runtime": "Node v26.5.0",
+      "seed_input_pins": {
+        "batch-main.public": {
+          "bytes": 732,
+          "sha256": "ab077fea67823ad0c942adaf0e1fabb9e408c4030775ffb65d82655aec43119d"
+        },
+        "batch-main.witness": {
+          "bytes": 11023,
+          "sha256": "3eedf2a83bb8ea992db6cafd4e6d5048cb52be5d8e6850e049a6c6bba78f5717"
+        },
+        "batch-resume.public": {
+          "bytes": 732,
+          "sha256": "286e488ee8887d047656f8bc23f6f81ac03dffff37745b77ecf961b244cbb285"
+        }
+      },
+      "stdout_sha256": "955c98d2c38b755df1684fcb8adc112b18add796df7d287d5552c760f5544584"
+    },
+    "before": {
+      "actual_exit": 0,
+      "fixture": {
+        "activation": "UNAVAILABLE",
+        "fits": true,
+        "inputs": 4,
+        "pages": [
+          {
+            "end": 3,
+            "sha256": "df2c679fa3fe61319b817215f921045a29159673232177da1d8086950073835d",
+            "start": 0
+          },
+          {
+            "end": 4,
+            "sha256": "6e2a814cec144a018dc3a1e5d9f4c9c4f0e794c5f46c70a5e101ecda59b0f9ff",
+            "start": 3
+          }
+        ],
+        "policy": {
+          "maxAuthorizedInputGas": 10000000,
+          "maxBatchGas": 10001750
+        },
+        "range": [
+          0,
+          4
+        ],
+        "reads": 0
+      },
+      "revision": "bb8a852215d56b26153c03db59edda78dbc7dd7c",
+      "runtime": "Node v26.5.0",
+      "seed_input_pins": {
+        "batch-main.public": {
+          "bytes": 732,
+          "sha256": "ab077fea67823ad0c942adaf0e1fabb9e408c4030775ffb65d82655aec43119d"
+        },
+        "batch-main.witness": {
+          "bytes": 11023,
+          "sha256": "3eedf2a83bb8ea992db6cafd4e6d5048cb52be5d8e6850e049a6c6bba78f5717"
+        },
+        "batch-resume.public": {
+          "bytes": 732,
+          "sha256": "286e488ee8887d047656f8bc23f6f81ac03dffff37745b77ecf961b244cbb285"
+        }
+      },
+      "stdout_sha256": "c313b11ff7848f394e53a505f2749cdd82f55208b19c3a62e04231930e7c3b74"
+    }
+  },
+  "fresh_go_suite": "NOT_RUN_STORAGE_TASK_LIMIT",
+  "native_settlement_activation": "NOT_RUN",
+  "node": {
+    "after": {
+      "commit": "b31220dbae17d7ac5cdad6f1f85e133e3da6c5d9",
+      "counts": {
+        "fail": 0,
+        "pass": 45,
+        "skipped": 0,
+        "tests": 45
+      },
+      "exit": 0,
+      "runtime": "v26.5.0",
+      "stdout_sha256": "615f3ad458f27481df96f6d3925dc1e3682f9e273dd02d95803a79c655a2ca06"
+    },
+    "before": {
+      "commit": "bb8a852215d56b26153c03db59edda78dbc7dd7c",
+      "counts": {
+        "fail": 0,
+        "pass": 43,
+        "skipped": 0,
+        "tests": 43
+      },
+      "exit": 0,
+      "runtime": "v26.5.0",
+      "stdout_sha256": "683f5a599d4fd568af7856232a5cb9f4e783e5c67014e69bbf0e19792c7becea"
+    }
+  },
+  "scope": "Synthetic reference check for the R2 gas policy activation boundary",
+  "source": "b31220dbae17d7ac5cdad6f1f85e133e3da6c5d9",
+  "source_sha256": {
+    "research/proving/validity-batch-planning.mts": "cee934cb873da89f6d524052f8838d14fede812ff0edca2828a16360e967f0f9",
+    "research/proving/validity-budget-activation.test.mts": "f39446b6763ac235b92b4070502f1c7093d91dcd4dec3e955101aeb988b3fc79"
+  }
+}

@@ -34,3 +34,24 @@ samples, fixtures and proof-stream digests.
 
 [R3 benchmark guide](research/proving/r3-smt-bench/README.md) ·
 [R3 proposal](https://github.com/Zeno-L2/zeno-docs/pull/5)
+
+## Phase 2 FIFO budgets and round-robin proposer
+
+The TypeScript reference checks single-input batchability over an
+authenticated pending range before admitting a tighter gas policy.
+The proposer reference checks the epoch length, a positive S2 timeout
+and the later S3 boundary. These controls exercise synthetic
+checkpoints and the reference rules.
+
+Use Node.js 26.5.0 and run these tests from this directory.
+
+```sh
+node --test research/proving/batch-budget.test.mts \
+  research/proving/validity-budget-activation.test.mts \
+  phase-2/improvements/round-robin-proposer.test.mts
+```
+
+[Gas transition record](research/proving/batch-budget-transition-results.json) ·
+[Activation results](research/proving/batch-budget-empty-activation-results.json) ·
+[Proposer timing controls](phase-2/improvements/proposer-epoch-boundary-results.json) ·
+[Phase 2 SPEC proposal](https://github.com/Zeno-L2/zeno-docs/pull/1)

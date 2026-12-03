@@ -1,0 +1,36 @@
+{
+  "schema": "zeno:imp03-timeout-boundary:v1",
+  "scope": "Synthetic S2 and S3 timeout conformance",
+  "companion_parent": "7c37a4120a817543967d0589e902f74135311f84",
+  "reference_sha256": "3075d97c4b9d89d01b288ead80949a7743c59eba277ddf3435bde0d068c9a456",
+  "test_sha256": "096994cb78e9f281f873161d370084927c2373d2ecb4b5f71beaa7c9c678bf7f",
+  "checks": {
+    "proposal_offset_modulo_eligible_size": true,
+    "s2_timeout_momentums": 1,
+    "s3_timeout_momentums": 2,
+    "head_confirmation_height": 120,
+    "s2_open_height": 121,
+    "s3_open_height": 122,
+    "s2_accepted_updates_primary_mark": true,
+    "s3_accepted_retains_member_marks": true
+  },
+  "node": {
+    "version": "v26.5.0",
+    "strict_typescript_exit": 0,
+    "before": {
+      "tests": 41,
+      "pass": 41,
+      "fail": 0,
+      "skipped": 0,
+      "stdout_sha256": "f66a9e8614faf6f2b9bed847e23cd0ae09d3048166c01a5877792b837b2be75a"
+    },
+    "after": {
+      "tests": 42,
+      "pass": 42,
+      "fail": 0,
+      "skipped": 0,
+      "stdout_sha256": "ea7e3ff6a3b04604ed056611cbdb27c1da3434f26f852ba316f04ceabdfdfa64"
+    }
+  },
+  "native_settlement_qualification": "NOT_RUN"
+}

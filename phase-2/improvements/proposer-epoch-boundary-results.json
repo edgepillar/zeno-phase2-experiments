@@ -1,0 +1,49 @@
+{
+  "after": {
+    "actual_exit": 0,
+    "counts": {
+      "cancelled": 0,
+      "fail": 0,
+      "pass": 67,
+      "skipped": 0,
+      "tests": 67
+    },
+    "revision": "76346d86b751263260a476edd4f40fc04c206e2e",
+    "selected_cases": [
+      "ok 3 - checks epoch length and both timeouts before opening a pending checkpoint witness",
+      "ok 10 - a full waiting window can span epochs without marking a short-turn primary"
+    ],
+    "stdout": {
+      "bytes": 14559,
+      "sha256": "e91c8316505bb2a8d58778e66a67b9fed2b3192a1a915694dd6810bb1c1ecef3"
+    }
+  },
+  "before": {
+    "actual_exit": 1,
+    "counts": {
+      "cancelled": 0,
+      "fail": 1,
+      "pass": 66,
+      "skipped": 0,
+      "tests": 67
+    },
+    "revision": "3669d702e08f6e6343087ac26b4969c4b5deda69",
+    "selected_cases": [
+      "not ok 3 - checks epoch length and both timeouts before opening a pending checkpoint witness",
+      "ok 10 - a full waiting window can span epochs without marking a short-turn primary"
+    ],
+    "stdout": {
+      "bytes": 15978,
+      "sha256": "15919285fb40ecb669ebca7bef8a3af1196e06bf7719367157a56366dceb4f2c"
+    }
+  },
+  "code_revision": "76346d86b751263260a476edd4f40fc04c206e2e",
+  "native_settlement_verification": "NOT_RUN",
+  "sample": {
+    "epoch_length": 2,
+    "head_confirmation_height": 120,
+    "member_timeout": 3,
+    "permissionless_timeout": 5
+  },
+  "scope": "Checkpoint preflight timing validation and the synthetic short-epoch fallback boundary"
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "zeno:r2-complete-queue-transition:v1",
+  "scope": "Synthetic gas-only policy activation and FIFO replay",
+  "previous_companion": "4c9afbc7bb14df601d7b59efa36407f312c63ae0",
+  "reference_sha256": "184e32cbdf24af618b94e19db968306d249fdbbb040d1f655d5054f76ee50134",
+  "test_sha256": "dcaba80cddf0f2d0c7e03b774aa5c647cf8ee75bfd15c4bd48795bba58f7f97a",
+  "fixture": {
+    "start_ordinal": 17,
+    "end_ordinal": 147,
+    "authenticated_pages_model": [
+      64,
+      64,
+      2
+    ],
+    "inputs": 130,
+    "kinds": 8
+  },
+  "previous_policy": {
+    "maximum_authorized_input_gas": 10000,
+    "maximum_batch_gas": 20000
+  },
+  "active_policy": {
+    "maximum_authorized_input_gas": 5000,
+    "maximum_batch_gas": 6750,
+    "maximum_compiler_inputs": 1
+  },
+  "replay": {
+    "accepted_inputs": 130,
+    "batches": 66,
+    "gas": 287150
+  },
+  "node": {
+    "runtime": "v26.5.0",
+    "strict_typescript_exit": 0,
+    "before": {
+      "tests": 40,
+      "pass": 40,
+      "fail": 0,
+      "skipped": 0,
+      "stdout_sha256": "9dfa16cae877ef03fa48303c686b1ed414fff6244329bca11b51039e3d3c6354"
+    },
+    "after": {
+      "tests": 41,
+      "pass": 41,
+      "fail": 0,
+      "skipped": 0,
+      "stdout_sha256": "49bbf0e4915f716f5ec73bb7a0403cfbe6b8e91de3afad31059b7f30ea889bdb"
+    }
+  },
+  "production_atomic_activation": "NOT_RUN"
+}
