@@ -1,0 +1,12 @@
+{
+  "schema": "zeno:smt-v1-field-vectors:v1",
+  "scope": "Stored sibling field before root reconstruction",
+  "vectors": [
+    {
+      "id": "SMT-NEG-001",
+      "field": "siblings[0]",
+      "input_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "MALFORMED_STORED_SIBLING"
+    }
+  ]
+}

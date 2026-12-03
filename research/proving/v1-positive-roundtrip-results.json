@@ -1,0 +1,59 @@
+{
+  "decoder_release_qualification": "OPEN",
+  "go_decode_runtime": "NOT_RUN",
+  "node": {
+    "after": {
+      "commit": "6a16a789881c41c49ea1bf6a91b7d631c1d98814",
+      "counts": {
+        "fail": 0,
+        "pass": 45,
+        "skipped": 0,
+        "tests": 45
+      },
+      "exit": 0,
+      "runtime": "v26.5.0",
+      "stdout_sha256": "d47b2ffbbaa3e1e5a6c39a47b2e2477b6ba15a4bcd6011cdc4b4ce77fa018d0c"
+    },
+    "before": {
+      "commit": "8f8c46ead06f15ca2e12befeba327525da6b34f5",
+      "counts": {
+        "fail": 0,
+        "pass": 45,
+        "skipped": 0,
+        "tests": 45
+      },
+      "exit": 0,
+      "runtime": "v26.5.0",
+      "stdout_sha256": "7a36e9637c6f2be26025876a6f281d09408e2a4621765fe98c90b969e1f8886e"
+    }
+  },
+  "public_sdk": {
+    "actual_exit": 0,
+    "check_counts": {
+      "absence": 6,
+      "inclusion": 11
+    },
+    "source_commit": "75cd2565bd388c1df6b441bfcc1670e8da483c77",
+    "source_sha256": "8a82d1e61bc1530f8afb7f5badf3200e8251217e59356d3f29c49c585bf99d8d",
+    "stdout_sha256": "a49626467bd0226957ac45a639a9812068b7969278c1174a8118c9a029458c83"
+  },
+  "reference": {
+    "actual_exit": 0,
+    "checks": {
+      "absence": 6,
+      "inclusion": 11,
+      "roots": 16
+    },
+    "revision": "6a16a789881c41c49ea1bf6a91b7d631c1d98814",
+    "runtime": "v26.5.0",
+    "stdout_sha256": "fedd466d4a95756f96ae38cb176545208a880703174dc958644d0bfa3dc876dc",
+    "vectorSha256": "d57aa52a683b2b768de16e6212058af9079125aca54feb2fdf007e9ba8c5568f",
+    "vectors": 18
+  },
+  "scope": "Positive-only evidence for the pinned Phase 1 V1 state roots and proof vectors",
+  "source": {
+    "path": "research/proving/verify-v1-positive-vectors.mjs",
+    "revision": "6a16a789881c41c49ea1bf6a91b7d631c1d98814",
+    "sha256": "ebe3cf75ec84bd03fa1a85a378e76a9ba1076bbc838d50fbf57bc320498d3a85"
+  }
+}
