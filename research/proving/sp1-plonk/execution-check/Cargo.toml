@@ -1,0 +1,13 @@
+[package]
+name = "zeno-sp1-admission-execution"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+path = "execution.rs"
+
+[dev-dependencies]
+sha2 = "=0.10.9"
+sp1-core-executor = "=6.10.0"
+sp1-primitives = "=6.10.0"

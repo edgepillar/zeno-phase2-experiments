@@ -1,0 +1,223 @@
+# Split checkpoint proving and PLONK wrapping
+
+This design follows SP1 SDK v6.10.0 at `d83ed91f96701209613720708f36ffce0e98ed33` and the v6.1.0 PLONK circuit.
+The checked-in producer still uses one CPU job. The split producer provides a separate path for the verified handoff. Its native proof runs remain open.
+
+## Stage boundaries
+
+| Stage | Input | Output | Runner sizing |
+| --- | --- | --- | --- |
+| Core and Compress | Pinned guest ELF and bound witness | SDK `SP1ProofWithPublicValues` containing a `Compressed` proof | 16+ CPU cores and the upstream 16 GB RAM minimum. Size the actual job from measurements. |
+| Shrink, Wrap and PLONK | Verified compressed proof and its expected public values | Verified PLONK proof in the existing Zeno envelope | 16+ CPU cores and the existing Zeno 64 GiB job memory floor. Recommend 96–128 GiB. |
+
+The upstream requirements report about 60 GB of memory for PLONK wrapping. The fixed circuit and its release artifacts also apply to the second stage of the split.
+[SP1 hardware requirements](https://docs.succinct.xyz/docs/sp1/getting-started/hardware-requirements#local-proving)
+
+The SDK's `.compressed()` and `.plonk()` choose an output mode for a request started from the program and stdin. A second `.plonk()` request repeats Core and Compress. The underlying SP1 worker has a separate path. The controller passes the compressed artifact to `run_shrink_wrap`, then passes its `SP1WrapProof` output to `run_plonk`. The latter proves and verifies with the pinned PLONK circuit. The local node also exposes `shrink_wrap` for a compressed proof. A companion adapter can use the worker stages and their typed artifacts to avoid a second guest proving run.
+[SDK modes](https://github.com/succinctlabs/sp1/blob/d83ed91f96701209613720708f36ffce0e98ed33/crates/sdk/src/prover/prove.rs#L88-L123) ·
+[CPU request](https://github.com/succinctlabs/sp1/blob/d83ed91f96701209613720708f36ffce0e98ed33/crates/sdk/src/cpu/prove.rs#L95-L107) ·
+[Controller sequence](https://github.com/succinctlabs/sp1/blob/d83ed91f96701209613720708f36ffce0e98ed33/crates/prover/src/worker/controller/mod.rs#L425-L456) ·
+[Worker methods](https://github.com/succinctlabs/sp1/blob/d83ed91f96701209613720708f36ffce0e98ed33/crates/prover/src/worker/prover/engine.rs#L132-L145) ·
+[Local node method](https://github.com/succinctlabs/sp1/blob/d83ed91f96701209613720708f36ffce0e98ed33/crates/prover/src/worker/node/full/mod.rs#L258-L301)
+
+## Handoff checks
+
+1. Verify the [fixture manifest](checkpoint-tail-handoff.json), derive the program key from the selected ELF and compare it with the expected key. Generate the compressed proof with the bound witness. Compare the bundled public values byte-for-byte with the 636-byte claim. Verify the compressed proof with the SDK against the program key and successful guest exit before retaining the bundle.
+2. Retain the serialized SDK bundle and a bounded receipt that pins its length and SHA-256, SDK commit, circuit version, fixture profile, guest ELF and bound witness digests, program key and expected claim digest. Record the command exit, output completeness, wall time, peak RAM and peak disk. The bundle contains proof material and public values. Keep the witness within the original runner’s input boundary.
+3. On the wrap runner, match the receipt against the original manifest, expected witness digest and expected claim digest. Check the bundle length and SHA-256 before bounded decoding. Require the compressed variant, exact circuit version and exact expected public bytes. Verify its proof against the key derived from the same pinned ELF again. Then stage the verified v6.1.0 circuit and feed the typed compressed proof to Shrink/Wrap. Pass its typed output to PLONK.
+4. Verify the resulting proof with the pinned release key. Apply the existing checks for the program key, masked SHA-256 public digest, success exit word, recursion root, nonce and 964-byte envelope. Pass the same proof and exact public claim through both Go module profiles. Retain the second command’s exit, output completeness and resource measurements independently.
+
+[SDK serialization](https://github.com/succinctlabs/sp1/blob/d83ed91f96701209613720708f36ffce0e98ed33/crates/sdk/src/proof.rs#L56-L110) ·
+[SDK verification](https://github.com/succinctlabs/sp1/blob/d83ed91f96701209613720708f36ffce0e98ed33/crates/sdk/src/prover.rs#L143-L218) ·
+[PLONK worker verification](https://github.com/succinctlabs/sp1/blob/d83ed91f96701209613720708f36ffce0e98ed33/crates/prover/src/worker/prover/recursion.rs#L802-L864)
+
+## Qualification
+
+Verify the locked adapter build before scheduling either stage. Run Core and Compress for one pinned fixture profile on the sized runner. Require a completed compressed output that the second runner verifies independently. Qualify Shrink, Wrap and PLONK on the same bundle with a runner that meets the existing floor. Compare the public statement and wrapper format to the one-job producer and report each stage's measured memory use.
+
+The [one-job runner](checkpoint-tail-runner.md) remains available. The source check establishes the upstream call boundary. Compressed bundle creation, a cross-runner transfer, and the native Zeno PLONK wrap are pending.
+
+## Build and invoke the split producer
+
+For managed execution, use the pinned SP1 workspace build from the
+[runner guide](checkpoint-tail-runner.md#run-the-native-prover).
+Stage the split `zeno_shortened_batch.rs` from the same companion
+revision as `prover_build.py` under `crates/sdk/examples/`. Build the
+native-gnark release example with locked workspace dependencies and a
+Cargo JSON report. Capture that build within owned storage. Use its
+executable stdout and build metadata stderr as the `prover` capture
+for the managed functions.
+
+The published SDK crate build is available for local input checks.
+Its package lock and binary target differ from the Git workspace
+example. The managed capture checker expects the workspace layout and
+lockfile, and validates the Cargo example record.
+
+```sh
+cargo build --manifest-path native-sdk-release-check/Cargo.toml \
+  --release --locked --bin zeno_shortened_batch
+```
+
+For direct invocation, set `PROVER` to the executable for the
+selected profile. Use the same guest profile, ELF, expected public
+claim and program key for both jobs. On the first job, prepare the
+bound witness and register empty bundle and receipt output files
+in managed scratch.
+
+```sh
+ZENO_GUEST_PROFILE="$GUEST_PROFILE" "$PROVER" --compressed "$ELF" \
+  "$BOUND_WITNESS" "$EXPECTED_PUBLIC" "$PROGRAM_KEY" "$BUNDLE" "$RECEIPT"
+```
+
+Retain the completed job's bundle, receipt, and printed receipt
+SHA-256. Obtain `RECEIPT_SHA256` from the completed job record and
+`WITNESS_SHA256` from the independently bound fixture. Move the
+bundle and receipt through the pinned handoff. The second job
+requires the witness digest.
+
+The verifier can check the handoff and compressed proof before
+reserving PLONK resources.
+
+```sh
+ZENO_GUEST_PROFILE="$GUEST_PROFILE" "$PROVER" --verify-compressed "$ELF" \
+  "$WITNESS_SHA256" "$EXPECTED_PUBLIC" "$PROGRAM_KEY" \
+  "$BUNDLE" "$RECEIPT" "$RECEIPT_SHA256"
+```
+
+For the final job, check the Linux job memory floor with
+[runner_memory.py](runner_memory.py), stage the verified circuit,
+and set `SP1_PLONK_CIRCUIT_PATH`. Register empty proof and public
+output files. The runner verifies the compressed proof again before
+running the two worker stages.
+
+```sh
+ZENO_GUEST_PROFILE="$GUEST_PROFILE" SP1_CIRCUIT_MODE=release \
+  "$PROVER" --wrap-compressed "$ELF" "$WITNESS_SHA256" \
+  "$EXPECTED_PUBLIC" "$PROGRAM_KEY" "$BUNDLE" "$RECEIPT" \
+  "$RECEIPT_SHA256" "$PROOF_OUT" "$PUBLIC_OUT"
+```
+
+The compressed bundle is capped at 64 MiB. Its byte count and
+SHA-256 are checked before decoding. Verification checks the
+release proof variant, program key, exact claim and successful
+guest exit. Use the [one-job runner's Go verification steps](checkpoint-tail-runner.md#verify-in-both-go-configurations)
+for final proof qualification.
+
+## Run the stages with managed storage
+
+Use one owned task per stage and capture the local executables
+with the standard producer and Go build helpers. Compression and
+independent transfer verification use the producer executable.
+The PLONK job also needs both Go verifier captures.
+
+```python
+from proof_run import run_captured_compression, run_captured_proof
+
+compressed = run_captured_compression(
+    sender_task, setup_receipt=setup, manifest=manifest, batch="shortened-tail",
+    captures=sender_captures, method=storage_method,
+    prove_timeout=compression_timeout, guest_profile="relocatable",
+)
+```
+
+The pinned hosted Linux arm64 build can also be captured from its
+retained artifact. Use [the reviewed receipt](hosted-workspace-build-results.json)
+and the corresponding GitHub Actions archive. Verify the repository,
+run attempt and digest before importing the ZIP into owned storage.
+The intake checks the full archive, the completed Cargo example report
+and the matching ELF. The proof runner checks the native target and
+requires this exact provenance before using the executable.
+
+```python
+from hosted_prover import reviewed_evidence
+
+evidence = reviewed_evidence()
+archive = evidence["archive"]
+binary = evidence["build"]["example"]
+verified_zip = sender_task.store.object(archive["sha256"], archive["bytes"])
+sender_captures = {
+    "prover": sender_task.run(
+        [python, "-B", str(companion / "research/proving/sp1-plonk/hosted_prover.py"),
+         str(verified_zip)],
+        stdout_limit=binary["bytes"], expected_stdout_bytes=binary["bytes"],
+        expected_stdout_sha=binary["sha256"],
+    )
+}
+```
+
+Here `python` is the Python executable and `companion` is the reviewed
+companion checkout. This capture can be prepared on another host.
+Core/Compress and the wrap run still require their respective Linux
+job resources. The reviewed capture and prepared batch-1 input checks
+completed in owned storage. [Managed capture results](managed-hosted-prover-results.json)
+
+### Recover the producer after hosted artifact expiry
+
+The hosted workflow keeps its archive for one day. A retained archive
+remains usable after the download expires if its byte count and SHA-256
+match the reviewed receipt. The intake continues to check the Cargo
+report and ELF against that receipt.
+
+If the archive is unavailable, rebuild from the pinned workspace using
+the local build procedure above. Record the new Cargo report, executable
+digest and native target with `prover_build.py`. Repeat the read-only
+checkpoint input check on the new executable. Use the resulting local
+build capture as the `prover` input.
+[Hosted workflow](https://github.com/edgepillar/zeno-docs/blob/977f200911d84b4343317a8ab131d6805a46fd75/.github/workflows/sp1-linux-arm64-workspace.yml) ·
+[Hosted build inputs](https://github.com/edgepillar/zeno-docs/blob/977f200911d84b4343317a8ab131d6805a46fd75/.github/qualification/sp1-workspace.py)
+
+The sender checks the memory budget before proving and retains the
+bundle and receipt by SHA-256. Retain the completed compression
+record. Verify the SHA-256 and byte counts before importing the two
+retained payloads into the receiver's managed store. Pass the sender's
+compression record alongside the already verified setup and fixture
+manifest. The receiver uses the bound witness digest, the pinned guest
+ELF and the independently prepared public claim and digest.
+
+Run the independent verification task before provisioning the
+PLONK job. It invokes the native light verifier with the pinned
+inputs and retains the receiver executable, handoff and command
+pins. Circuit staging and the Go verifiers run in the PLONK job.
+
+```python
+from proof_run import verify_captured_compression
+
+verified_transfer = verify_captured_compression(
+    verification_task, compressed_record=received_compression_record,
+    setup_receipt=setup, manifest=manifest, batch="shortened-tail",
+    captures=receiver_producer_capture, method=storage_method,
+    verify_timeout=verification_timeout, guest_profile="relocatable",
+)
+```
+
+`receiver_producer_capture` is a mapping with a single `prover`
+entry. Retain `compressed-transfer-verification.json` with the
+completed task. The final job independently verifies the pinned
+bundle again on its own runner.
+
+Both Linux arm64 Go verifier captures use Go 1.25.14 and the
+published v6.1.0 proof. The isolated Linux guest built the tagged
+tests with the two locked module profiles and verified the fixture
+with each executable. [Go verifier capture results](linux-arm64-managed-go-verifier-results.json)
+The historical captures remain bound to their recorded source files.
+Use a new managed Go build capture for this public checkout.
+
+```python
+result = run_captured_proof(
+    receiver_task, transfer=circuit_transfer, setup_receipt=setup,
+    manifest=manifest, batch="shortened-tail", captures=receiver_captures,
+    method=storage_method, decoded_limit=circuit_limit,
+    prove_timeout=wrap_timeout, guest_profile="relocatable",
+    compressed_record=received_compression_record,
+)
+```
+
+The receiver checks the 64 GiB memory floor, confirms the transferred
+compressed proof with the native verifier and then stages the PLONK
+circuit. It retains the wrapped proof and runs both Go verifier
+configurations. To repeat only those Go checks, pass the retained
+producer record to `verify_captured_proof`.
+
+The proof and Settlement rehearsal summaries include the retained
+bundle, receipt and receiver-output fingerprints. Keep the completed
+receiver command output with the records used for a Go-only replay.

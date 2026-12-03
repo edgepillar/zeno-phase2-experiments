@@ -1,0 +1,49 @@
+import hashlib
+import json
+import os
+from pathlib import Path
+import unittest
+from unittest.mock import patch
+
+import hosted_prover as hosted
+import proof_run
+import prover_build
+
+
+class HostedIntakeTests(unittest.TestCase):
+    def test_authenticates_the_reviewed_build_on_linux_arm64(self):
+        evidence = hosted.reviewed_evidence()
+        receipt = hosted.build_record(evidence)
+        hosted.verify_build_record(receipt, receipt["binary"], target={"GOOS": "linux", "GOARCH": "arm64"})
+        self.assertEqual(receipt["hosted"]["run_id"], 47190877307)
+        self.assertEqual(receipt["hosted"]["run_attempt"], 1)
+
+    def test_refuses_a_different_provenance(self):
+        receipt = hosted.build_record(hosted.reviewed_evidence())
+        receipt["hosted"]["run_attempt"] = 2
+        with self.assertRaisesRegex(ValueError, "differs from the reviewed run"):
+            hosted.verify_build_record(receipt, receipt["binary"], target={"GOOS": "linux", "GOARCH": "arm64"})
+
+    def test_refuses_to_treat_linux_as_a_darwin_executable(self):
+        receipt = hosted.build_record(hosted.reviewed_evidence())
+        with self.assertRaisesRegex(ValueError, "pinned native release build"):
+            hosted.verify_build_record(receipt, receipt["binary"], target={"GOOS": "darwin", "GOARCH": "arm64"})
+
+    def test_build_log_requires_one_record_with_the_matching_origin(self):
+        record = hosted.build_record(hosted.reviewed_evidence())
+        hosted_line = (hosted.RECEIPT_PREFIX + json.dumps(record) + "\n").encode()
+        self.assertEqual(proof_run.build_metadata_from_log("prover", hosted_line), record)
+        mislabeled = (prover_build.RECEIPT_PREFIX + json.dumps(record) + "\n").encode()
+        with self.assertRaisesRegex(ValueError, "origin"):
+            proof_run.build_metadata_from_log("prover", mislabeled)
+        with self.assertRaisesRegex(ValueError, "one completed build record"):
+            proof_run.build_metadata_from_log("prover", hosted_line + mislabeled)
+
+    def test_capture_requires_owned_storage(self):
+        with patch.dict(os.environ, {"SPV_TASK_SCRATCH": ""}):
+            with self.assertRaisesRegex(ValueError, "owned storage"):
+                hosted.capture(Path("archive.zip"))
+
+
+if __name__ == "__main__":
+    unittest.main()

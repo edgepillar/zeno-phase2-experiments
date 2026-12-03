@@ -64,3 +64,9 @@ The public records cover source verification, guest execution,
 runner sizing, and bounded published-fixture verifier results.
 
 [Guest build and seed replay guide](SP1-GUEST.md)
+
+## SP1 verifier and runner
+
+[Published-fixture verifier tests](research/proving/sp1-plonk/README.md) ·
+[Checkpoint runner](research/proving/sp1-plonk/checkpoint-tail-runner.md) ·
+[Split proving design](research/proving/sp1-plonk/checkpoint-tail-split-design.md)

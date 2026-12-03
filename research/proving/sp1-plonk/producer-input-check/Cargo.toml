@@ -1,0 +1,13 @@
+[package]
+name = "zeno-sp1-producer-input-check"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+path = "preflight.rs"
+
+[dev-dependencies]
+anyhow = "=1.0.103"
+hex = "=0.4.3"
+sha2 = "=0.10.9"
