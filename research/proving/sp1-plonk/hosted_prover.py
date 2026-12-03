@@ -46,10 +46,14 @@ def build_record(evidence):
     }
 
 
-def verify_build_record(record, artifact, *, target=None):
-    if record != build_record(reviewed_evidence()):
+def verify_build_record(record, artifact, *, target=None, guest_profile="archived"):
+    evidence = reviewed_evidence()
+    if record != build_record(evidence):
         raise ValueError("Hosted producer receipt differs from the reviewed run and archive")
-    prover_build.verify_build_record(record, artifact, target=target)
+    if guest_profile not in {"archived", "relocatable"}:
+        raise ValueError("Reviewed hosted producer does not support the selected guest profile")
+    prover_build.verify_build_record(record, artifact, target=target,
+                                     example_digest=evidence["build"]["overlay_sha256"])
 
 
 def checked_stream(bundle, name, expected):
@@ -70,7 +74,8 @@ def capture(archive_path):
     artifact = record["binary"]
     # Intake may precede transfer to a matching native runner. The proof runner
     # verifies its own target against the same pinned build before execution.
-    prover_build.verify_build_record(record, artifact, target=record["target"])
+    prover_build.verify_build_record(record, artifact, target=record["target"],
+                                     example_digest=build["overlay_sha256"])
     archive = evidence["archive"]
     with prover_build.regular_input(archive_path) as stream:
         before = os.fstat(stream.fileno())
