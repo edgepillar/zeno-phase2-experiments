@@ -64,34 +64,47 @@ fn execute(program: &Arc<Program>, witness: &[u8], name: &str) -> (u64, Vec<u8>)
 #[test]
 #[ignore = "requires the Linux-rebuilt ELF and the Go lifecycle seed bundle"]
 fn deployment_lifecycle_matches_go() {
-    let dir = PathBuf::from(env::var_os("ZENO_TRANSITION_OUTPUT").expect("lifecycle directory"));
-    let program = load_guest();
-    let manifest = fs::read_to_string(dir.join("cases.tsv")).expect("lifecycle manifest");
-    let mut rows = manifest.lines();
-    for expected in [
+    compare_batch_claims(&[
         "lifecycle-full",
         "lifecycle-staging",
         "lifecycle-resume",
         "consumed-deployment-full",
         "consumed-deployment-staging",
         "consumed-deployment-resume",
-    ] {
-        let row = rows.next().expect("missing lifecycle input");
+    ], "R2_LIFECYCLE");
+}
+
+#[test]
+#[ignore = "requires the Linux-rebuilt ELF and independently produced deployment partitions"]
+fn deployment_partitions_match_go() {
+    compare_batch_claims(&[
+        "compiler-12", "compiler-13", "compiler-14",
+        "bounded-12", "bounded-13", "bounded-14",
+    ], "R2_PARTITION");
+}
+
+fn compare_batch_claims(expected: &[&str], marker: &str) {
+    let dir = PathBuf::from(env::var_os("ZENO_TRANSITION_OUTPUT").expect("batch fixture directory"));
+    let program = load_guest();
+    let manifest = fs::read_to_string(dir.join("cases.tsv")).expect("batch fixture manifest");
+    let mut rows = manifest.lines();
+    for &case in expected {
+        let row = rows.next().expect("missing batch input");
         let fields: Vec<_> = row.split('\t').collect();
         let [name, witness_size, witness_hash, public_size, public_hash] = fields.as_slice() else {
-            panic!("invalid lifecycle manifest record");
+            panic!("invalid batch manifest record");
         };
-        assert_eq!(*name, expected);
+        assert_eq!(*name, case);
         let witness = read_fixture(&dir, name, "witness", witness_size, witness_hash);
         let public = read_fixture(&dir, name, "public", public_size, public_hash);
         assert_eq!(public.len(), 540);
-        println!("R2_LIFECYCLE_START case={name}");
+        println!("{marker}_START case={name}");
         let (clock, actual) = execute(&program, &witness, name);
         assert_eq!(format!("{:x}", Sha256::digest(&actual)), *public_hash, "{name} SHA-256");
         assert_eq!(actual, public, "{name} claim bytes");
         println!(
-            "R2_LIFECYCLE_MATCH case={name} witness_bytes={witness_size} public_bytes={public_size} guest_clock={clock} witness_sha256={witness_hash} public_sha256={public_hash}"
+            "{marker}_MATCH case={name} witness_bytes={witness_size} public_bytes={public_size} guest_clock={clock} witness_sha256={witness_hash} public_sha256={public_hash}"
         );
     }
-    assert!(rows.next().is_none(), "unexpected lifecycle inputs");
+    assert!(rows.next().is_none(), "unexpected batch inputs");
 }

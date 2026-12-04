@@ -117,3 +117,4 @@ print("R2_LIFECYCLE_EXPORT " + json.dumps({
 }, sort_keys=True))
 PY
 printf 'output=%s\n' "$ZENO_SP1_REPLAY_FIXTURES" >> "$GITHUB_OUTPUT"
+printf 'executor=%s\n' "$work/executor" >> "$GITHUB_OUTPUT"

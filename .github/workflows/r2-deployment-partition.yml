@@ -1,0 +1,124 @@
+name: Check byte-bounded deployment partitions in SP1
+
+'on':
+  push:
+    branches: [qualification/r2-deployment-partition]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  partition:
+    name: TypeScript, Go, and SP1 deployment partitions
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 35
+    env:
+      CGO_ENABLED: '0'
+      GOENV: 'off'
+      GOTOOLCHAIN: local
+      GOWORK: 'off'
+      CARGO_INCREMENTAL: '0'
+      CARGO_BUILD_JOBS: '3'
+      CARGO_PROFILE_RELEASE_DEBUG: '0'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          path: experiments
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: digitalSloth/go-zenon
+          ref: 2835c436b197fece5c76adf4ba8dc1decca2e3ea
+          path: node-reference
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: Zeno-L2/zeno-executor
+          ref: a14bf0e08dad8eabeb1a0e0add9bbaf1e2adac9f
+          path: executor-reference
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: Zeno-L2/zeno-client-ts
+          ref: 62e07ed81b1fa561274847bf7e198ce5c7af5aac
+          path: client-reference
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: digitalSloth/znn-typescript-sdk
+          ref: 75cd2565bd388c1df6b441bfcc1670e8da483c77
+          path: sdk-reference
+          persist-credentials: false
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5
+        with:
+          go-version: '1.25.14'
+          cache: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '26.5.0'
+      - name: Regenerate the complete lifecycle witness
+        id: seeds
+        shell: bash
+        run: bash experiments/research/proving/sp1-wasm/testdata/run-lifecycle-seed-export.sh
+      - name: Select the ranges in TypeScript and compare with the native Go driver
+        id: partition
+        shell: bash
+        env:
+          SEED_FILES: ${{ steps.seeds.outputs.output }}
+          STAGED_EXECUTOR: ${{ steps.seeds.outputs.executor }}
+        run: |
+          client="$GITHUB_WORKSPACE/client-reference"
+          sdk="$GITHUB_WORKSPACE/sdk-reference"
+          experiments="$GITHUB_WORKSPACE/experiments"
+          test "$(git -C "$client" rev-parse HEAD)" = 62e07ed81b1fa561274847bf7e198ce5c7af5aac
+          test "$(git -C "$sdk" rev-parse HEAD)" = 75cd2565bd388c1df6b441bfcc1670e8da483c77
+          printf '%s  %s\n' 3adca8ae74a5435dfad4a4150b040088b88fa7c68a148785a47bc1c8b3836caf "$sdk/package-lock.json" | sha256sum --check
+          printf '%s  %s\n' 10e542f28259a48a39791306c817abb2625b947bd94e4d5b40a681c27ffd9ffa "$client/package-lock.json" | sha256sum --check
+          export GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=url.https://github.com/.insteadOf GIT_CONFIG_VALUE_0=ssh://git@github.com/
+          export GIT_CONFIG_KEY_1=url.https://github.com/.insteadOf GIT_CONFIG_VALUE_1=git@github.com:
+          npm ci --prefix "$sdk" --ignore-scripts --no-audit --no-fund
+          npm ci --prefix "$client" --ignore-scripts --no-audit --no-fund
+          npm run --prefix "$sdk" build:esm --ignore-scripts
+          mkdir -p "$client/node_modules/znn-typescript-sdk/dist"
+          cp -R "$sdk/dist/." "$client/node_modules/znn-typescript-sdk/dist/"
+          work="$(mktemp -d "$RUNNER_TEMP/deployment-partition.XXXXXX")"
+          mkdir -m 700 "$work/native" "$work/planned" "$work/verified"
+          (
+            export ZENO_SP1_REPLAY_FIXTURES="$work/native"
+            cd "$STAGED_EXECUTOR"
+            go test -mod=readonly -trimpath -buildvcs=false -count=1 -p 1 -json \
+              -run '^TestExportDeploymentPartitions$' ./plugins/wasm |
+              head -c 196609 | tee "$work/go.jsonl"
+          )
+          cat "$SEED_FILES/consumed-deployment-full.witness" "$SEED_FILES/consumed-deployment-full.public" > "$work/source"
+          planner="$experiments/research/proving/sp1-wasm/testdata/prepare-deployment-partition.mjs"
+          for profile in compiler bounded; do
+            args=()
+            if [[ "$profile" = bounded ]]; then args=(50000); fi
+            node --import "$client/node_modules/tsx/dist/loader.mjs" "$planner" "$client" manifest "${args[@]}" < "$work/source" > "$work/planned/$profile.json"
+            for id in 12 13 14; do
+              node --import "$client/node_modules/tsx/dist/loader.mjs" "$planner" "$client" "$profile-$id.witness" "${args[@]}" < "$work/source" > "$work/planned/$profile-$id.witness"
+            done
+          done
+          python3 -B "$experiments/research/proving/sp1-wasm/testdata/check-deployment-partition.py" \
+            "$work/native" "$work/planned" "$work/go.jsonl" "$work/verified"
+          printf 'output=%s\n' "$work/verified" >> "$GITHUB_OUTPUT"
+      - name: Rebuild the released Linux guest from pinned source
+        id: guest
+        shell: bash
+        run: |
+          bash experiments/research/proving/sp1-plonk/run-linux-guest-rebuild.sh \
+            "$GITHUB_WORKSPACE/experiments" "$GITHUB_WORKSPACE/executor-reference"
+      - name: Verify the six partition claims in SP1
+        shell: bash
+        env:
+          ZENO_TRANSITION_ELF: ${{ steps.guest.outputs.elf }}
+          ZENO_TRANSITION_OUTPUT: ${{ steps.partition.outputs.output }}
+        run: |
+          manifest=experiments/research/proving/sp1-plonk/execution-check/Cargo.toml
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/deployment-partition-target"
+          rustup toolchain install 1.99.1 --profile minimal
+          cargo +1.99.1 test --manifest-path "$manifest" --locked --release --lib --no-run
+          timeout 480 cargo +1.99.1 test --manifest-path "$manifest" --locked --release --lib \
+            transitions::deployment_partitions_match_go -- --exact --ignored --nocapture

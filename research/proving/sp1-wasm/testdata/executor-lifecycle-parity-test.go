@@ -37,7 +37,8 @@ type lifecycleInput struct {
 	consumedDeployment types.Hash
 }
 
-func TestExportDeploymentLifecycle(t *testing.T) {
+func pinLifecycleGuest(t *testing.T) {
+	t.Helper()
 	key, err := hex.DecodeString("00328e6c6e2ee28f00c0d738dea997989698495545ea906cd27d3f192e7bd1e6")
 	if err != nil || len(key) != 32 {
 		t.Fatal("invalid released guest program key pin")
@@ -45,11 +46,15 @@ func TestExportDeploymentLifecycle(t *testing.T) {
 	previous := batchFixtureProgram
 	batchFixtureProgram = types.Hash(key)
 	t.Cleanup(func() { batchFixtureProgram = previous })
+}
+
+func TestExportDeploymentLifecycle(t *testing.T) {
+	pinLifecycleGuest(t)
 	t.Run("anchored", func(t *testing.T) { exportLifecycleClaims(t, "lifecycle", 1) })
 	t.Run("consumed", func(t *testing.T) { exportLifecycleClaims(t, "consumed-deployment", 2) })
 }
 
-func exportLifecycleClaims(t *testing.T, name string, profile uint16) {
+func lifecycleAdmissions(t *testing.T, profile uint16) ([]lifecycleInput, []ledger.Input, []claim.AdmissionRecord, []claim.InputPrefix) {
 	t.Helper()
 	plans := lifecycleInputs(t, profile)
 	inputs := make([]ledger.Input, 0, len(plans))
@@ -80,6 +85,13 @@ func exportLifecycleClaims(t *testing.T, name string, profile uint16) {
 		records = append(records, record)
 		inputs = append(inputs, input)
 	}
+	return plans, inputs, records, prefixes
+}
+
+func exportLifecycleClaims(t *testing.T, name string, profile uint16) {
+	t.Helper()
+	plans, inputs, records, prefixes := lifecycleAdmissions(t, profile)
+	start := prefixes[0]
 	full := nextBatchFixture(t, lifecycleDriver(t, inputs), len(plans))
 	assertLifecycleResults(t, plans, full.Receipts)
 	writeLifecycleFixture(t, name+"-full", profile, start, prefixes[len(plans)], records, plans, full)
@@ -98,6 +110,49 @@ func exportLifecycleClaims(t *testing.T, name string, profile uint16) {
 	}
 	assertLifecycleResults(t, plans[staged:], suffix.Receipts)
 	writeLifecycleFixture(t, name+"-resume", profile, prefixes[staged], prefixes[len(plans)], records[staged:], plans[staged:], suffix)
+}
+
+func TestExportDeploymentPartitions(t *testing.T) {
+	pinLifecycleGuest(t)
+	t.Run("compiler-only", func(t *testing.T) {
+		exportDeploymentPartitions(t, "compiler", []int{9, 16, 17})
+	})
+	t.Run("witness-bytes", func(t *testing.T) {
+		exportDeploymentPartitions(t, "bounded", []int{5, 16, 17})
+	})
+}
+
+func exportDeploymentPartitions(t *testing.T, name string, ends []int) {
+	t.Helper()
+	const profile = 2
+	plans, inputs, records, prefixes := lifecycleAdmissions(t, profile)
+	if len(plans) != 17 || ends[len(ends)-1] != len(plans) {
+		t.Fatal("partition fixture must cover the full lifecycle")
+	}
+	driver := lifecycleDriver(t, inputs)
+	var previousRoot types.Hash
+	start := 0
+	for index, end := range ends {
+		last := inputs[end-1].Ctx.GlobalInputIndex
+		part, found, err := driver.NextBatchTo(last)
+		if err != nil || !found || len(part.Receipts) != end-start {
+			t.Fatalf("native partition [%d,%d) is incomplete: %v", start, end, err)
+		}
+		id := admittedFixtureBatch + uint64(index)
+		commitment := part.Commitment
+		if commitment.BatchID != id || commitment.PreStateRoot != previousRoot {
+			t.Fatalf("native partition [%d,%d) changed the batch boundary", start, end)
+		}
+		assertLifecycleResults(t, plans[start:end], part.Receipts)
+		writeLifecycleFixture(t, fmt.Sprintf("%s-%d", name, id), profile,
+			prefixes[start], prefixes[end], records[start:end], plans[start:end], part)
+		previousRoot = commitment.PostStateRoot
+		start = end
+	}
+	_, found, err := driver.NextBatch()
+	if err != nil || found {
+		t.Fatalf("native partition did not consume the whole lifecycle: %v", err)
+	}
 }
 
 func lifecycleInputs(t *testing.T, profile uint16) []lifecycleInput {
