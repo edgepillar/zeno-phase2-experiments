@@ -65,7 +65,16 @@ jobs:
         with:
           node-version: '26.5.0'
       - name: Reconstruct the draft from the new seed files
+        id: replay
         shell: bash
         env:
           FRESH_SEEDS: ${{ steps.export.outputs.seeds }}
         run: bash experiments/research/proving/sp1-wasm/testdata/run-checkpoint-seed-replay.sh
+
+      - name: Derive the SP1 key and check the bound fixture
+        shell: bash
+        env:
+          FRESH_DRAFT: ${{ steps.replay.outputs.draft }}
+        run: |
+          python3 -B experiments/research/proving/sp1-plonk/qualify_fresh_replay.py \
+            "$FRESH_DRAFT" "$RUNNER_TEMP"

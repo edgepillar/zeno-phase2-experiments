@@ -83,3 +83,7 @@ print("SEED_REPLAY_RESULT " + json.dumps({
     "inputs": seeds, "outputs": artifacts, "stream": pin(stream),
 }, sort_keys=True))
 PY
+
+if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
+  printf 'draft=%s\n' "$work/draft.stream" >> "$GITHUB_OUTPUT"
+fi
