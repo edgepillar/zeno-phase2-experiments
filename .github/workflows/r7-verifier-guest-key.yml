@@ -1,0 +1,117 @@
+name: Bind the R7 verifier guest key to its qualified ELF
+
+'on':
+  push:
+    branches: [qualification/r7-verifier-guest-key]
+
+permissions:
+  contents: read
+
+jobs:
+  key:
+    name: R7 verifier guest ELF and registered key
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out the experiments
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          path: experiments
+      - name: Check out the pinned SP1 source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: succinctlabs/sp1
+          ref: c84ada1ed5911f28c4d3c9d0ed2f9e6cd7edb824
+          persist-credentials: false
+          path: sp1-upstream
+      - name: Rebuild the previously qualified verifier guest
+        working-directory: sp1-upstream/crates/verifier/guest-verify-programs
+        env:
+          SP1_DOCKER_IMAGE: ghcr.io/succinctlabs/sp1@sha256:2ddd7c1d74be98be628e5e58f9b177a739eb3e7c0a6b8f7b97b358682cb4677b
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = c84ada1ed5911f28c4d3c9d0ed2f9e6cd7edb824
+          printf '%s  %s\n' df454e19bd8bfed9d35c14ffb27393d35d16a0974ac119d48686e9702c734cc5 Cargo.lock | sha256sum --check
+          harness="$GITHUB_WORKSPACE/experiments/research/proving/sp1-plonk/v681-wrapper-replay"
+          printf '%s  %s\n' \
+            cf0e62ec75978b6acae07ac4c5f132e46bb471ba16db0288e26fdd675bc94fe8 "$harness/helios_guest.rs" \
+            79a206049916380e75285600f3076503f6a64615cfe995f218069cfba6eda722 "$harness/helios_inner.rs" | sha256sum --check
+          archive="$RUNNER_TEMP/cargo-prove.tar.gz"
+          curl --fail --silent --show-error --location --proto '=https' --max-time 120 --max-filesize 21053919 \
+            'https://github.com/succinctlabs/sp1/releases/download/v6.8.1/cargo_prove_v6.8.1_linux_amd64.tar.gz' \
+            --output "$archive"
+          printf '%s  %s\n' 0c120463d00d2aaebbacdbae4b965ac7b12b88f6ae87411b1e388ff32e6782a7 "$archive" | sha256sum --check
+          python3 -B - "$archive" "$RUNNER_TEMP/cargo-prove" <<'PY'
+          import shutil
+          import sys
+          import tarfile
+          from pathlib import Path, PurePosixPath
+
+          with tarfile.open(sys.argv[1], "r:gz") as archive:
+              binaries = [item for item in archive.getmembers()
+                          if item.isfile() and PurePosixPath(item.name).name == "cargo-prove"]
+              assert len(binaries) == 1 and 1024 <= binaries[0].size <= 128 << 20
+              with archive.extractfile(binaries[0]) as source, Path(sys.argv[2]).open("xb") as executable:
+                  shutil.copyfileobj(source, executable)
+          Path(sys.argv[2]).chmod(0o700)
+          PY
+          "$RUNNER_TEMP/cargo-prove" prove --version
+          docker pull "$SP1_DOCKER_IMAGE"
+          install -m 0644 "$harness/helios_inner.rs" src/helios_inner.rs
+          install -m 0644 "$harness/helios_guest.rs" src/plonk_verify.rs
+          "$RUNNER_TEMP/cargo-prove" prove build --docker --tag v6.8.1 --locked \
+            --workspace-directory ../../.. --output-directory ../../../zeno-helios-inner-elf --binaries plonk_verify
+          git diff --exit-code -- Cargo.lock
+          printf '%s  %s\n' ef5883017de7e40edae77e4cb976647c2502c0f2dc9b9da643f119d796b390e1 \
+            ../../../zeno-helios-inner-elf/plonk_verify | sha256sum --check
+      - name: Derive the program key and resolve the released PLONK wrapper
+        working-directory: sp1-upstream
+        env:
+          SP1_PROVER: cpu
+        shell: bash
+        run: |
+          guest=zeno-helios-inner-elf/plonk_verify
+          for attempt in 1 2; do
+            timeout 240 "$RUNNER_TEMP/cargo-prove" prove vkey --elf "$guest" > "$RUNNER_TEMP/guest-$attempt.vkey"
+          done
+          python3 -B - "$RUNNER_TEMP" "$guest" <<'PY'
+          import hashlib
+          import json
+          import re
+          import sys
+          from pathlib import Path
+
+          work = Path(sys.argv[1])
+          guest = Path(sys.argv[2]).read_bytes()
+
+          def read_program_key(attempt):
+              output = (work / f"guest-{attempt}.vkey").read_text()
+              keys = re.findall(r"(?m)^0x([a-f0-9]{64})\s*$", output)
+              scalar_modulus = 21888242871839275222246405745257275088548364400416034343698204186575808495617
+              assert len(keys) == 1 and 0 < int(keys[0], 16) < scalar_modulus
+              return keys[0]
+
+          program_key = read_program_key(1)
+          assert program_key == read_program_key(2)
+          library = Path("crates/verifier/src/lib.rs").read_text()
+          declaration = re.search(r"VK_ROOT_BYTES: \[u8; 32\] = \[([^\]]+)\];", library)
+          assert declaration
+          recursion_root = bytes(int(word, 16) for word in re.findall(r"0x([0-9a-f]{2})", declaration[1]))
+          assert recursion_root.hex() == "002f850ee998974d6cc00e50cd0814b098c05bfade466d28573240d057f25352"
+          plonk_key = Path("crates/verifier/vk-artifacts/plonk_vk.bin").read_bytes()
+          key_sha = hashlib.sha256(plonk_key).hexdigest()
+          assert len(plonk_key) == 34_368 and key_sha == "5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac"
+          payload = bytes([1]) + recursion_root + plonk_key
+          registry_id = hashlib.sha3_256(b"zeno:validity-verifier:v1\x00" + payload).hexdigest()
+          print("R7_VERIFIER_GUEST_REGISTRATION " + json.dumps({
+              "elf_bytes": len(guest),
+              "elf_sha256": hashlib.sha256(guest).hexdigest(),
+              "key_derivations": 2,
+              "program_vkey": program_key,
+              "wrapper_registry_id": registry_id,
+              "wrapper_payload_sha256": hashlib.sha256(payload).hexdigest(),
+              "plonk_key_sha256": key_sha,
+              "recursion_root": recursion_root.hex(),
+          }, sort_keys=True), flush=True)
+          PY
