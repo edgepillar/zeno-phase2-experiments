@@ -1,0 +1,67 @@
+{
+  "archive": {
+    "bytes": 24802738,
+    "download": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47318087335/artifacts/15832654609",
+    "expires_at": "2027-01-03T10:55:32Z",
+    "id": 15832654609,
+    "sha256": "867d4944e80ac98ca400d8f824ac5cc8fdade5eaf7f4c16cad162c187605bc45"
+  },
+  "binary": {
+    "bytes": 66597488,
+    "pinned_inputs_checked": 4,
+    "platform": "linux-amd64",
+    "profile": "release",
+    "sha256": "cfc52f7be286b354997a64ad73de1f4ccf0bbab94997de98b478852bbdd566ea"
+  },
+  "gnark_image": {
+    "circuit_version": "v6.1.0",
+    "compressed_linux_amd64_layer_bytes": 39800392,
+    "index_digest": "sha256:fd3e39f4995735567932b145580c70f87552dec0181f14a6898451a7ec5fa409",
+    "linux_amd64_digest": "sha256:ef84aae9bba2ac5b8c2626d36dd8e3dee587eac70616ec7333d36fcbf2441c49",
+    "registry": "ghcr.io/succinctlabs/sp1-gnark"
+  },
+  "handoff_unit_tests": {
+    "failed": 0,
+    "passed": 2
+  },
+  "input_artifact": {
+    "id": 15828347714,
+    "sha256": "4333b93d34ad90e4b0568ba165c17421027211e345b307ff3a677bb9e68e194c"
+  },
+  "input_checks": {
+    "current/execution-header": {
+      "frame_sha256": "c1be97878954e2b111920930695860dc0f22e60d31ec15cd9ef7e8dd0c2737f7",
+      "program_vkey": "00c850a21ca18f18c89cfa44fae3f148e306efa0ee16837614624081c6abcc93"
+    },
+    "current/light-client": {
+      "frame_sha256": "db0306b989672e2aa910513dcba6c0198083182a5bdec9c54512f4a968fce104",
+      "program_vkey": "000537b51a9f4e2602eb5fe773346f9070f4a30857cf9ca53a6c35f108549b7b"
+    },
+    "transition/execution-header": {
+      "frame_sha256": "58c6ecb7ac3bb4b69dc1c06d760fe4c6f7c6a2791ceb7f79c2d1537598566a91",
+      "program_vkey": "00c850a21ca18f18c89cfa44fae3f148e306efa0ee16837614624081c6abcc93"
+    },
+    "transition/light-client": {
+      "frame_sha256": "6675f9a4391d2f9b17d5d6bfed3ccea084133c6fcc2cadc0bd0c057586ff6453",
+      "program_vkey": "000537b51a9f4e2602eb5fe773346f9070f4a30857cf9ca53a6c35f108549b7b"
+    }
+  },
+  "native_compression": "NOT_RUN",
+  "native_wrap": "NOT_RUN",
+  "outer_proof": "NOT_RUN",
+  "producer_source_sha256": {
+    "r7_prove_fixture.rs": "c19a1bcf9a3eb2c09da21a021eb04907af5cdf2dbbab8db472f3b6ca27b085ea",
+    "r7_split_proof.rs": "4fc379a9729378d6e084ffc29a09d5e4fbf274a030be341afd5ff14971cdd093"
+  },
+  "qualification": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47318087335",
+  "qualification_commit": "e6fe7a0bc626641e6da59b42b93fcf93a06634d6",
+  "qualification_job": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47318087335/job/144990186722",
+  "qualification_log_sha256": "ea67f05b138314d1f73503cfc17585251210ee6704cc9925da5275bbc83198c7",
+  "regression_run": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47318089164",
+  "rust": "1.96.0",
+  "schema_version": 1,
+  "sdk": "6.8.1",
+  "sdk_lockfile_sha256": "638a537052c441772dee3ba7d8b57444b42c7c58393453117442e980718e15e5",
+  "sdk_overlay_sha256": "7cac84784ac7af5f61c0e345a2c52f4bad0766e2b69a0f4f048dd09d21df01d6",
+  "upstream_helios_commit": "0dd8749f1e6c2c2302cd92931f8af63a6330af08"
+}
