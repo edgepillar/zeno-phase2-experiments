@@ -170,3 +170,31 @@ func BenchmarkVerifyWrappedProof(b *testing.B) {
 		}
 	}
 }
+
+func BenchmarkVerifyRegistered(b *testing.B) {
+	verifier, program, values, wrapped := loadFixture(b)
+	key := readFixtureFile(b, "SP1_PLONK_KEY", verifyingKeySize)
+	registry := append([]byte{registryBackend}, recursionRoot[:]...)
+	registry = append(registry, key...)
+
+	b.Run("CachedKey", func(b *testing.B) {
+		b.ReportAllocs()
+		for b.Loop() {
+			if err := verifier.VerifyRegistered(registry, program, values, wrapped); err != nil {
+				b.Fatal(err)
+			}
+		}
+	})
+	b.Run("InitializeKey", func(b *testing.B) {
+		b.ReportAllocs()
+		for b.Loop() {
+			fresh, err := NewVerifier(key)
+			if err != nil {
+				b.Fatal(err)
+			}
+			if err := fresh.VerifyRegistered(registry, program, values, wrapped); err != nil {
+				b.Fatal(err)
+			}
+		}
+	})
+}

@@ -63,9 +63,9 @@ jobs:
         working-directory: research/proving/sp1-plonk
         run: |
           go version
-          test -z "$(gofmt -l verifier.go official_v60_proof_test.go)"
+          test -z "$(gofmt -l verifier.go verifier_test.go official_v60_proof_test.go)"
           go test -mod=readonly -modfile="$MODFILE" -tags sp1_published_legacy -cpu=1 -count=1 \
             -run '^(TestOfficialV60Proof|TestPublishedProof)$' -v .
           go test -mod=readonly -modfile="$MODFILE" -tags sp1_published_legacy -cpu=1 -count=5 \
-            -run '^$' -bench '^(BenchmarkVerifyOfficialV60|BenchmarkVerifyWrappedProof)$' -benchtime=200ms -benchmem .
+            -run '^$' -bench '^(BenchmarkVerifyOfficialV60|BenchmarkVerifyWrappedProof|BenchmarkVerifyRegistered)$' -benchtime=200ms -benchmem .
           git diff --exit-code
