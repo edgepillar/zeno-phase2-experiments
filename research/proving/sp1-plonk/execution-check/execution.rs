@@ -1,4 +1,7 @@
 #[cfg(test)]
+mod transitions;
+
+#[cfg(test)]
 mod r3;
 
 #[cfg(test)]
