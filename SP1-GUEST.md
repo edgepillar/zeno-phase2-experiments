@@ -75,6 +75,24 @@ ELF byte count and digest for the selected profile.
 [Relocatable build evidence](research/proving/sp1-plonk/relocatable-guest-reproduction-results.json) ·
 [Archived execution evidence](research/proving/sp1-plonk/archived-checkpoint-tail-execution-results.json)
 
+## Rebuild the released Linux arm64 guest
+
+Run the Linux arm64 guest build workflow at the tested companion
+revision. It verifies the 29 pinned guest files, rebuilds the embedded
+deployment compiler, and builds the guest with Cargo 1.99.1 and the
+authenticated Succinct Rust toolchain. The build driver uses the fixed
+isolated layout for the Linux profile.
+
+Two clean jobs reproduced the 8,517,544-byte ELF from the released
+Linux checkpoint archive. Both matched SHA-256
+`1df75c502358f04309fa002df6890b87233d2aa3266e8582fe6190fa32307ba5`.
+The older 8,516,112-byte archived ELF has its own source and build
+record. Its byte-identical reproduction remains open.
+
+[Build workflow](.github/workflows/sp1-guest-linux-arm64.yml) ·
+[Rebuild run](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47343215226/attempts/1) ·
+[Per-job input and ELF records](research/proving/sp1-plonk/current-linux-guest-rebuild-results.json)
+
 ## Replay the synthetic checkpoint seeds
 
 Use Node.js 26.5.0 with the pinned dependencies of

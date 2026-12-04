@@ -1,0 +1,204 @@
+{
+  "archived_elf": {
+    "bytes": 8516112,
+    "sha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc"
+  },
+  "archived_guest_exact_reproduction": "NOT_ESTABLISHED",
+  "native_zeno_proof": "NOT_RUN",
+  "prior_fixed_path_build": {
+    "run_id": 47224181325,
+    "source": "a2b66e187a7070cebf46b370c036a1f7b2e1cb11"
+  },
+  "public_executor_revision": "a14bf0e08dad8eabeb1a0e0add9bbaf1e2adac9f",
+  "published_linux_elf": {
+    "bytes": 8517544,
+    "sha256": "1df75c502358f04309fa002df6890b87233d2aa3266e8582fe6190fa32307ba5"
+  },
+  "qualification": "PUBLISHED_LINUX_GUEST_REBUILT_BYTE_FOR_BYTE_FROM_CURRENT_SOURCE",
+  "replicas": {
+    "a": {
+      "build": {
+        "actual_exit": 0,
+        "archival_crate_identity": {
+          "expected": {
+            "zeno_phase1_wasm": "9ce10f18b54d8c4e",
+            "zeno_settlement_claim": "323fc84d25ce8a0d",
+            "zeno_sp1_wasm_guest": "50afc62a065ae490"
+          },
+          "from_codegen_units": {
+            "zeno_phase1_wasm": [
+              "173866d9fbd6ea57"
+            ],
+            "zeno_settlement_claim": [
+              "2dae93f58b74b14d"
+            ],
+            "zeno_sp1_wasm_guest": [
+              "5932fac3d2f15c43"
+            ]
+          },
+          "from_rust_v0_functions": {
+            "zeno_phase1_wasm": [
+              "173866d9fbd6ea57"
+            ],
+            "zeno_settlement_claim": [
+              "2dae93f58b74b14d"
+            ],
+            "zeno_sp1_wasm_guest": [
+              "5932fac3d2f15c43"
+            ]
+          },
+          "matches_archived": false
+        },
+        "archived_elf": {
+          "bytes": 8516112,
+          "sha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc"
+        },
+        "cargo_lock_sha256": "360c3d8aa8321b289406a065eb82039c9e205bb6cc5441a09d651260eb1e8c45",
+        "cargo_version": "cargo 1.99.1 (5f94df478 2026-08-27)",
+        "compiler_wasm": {
+          "bytes": 5023639,
+          "sha256": "72eb8cf885a7bb95882e0c0e0f39877587268aabad37a7e41893285b20c3aa2c"
+        },
+        "expected_elf": {
+          "bytes": 8517544,
+          "sha256": "1df75c502358f04309fa002df6890b87233d2aa3266e8582fe6190fa32307ba5"
+        },
+        "gas_table": {
+          "bytes": 19204,
+          "sha256": "1a1cab016d17033fddea289e0e56ba8d382a61f6bf8d65f6b939012b905cbe02"
+        },
+        "matches_archived_elf": false,
+        "observed_elf": {
+          "bytes": 8517544,
+          "sha256": "1df75c502358f04309fa002df6890b87233d2aa3266e8582fe6190fa32307ba5"
+        },
+        "observed_toolchain": {
+          "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+          "rustc_verbose": [
+            "rustc 1.96.0-dev",
+            "binary: rustc",
+            "commit-hash: unknown",
+            "commit-date: unknown",
+            "host: aarch64-unknown-linux-gnu",
+            "release: 1.96.0-dev",
+            "LLVM version: 22.1.2"
+          ]
+        },
+        "package": "zeno-sp1-wasm-guest",
+        "profile": "linux-rebuild",
+        "runtime_manifest_sha256": "35886f59b17bf333f3cb31639fb3dfc3f39f1587da6fc8958d6add04bf5a210d",
+        "source_blob_revision": "f963376b48ae2702643b7ecfdffeee528733b7d8",
+        "source_files": 29,
+        "source_revision": "d0aa395271bddcd31e141f55d5e35e118c150213",
+        "source_tree": "a9304e78432e6e56f9d49a0c823d446da5124fb0",
+        "status": "GUEST_ELF_MATCH",
+        "target": "riscv64im-succinct-zkvm-elf"
+      },
+      "job": 145076127589,
+      "job_log_sha256": "e1cc7724dc299810776eac715f6912086b805649975ce54d2eab14d6b7b5dbe0"
+    },
+    "b": {
+      "build": {
+        "actual_exit": 0,
+        "archival_crate_identity": {
+          "expected": {
+            "zeno_phase1_wasm": "9ce10f18b54d8c4e",
+            "zeno_settlement_claim": "323fc84d25ce8a0d",
+            "zeno_sp1_wasm_guest": "50afc62a065ae490"
+          },
+          "from_codegen_units": {
+            "zeno_phase1_wasm": [
+              "173866d9fbd6ea57"
+            ],
+            "zeno_settlement_claim": [
+              "2dae93f58b74b14d"
+            ],
+            "zeno_sp1_wasm_guest": [
+              "5932fac3d2f15c43"
+            ]
+          },
+          "from_rust_v0_functions": {
+            "zeno_phase1_wasm": [
+              "173866d9fbd6ea57"
+            ],
+            "zeno_settlement_claim": [
+              "2dae93f58b74b14d"
+            ],
+            "zeno_sp1_wasm_guest": [
+              "5932fac3d2f15c43"
+            ]
+          },
+          "matches_archived": false
+        },
+        "archived_elf": {
+          "bytes": 8516112,
+          "sha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc"
+        },
+        "cargo_lock_sha256": "360c3d8aa8321b289406a065eb82039c9e205bb6cc5441a09d651260eb1e8c45",
+        "cargo_version": "cargo 1.99.1 (5f94df478 2026-08-27)",
+        "compiler_wasm": {
+          "bytes": 5023639,
+          "sha256": "72eb8cf885a7bb95882e0c0e0f39877587268aabad37a7e41893285b20c3aa2c"
+        },
+        "expected_elf": {
+          "bytes": 8517544,
+          "sha256": "1df75c502358f04309fa002df6890b87233d2aa3266e8582fe6190fa32307ba5"
+        },
+        "gas_table": {
+          "bytes": 19204,
+          "sha256": "1a1cab016d17033fddea289e0e56ba8d382a61f6bf8d65f6b939012b905cbe02"
+        },
+        "matches_archived_elf": false,
+        "observed_elf": {
+          "bytes": 8517544,
+          "sha256": "1df75c502358f04309fa002df6890b87233d2aa3266e8582fe6190fa32307ba5"
+        },
+        "observed_toolchain": {
+          "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+          "rustc_verbose": [
+            "rustc 1.96.0-dev",
+            "binary: rustc",
+            "commit-hash: unknown",
+            "commit-date: unknown",
+            "host: aarch64-unknown-linux-gnu",
+            "release: 1.96.0-dev",
+            "LLVM version: 22.1.2"
+          ]
+        },
+        "package": "zeno-sp1-wasm-guest",
+        "profile": "linux-rebuild",
+        "runtime_manifest_sha256": "35886f59b17bf333f3cb31639fb3dfc3f39f1587da6fc8958d6add04bf5a210d",
+        "source_blob_revision": "f963376b48ae2702643b7ecfdffeee528733b7d8",
+        "source_files": 29,
+        "source_revision": "d0aa395271bddcd31e141f55d5e35e118c150213",
+        "source_tree": "a9304e78432e6e56f9d49a0c823d446da5124fb0",
+        "status": "GUEST_ELF_MATCH",
+        "target": "riscv64im-succinct-zkvm-elf"
+      },
+      "job": 145076126698,
+      "job_log_sha256": "b58202bedbad0649d3151b0fcf5a6ee8abd3f18671a41e5c51d01a38e21bdf26"
+    }
+  },
+  "run": {
+    "attempt": 1,
+    "conclusion": "success",
+    "id": "47343215226",
+    "url": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47343215226"
+  },
+  "source_sha256": {
+    ".github/workflows/sp1-guest-linux-arm64.yml": "ffabeea7bac3ffcb33ee2e45880b6051948a2420e6d524d38cdfc14a7c92c1c4",
+    "research/proving/sp1-plonk/build_guest.py": "335f250054c0bcdbef82d03b6aa93f841b578e555f6dbdaa55e8487ab33ea268",
+    "research/proving/sp1-plonk/checkpoint-tail-guest-source.json": "ced7a3bb86bd359107a08553c6539ee6e47eb6e7a9d292bcb200b3a0651416a5",
+    "research/proving/sp1-plonk/checkpoint-tail-handoff.json": "e46baf02d1dcfd5e52fb86290d130d19318a5791e51344ac6d74202de5c3afb4",
+    "research/proving/sp1-plonk/compare_guest_code.py": "aa6ccd75cfb4943bb2b64e52927779a2b517c6a53aab09531184ebc682a09070",
+    "research/proving/sp1-plonk/verify_tail_handoff.py": "a8056db8eb0ac41bc9136476bd3a8c9c9a138d3456fc417363a92a24e322c548",
+    "research/proving/sp1-wasm/testdata/executor-compiler-main.go": "a4d3a11be71aaef9fa9ad581fd59ed63fa4b320abe1f064d8ed4a563435abb03"
+  },
+  "succinct_toolchain": {
+    "asset": "rust-toolchain-aarch64-unknown-linux-gnu.tar.gz",
+    "bytes": 392952568,
+    "sha256": "0feb8467a2f3452873f95d03d02f8e1e4b615ae3e0648d59af9307ad8f625adb",
+    "tag": "succinct-1.96.0-64bit-v3"
+  },
+  "tested_source": "f963376b48ae2702643b7ecfdffeee528733b7d8"
+}

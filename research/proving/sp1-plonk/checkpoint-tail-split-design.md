@@ -93,9 +93,8 @@ cargo build --manifest-path native-sdk-release-check/Cargo.toml \
 ### Linux rebuild profile
 
 `GUEST_PROFILE=linux-rebuild` selects the reproducible Linux arm64
-guest and checkpoint-tail batch 1, range `[3, 4)`. Use the fixed-path
-build with the pinned companion sources to regenerate the candidate
-ELF. Its SHA-256 is
+guest and checkpoint-tail batch 1, range `[3, 4)`. Use the [Linux arm64 build workflow](../../../SP1-GUEST.md#rebuild-the-released-linux-arm64-guest)
+with the pinned companion sources to regenerate the candidate ELF. Its SHA-256 is
 `1df75c502358f04309fa002df6890b87233d2aa3266e8582fe6190fa32307ba5`.
 Use the light setup with `guest_profile="linux-rebuild"` and regenerate
 the draft witness and public claim from the published checkpoint seeds.
