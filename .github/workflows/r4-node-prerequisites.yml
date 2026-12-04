@@ -1,0 +1,55 @@
+name: Check node Go release prerequisites
+
+'on':
+  push:
+    branches: [qualification/r4-node-current]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prerequisite:
+    name: Node ${{ matrix.profile }} ${{ matrix.lane }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [baseline, toolchain, candidate]
+        lane: [ordinary, pre-release]
+        include:
+          - profile: baseline
+            go: '1.23.12'
+          - profile: toolchain
+            go: '1.24.1'
+          - profile: candidate
+            go: '1.24.1'
+    env:
+      GOTOOLCHAIN: local
+      GOWORK: 'off'
+      CGO_ENABLED: '1'
+      R4_PROFILE: ${{ matrix.profile }}
+      R4_LANE: ${{ matrix.lane }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          path: companion
+      - if: matrix.profile != 'candidate'
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: digitalSloth/go-zenon
+          ref: a818308382ca23e280bc14e9481889bb13ceb604
+          persist-credentials: false
+          path: node-reference
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5
+        with:
+          go-version: ${{ matrix.go }}
+          cache: false
+      - name: Run the pinned upstream prerequisite commands
+        shell: bash
+        run: |
+          python3 -B companion/research/proving/sp1-plonk/node_test_qualification.py \
+            "$R4_PROFILE" "$R4_LANE" --work "$RUNNER_TEMP/r4-prerequisites" \
+            --baseline "$GITHUB_WORKSPACE/node-reference"
