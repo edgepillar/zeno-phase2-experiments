@@ -1,0 +1,90 @@
+name: Measure checkpoint witness replay and guest execution
+
+'on':
+  push:
+    branches: [qualification/r5-checkpoint-cost]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  host:
+    name: Checkpoint host timing · ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    env:
+      CARGO_INCREMENTAL: '0'
+      CARGO_BUILD_JOBS: '3'
+      CARGO_PROFILE_RELEASE_DEBUG: '0'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          path: experiments
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: Zeno-L2/zeno-client-ts
+          ref: 62e07ed81b1fa561274847bf7e198ce5c7af5aac
+          persist-credentials: false
+          path: client
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: digitalSloth/znn-typescript-sdk
+          ref: 75cd2565bd388c1df6b441bfcc1670e8da483c77
+          persist-credentials: false
+          path: sdk
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '26.5.0'
+      - name: Set up the verified fixture and runtimes outside the measurement
+        shell: bash
+        run: |
+          test "$(git -C client rev-parse HEAD)" = 62e07ed81b1fa561274847bf7e198ce5c7af5aac
+          test "$(git -C sdk rev-parse HEAD)" = 75cd2565bd388c1df6b441bfcc1670e8da483c77
+          free="$(df --output=avail -B1 "$RUNNER_TEMP" | tail -n 1)"
+          test "$free" -ge 21474836480
+          work="$(mktemp -d "$RUNNER_TEMP/r5-checkpoint.XXXXXX")"
+          printf 'R5_WORK=%s\n' "$work" >> "$GITHUB_ENV"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+            --max-time 45 --max-filesize 2197410 \
+            'https://github.com/edgepillar/zeno-phase2-experiments/releases/download/checkpoint-inputs-linux-amd64-v1/zeno-synthetic-checkpoint-linux-rebuild.zip' \
+            --output "$work/fixture.zip"
+          printf '%s  %s\n' cde17b14229d5cda9d4490b73634b7208495a296714d49433ddfc0b7dfe699c8 "$work/fixture.zip" | sha256sum --check
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+            --max-time 30 --max-filesize 19204 \
+            'https://raw.githubusercontent.com/Zeno-L2/zeno-executor/a14bf0e08dad8eabeb1a0e0add9bbaf1e2adac9f/plugins/wasm/internal/module/wasm-gas-table-v1.json' \
+            --output "$work/gas.json"
+          printf '%s  %s\n' 1a1cab016d17033fddea289e0e56ba8d382a61f6bf8d65f6b939012b905cbe02 "$work/gas.json" | sha256sum --check
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=url.https://github.com/.insteadOf GIT_CONFIG_VALUE_0=ssh://git@github.com/
+          npm ci --prefix sdk --ignore-scripts --no-audit --no-fund
+          npm ci --prefix client --ignore-scripts --no-audit --no-fund
+          npm run --prefix sdk build:esm
+          mkdir -p client/node_modules/znn-typescript-sdk/dist
+          cp -R sdk/dist/. client/node_modules/znn-typescript-sdk/dist/
+          rustup toolchain install 1.99.1 --profile minimal
+      - name: Build the locked guest executor outside the measurement
+        shell: bash
+        run: |
+          manifest="experiments/research/proving/sp1-plonk/execution-check/Cargo.toml"
+          export CARGO_TARGET_DIR="$R5_WORK/target"
+          cargo +1.99.1 test --manifest-path "$manifest" --release --locked --lib --no-run \
+            --message-format=json > "$R5_WORK/cargo.jsonl"
+          binary="$(jq -r 'select(.reason == "compiler-artifact" and .profile.test and .executable) | .executable' "$R5_WORK/cargo.jsonl")"
+          test -f "$binary" -a -x "$binary"
+          printf 'R5_EXECUTOR=%s\n' "$binary" >> "$GITHUB_ENV"
+          rustc +1.99.1 --version
+          node --version
+      - name: Measure validated replay and execution in fresh child processes
+        shell: bash
+        run: |
+          mkdir -m 0700 "$R5_WORK/samples"
+          python3 -B experiments/research/proving/sp1-plonk/r5_checkpoint_host.py \
+            --scratch "$R5_WORK/samples" --fixture "$R5_WORK/fixture.zip" --executor "$R5_EXECUTOR" \
+            --client "$GITHUB_WORKSPACE/client" --sdk "$GITHUB_WORKSPACE/sdk" --gas "$R5_WORK/gas.json"
+          git -C client diff --exit-code
+          git -C sdk diff --exit-code
