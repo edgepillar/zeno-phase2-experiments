@@ -1,0 +1,54 @@
+{
+  "expected_receipts": {
+    "current/execution-header": {
+      "expected_receipt_bytes": 721,
+      "expected_receipt_sha256": "35383fa4de567688cc764a9e3ad6f07e49e881f9727fa0d325f5412a429ba7d5",
+      "policy_sha256": "52f18b1afe4f644598cb95dbbf09c45a1d705554e8f6651ad3119186b4385eb8",
+      "public_frame_sha256": "c1be97878954e2b111920930695860dc0f22e60d31ec15cd9ef7e8dd0c2737f7",
+      "source_program_vkey": "00c850a21ca18f18c89cfa44fae3f148e306efa0ee16837614624081c6abcc93"
+    },
+    "current/light-client": {
+      "expected_receipt_bytes": 657,
+      "expected_receipt_sha256": "f509afaea6ea695f8ef0efc159e6bb10b02db6a5d09a560fd6ee7d47bc51c0b1",
+      "policy_sha256": "51906f969b6b090b8c386c5a90d21d7d606804fd3713a1c307941bac9ad4d52b",
+      "public_frame_sha256": "db0306b989672e2aa910513dcba6c0198083182a5bdec9c54512f4a968fce104",
+      "source_program_vkey": "000537b51a9f4e2602eb5fe773346f9070f4a30857cf9ca53a6c35f108549b7b"
+    },
+    "transition/execution-header": {
+      "expected_receipt_bytes": 721,
+      "expected_receipt_sha256": "687cd418af1e4deb26767447a49d1e2dbed28a2604d12fe4e42414527c20301d",
+      "policy_sha256": "f09ecdc9991c977b9971a1e1b86053a8acc49fad032d9588fd824d3ef1a6c3d2",
+      "public_frame_sha256": "58c6ecb7ac3bb4b69dc1c06d760fe4c6f7c6a2791ceb7f79c2d1537598566a91",
+      "source_program_vkey": "00c850a21ca18f18c89cfa44fae3f148e306efa0ee16837614624081c6abcc93"
+    },
+    "transition/light-client": {
+      "expected_receipt_bytes": 657,
+      "expected_receipt_sha256": "4ab0bb32ce529871058372fd7285cf6086034df3f4c53de1aa90102bfb054293",
+      "policy_sha256": "06336945fd4fbb10e37b766064697721a09c13b644340bd31d4814ed2b34a903",
+      "public_frame_sha256": "6675f9a4391d2f9b17d5d6bfed3ccea084133c6fcc2cadc0bd0c057586ff6453",
+      "source_program_vkey": "000537b51a9f4e2602eb5fe773346f9070f4a30857cf9ca53a6c35f108549b7b"
+    }
+  },
+  "host_unit_tests_passed": 4,
+  "outer_stf_proof": "NOT_RUN",
+  "published_tinyllama_verifier_guest_control": {
+    "clock_units": 5412286,
+    "exit": 0
+  },
+  "qualification": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47306405502",
+  "qualification_commit": "f920fb73e3149fea1db6a844774e96d47205dc85",
+  "qualification_job": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47306405502/job/144950423779",
+  "qualification_log_sha256": "ba24af4a89489405809afd435607740333d0ce66e2b5741559836996d49d96d1",
+  "qualified_elf_sha256": "ef5883017de7e40edae77e4cb976647c2502c0f2dc9b9da643f119d796b390e1",
+  "schema_version": 1,
+  "source_bound_replay_with_proof": "NOT_RUN",
+  "source_sha256": {
+    "helios-frames.txt": "a2c00302283b2c1eb5e4dc5810da1a8c6f925e225557de9f97d70d2d09cded00",
+    "helios_guest.rs": "cf0e62ec75978b6acae07ac4c5f132e46bb471ba16db0288e26fdd675bc94fe8",
+    "helios_inner.rs": "79a206049916380e75285600f3076503f6a64615cfe995f218069cfba6eda722",
+    "helios_replay.rs": "e5568d1582668c36b11fe8175a354c669e1f5d7c00e7c83c3de6ef93513e0922",
+    "main.rs": "89b735cb12120a39683b7415f04c0187f5cb5bfe0f695386a550f1b449f6238c"
+  },
+  "sp1_release": "6.8.1",
+  "tested_code": "47d33c0abd70f132e0ffb1649ab2c4a6bfb4593a"
+}
