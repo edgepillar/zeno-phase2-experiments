@@ -1,0 +1,22 @@
+{
+  "admitted_tip": 8,
+  "backend": "github.com/syndtr/goleveldb v1.0.1-0.20210819022825-2ae1ddf74ef7",
+  "claim_bytes": 732,
+  "claim_sha256": "bd2dbb4cf190ca592231f72daee7a77877caa07e00e65f080d2e931a6d644221",
+  "job": 145008216932,
+  "library": "go-zenon common/db.NewLevelDBManager",
+  "log_sha256": "838c257d3aafa1bc5e52713164f1c9aa214833f079d78bc26f759125c2444243",
+  "native_l1_history_recovery": "NOT_RUN",
+  "native_reference": "2835c436b197fece5c76adf4ba8dc1decca2e3ea",
+  "pops_per_versioned_test": 1,
+  "qualification": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47323370758",
+  "restarts_per_versioned_test": 1,
+  "restored_endpoints": 2,
+  "scope": "Synthetic admissions and retirement versions run through the pinned native manager.",
+  "tested_source": "c22937a5a82a71035247bdcc58ebbee32bc73467",
+  "tests": {
+    "TestLevelDBInputIntervalStorage": 3,
+    "TestLevelDBRetiredClaimReplay": 3,
+    "TestLevelDBVersionedRetirementRollback": 3
+  }
+}
