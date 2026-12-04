@@ -45,6 +45,6 @@ jobs:
           cd "$target"
           go list -m github.com/syndtr/goleveldb | tee "$work/backend.txt"
           grep -Fx 'github.com/syndtr/goleveldb v1.0.1-0.20210819022825-2ae1ddf74ef7' "$work/backend.txt"
-          test -z "$(gofmt -l prefix.go prefix_test.go archive_leveldb_test.go)"
+          test -z "$(gofmt -l prefix.go prefix_test.go archive_leveldb_test.go archive_versioned_test.go)"
           go test -mod=readonly -count=3 -tags r9_leveldb -run '^TestLevelDB' -v
           git -C "$GITHUB_WORKSPACE/reference-go" diff --exit-code
