@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import shlex
+import stat
 import subprocess
 import sys
 
@@ -28,6 +29,12 @@ RUSTC_VERBOSE = (
 )
 RUNTIME_MANIFEST = "research/proving/sp1-wasm/runtime/Cargo.toml"
 MAX_GUEST_ELF_BYTES = 16 << 20
+LINUX_REBUILD_PROFILE = "linux-rebuild"
+LINUX_REBUILD_SCRATCH = Path("/tmp/zeno-sp1-guest-release/build")
+LINUX_REBUILD_ELF = {
+    "bytes": 8_517_544,
+    "sha256": "1df75c502358f04309fa002df6890b87233d2aa3266e8582fe6190fa32307ba5",
+}
 NESTED_MANIFEST_SHA256 = "412c5a4aac5dc8b332bace7d9213c6d5c779970410323a75a48657683c6525e7"
 COMMAND = ("build", "--locked", "--release", "--target", TARGET, "-p", PACKAGE)
 
@@ -61,6 +68,8 @@ def guest_inputs(raw, manifest_sha256, checkout, evidence_revision, profile, *, 
     blob_revision = evidence_revision if standalone_sources else guest["revision"]
     files = dict(zip(pins, checked_git_blobs(checkout, blob_revision, pins, prefix="")))
     expected = source_info["retained_elf"]
+    if profile == LINUX_REBUILD_PROFILE:
+        expected = LINUX_REBUILD_ELF
     if profile == "relocatable":
         overlay = files[RUNTIME_MANIFEST].replace(b'path = "../../settlement-claim"', b'path = "../settlement-claim"')
         if sha256(overlay) != NESTED_MANIFEST_SHA256:
@@ -183,6 +192,20 @@ def run_guest_cargo(cargo, cwd, env, rustc, record_metadata):
         return process.wait(), {"cargo_target_metadata": receipt}
 
 
+def read_linux_cargo_output(path):
+    """Read the fresh Cargo ELF into an independent byte buffer."""
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd, "rb") as source:
+        before = os.fstat(source.fileno())
+        if not stat.S_ISREG(before.st_mode) or not 0 < before.st_size <= MAX_GUEST_ELF_BYTES:
+            raise ValueError("Unexpected Linux Cargo ELF size or type")
+        data = source.read(before.st_size + 1)
+        after = os.fstat(source.fileno())
+    if len(data) != before.st_size or (before.st_size, before.st_mtime_ns) != (after.st_size, after.st_mtime_ns):
+        raise ValueError("Linux Cargo ELF changed during the bounded read")
+    return data
+
+
 def build_guest(args, report, sources):
     scratch = args.scratch.resolve(strict=True)
     if args.scratch.is_symlink() or not scratch.is_dir() or any(scratch.iterdir()):
@@ -190,8 +213,16 @@ def build_guest(args, report, sources):
     cargo, rustc = (path.resolve(strict=True) for path in args.build_tools)
     version = subprocess.check_output([str(cargo), "--version"], timeout=15, text=True).strip()
     compiler = subprocess.check_output([str(rustc), "--version", "--verbose"], timeout=15, text=True).splitlines()
-    if version != CARGO_VERSION or tuple(compiler) != RUSTC_VERBOSE:
-        raise ValueError("Build tool version output differs from the recorded Darwin arm64 toolchain")
+    expected_compiler = RUSTC_VERBOSE
+    if args.profile == LINUX_REBUILD_PROFILE:
+        if scratch != LINUX_REBUILD_SCRATCH:
+            raise ValueError("The Linux profile needs the fixed isolated build directory")
+        expected_compiler = tuple(
+            "host: aarch64-unknown-linux-gnu" if line.startswith("host: ") else line
+            for line in RUSTC_VERBOSE
+        )
+    if version != CARGO_VERSION or tuple(compiler) != expected_compiler:
+        raise ValueError("Build tool version output differs from the recorded profile")
     toolchain = {"cargo": version, "rustc_verbose": compiler}
 
     for folder in ("tmp", "cargo", "target-guest"):
@@ -207,7 +238,8 @@ def build_guest(args, report, sources):
         return {"status": "CARGO_FAILED", "actual_exit": actual_exit, "observed_toolchain": toolchain, **metadata}, 1, None
 
     elf = scratch / "target-guest" / TARGET / "release" / PACKAGE
-    binary = read_regular(elf, MAX_GUEST_ELF_BYTES)
+    binary = (read_linux_cargo_output(elf) if args.profile == LINUX_REBUILD_PROFILE
+              else read_regular(elf, MAX_GUEST_ELF_BYTES))
     observed = {"bytes": len(binary), "sha256": sha256(binary)}
     matches = observed == report["expected_elf"]
     return {
@@ -226,7 +258,7 @@ def main():
     parser.add_argument("evidence_revision")
     parser.add_argument("gas_table", type=Path)
     parser.add_argument("compiler_wasm", type=Path)
-    parser.add_argument("--profile", choices=("archived-layout", "relocatable"), default="relocatable")
+    parser.add_argument("--profile", choices=("archived-layout", "relocatable", LINUX_REBUILD_PROFILE), default="relocatable")
     parser.add_argument("--standalone-sources", action="store_true",
                         help="read the digest-pinned guest files at the evidence commit")
     parser.add_argument("--scratch", type=Path, help="empty managed build directory; omit for a read-only input check")
