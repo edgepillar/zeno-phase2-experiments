@@ -50,11 +50,15 @@ type statement struct {
 // NewVerifier loads the one supported SP1 verification key. Callers select the
 // authorized wrapper and program key from their own protocol state.
 func NewVerifier(keyBytes []byte) (*Verifier, error) {
+	return newReleaseVerifier(keyBytes, verifyingKeySHA256)
+}
+
+func newReleaseVerifier(keyBytes []byte, expectedDigest string) (*Verifier, error) {
 	if len(keyBytes) != verifyingKeySize {
 		return nil, fmt.Errorf("expected %d verification key bytes", verifyingKeySize)
 	}
 	digest := sha256.Sum256(keyBytes)
-	if hex.EncodeToString(digest[:]) != verifyingKeySHA256 {
+	if hex.EncodeToString(digest[:]) != expectedDigest {
 		return nil, errors.New("SP1 verification key digest mismatch")
 	}
 
