@@ -21,10 +21,7 @@ fn read_fixture(dir: &Path, name: &str, extension: &str, size: &str, hash: &str)
 #[ignore = "requires the Linux-rebuilt ELF and the native transition corpus"]
 fn transition_outcomes_match_go() {
     let dir = PathBuf::from(env::var_os("ZENO_TRANSITION_OUTPUT").expect("corpus directory"));
-    let elf = fs::read(env::var_os("ZENO_TRANSITION_ELF").expect("guest path")).expect("read ELF");
-    assert_eq!(elf.len(), 8_517_544);
-    assert_eq!(format!("{:x}", Sha256::digest(&elf)), ELF_SHA256);
-    let program = Arc::new(Program::from(&Elf::from(elf)).expect("load authenticated guest"));
+    let program = load_guest();
     let manifest = fs::read_to_string(dir.join("cases.tsv")).expect("read corpus manifest");
     let mut seen = BTreeSet::new();
 
@@ -38,13 +35,7 @@ fn transition_outcomes_match_go() {
         let witness = read_fixture(&dir, name, "witness", witness_size, witness_hash);
         let public = read_fixture(&dir, name, "public", public_size, public_hash);
         println!("R2_GUEST_START case={name}");
-        let mut executor =
-            MinimalExecutorEnum::new_with_limit(program.clone(), false, None, Some(256 << 20));
-        executor.with_input(&witness);
-        while executor.execute_chunk().is_some() {}
-        assert_eq!(executor.exit_code(), 0, "{name} guest exit");
-        let clock = executor.global_clk();
-        let actual = executor.into_public_values_stream();
+        let (clock, actual) = execute(&program, &witness, name);
         assert_eq!(format!("{:x}", Sha256::digest(&actual)), *public_hash, "{name} SHA-256");
         assert!(actual == public, "{name} public bytes");
         println!(
@@ -52,4 +43,55 @@ fn transition_outcomes_match_go() {
         );
     }
     assert_eq!(seen.len(), 74, "call, deposit and metering cases");
+}
+
+fn load_guest() -> Arc<Program> {
+    let elf = fs::read(env::var_os("ZENO_TRANSITION_ELF").expect("guest path")).expect("read ELF");
+    assert_eq!(elf.len(), 8_517_544);
+    assert_eq!(format!("{:x}", Sha256::digest(&elf)), ELF_SHA256);
+    Arc::new(Program::from(&Elf::from(elf)).expect("load authenticated guest"))
+}
+
+fn execute(program: &Arc<Program>, witness: &[u8], name: &str) -> (u64, Vec<u8>) {
+    let mut executor =
+        MinimalExecutorEnum::new_with_limit(program.clone(), false, None, Some(256 << 20));
+    executor.with_input(witness);
+    while executor.execute_chunk().is_some() {}
+    assert_eq!(executor.exit_code(), 0, "{name} guest exit");
+    (executor.global_clk(), executor.into_public_values_stream())
+}
+
+#[test]
+#[ignore = "requires the Linux-rebuilt ELF and the Go lifecycle seed bundle"]
+fn deployment_lifecycle_matches_go() {
+    let dir = PathBuf::from(env::var_os("ZENO_TRANSITION_OUTPUT").expect("lifecycle directory"));
+    let program = load_guest();
+    let manifest = fs::read_to_string(dir.join("cases.tsv")).expect("lifecycle manifest");
+    let mut rows = manifest.lines();
+    for expected in [
+        "lifecycle-full",
+        "lifecycle-staging",
+        "lifecycle-resume",
+        "consumed-deployment-full",
+        "consumed-deployment-staging",
+        "consumed-deployment-resume",
+    ] {
+        let row = rows.next().expect("missing lifecycle input");
+        let fields: Vec<_> = row.split('\t').collect();
+        let [name, witness_size, witness_hash, public_size, public_hash] = fields.as_slice() else {
+            panic!("invalid lifecycle manifest record");
+        };
+        assert_eq!(*name, expected);
+        let witness = read_fixture(&dir, name, "witness", witness_size, witness_hash);
+        let public = read_fixture(&dir, name, "public", public_size, public_hash);
+        assert_eq!(public.len(), 540);
+        println!("R2_LIFECYCLE_START case={name}");
+        let (clock, actual) = execute(&program, &witness, name);
+        assert_eq!(format!("{:x}", Sha256::digest(&actual)), *public_hash, "{name} SHA-256");
+        assert_eq!(actual, public, "{name} claim bytes");
+        println!(
+            "R2_LIFECYCLE_MATCH case={name} witness_bytes={witness_size} public_bytes={public_size} guest_clock={clock} witness_sha256={witness_hash} public_sha256={public_hash}"
+        );
+    }
+    assert!(rows.next().is_none(), "unexpected lifecycle inputs");
 }
