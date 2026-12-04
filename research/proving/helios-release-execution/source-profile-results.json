@@ -1,0 +1,85 @@
+{
+  "build": {
+    "docker_linux_amd64": "ghcr.io/succinctlabs/sp1@sha256:2ddd7c1d74be98be628e5e58f9b177a739eb3e7c0a6b8f7b97b358682cb4677b",
+    "host_executor_lock": {
+      "packages": 305,
+      "sha256": "2e3419e253e6240ec842569872a1ac5434a714aa8f298e66cd1f6af048b77a69"
+    },
+    "patch_sha256": "496a4d80adba71c370c540fc2e79c64750e55a7199092217f08b1bbd3fdb0235",
+    "patched_elf_sha256": {
+      "execution_header": "32c277bcd26649310670c922b4a650c3faa4158b233f67411cbbcdf5785b4c00",
+      "light_client": "ed3463944c29ba10904a97e4eaffe682e90646d59e860b70cbb600595012403b"
+    },
+    "release_commit": "0dd8749f1e6c2c2302cd92931f8af63a6330af08",
+    "sp1_cli_sha256": "0c120463d00d2aaebbacdbae4b965ac7b12b88f6ae87411b1e388ff32e6782a7",
+    "sp1_release": "6.8.1"
+  },
+  "frames": [
+    {
+      "additional_clock_units": 2094,
+      "bytes": 621,
+      "clock_units": 65405511,
+      "finalized": 380480,
+      "fixture": "current",
+      "frame_sha256": "db0306b989672e2aa910513dcba6c0198083182a5bdec9c54512f4a968fce104",
+      "gloas_epoch": 1536,
+      "inner_sha256": "f4135f52cd3425a876a892c95f3a88b2fca0c9bbda339b1e1e9771a396c0b061",
+      "mode": "light-client",
+      "previous": 379968,
+      "profile_sha256": "7cbc071d2ca3fdcd4a40090b275749ef3df203e20e1676606f35478a59a57c5e",
+      "verification_slot": 380575
+    },
+    {
+      "additional_clock_units": 2094,
+      "bytes": 621,
+      "clock_units": 80132794,
+      "finalized": 56416,
+      "fixture": "transition",
+      "frame_sha256": "6675f9a4391d2f9b17d5d6bfed3ccea084133c6fcc2cadc0bd0c057586ff6453",
+      "gloas_epoch": 1536,
+      "inner_sha256": "b6cbb83052e7d78a0f7616e2901c7bb27b6517c248d15c98ae81443cff4683aa",
+      "mode": "light-client",
+      "previous": 49120,
+      "profile_sha256": "7cbc071d2ca3fdcd4a40090b275749ef3df203e20e1676606f35478a59a57c5e",
+      "verification_slot": 380590
+    },
+    {
+      "additional_clock_units": 2150,
+      "bytes": 685,
+      "clock_units": 65405017,
+      "finalized": 380480,
+      "fixture": "current",
+      "frame_sha256": "c1be97878954e2b111920930695860dc0f22e60d31ec15cd9ef7e8dd0c2737f7",
+      "gloas_epoch": 1536,
+      "inner_sha256": "ae7fbee0edd5002278ca458ee4109a601be22cff95389184f16058fff91828d3",
+      "mode": "execution-header",
+      "previous": 379968,
+      "profile_sha256": "7cbc071d2ca3fdcd4a40090b275749ef3df203e20e1676606f35478a59a57c5e",
+      "verification_slot": 380575
+    },
+    {
+      "additional_clock_units": 2150,
+      "bytes": 685,
+      "clock_units": 80132148,
+      "finalized": 56416,
+      "fixture": "transition",
+      "frame_sha256": "58c6ecb7ac3bb4b69dc1c06d760fe4c6f7c6a2791ceb7f79c2d1537598566a91",
+      "gloas_epoch": 1536,
+      "inner_sha256": "2d06d70235b912bc026bd4d836d4fa6b58d7dcd65a582144f6778b77b4bb0451",
+      "mode": "execution-header",
+      "previous": 49120,
+      "profile_sha256": "7cbc071d2ca3fdcd4a40090b275749ef3df203e20e1676606f35478a59a57c5e",
+      "verification_slot": 380590
+    }
+  ],
+  "program_key_derivation": "PENDING",
+  "program_key_qualification": null,
+  "program_keys": [],
+  "qualification": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47297309100",
+  "qualification_workflow": "https://github.com/edgepillar/zeno-phase2-experiments/blob/30e4e37289a7cdc37f320ebd0e9c1c7830de66ca/.github/workflows/r7-source-profile-execution.yml",
+  "recursive_verification": "NOT_RUN",
+  "retained_baseline": "research/proving/helios-release-execution/results.json",
+  "schema_version": 1,
+  "source_bound_proof": "NOT_RUN",
+  "source_profile_guest_execution": "PASS"
+}
