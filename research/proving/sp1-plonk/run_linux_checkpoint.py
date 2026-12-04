@@ -42,7 +42,7 @@ def _stop_group(process):
         os.killpg(process.pid, signal.SIGKILL)
 
 
-def run_native(command, work, environment, timeout, reserve, outputs):
+def run_native(command, work, environment, timeout, reserve, outputs, *, log_limit=LOG_BYTES):
     """Retain bounded logs and stop this process group on timeout or disk refusal."""
     started = time.monotonic()
     start_free = shutil.disk_usage(work).free
@@ -76,7 +76,7 @@ def run_native(command, work, environment, timeout, reserve, outputs):
                         poller.unregister(event.fileobj)
                         continue
                     target = event.data
-                    space = LOG_BYTES - target.tell()
+                    space = log_limit - target.tell()
                     target.write(data[:space])
                     if len(data) > space:
                         stop_reason = "log_limit"
