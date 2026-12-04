@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import test from "node:test";
-import { assertPagedValidityBudgetTransitionAtActivation, auditValidityBudgetTransitionAtCheckpoint } from "./validity-batch-planning.mts";
+import { acceptRoundRobinPrefix } from "../../phase-2/improvements/round-robin-proposer.mts";
+import {
+    assertPagedValidityBudgetTransitionAtActivation, auditValidityBudgetTransitionAtCheckpoint,
+    evaluatePendingValidityProposerAtCheckpoint,
+} from "./validity-batch-planning.mts";
 import { maxWitnessBytes, prepareBatchWitnessPrefixWithinBytes } from "./sp1-wasm/batch-witness-range.mts";
 import { inputKinds, maxBatchInputs, selectBatchBudgetPrefix } from "./batch-budget.mts";
 import type { BatchBudgetPolicy } from "./batch-budget.mts";
@@ -212,7 +216,7 @@ function activationFixture() {
             encodeU64(boundary(start).lastGlobalIndex), encodeU64(BigInt(end)), prefix[end], ...admitted.slice(start, end),
         ]);
         return {
-            anchor, inputs: inputs.slice(start, end), endHash: boundary(end).hash,
+            anchor, inputs: inputs.slice(start, end), endHash: boundary(end).hash, admissionData,
             source: Buffer.concat([
                 Buffer.from("zeno:admitted-batch-witness:v2\0"), encodeU64(window.nextBatchId), roots[start], Buffer.alloc(92),
                 lengthPrefixed(admissionData), lengthPrefixed(Buffer.concat(da.slice(start, end))),
@@ -220,7 +224,7 @@ function activationFixture() {
             ]),
         };
     });
-    return { anchor, pages, count };
+    return { anchor, pages, count, boundary };
 }
 
 test("activates exact limits and drains both pages of a 65-input queue", (t) => {
@@ -262,4 +266,75 @@ test("activates exact limits and drains both pages of a 65-input queue", (t) => 
     assert.equal(cursor, BigInt(count));
     assert.equal(batches, count);
     t.diagnostic(`Activated 65 inputs over witness pages of 64 and 1 at a ${maxBytes}-byte limit. Drained 65 contiguous batches.`);
+});
+
+test("restarts both proposer deadlines from the newly confirmed head after accepting a prefix", async (t) => {
+    const { anchor, pages, boundary } = activationFixture();
+    const first = "01".repeat(32);
+    const second = "02".repeat(32);
+    const timedOut = "03".repeat(32);
+    const schedule = {
+        domainId: anchor.domainId, epochLength: 20n, timeout: 2n, permissionlessTimeout: 4n,
+        eligibilityChangedAt: 0n,
+        members: [
+            { key: first, active: true, timedOut: false },
+            { key: second, active: true, timedOut: false },
+            { key: timedOut, active: true, timedOut: true },
+        ],
+    };
+    const confirmedAt = new Map([[0, 10], [1, 14]]);
+    const commitment = (height: number) => height.toString(16).padStart(2, "0").repeat(32);
+    const checked = async (ordinal: number, height: number, submitter: string | null) => {
+        const checkpoint = { ...anchor.checkpoint, height, hash: commitment(height) };
+        const plan = { ...anchor, start: boundary(ordinal), checkpoint };
+        const expectedSend = Buffer.concat([Buffer.of(ordinal + 1), Buffer.alloc(31)]).toString("hex");
+        let checks = 0;
+        const result = await evaluatePendingValidityProposerAtCheckpoint(
+            plan, { admissionPage: pages[0].admissionData }, { ...schedule, checkpoint, submitter },
+            async (send, selectedCheckpoint) => {
+                checks++;
+                assert.equal(send, expectedSend);
+                assert.deepEqual(selectedCheckpoint, checkpoint);
+                const confirmation = confirmedAt.get(ordinal)!;
+                return {
+                    verifiedThrough: selectedCheckpoint,
+                    receipt: {
+                        chainIdentifier: BigInt(checkpoint.chainIdentifier), fromBlockHash: send,
+                        acknowledgedMomentum: { height: 8n, hash: "53".repeat(32) },
+                        confirmingMomentum: { height: BigInt(confirmation), hash: commitment(confirmation) },
+                    },
+                };
+            },
+        );
+        assert.equal(checks, 1);
+        assert.equal(result.cursor.ordinal, BigInt(ordinal));
+        return result.decision;
+    };
+
+    const before = await checked(0, 14, null);
+    assert.equal(before.backlogSinceHeight, 10n);
+    assert.equal(before.viaPermissionlessFallback, true);
+
+    const accepted = acceptRoundRobinPrefix({
+        ...schedule, height: 14n, admittedCount: anchor.admittedEnd, consumedCount: 0n,
+        receiveHeights: new Map([[0n, 10n], [1n, 14n]]),
+    }, { start: 0n, end: 1n, submitter: null });
+    assert.equal(accepted.next.consumedCount, 1n);
+    assert.equal(accepted.backlogSinceHeight, 14n);
+    assert.deepEqual(accepted.next.members, schedule.members);
+
+    const fresh = await checked(1, 14, second);
+    assert.equal(fresh.backlogSinceHeight, accepted.backlogSinceHeight);
+    assert.equal(fresh.primary, first);
+    assert.equal(fresh.maySubmit, false);
+    assert.equal((await checked(1, 15, second)).fallbackOpen, false);
+    const memberFallback = await checked(1, 16, second);
+    assert.equal(memberFallback.maySubmit, true);
+    assert.equal(memberFallback.markTimedOut, first);
+    assert.equal(memberFallback.permissionlessOpen, false);
+    assert.equal((await checked(1, 17, null)).maySubmit, false);
+    const permissionless = await checked(1, 18, null);
+    assert.equal(permissionless.viaPermissionlessFallback, true);
+    assert.equal(permissionless.markTimedOut, null);
+    t.diagnostic("The head advanced from ordinal 0 to 1. Receive height 14 opens S2 at 16 and S3 at 18.");
 });
