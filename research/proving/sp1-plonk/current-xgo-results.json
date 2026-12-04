@@ -1,0 +1,372 @@
+{
+  "archives": [
+    {
+      "digest": "sha256:d34a421486d0d8d4d85c7fb3cdcb62091f4c71c25a3a195ec4ec1e089f2cc913",
+      "expires_at": "2026-12-05T12:07:09Z",
+      "id": 15839763115,
+      "name": "r4-linux-amd64-1",
+      "size_in_bytes": 13926440
+    },
+    {
+      "digest": "sha256:4bc1e41f2217be8a8c1e0b7bfcddfeeb120586e92e9f49ecd309b6c44543f511",
+      "expires_at": "2026-12-05T12:06:08Z",
+      "id": 15839663045,
+      "name": "r4-darwin-amd64-1",
+      "size_in_bytes": 13073918
+    },
+    {
+      "digest": "sha256:db6016d116e1263abc02f89f7c992bc6f1fe3772a7a7f2bd3a8ea60290127553",
+      "expires_at": "2026-12-05T12:06:17Z",
+      "id": 15838758521,
+      "name": "r4-darwin-arm64-1",
+      "size_in_bytes": 12436344
+    },
+    {
+      "digest": "sha256:b5fed3b610858fe388d1e2e3dda4c1e6345ed148701e701a029be9d4f2edf80a",
+      "expires_at": "2026-12-05T12:06:02Z",
+      "id": 15838153565,
+      "name": "r4-linux-arm64-1",
+      "size_in_bytes": 12993923
+    },
+    {
+      "digest": "sha256:8e931b246c9b0a538b385a15107c887c56faa0ca610cb4de427841b292182c3f",
+      "expires_at": "2026-12-05T12:05:59Z",
+      "id": 15838103680,
+      "name": "r4-windows-amd64-1",
+      "size_in_bytes": 13139276
+    }
+  ],
+  "attempt": 1,
+  "builds": 10,
+  "common_overlay": {
+    "companion_commit": "b9f6ac81b38e8d19cb0f7374ad77cda616ed7d01",
+    "go": "go version go1.24.1 linux/amd64",
+    "image": "ghcr.io/crazy-max/xgo@sha256:eafebe3db491db21994544f02b3513a54d7f14f6ad8ee44b16cc29e1acdc3b31",
+    "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+    "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+    "overlay_files": {
+      "cmd/libznn/sp1_positive_key.bin": "5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac",
+      "cmd/libznn/sp1_positive_payload.bin": "1e8e0aaa6e7eb0c9dfa7427a888e3f1f026b28f7a8765625a7117125436b95c7",
+      "cmd/libznn/zeno_r4_platform_check.go": "363377b4859f9ee66a50c574923cf9c737393e583dd785775df4ca3871c1fecc",
+      "go.mod": "155255cc959e7e2e1879128a18c0e370ace43f5b6befbf7901935dbd62f0e2b2",
+      "go.sum": "8d7624a4eaab0ea566a4dd26978d087dcd8d469326f1093a6da205f90307cdec",
+      "internal/zeno_r4_platform_fixture/verifier.go": "da94950efc027fc55aa2a1d7e438b94f2169ece64ebe34f927d0bef5a55bf84d"
+    },
+    "probe_sha256": "363377b4859f9ee66a50c574923cf9c737393e583dd785775df4ca3871c1fecc",
+    "verifier_sha256": "da94950efc027fc55aa2a1d7e438b94f2169ece64ebe34f927d0bef5a55bf84d",
+    "xgo_archive_sha256": "e5801dd5abb975c13b11aaf3423e987494dac6e1c7393b9f32da99066253f48e"
+  },
+  "cross": {
+    "darwin-amd64": {
+      "builds": {
+        "cmd/libznn": {
+          "actual_exit": 0,
+          "artifact": {
+            "bytes": 36468344,
+            "name": "r4-library-darwin-amd64.dylib",
+            "sha256": "dc899fee50367f04545f37bdd635ad17a32c787d517a72c3391ec470a9f1f5c6"
+          },
+          "companion_commit": "b9f6ac81b38e8d19cb0f7374ad77cda616ed7d01",
+          "go_version": "go1.24.1",
+          "overlay_files_sha256": "84b460e9ab1a3ced7f90773440432ea197c03cb586f74437004d9e504c809faf",
+          "package": "cmd/libznn",
+          "run_attempt": "1",
+          "run_id": "47330768728",
+          "source_revision": "a818308382ca23e280bc14e9481889bb13ceb604",
+          "target": "darwin/amd64"
+        },
+        "cmd/znnd": {
+          "actual_exit": 0,
+          "artifact": {
+            "bytes": 35344120,
+            "name": "r4-daemon-darwin-amd64",
+            "sha256": "a039a9d17aa1e040f39618c14a1fe40870faa6954cbac3f18ffb88621be7e1ee"
+          },
+          "companion_commit": "b9f6ac81b38e8d19cb0f7374ad77cda616ed7d01",
+          "go_version": "go1.24.1",
+          "overlay_files_sha256": "84b460e9ab1a3ced7f90773440432ea197c03cb586f74437004d9e504c809faf",
+          "package": "cmd/znnd",
+          "run_attempt": "1",
+          "run_id": "47330768728",
+          "source_revision": "a818308382ca23e280bc14e9481889bb13ceb604",
+          "target": "darwin/amd64"
+        }
+      },
+      "job": 145033512979,
+      "log_sha256": "2dc14d4d2121898221de3f70679e7346a312896c00546979c38233d76560c2ba"
+    },
+    "darwin-arm64": {
+      "builds": {
+        "cmd/libznn": {
+          "actual_exit": 0,
+          "artifact": {
+            "bytes": 35024706,
+            "name": "r4-library-darwin-arm64.dylib",
+            "sha256": "42fc93516bf7e767b0c2cfbe0ed42d6245102fe93624ad6c0a5534a59d312bfe"
+          },
+          "companion_commit": "b9f6ac81b38e8d19cb0f7374ad77cda616ed7d01",
+          "go_version": "go1.24.1",
+          "overlay_files_sha256": "84b460e9ab1a3ced7f90773440432ea197c03cb586f74437004d9e504c809faf",
+          "package": "cmd/libznn",
+          "run_attempt": "1",
+          "run_id": "47330768728",
+          "source_revision": "a818308382ca23e280bc14e9481889bb13ceb604",
+          "target": "darwin/arm64"
+        },
+        "cmd/znnd": {
+          "actual_exit": 0,
+          "artifact": {
+            "bytes": 33994978,
+            "name": "r4-daemon-darwin-arm64",
+            "sha256": "35d8b7f5d142be0859aa5b42a651f9e7a2a90e471db1bacf8a2d79b02ab62ea9"
+          },
+          "companion_commit": "b9f6ac81b38e8d19cb0f7374ad77cda616ed7d01",
+          "go_version": "go1.24.1",
+          "overlay_files_sha256": "84b460e9ab1a3ced7f90773440432ea197c03cb586f74437004d9e504c809faf",
+          "package": "cmd/znnd",
+          "run_attempt": "1",
+          "run_id": "47330768728",
+          "source_revision": "a818308382ca23e280bc14e9481889bb13ceb604",
+          "target": "darwin/arm64"
+        }
+      },
+      "job": 145033513022,
+      "log_sha256": "7f4e43d6dda72676e019936d42ce631c11d4d2c2efff5f506f357e98cb0e740a"
+    },
+    "linux-amd64": {
+      "builds": {
+        "cmd/libznn": {
+          "actual_exit": 0,
+          "artifact": {
+            "bytes": 40553352,
+            "name": "r4-library-linux-amd64.so",
+            "sha256": "5ad04d8648f13443cdfb3cc4599d736ddcd942fd4de658b71f556ec549c03ae0"
+          },
+          "companion_commit": "b9f6ac81b38e8d19cb0f7374ad77cda616ed7d01",
+          "go_version": "go1.24.1",
+          "overlay_files_sha256": "84b460e9ab1a3ced7f90773440432ea197c03cb586f74437004d9e504c809faf",
+          "package": "cmd/libznn",
+          "run_attempt": "1",
+          "run_id": "47330768728",
+          "source_revision": "a818308382ca23e280bc14e9481889bb13ceb604",
+          "target": "linux/amd64"
+        },
+        "cmd/znnd": {
+          "actual_exit": 0,
+          "artifact": {
+            "bytes": 35836472,
+            "name": "r4-daemon-linux-amd64",
+            "sha256": "9f404402a97ddc9a09c4391d75c4838d9d68fd3f05f7978815386e16bfeb65a1"
+          },
+          "companion_commit": "b9f6ac81b38e8d19cb0f7374ad77cda616ed7d01",
+          "go_version": "go1.24.1",
+          "overlay_files_sha256": "84b460e9ab1a3ced7f90773440432ea197c03cb586f74437004d9e504c809faf",
+          "package": "cmd/znnd",
+          "run_attempt": "1",
+          "run_id": "47330768728",
+          "source_revision": "a818308382ca23e280bc14e9481889bb13ceb604",
+          "target": "linux/amd64"
+        }
+      },
+      "job": 145033513081,
+      "log_sha256": "8e66e633d456c444171c563ac02d20b16181bc89ce571491aa545fd50caa2af3"
+    },
+    "linux-arm64": {
+      "builds": {
+        "cmd/libznn": {
+          "actual_exit": 0,
+          "artifact": {
+            "bytes": 38792192,
+            "name": "r4-library-linux-arm64.so",
+            "sha256": "f8ccbda6b9b12756df56d0e7fd5960ffa55b4de2c361209c651c4524b6147f4b"
+          },
+          "companion_commit": "b9f6ac81b38e8d19cb0f7374ad77cda616ed7d01",
+          "go_version": "go1.24.1",
+          "overlay_files_sha256": "84b460e9ab1a3ced7f90773440432ea197c03cb586f74437004d9e504c809faf",
+          "package": "cmd/libznn",
+          "run_attempt": "1",
+          "run_id": "47330768728",
+          "source_revision": "a818308382ca23e280bc14e9481889bb13ceb604",
+          "target": "linux/arm64"
+        },
+        "cmd/znnd": {
+          "actual_exit": 0,
+          "artifact": {
+            "bytes": 34178040,
+            "name": "r4-daemon-linux-arm64",
+            "sha256": "12153ab26728c61d0266d06558b6c76201e9fdd76083d67b3f02ee8efcf0efd3"
+          },
+          "companion_commit": "b9f6ac81b38e8d19cb0f7374ad77cda616ed7d01",
+          "go_version": "go1.24.1",
+          "overlay_files_sha256": "84b460e9ab1a3ced7f90773440432ea197c03cb586f74437004d9e504c809faf",
+          "package": "cmd/znnd",
+          "run_attempt": "1",
+          "run_id": "47330768728",
+          "source_revision": "a818308382ca23e280bc14e9481889bb13ceb604",
+          "target": "linux/arm64"
+        }
+      },
+      "job": 145033512756,
+      "log_sha256": "dffb9636ada9bd433a3c2c92995f8732d555c912ca5e3945567752aa30cab3aa"
+    },
+    "windows-amd64": {
+      "builds": {
+        "cmd/libznn": {
+          "actual_exit": 0,
+          "artifact": {
+            "bytes": 36657664,
+            "name": "r4-library-windows-amd64.dll",
+            "sha256": "a781b6eb7f38511a2f7f4357165f62fbd46077dc0a8bdadde4db5116da0b156f"
+          },
+          "companion_commit": "b9f6ac81b38e8d19cb0f7374ad77cda616ed7d01",
+          "go_version": "go1.24.1",
+          "overlay_files_sha256": "84b460e9ab1a3ced7f90773440432ea197c03cb586f74437004d9e504c809faf",
+          "package": "cmd/libznn",
+          "run_attempt": "1",
+          "run_id": "47330768728",
+          "source_revision": "a818308382ca23e280bc14e9481889bb13ceb604",
+          "target": "windows/amd64"
+        },
+        "cmd/znnd": {
+          "actual_exit": 0,
+          "artifact": {
+            "bytes": 35501568,
+            "name": "r4-daemon-windows-amd64.exe",
+            "sha256": "0380456a0acb851ae5a1db8ea8d737858c573a10104b76e8a9c1f22adee8bd97"
+          },
+          "companion_commit": "b9f6ac81b38e8d19cb0f7374ad77cda616ed7d01",
+          "go_version": "go1.24.1",
+          "overlay_files_sha256": "84b460e9ab1a3ced7f90773440432ea197c03cb586f74437004d9e504c809faf",
+          "package": "cmd/znnd",
+          "run_attempt": "1",
+          "run_id": "47330768728",
+          "source_revision": "a818308382ca23e280bc14e9481889bb13ceb604",
+          "target": "windows/amd64"
+        }
+      },
+      "job": 145033512251,
+      "log_sha256": "c3422f98e91b756131ade89f677e04752aefc6818a2b38fe336b12f564c637fc"
+    }
+  },
+  "native": {
+    "darwin-amd64": {
+      "conclusion": "success",
+      "job": 145035306383,
+      "log_sha256": "5d0610f3f0283e5c274430f181cf9569166e0d5563dbcaf3bbdcdae81c4b8179",
+      "receipt": {
+        "actual_exit": 0,
+        "artifact": {
+          "bytes": 36468344,
+          "name": "r4-library-darwin-amd64.dylib",
+          "sha256": "dc899fee50367f04545f37bdd635ad17a32c787d517a72c3391ec470a9f1f5c6"
+        },
+        "entry_point": "VerifyRegistered",
+        "exports": [
+          "RunNode",
+          "RunNodeWithConfig",
+          "StopNode"
+        ],
+        "published_fixture_exit": 0,
+        "target": "darwin/amd64"
+      }
+    },
+    "darwin-arm64": {
+      "conclusion": "success",
+      "job": 145035306521,
+      "log_sha256": "102db80b7244ec49b950b12586218db52ba16c74d1af6581f07d818eadb84cdf",
+      "receipt": {
+        "actual_exit": 0,
+        "artifact": {
+          "bytes": 35024706,
+          "name": "r4-library-darwin-arm64.dylib",
+          "sha256": "42fc93516bf7e767b0c2cfbe0ed42d6245102fe93624ad6c0a5534a59d312bfe"
+        },
+        "entry_point": "VerifyRegistered",
+        "exports": [
+          "RunNode",
+          "RunNodeWithConfig",
+          "StopNode"
+        ],
+        "published_fixture_exit": 0,
+        "target": "darwin/arm64"
+      }
+    },
+    "linux-amd64": {
+      "conclusion": "success",
+      "job": 145035306451,
+      "log_sha256": "1188baafdfded8ff67c590aa6b6173f8a16a47c20e16d21faf5b3c1287bef415",
+      "receipt": {
+        "actual_exit": 0,
+        "artifact": {
+          "bytes": 40553352,
+          "name": "r4-library-linux-amd64.so",
+          "sha256": "5ad04d8648f13443cdfb3cc4599d736ddcd942fd4de658b71f556ec549c03ae0"
+        },
+        "entry_point": "VerifyRegistered",
+        "exports": [
+          "RunNode",
+          "RunNodeWithConfig",
+          "StopNode"
+        ],
+        "published_fixture_exit": 0,
+        "target": "linux/amd64"
+      }
+    },
+    "linux-arm64": {
+      "conclusion": "success",
+      "job": 145035306382,
+      "log_sha256": "50c8272d7c5304d80669cc741a0259b7bb40195f50aea0dcfd976ebd50534013",
+      "receipt": {
+        "actual_exit": 0,
+        "artifact": {
+          "bytes": 38792192,
+          "name": "r4-library-linux-arm64.so",
+          "sha256": "f8ccbda6b9b12756df56d0e7fd5960ffa55b4de2c361209c651c4524b6147f4b"
+        },
+        "entry_point": "VerifyRegistered",
+        "exports": [
+          "RunNode",
+          "RunNodeWithConfig",
+          "StopNode"
+        ],
+        "published_fixture_exit": 0,
+        "target": "linux/arm64"
+      }
+    },
+    "windows-amd64": {
+      "conclusion": "success",
+      "job": 145035306486,
+      "log_sha256": "2b1026a266895040b7c5f0bbf65b6ec37e40ca1a0dcbde47d72bc7d9b3c7a345",
+      "receipt": {
+        "actual_exit": 0,
+        "artifact": {
+          "bytes": 36657664,
+          "name": "r4-library-windows-amd64.dll",
+          "sha256": "a781b6eb7f38511a2f7f4357165f62fbd46077dc0a8bdadde4db5116da0b156f"
+        },
+        "entry_point": "VerifyRegistered",
+        "exports": [
+          "RunNode",
+          "RunNodeWithConfig",
+          "StopNode"
+        ],
+        "published_fixture_exit": 0,
+        "target": "windows/amd64"
+      }
+    }
+  },
+  "native_loads_passed": 5,
+  "native_settlement": "NOT_RUN",
+  "native_zeno_proof": "NOT_RUN",
+  "node_release_prerequisites": "NOT_RUN",
+  "qualification": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47330768728",
+  "scope": "Five-target xgo qualification of the pinned node with the upstream-gnark candidate fixture overlay. Each completed native probe uses the registered verification entry point for the published v6.1.0 proof.",
+  "source_sha256": {
+    ".github/workflows/r4-xgo-qualification.yml": "51cd9b3af1009b42e4a4ac1d5aa66ae8243cfe087ca9896a07eb1bed6e9ec899",
+    "research/proving/sp1-plonk/go.sum": "80ae2b862f3f45880e9d3551c6c4b5e1d2d7bf226d674764d7566f226a97a3c7",
+    "research/proving/sp1-plonk/verifier.go": "da94950efc027fc55aa2a1d7e438b94f2169ece64ebe34f927d0bef5a55bf84d",
+    "research/proving/sp1-plonk/xgo_qualification.py": "f84aeed2af309679ea51b23debc3aa7f493c4103fcd6319a3006fceb2cae23b3"
+  },
+  "tested_source": "b9f6ac81b38e8d19cb0f7374ad77cda616ed7d01",
+  "workflow_conclusion": "success"
+}
