@@ -1,0 +1,886 @@
+{
+  "attempt": 1,
+  "initial_attempt": {
+    "commands": {
+      "baseline/ordinary": {
+        "actual_exit": -9,
+        "command": [
+          "go",
+          "test",
+          "-json",
+          "-failfast",
+          "-p",
+          "1",
+          "./..."
+        ],
+        "elapsed_seconds": 200.736,
+        "lane": "ordinary",
+        "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+        "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+        "output_complete": false,
+        "peak_filesystem_free_space_drop_bytes": 214654976,
+        "profile": "baseline",
+        "qualification_commit": "65f3c3550e29106722b2583ed42eca7208f04e8c",
+        "run_attempt": "1",
+        "run_id": "47332290186",
+        "stderr": {
+          "bytes": 195,
+          "sha256": "6a350b48489e6a6f340045eb0afaf07ef83e12f0ecf8d1e37f179faba695c4b4"
+        },
+        "stdout": {
+          "bytes": 33554432,
+          "sha256": "08732214ef414833012b318e68b179db8058c63950e1da2e13fd8ea7496d5c24"
+        },
+        "stop_reason": "log_limit"
+      },
+      "baseline/pre-release": {
+        "actual_exit": -9,
+        "command": [
+          "go",
+          "test",
+          "-json",
+          "-failfast",
+          "-p",
+          "1",
+          "./..."
+        ],
+        "elapsed_seconds": 217.979,
+        "lane": "pre-release",
+        "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+        "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+        "output_complete": false,
+        "peak_filesystem_free_space_drop_bytes": 1344233472,
+        "profile": "baseline",
+        "qualification_commit": "65f3c3550e29106722b2583ed42eca7208f04e8c",
+        "run_attempt": "1",
+        "run_id": "47332290186",
+        "stderr": {
+          "bytes": 6970,
+          "sha256": "34b6d0b1ade49dcb3d22efe8b62c01a2ed67213d964cf3ca5532bf9c98596aca"
+        },
+        "stdout": {
+          "bytes": 33554432,
+          "sha256": "1aa2bdeedae2ea33a1d0e32ba7bdb2b73516ddb0a9e09cce3483f7fb35984a6d"
+        },
+        "stop_reason": "log_limit"
+      },
+      "candidate/ordinary": {
+        "actual_exit": -9,
+        "command": [
+          "go",
+          "test",
+          "-json",
+          "-failfast",
+          "-p",
+          "1",
+          "./..."
+        ],
+        "elapsed_seconds": 224.485,
+        "lane": "ordinary",
+        "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+        "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+        "output_complete": false,
+        "peak_filesystem_free_space_drop_bytes": 218382336,
+        "profile": "candidate",
+        "qualification_commit": "65f3c3550e29106722b2583ed42eca7208f04e8c",
+        "run_attempt": "1",
+        "run_id": "47332290186",
+        "stderr": {
+          "bytes": 195,
+          "sha256": "6a350b48489e6a6f340045eb0afaf07ef83e12f0ecf8d1e37f179faba695c4b4"
+        },
+        "stdout": {
+          "bytes": 33554432,
+          "sha256": "2abc50bd23e64b50ba5d351279212325971ba7701dfc9dea43ae01f485fd4cd0"
+        },
+        "stop_reason": "log_limit"
+      },
+      "candidate/pre-release": {
+        "actual_exit": -9,
+        "command": [
+          "go",
+          "test",
+          "-json",
+          "-failfast",
+          "-p",
+          "1",
+          "./..."
+        ],
+        "elapsed_seconds": 282.463,
+        "lane": "pre-release",
+        "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+        "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+        "output_complete": false,
+        "peak_filesystem_free_space_drop_bytes": 1436852224,
+        "profile": "candidate",
+        "qualification_commit": "65f3c3550e29106722b2583ed42eca7208f04e8c",
+        "run_attempt": "1",
+        "run_id": "47332290186",
+        "stderr": {
+          "bytes": 7456,
+          "sha256": "b3ab672ad6fdc0e484ba549e3ecee52da722b2a2e46a46d8072145b5a47f8545"
+        },
+        "stdout": {
+          "bytes": 33554432,
+          "sha256": "85263c69873eb3efccc6d91fbf92559e1f9f49a6a33a9d39f430caaec2bcb531"
+        },
+        "stop_reason": "log_limit"
+      },
+      "toolchain/ordinary": {
+        "actual_exit": -9,
+        "command": [
+          "go",
+          "test",
+          "-json",
+          "-failfast",
+          "-p",
+          "1",
+          "./..."
+        ],
+        "elapsed_seconds": 207.536,
+        "lane": "ordinary",
+        "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+        "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+        "output_complete": false,
+        "peak_filesystem_free_space_drop_bytes": 217456640,
+        "profile": "toolchain",
+        "qualification_commit": "65f3c3550e29106722b2583ed42eca7208f04e8c",
+        "run_attempt": "1",
+        "run_id": "47332290186",
+        "stderr": {
+          "bytes": 195,
+          "sha256": "0cde9da81ab77c3ce6922795fe3463348d2b2f7d0efeb8fe58cb15a55a78dc70"
+        },
+        "stdout": {
+          "bytes": 33554432,
+          "sha256": "ceb9e79ac91e0c190d630ee737163bfc0b662407d6a956aa1f10e96517d5a82b"
+        },
+        "stop_reason": "log_limit"
+      },
+      "toolchain/pre-release": {
+        "actual_exit": -9,
+        "command": [
+          "go",
+          "test",
+          "-json",
+          "-failfast",
+          "-p",
+          "1",
+          "./..."
+        ],
+        "elapsed_seconds": 243.27,
+        "lane": "pre-release",
+        "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+        "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+        "output_complete": false,
+        "peak_filesystem_free_space_drop_bytes": 1393815552,
+        "profile": "toolchain",
+        "qualification_commit": "65f3c3550e29106722b2583ed42eca7208f04e8c",
+        "run_attempt": "1",
+        "run_id": "47332290186",
+        "stderr": {
+          "bytes": 6970,
+          "sha256": "fc3f4e5994e98dbdd9766aa8e1634fa1bac6521cc653674863c256b81b532f79"
+        },
+        "stdout": {
+          "bytes": 33554432,
+          "sha256": "4df9088f5c495106c7f750b44b3315a9664b8a7912ea392d1e153106b44420e4"
+        },
+        "stop_reason": "log_limit"
+      }
+    },
+    "receipt_sha256": "1180288f1234206661a17ee5c15f14d6ec011d446200d299bfc587ff71735d40",
+    "run": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47332290186",
+    "tested_source": "65f3c3550e29106722b2583ed42eca7208f04e8c"
+  },
+  "jobs_passed": 6,
+  "matching_test_event_sets": false,
+  "native_settlement": "NOT_RUN",
+  "native_xgo": {
+    "overlay_files": {
+      "cmd/libznn/sp1_positive_key.bin": "5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac",
+      "cmd/libznn/sp1_positive_payload.bin": "1e8e0aaa6e7eb0c9dfa7427a888e3f1f026b28f7a8765625a7117125436b95c7",
+      "cmd/libznn/zeno_r4_platform_check.go": "363377b4859f9ee66a50c574923cf9c737393e583dd785775df4ca3871c1fecc",
+      "go.mod": "155255cc959e7e2e1879128a18c0e370ace43f5b6befbf7901935dbd62f0e2b2",
+      "go.sum": "8d7624a4eaab0ea566a4dd26978d087dcd8d469326f1093a6da205f90307cdec",
+      "internal/zeno_r4_platform_fixture/verifier.go": "da94950efc027fc55aa2a1d7e438b94f2169ece64ebe34f927d0bef5a55bf84d"
+    },
+    "receipt_sha256": "2cc2dce5fa7b7dc571ea5c8517781286983de4db3984362b5a99e359e9978c62",
+    "run": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47330768728"
+  },
+  "native_zeno_proof": "NOT_RUN",
+  "node_revision": "a818308382ca23e280bc14e9481889bb13ceb604",
+  "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+  "node_workflow_blobs": {
+    "ordinary": "5aa14399d53367fe4dc4cb881156c58b38375ff7",
+    "pre_release": "5289f6cfe45a3c6d3d4b154e64c96c137ab75918"
+  },
+  "profiles": {
+    "baseline": {
+      "ordinary": {
+        "conclusion": "success",
+        "entries": {
+          "BUILD": {
+            "actual_exit": 0,
+            "command": [
+              "go",
+              "build",
+              "./..."
+            ],
+            "elapsed_seconds": 29.662,
+            "lane": "ordinary",
+            "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+            "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+            "output_complete": true,
+            "peak_filesystem_free_space_drop_bytes": 1360924672,
+            "profile": "baseline",
+            "qualification_commit": "78528f8d16b18cc99bb50f11cc35e4fe1647e54f",
+            "run_attempt": "1",
+            "run_id": "47333467052",
+            "stderr": {
+              "bytes": 6775,
+              "sha256": "9158777ab722681d81e8416557440817fedf890b948572cde453e0d07fbc5dc0"
+            },
+            "stdout": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stop_reason": null
+          },
+          "MODULE": {
+            "files_sha256": {
+              "go.mod": "d7236f557a84f8b81e555e9a0e2e3253df09a56603ea241c191cb8883383e1c7",
+              "go.sum": "ab370c6e6453903a8f12fc6ddf025613161ed53406f056ee738abc7ca012a32f"
+            },
+            "go": "go version go1.23.12 linux/amd64",
+            "go_directive": "1.23",
+            "lane": "ordinary",
+            "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+            "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+            "profile": "baseline",
+            "qualification_commit": "78528f8d16b18cc99bb50f11cc35e4fe1647e54f",
+            "run_attempt": "1",
+            "run_id": "47333467052"
+          },
+          "TEST_COMMAND": {
+            "actual_exit": 0,
+            "command": [
+              "go",
+              "test",
+              "-json",
+              "-failfast",
+              "-p",
+              "1",
+              "./..."
+            ],
+            "elapsed_seconds": 394.403,
+            "lane": "ordinary",
+            "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+            "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+            "output_complete": true,
+            "peak_filesystem_free_space_drop_bytes": 301617152,
+            "profile": "baseline",
+            "qualification_commit": "78528f8d16b18cc99bb50f11cc35e4fe1647e54f",
+            "run_attempt": "1",
+            "run_id": "47333467052",
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout": {
+              "bytes": 772,
+              "sha256": "6d594decf4351a92aef3c0cfeec11a723dcb8f606301c5314beaed267103b904"
+            },
+            "stop_reason": null
+          },
+          "TEST_RESULT": {
+            "failed_packages": [],
+            "failed_tests": [],
+            "go": "go version go1.23.12 linux/amd64",
+            "go_exit": 0,
+            "lane": "ordinary",
+            "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+            "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+            "non_json_lines": 4,
+            "outcome_sha256": "ecf660832dd4fb00269ffc40ba0d55e5ae4112473ea56a0ebd40e372f9ef0f90",
+            "package_events": {
+              "fail": 0,
+              "pass": 47,
+              "skip": 7
+            },
+            "profile": "baseline",
+            "qualification_commit": "78528f8d16b18cc99bb50f11cc35e4fe1647e54f",
+            "raw_test_stream": {
+              "bytes": 61056842,
+              "sha256": "692bba13a9ba92d169210eb2a24d735d9197b5388697ecc86ec48f74ee12efd6"
+            },
+            "run_attempt": "1",
+            "run_id": "47333467052",
+            "skipped_tests": [
+              "github.com/zenon-network/go-zenon/rpc/api/embedded:TestDumpSettlementSdkRpcFixture",
+              "github.com/zenon-network/go-zenon/vm/embedded/definition:TestDumpSettlementSdkFixture",
+              "github.com/zenon-network/go-zenon/vm/embedded/definition:TestDumpSettlementSdkStateFixture",
+              "github.com/zenon-network/go-zenon/vm/embedded/tests:TestSettlement_ExecutorReadPathFixture"
+            ],
+            "test_events": {
+              "fail": 0,
+              "pass": 2807,
+              "skip": 4
+            }
+          }
+        },
+        "job": 145042760667,
+        "log_sha256": "3f641f3b1672c25712271944b3f79aefc0373fc6e0d401edadff250e221f1f0a"
+      },
+      "pre-release": {
+        "conclusion": "success",
+        "entries": {
+          "ENV": {
+            "go": "go version go1.23.12 linux/amd64",
+            "lane": "pre-release",
+            "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+            "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+            "profile": "baseline",
+            "qualification_commit": "78528f8d16b18cc99bb50f11cc35e4fe1647e54f",
+            "run_attempt": "1",
+            "run_id": "47333467052",
+            "sha256": "2d005261b84d81ddef70a059e3fb7d1e8381ca9afb27d60bbb5bbbda3f9ff329"
+          },
+          "MODULE": {
+            "files_sha256": {
+              "go.mod": "d7236f557a84f8b81e555e9a0e2e3253df09a56603ea241c191cb8883383e1c7",
+              "go.sum": "ab370c6e6453903a8f12fc6ddf025613161ed53406f056ee738abc7ca012a32f"
+            },
+            "go": "go version go1.23.12 linux/amd64",
+            "go_directive": "1.23",
+            "lane": "pre-release",
+            "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+            "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+            "profile": "baseline",
+            "qualification_commit": "78528f8d16b18cc99bb50f11cc35e4fe1647e54f",
+            "run_attempt": "1",
+            "run_id": "47333467052"
+          },
+          "TEST_COMMAND": {
+            "actual_exit": 0,
+            "command": [
+              "go",
+              "test",
+              "-json",
+              "-failfast",
+              "-p",
+              "1",
+              "./..."
+            ],
+            "elapsed_seconds": 481.788,
+            "lane": "pre-release",
+            "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+            "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+            "output_complete": true,
+            "peak_filesystem_free_space_drop_bytes": 1430085632,
+            "profile": "baseline",
+            "qualification_commit": "78528f8d16b18cc99bb50f11cc35e4fe1647e54f",
+            "run_attempt": "1",
+            "run_id": "47333467052",
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout": {
+              "bytes": 774,
+              "sha256": "fda0ee7b3f9b5970b86725c51c4aae417e13fda282b9341c706cca2203a81ec2"
+            },
+            "stop_reason": null
+          },
+          "TEST_RESULT": {
+            "failed_packages": [],
+            "failed_tests": [],
+            "go": "go version go1.23.12 linux/amd64",
+            "go_exit": 0,
+            "lane": "pre-release",
+            "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+            "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+            "non_json_lines": 126,
+            "outcome_sha256": "2efffc03e7bf51564ec5d440304b8f652d2a6d2cbedd92869a9b97b78a61d4f1",
+            "package_events": {
+              "fail": 0,
+              "pass": 47,
+              "skip": 7
+            },
+            "profile": "baseline",
+            "qualification_commit": "78528f8d16b18cc99bb50f11cc35e4fe1647e54f",
+            "raw_test_stream": {
+              "bytes": 66663725,
+              "sha256": "4c6687aea75f342d461d31a47ff90e1f5b041204fa7aab927713e6cc0a4bbade"
+            },
+            "run_attempt": "1",
+            "run_id": "47333467052",
+            "skipped_tests": [
+              "github.com/zenon-network/go-zenon/rpc/api/embedded:TestDumpSettlementSdkRpcFixture",
+              "github.com/zenon-network/go-zenon/vm/embedded/definition:TestDumpSettlementSdkFixture",
+              "github.com/zenon-network/go-zenon/vm/embedded/definition:TestDumpSettlementSdkStateFixture",
+              "github.com/zenon-network/go-zenon/vm/embedded/tests:TestSettlement_ExecutorReadPathFixture"
+            ],
+            "test_events": {
+              "fail": 0,
+              "pass": 2807,
+              "skip": 4
+            }
+          }
+        },
+        "job": 145042760751,
+        "log_sha256": "94ef2a478046fc230ae3b39625e94e1e7b0982cd1091775318011b2550d7bd02"
+      }
+    },
+    "candidate": {
+      "ordinary": {
+        "conclusion": "success",
+        "entries": {
+          "BUILD": {
+            "actual_exit": 0,
+            "command": [
+              "go",
+              "build",
+              "./..."
+            ],
+            "elapsed_seconds": 33.239,
+            "lane": "ordinary",
+            "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+            "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+            "output_complete": true,
+            "peak_filesystem_free_space_drop_bytes": 1567432704,
+            "profile": "candidate",
+            "qualification_commit": "78528f8d16b18cc99bb50f11cc35e4fe1647e54f",
+            "run_attempt": "1",
+            "run_id": "47333467052",
+            "stderr": {
+              "bytes": 7261,
+              "sha256": "14b8772e26d1b21a15f94e0e4e4308ab0798fe4bc069f141a056581a7492cf82"
+            },
+            "stdout": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stop_reason": null
+          },
+          "MODULE": {
+            "files_sha256": {
+              "cmd/libznn/sp1_positive_key.bin": "5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac",
+              "cmd/libznn/sp1_positive_payload.bin": "1e8e0aaa6e7eb0c9dfa7427a888e3f1f026b28f7a8765625a7117125436b95c7",
+              "cmd/libznn/zeno_r4_platform_check.go": "363377b4859f9ee66a50c574923cf9c737393e583dd785775df4ca3871c1fecc",
+              "go.mod": "155255cc959e7e2e1879128a18c0e370ace43f5b6befbf7901935dbd62f0e2b2",
+              "go.sum": "8d7624a4eaab0ea566a4dd26978d087dcd8d469326f1093a6da205f90307cdec",
+              "internal/zeno_r4_platform_fixture/verifier.go": "da94950efc027fc55aa2a1d7e438b94f2169ece64ebe34f927d0bef5a55bf84d"
+            },
+            "go": "go version go1.24.1 linux/amd64",
+            "go_directive": "1.24.0",
+            "lane": "ordinary",
+            "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+            "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+            "profile": "candidate",
+            "qualification_commit": "78528f8d16b18cc99bb50f11cc35e4fe1647e54f",
+            "run_attempt": "1",
+            "run_id": "47333467052"
+          },
+          "TEST_COMMAND": {
+            "actual_exit": 0,
+            "command": [
+              "go",
+              "test",
+              "-json",
+              "-failfast",
+              "-p",
+              "1",
+              "./..."
+            ],
+            "elapsed_seconds": 385.859,
+            "lane": "ordinary",
+            "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+            "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+            "output_complete": true,
+            "peak_filesystem_free_space_drop_bytes": 319799296,
+            "profile": "candidate",
+            "qualification_commit": "78528f8d16b18cc99bb50f11cc35e4fe1647e54f",
+            "run_attempt": "1",
+            "run_id": "47333467052",
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout": {
+              "bytes": 772,
+              "sha256": "f87e51c0a628a55bd9ab7ce30d36e4dd58c74d3cd3558159c939660c1158dd3d"
+            },
+            "stop_reason": null
+          },
+          "TEST_RESULT": {
+            "failed_packages": [],
+            "failed_tests": [],
+            "go": "go version go1.24.1 linux/amd64",
+            "go_exit": 0,
+            "lane": "ordinary",
+            "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+            "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+            "non_json_lines": 4,
+            "outcome_sha256": "c27bf0f68887070b532f5990b2c306e548536baa7994e42a7e799028f6d092af",
+            "package_events": {
+              "fail": 0,
+              "pass": 47,
+              "skip": 8
+            },
+            "profile": "candidate",
+            "qualification_commit": "78528f8d16b18cc99bb50f11cc35e4fe1647e54f",
+            "raw_test_stream": {
+              "bytes": 62091399,
+              "sha256": "fa15f1d0258938689bbc012f632f9ae40f812742e29d929c18cba4564e609ffd"
+            },
+            "run_attempt": "1",
+            "run_id": "47333467052",
+            "skipped_tests": [
+              "github.com/zenon-network/go-zenon/rpc/api/embedded:TestDumpSettlementSdkRpcFixture",
+              "github.com/zenon-network/go-zenon/vm/embedded/definition:TestDumpSettlementSdkFixture",
+              "github.com/zenon-network/go-zenon/vm/embedded/definition:TestDumpSettlementSdkStateFixture",
+              "github.com/zenon-network/go-zenon/vm/embedded/tests:TestSettlement_ExecutorReadPathFixture"
+            ],
+            "test_events": {
+              "fail": 0,
+              "pass": 2807,
+              "skip": 4
+            }
+          }
+        },
+        "job": 145042760762,
+        "log_sha256": "99406497af5e0e8b98dd86434ed119b2e94a03c7195191b6d4bc111795fd28a1"
+      },
+      "pre-release": {
+        "conclusion": "success",
+        "entries": {
+          "ENV": {
+            "go": "go version go1.24.1 linux/amd64",
+            "lane": "pre-release",
+            "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+            "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+            "profile": "candidate",
+            "qualification_commit": "78528f8d16b18cc99bb50f11cc35e4fe1647e54f",
+            "run_attempt": "1",
+            "run_id": "47333467052",
+            "sha256": "da33dad183325cf2795bfb33d4bc8ece62e4d26e85457e93d34ecc0ae750b6c4"
+          },
+          "MODULE": {
+            "files_sha256": {
+              "cmd/libznn/sp1_positive_key.bin": "5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac",
+              "cmd/libznn/sp1_positive_payload.bin": "1e8e0aaa6e7eb0c9dfa7427a888e3f1f026b28f7a8765625a7117125436b95c7",
+              "cmd/libznn/zeno_r4_platform_check.go": "363377b4859f9ee66a50c574923cf9c737393e583dd785775df4ca3871c1fecc",
+              "go.mod": "155255cc959e7e2e1879128a18c0e370ace43f5b6befbf7901935dbd62f0e2b2",
+              "go.sum": "8d7624a4eaab0ea566a4dd26978d087dcd8d469326f1093a6da205f90307cdec",
+              "internal/zeno_r4_platform_fixture/verifier.go": "da94950efc027fc55aa2a1d7e438b94f2169ece64ebe34f927d0bef5a55bf84d"
+            },
+            "go": "go version go1.24.1 linux/amd64",
+            "go_directive": "1.24.0",
+            "lane": "pre-release",
+            "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+            "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+            "profile": "candidate",
+            "qualification_commit": "78528f8d16b18cc99bb50f11cc35e4fe1647e54f",
+            "run_attempt": "1",
+            "run_id": "47333467052"
+          },
+          "TEST_COMMAND": {
+            "actual_exit": 0,
+            "command": [
+              "go",
+              "test",
+              "-json",
+              "-failfast",
+              "-p",
+              "1",
+              "./..."
+            ],
+            "elapsed_seconds": 436.779,
+            "lane": "pre-release",
+            "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+            "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+            "output_complete": true,
+            "peak_filesystem_free_space_drop_bytes": 1670418432,
+            "profile": "candidate",
+            "qualification_commit": "78528f8d16b18cc99bb50f11cc35e4fe1647e54f",
+            "run_attempt": "1",
+            "run_id": "47333467052",
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout": {
+              "bytes": 774,
+              "sha256": "b5c542a461746378ac52f24e2d49c5be3366c7bb47375c97a2271db43886e979"
+            },
+            "stop_reason": null
+          },
+          "TEST_RESULT": {
+            "failed_packages": [],
+            "failed_tests": [],
+            "go": "go version go1.24.1 linux/amd64",
+            "go_exit": 0,
+            "lane": "pre-release",
+            "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+            "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+            "non_json_lines": 135,
+            "outcome_sha256": "92a2bd6b0e417ea9f069d7e7440a189add42123a1117ffd78b27eebabc8dd5f2",
+            "package_events": {
+              "fail": 0,
+              "pass": 47,
+              "skip": 8
+            },
+            "profile": "candidate",
+            "qualification_commit": "78528f8d16b18cc99bb50f11cc35e4fe1647e54f",
+            "raw_test_stream": {
+              "bytes": 62012743,
+              "sha256": "4edfe5624f129e92d9c5e2bd5cf15c7ef88cb5f91284f276e14e03ed2cf1dbcc"
+            },
+            "run_attempt": "1",
+            "run_id": "47333467052",
+            "skipped_tests": [
+              "github.com/zenon-network/go-zenon/rpc/api/embedded:TestDumpSettlementSdkRpcFixture",
+              "github.com/zenon-network/go-zenon/vm/embedded/definition:TestDumpSettlementSdkFixture",
+              "github.com/zenon-network/go-zenon/vm/embedded/definition:TestDumpSettlementSdkStateFixture",
+              "github.com/zenon-network/go-zenon/vm/embedded/tests:TestSettlement_ExecutorReadPathFixture"
+            ],
+            "test_events": {
+              "fail": 0,
+              "pass": 2807,
+              "skip": 4
+            }
+          }
+        },
+        "job": 145042760782,
+        "log_sha256": "f4b3d84137889017d5a5a145d0e386dcdc9f75ff7ec323de082b59002ff791b7"
+      }
+    },
+    "toolchain": {
+      "ordinary": {
+        "conclusion": "success",
+        "entries": {
+          "BUILD": {
+            "actual_exit": 0,
+            "command": [
+              "go",
+              "build",
+              "./..."
+            ],
+            "elapsed_seconds": 32.933,
+            "lane": "ordinary",
+            "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+            "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+            "output_complete": true,
+            "peak_filesystem_free_space_drop_bytes": 1407827968,
+            "profile": "toolchain",
+            "qualification_commit": "78528f8d16b18cc99bb50f11cc35e4fe1647e54f",
+            "run_attempt": "1",
+            "run_id": "47333467052",
+            "stderr": {
+              "bytes": 6775,
+              "sha256": "b5c4e8444f8fcb9ec41c6a6379af981f4a3dda4bc1b65006d9fb8c365a14fe90"
+            },
+            "stdout": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stop_reason": null
+          },
+          "MODULE": {
+            "files_sha256": {
+              "go.mod": "d7236f557a84f8b81e555e9a0e2e3253df09a56603ea241c191cb8883383e1c7",
+              "go.sum": "ab370c6e6453903a8f12fc6ddf025613161ed53406f056ee738abc7ca012a32f"
+            },
+            "go": "go version go1.24.1 linux/amd64",
+            "go_directive": "1.23",
+            "lane": "ordinary",
+            "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+            "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+            "profile": "toolchain",
+            "qualification_commit": "78528f8d16b18cc99bb50f11cc35e4fe1647e54f",
+            "run_attempt": "1",
+            "run_id": "47333467052"
+          },
+          "TEST_COMMAND": {
+            "actual_exit": 0,
+            "command": [
+              "go",
+              "test",
+              "-json",
+              "-failfast",
+              "-p",
+              "1",
+              "./..."
+            ],
+            "elapsed_seconds": 389.868,
+            "lane": "ordinary",
+            "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+            "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+            "output_complete": true,
+            "peak_filesystem_free_space_drop_bytes": 305750016,
+            "profile": "toolchain",
+            "qualification_commit": "78528f8d16b18cc99bb50f11cc35e4fe1647e54f",
+            "run_attempt": "1",
+            "run_id": "47333467052",
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout": {
+              "bytes": 772,
+              "sha256": "539013838eede6c7522463becd933766092ca3d74d686725759237bcf790820c"
+            },
+            "stop_reason": null
+          },
+          "TEST_RESULT": {
+            "failed_packages": [],
+            "failed_tests": [],
+            "go": "go version go1.24.1 linux/amd64",
+            "go_exit": 0,
+            "lane": "ordinary",
+            "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+            "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+            "non_json_lines": 4,
+            "outcome_sha256": "1478b361d52090272b112a1d9a81efc34ce375746fcd3016ab7d8632dd3397f2",
+            "package_events": {
+              "fail": 0,
+              "pass": 47,
+              "skip": 7
+            },
+            "profile": "toolchain",
+            "qualification_commit": "78528f8d16b18cc99bb50f11cc35e4fe1647e54f",
+            "raw_test_stream": {
+              "bytes": 63431473,
+              "sha256": "02fc572c6f644196e0045dccdf2a2b162044b5333d484fdd0a74f86cfb24bdf1"
+            },
+            "run_attempt": "1",
+            "run_id": "47333467052",
+            "skipped_tests": [
+              "github.com/zenon-network/go-zenon/rpc/api/embedded:TestDumpSettlementSdkRpcFixture",
+              "github.com/zenon-network/go-zenon/vm/embedded/definition:TestDumpSettlementSdkFixture",
+              "github.com/zenon-network/go-zenon/vm/embedded/definition:TestDumpSettlementSdkStateFixture",
+              "github.com/zenon-network/go-zenon/vm/embedded/tests:TestSettlement_ExecutorReadPathFixture"
+            ],
+            "test_events": {
+              "fail": 0,
+              "pass": 2807,
+              "skip": 4
+            }
+          }
+        },
+        "job": 145042760607,
+        "log_sha256": "8e5f76505037e10cbc07e06df6f4a3001c62c88e4b9aef2cacf1745b11d8b78e"
+      },
+      "pre-release": {
+        "conclusion": "success",
+        "entries": {
+          "ENV": {
+            "go": "go version go1.24.1 linux/amd64",
+            "lane": "pre-release",
+            "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+            "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+            "profile": "toolchain",
+            "qualification_commit": "78528f8d16b18cc99bb50f11cc35e4fe1647e54f",
+            "run_attempt": "1",
+            "run_id": "47333467052",
+            "sha256": "da33dad183325cf2795bfb33d4bc8ece62e4d26e85457e93d34ecc0ae750b6c4"
+          },
+          "MODULE": {
+            "files_sha256": {
+              "go.mod": "d7236f557a84f8b81e555e9a0e2e3253df09a56603ea241c191cb8883383e1c7",
+              "go.sum": "ab370c6e6453903a8f12fc6ddf025613161ed53406f056ee738abc7ca012a32f"
+            },
+            "go": "go version go1.24.1 linux/amd64",
+            "go_directive": "1.23",
+            "lane": "pre-release",
+            "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+            "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+            "profile": "toolchain",
+            "qualification_commit": "78528f8d16b18cc99bb50f11cc35e4fe1647e54f",
+            "run_attempt": "1",
+            "run_id": "47333467052"
+          },
+          "TEST_COMMAND": {
+            "actual_exit": 0,
+            "command": [
+              "go",
+              "test",
+              "-json",
+              "-failfast",
+              "-p",
+              "1",
+              "./..."
+            ],
+            "elapsed_seconds": 414.675,
+            "lane": "pre-release",
+            "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+            "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+            "output_complete": true,
+            "peak_filesystem_free_space_drop_bytes": 1470910464,
+            "profile": "toolchain",
+            "qualification_commit": "78528f8d16b18cc99bb50f11cc35e4fe1647e54f",
+            "run_attempt": "1",
+            "run_id": "47333467052",
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout": {
+              "bytes": 774,
+              "sha256": "5153faa00658a1dc8532896ebf4dd1f5603d10655df5ef2ffd4368fcf898bd81"
+            },
+            "stop_reason": null
+          },
+          "TEST_RESULT": {
+            "failed_packages": [],
+            "failed_tests": [],
+            "go": "go version go1.24.1 linux/amd64",
+            "go_exit": 0,
+            "lane": "pre-release",
+            "node_source": "a818308382ca23e280bc14e9481889bb13ceb604",
+            "node_tree": "0481c63a851bd0d2839fd8062fa2117eeb06301a",
+            "non_json_lines": 126,
+            "outcome_sha256": "2efffc03e7bf51564ec5d440304b8f652d2a6d2cbedd92869a9b97b78a61d4f1",
+            "package_events": {
+              "fail": 0,
+              "pass": 47,
+              "skip": 7
+            },
+            "profile": "toolchain",
+            "qualification_commit": "78528f8d16b18cc99bb50f11cc35e4fe1647e54f",
+            "raw_test_stream": {
+              "bytes": 62623202,
+              "sha256": "01e425b2df88619b11fbf1f25125726bfd5326f3766798413c5c1c6a6e2e23ca"
+            },
+            "run_attempt": "1",
+            "run_id": "47333467052",
+            "skipped_tests": [
+              "github.com/zenon-network/go-zenon/rpc/api/embedded:TestDumpSettlementSdkRpcFixture",
+              "github.com/zenon-network/go-zenon/vm/embedded/definition:TestDumpSettlementSdkFixture",
+              "github.com/zenon-network/go-zenon/vm/embedded/definition:TestDumpSettlementSdkStateFixture",
+              "github.com/zenon-network/go-zenon/vm/embedded/tests:TestSettlement_ExecutorReadPathFixture"
+            ],
+            "test_events": {
+              "fail": 0,
+              "pass": 2807,
+              "skip": 4
+            }
+          }
+        },
+        "job": 145042760114,
+        "log_sha256": "e01c1c0164a2fb9c799bc835842023aa5d7c82ce28d3cc7b20aeaeecf9227d34"
+      }
+    }
+  },
+  "qualification": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47333467052",
+  "scope": "Pinned go-zenon daemon build and Go package test prerequisites. The candidate stages the exact six-file upstream-gnark overlay qualified by the current xgo run.",
+  "source_sha256": {
+    ".github/workflows/r4-node-prerequisites.yml": "5bd048a03d4417e92200e7c287ed6905a3fc9aa16f2b359cb456687d5a86250b",
+    "research/proving/sp1-plonk/node_test_qualification.py": "9c38d2c7cbb0939b79927160e6a6d75b2c4d3188f822d7f8771b30ceeb06d193",
+    "research/proving/sp1-plonk/run_linux_checkpoint.py": "e5f67cc5249da807cd8c2973ea95d5df48068b3d3af2bc08ec5d0674e3c1277d",
+    "research/proving/sp1-plonk/xgo_qualification.py": "f84aeed2af309679ea51b23debc3aa7f493c4103fcd6319a3006fceb2cae23b3"
+  },
+  "tested_source": "78528f8d16b18cc99bb50f11cc35e4fe1647e54f",
+  "workflow_conclusion": "success"
+}
