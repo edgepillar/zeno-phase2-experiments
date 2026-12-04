@@ -31,7 +31,7 @@ go mod edit "-replace=github.com/zenon-network/go-zenon=$node" \
   "-require=$module@v0.0.0" "-replace=$module=$work/claim"
 go list -mod=mod -deps -test ./plugins/wasm >/dev/null
 go test -mod=readonly -trimpath -buildvcs=false -count=1 -p 1 -json \
-  -run '^TestCheckpointTailNativeSeedBundle$' ./plugins/wasm | tee "$work/test.jsonl"
+  -run '^TestCheckpointTailNativeSeedBundle$' ./plugins/wasm | head -c 196609 | tee "$work/test.jsonl"
 
 python3 -B - "$testdata/checkpoint-tail-native-export-lock.json" "$work" <<'PY'
 import hashlib
@@ -42,6 +42,7 @@ import sys
 lock, work = map(Path, sys.argv[1:])
 expected = json.loads(lock.read_bytes())["expected_seeds"]
 log = (work / "test.jsonl").read_bytes()
+assert 0 < len(log) <= 192 << 10
 events = [json.loads(line) for line in log.splitlines()]
 passes = [row["Test"] for row in events if row["Action"] == "pass" and "Test" in row]
 assert passes == ["TestCheckpointTailNativeSeedBundle"]
