@@ -128,7 +128,25 @@ GOWORK=off go test -mod=readonly -run '^$' \
   "$BENCHMARK_DIR/smt_bench_test.go"
 ```
 
-The native Go measurements remain pending.
+### Paired Linux amd64 results
+
+Go 1.25.14 and Node.js 26.5.0 verified the same encoded streams on one
+Linux amd64 CPU. Each time is the median of five samples for a batch
+of 930 already-encoded proofs. The measurements include decoding and
+root verification. Preparation and serialization occur before timing.
+
+| Leaf profile | Go member, ms | Go neighbor, ms | TypeScript member, ms | TypeScript neighbor, ms |
+| --- | ---: | ---: | ---: | ---: |
+| V1 full depth | 89.233 | 80.820 | 1784.789 | 1606.225 |
+| Raw compressed | 8.602 | 8.587 | 166.433 | 166.459 |
+| Value hashed | 8.811 | 4.325 | 172.452 | 88.461 |
+
+The raw and value-hashed profiles both carried 2,304,153 membership bytes.
+Neighbor openings dropped from 2,333,913 to 435,221 bytes with value hashing.
+Neighbor permutations dropped from 27,237 to 13,317. Membership permutations
+rose from 27,237 to 28,167.
+
+[Raw measurements and proof fingerprints](paired-linux-amd64-wire-results.json) · [Hosted Linux amd64 benchmark](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47241518625/attempts/1)
 
 ## V1 absence proof parity
 
@@ -156,11 +174,9 @@ openings on the same mixed-value fixture. The V1 membership stream is
 2,389,646 bytes and its fold uses 252,930 SHA3-256 permutations. The
 runner prints the membership proof-stream SHA-256 under
 `SMT_MIXED_V1_MEMBERSHIP` and retains the existing
-`SMT_MIXED_V1_ABSENCE` output. Native Go wire parity is established
-for the absence stream. The membership stream has a TypeScript SDK
-verification result. The Go parity test includes a membership subtest
-that checks the same proof count, fold counts, byte length and ordered
-SHA-256. The native Go membership run remains pending.
+`SMT_MIXED_V1_ABSENCE` output. The Go and TypeScript runs matched the membership and absence proof
+counts, fold counts, byte lengths and ordered SHA-256 fingerprints.
+[Paired Linux results](paired-linux-amd64-wire-results.json)
 
 [V1 membership and absence results](v1-mixed-opening-results.json)
 

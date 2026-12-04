@@ -1,0 +1,477 @@
+{
+  "archive": {
+    "digest": "sha256:418bb03b97fec18347f2ee99432a3e50188eb5acfa7d67c685963c9e7cc57da7",
+    "expired": false,
+    "expires_at": "2026-12-05T01:16:10Z",
+    "id": 15792070361,
+    "name": "r3-paired-linux-wire-1",
+    "size_in_bytes": 9018
+  },
+  "companion": "90bdcd1aa818411c6f5afdf74a8c6e0b4a8045e1",
+  "execution": {
+    "architecture": "amd64",
+    "cpus_pinned": 1,
+    "go": "1.25.14",
+    "node": "26.5.0",
+    "openings_per_batch": 930,
+    "operating_system": "linux",
+    "samples_per_case": 5
+  },
+  "go_median_ns_per_batch": {
+    "wireMember930/compressed": 8601616,
+    "wireMember930/full": 89232544,
+    "wireMember930/prehashed": 8810922,
+    "wireNeighbor930/compressed": 8586776,
+    "wireNeighbor930/full": 80819920,
+    "wireNeighbor930/prehashed": 4324833
+  },
+  "go_opening_tests": {
+    "subtests": 6,
+    "tests": 2
+  },
+  "go_samples_ns_per_batch": {
+    "wireMember930/compressed": [
+      8522847,
+      8448676,
+      8601616,
+      8602963,
+      8641914
+    ],
+    "wireMember930/full": [
+      89208505,
+      89345236,
+      104501992,
+      89232544,
+      89035732
+    ],
+    "wireMember930/prehashed": [
+      8737157,
+      8810922,
+      8748287,
+      8853660,
+      8930160
+    ],
+    "wireNeighbor930/compressed": [
+      8586776,
+      8548737,
+      8517488,
+      8605272,
+      8643844
+    ],
+    "wireNeighbor930/full": [
+      80819920,
+      80914778,
+      80926769,
+      80482565,
+      80780726
+    ],
+    "wireNeighbor930/prehashed": [
+      4324833,
+      4271193,
+      4292335,
+      4348863,
+      4349377
+    ]
+  },
+  "go_tests": {
+    "subtests": 1,
+    "tests": 5
+  },
+  "matched_proof_streams": {
+    "SMT_MIXED": [
+      {
+        "large_values": 116,
+        "member": {
+          "branch_hashes": 12387,
+          "leaf_hashes": 930,
+          "permutations": 27237,
+          "singleton_padding": 0
+        },
+        "member_bytes": 2304153,
+        "neighbor": {
+          "branch_hashes": 12387,
+          "leaf_hashes": 930,
+          "permutations": 27237,
+          "singleton_padding": 0
+        },
+        "neighbor_bytes": 2333913,
+        "openings": 930,
+        "profile": "compressed",
+        "root": "4a8a9b2f0a9c859d398126a4920dc2fcc26a601bc84ff692f3348c6662660441",
+        "size": 4096
+      },
+      {
+        "large_values": 116,
+        "member": {
+          "branch_hashes": 12387,
+          "leaf_hashes": 930,
+          "permutations": 28167,
+          "singleton_padding": 0,
+          "value_hashes": 930
+        },
+        "member_bytes": 2304153,
+        "neighbor": {
+          "branch_hashes": 12387,
+          "leaf_hashes": 930,
+          "permutations": 13317,
+          "singleton_padding": 0
+        },
+        "neighbor_bytes": 435221,
+        "openings": 930,
+        "profile": "prehashed",
+        "root": "125b1c0b4c156772c85b34c430712d07123997bf2ee2e01430f4b15e7aa3f5ac",
+        "size": 4096
+      }
+    ],
+    "SMT_MIXED_ENCODED": [
+      {
+        "member_bytes": 2304153,
+        "member_sha256": "48bfadfae07f4378ae0ec5907187e9a3997f84664817f641eec20fd4c646f3c1",
+        "neighbor_bytes": 2333913,
+        "neighbor_sha256": "609e4ac06a0573819922b373ae47c63a48939e8bc75958ff95039f19ae22c8fb",
+        "openings": 930,
+        "profile": "compressed",
+        "root": "4a8a9b2f0a9c859d398126a4920dc2fcc26a601bc84ff692f3348c6662660441"
+      },
+      {
+        "member_bytes": 2304153,
+        "member_sha256": "205978c09b26e35a6bfdfc7c61ce4b16af3edfad10a641a22919632e41b7e2a3",
+        "neighbor_bytes": 435221,
+        "neighbor_sha256": "0da7d76a0c90677c976576036d15eb72b07472a485a799115ca8bd7a4e23f17a",
+        "openings": 930,
+        "profile": "prehashed",
+        "root": "125b1c0b4c156772c85b34c430712d07123997bf2ee2e01430f4b15e7aa3f5ac"
+      }
+    ],
+    "SMT_MIXED_V1_ABSENCE": [
+      {
+        "fold": {
+          "branch_hashes": 238080,
+          "leaf_hashes": 0,
+          "permutations": 238080,
+          "singleton_padding": 0
+        },
+        "openings": 930,
+        "profile": "full",
+        "proof_bytes": 489094,
+        "proof_sha256": "7eb5fe4c35a687c3d55eed9a21ecf3f09ab19636b42a81780fd42a28455d802f",
+        "root": "6472383672766584a2ff197f910b8343bf90ae3f09aef69b1a3d1ac93b5273a5"
+      }
+    ],
+    "SMT_MIXED_V1_MEMBERSHIP": [
+      {
+        "fold": {
+          "branch_hashes": 238080,
+          "leaf_hashes": 930,
+          "permutations": 252930,
+          "singleton_padding": 225693
+        },
+        "openings": 930,
+        "profile": "full",
+        "proof_bytes": 2389646,
+        "proof_sha256": "41a03918c8bded817876bb071d4239748e546318145be5cac9460c6e9e0960e5",
+        "root": "6472383672766584a2ff197f910b8343bf90ae3f09aef69b1a3d1ac93b5273a5"
+      }
+    ]
+  },
+  "medians_ns_per_batch": {
+    "wireMember930/compressed": {
+      "go": 8601616,
+      "typescript": 166432931
+    },
+    "wireMember930/full": {
+      "go": 89232544,
+      "typescript": 1784788715
+    },
+    "wireMember930/prehashed": {
+      "go": 8810922,
+      "typescript": 172451820
+    },
+    "wireNeighbor930/compressed": {
+      "go": 8586776,
+      "typescript": 166458905
+    },
+    "wireNeighbor930/full": {
+      "go": 80819920,
+      "typescript": 1606224658
+    },
+    "wireNeighbor930/prehashed": {
+      "go": 4324833,
+      "typescript": 88461496
+    }
+  },
+  "node_opening_tests": {
+    "fail": 0,
+    "pass": 6,
+    "skipped": 0,
+    "tests": 6
+  },
+  "node_timing_samples": {
+    "wireMember930/compressed": [
+      {
+        "iterations": 2,
+        "ns_per_op": 165071125,
+        "profile": "compressed",
+        "sample": 1,
+        "size": 4096,
+        "workload": "wireMember930"
+      },
+      {
+        "iterations": 2,
+        "ns_per_op": 166432931,
+        "profile": "compressed",
+        "sample": 2,
+        "size": 4096,
+        "workload": "wireMember930"
+      },
+      {
+        "iterations": 2,
+        "ns_per_op": 171909261,
+        "profile": "compressed",
+        "sample": 3,
+        "size": 4096,
+        "workload": "wireMember930"
+      },
+      {
+        "iterations": 2,
+        "ns_per_op": 166329128,
+        "profile": "compressed",
+        "sample": 4,
+        "size": 4096,
+        "workload": "wireMember930"
+      },
+      {
+        "iterations": 2,
+        "ns_per_op": 173167199,
+        "profile": "compressed",
+        "sample": 5,
+        "size": 4096,
+        "workload": "wireMember930"
+      }
+    ],
+    "wireMember930/full": [
+      {
+        "iterations": 1,
+        "ns_per_op": 1806872703,
+        "profile": "full",
+        "sample": 1,
+        "size": 4096,
+        "workload": "wireMember930"
+      },
+      {
+        "iterations": 1,
+        "ns_per_op": 1784788715,
+        "profile": "full",
+        "sample": 2,
+        "size": 4096,
+        "workload": "wireMember930"
+      },
+      {
+        "iterations": 1,
+        "ns_per_op": 1780787694,
+        "profile": "full",
+        "sample": 3,
+        "size": 4096,
+        "workload": "wireMember930"
+      },
+      {
+        "iterations": 1,
+        "ns_per_op": 1776998533,
+        "profile": "full",
+        "sample": 4,
+        "size": 4096,
+        "workload": "wireMember930"
+      },
+      {
+        "iterations": 1,
+        "ns_per_op": 1788041682,
+        "profile": "full",
+        "sample": 5,
+        "size": 4096,
+        "workload": "wireMember930"
+      }
+    ],
+    "wireMember930/prehashed": [
+      {
+        "iterations": 2,
+        "ns_per_op": 172451820,
+        "profile": "prehashed",
+        "sample": 1,
+        "size": 4096,
+        "workload": "wireMember930"
+      },
+      {
+        "iterations": 2,
+        "ns_per_op": 178212612,
+        "profile": "prehashed",
+        "sample": 2,
+        "size": 4096,
+        "workload": "wireMember930"
+      },
+      {
+        "iterations": 2,
+        "ns_per_op": 170681736,
+        "profile": "prehashed",
+        "sample": 3,
+        "size": 4096,
+        "workload": "wireMember930"
+      },
+      {
+        "iterations": 1,
+        "ns_per_op": 182218808,
+        "profile": "prehashed",
+        "sample": 4,
+        "size": 4096,
+        "workload": "wireMember930"
+      },
+      {
+        "iterations": 2,
+        "ns_per_op": 171462981,
+        "profile": "prehashed",
+        "sample": 5,
+        "size": 4096,
+        "workload": "wireMember930"
+      }
+    ],
+    "wireNeighbor930/compressed": [
+      {
+        "iterations": 2,
+        "ns_per_op": 171328693,
+        "profile": "compressed",
+        "sample": 1,
+        "size": 4096,
+        "workload": "wireNeighbor930"
+      },
+      {
+        "iterations": 2,
+        "ns_per_op": 165506524,
+        "profile": "compressed",
+        "sample": 2,
+        "size": 4096,
+        "workload": "wireNeighbor930"
+      },
+      {
+        "iterations": 2,
+        "ns_per_op": 166070067,
+        "profile": "compressed",
+        "sample": 3,
+        "size": 4096,
+        "workload": "wireNeighbor930"
+      },
+      {
+        "iterations": 2,
+        "ns_per_op": 166458905,
+        "profile": "compressed",
+        "sample": 4,
+        "size": 4096,
+        "workload": "wireNeighbor930"
+      },
+      {
+        "iterations": 2,
+        "ns_per_op": 166824163,
+        "profile": "compressed",
+        "sample": 5,
+        "size": 4096,
+        "workload": "wireNeighbor930"
+      }
+    ],
+    "wireNeighbor930/full": [
+      {
+        "iterations": 1,
+        "ns_per_op": 1590012712,
+        "profile": "full",
+        "sample": 1,
+        "size": 4096,
+        "workload": "wireNeighbor930"
+      },
+      {
+        "iterations": 1,
+        "ns_per_op": 1608665612,
+        "profile": "full",
+        "sample": 2,
+        "size": 4096,
+        "workload": "wireNeighbor930"
+      },
+      {
+        "iterations": 1,
+        "ns_per_op": 1606224658,
+        "profile": "full",
+        "sample": 3,
+        "size": 4096,
+        "workload": "wireNeighbor930"
+      },
+      {
+        "iterations": 1,
+        "ns_per_op": 1613969166,
+        "profile": "full",
+        "sample": 4,
+        "size": 4096,
+        "workload": "wireNeighbor930"
+      },
+      {
+        "iterations": 1,
+        "ns_per_op": 1601767643,
+        "profile": "full",
+        "sample": 5,
+        "size": 4096,
+        "workload": "wireNeighbor930"
+      }
+    ],
+    "wireNeighbor930/prehashed": [
+      {
+        "iterations": 2,
+        "ns_per_op": 90686652,
+        "profile": "prehashed",
+        "sample": 1,
+        "size": 4096,
+        "workload": "wireNeighbor930"
+      },
+      {
+        "iterations": 3,
+        "ns_per_op": 88461496,
+        "profile": "prehashed",
+        "sample": 2,
+        "size": 4096,
+        "workload": "wireNeighbor930"
+      },
+      {
+        "iterations": 3,
+        "ns_per_op": 88377893,
+        "profile": "prehashed",
+        "sample": 3,
+        "size": 4096,
+        "workload": "wireNeighbor930"
+      },
+      {
+        "iterations": 3,
+        "ns_per_op": 86359676,
+        "profile": "prehashed",
+        "sample": 4,
+        "size": 4096,
+        "workload": "wireNeighbor930"
+      },
+      {
+        "iterations": 3,
+        "ns_per_op": 89235039,
+        "profile": "prehashed",
+        "sample": 5,
+        "size": 4096,
+        "workload": "wireNeighbor930"
+      }
+    ]
+  },
+  "raw_sha256": {
+    "go-openings.jsonl": "3b5b7c129aaa9f179791a6d6d7d3206fbfd7d39624b9d200352bfe5f90750d14",
+    "go-suite.jsonl": "da152c43359af7f88ce0f6f50eda0f05f0d2070afe6c184b28dc8a41f07db0bd",
+    "go-wire.txt": "e94991bfb8b7a5d961fc38dc01ffdf86e3d63a205137e26b282b1c65a2dfd61b",
+    "node-openings.tap": "d2977f4034eff62717ca74adea5d0b0877936ece18dd56812365264e3f9bb933",
+    "node-wire.txt": "bf65f6eea9ff2e44939630b6f631c67d188e5ce79e70c9025f63040e55bcbc36"
+  },
+  "reference_go": "2835c436b197fece5c76adf4ba8dc1decca2e3ea",
+  "reference_ts": "75cd2565bd388c1df6b441bfcc1670e8da483c77",
+  "workflow": {
+    "head": "a345f63ea4db9a349134297d868d820e4f540f54",
+    "job_id": 144733714382,
+    "run": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47241518625/attempts/1"
+  }
+}
