@@ -32,6 +32,15 @@ test -d "$FRESH_SEEDS" && test ! -L "$FRESH_SEEDS"
   git diff --exit-code
 )
 
+
+# The locked Git dependency has no dist directory when lifecycle scripts are disabled.
+# Use the ESM build from the same separately verified SDK revision.
+client_sdk="$client/node_modules/znn-typescript-sdk"
+test -f "$client_sdk/package.json"
+test -f "$sdk/dist/index.js"
+test ! -e "$client_sdk/dist"
+cp -R "$sdk/dist" "$client_sdk/dist"
+
 work="$(mktemp -d "$RUNNER_TEMP/checkpoint-draft-replay.XXXXXX")"
 node --import "$client/node_modules/tsx/dist/loader.mjs" \
   "$testdata/prepare-shortened-batch-replay.mjs" "$client" "$sdk" "$gas_table" \
