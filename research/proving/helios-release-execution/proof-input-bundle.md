@@ -34,7 +34,10 @@ The [Linux amd64 release executable](https://github.com/edgepillar/zeno-phase2-e
 2027-01-03. The [linked build record](linked-producer-results.json)
 pins the binary and ZIP SHA-256 values. After verifying the extracted
 binary, set its executable permission and set R7_PRODUCER_BIN to its
-location. It ran the read-only input check for all four fixture labels.
+location. A second Ubuntu 24.04 runner downloaded the archive by ID,
+matched the binary SHA-256 and repeated the four read-only checks.
+The highest referenced glibc symbol version is 2.39.
+[Download verification](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47316971036)
 
 For a source build, follow the steps below. The
 [linked producer workflow](../../../.github/workflows/r7-local-producer.yml)
