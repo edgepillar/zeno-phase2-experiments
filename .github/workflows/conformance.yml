@@ -2,7 +2,7 @@ name: Reference conformance
 
 'on':
   push:
-    branches: [main, qualification/continuous-conformance]
+    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
