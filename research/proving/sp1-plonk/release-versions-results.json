@@ -1,0 +1,396 @@
+{
+  "current_xgo_matrix": "NOT_RUN",
+  "fixtures": {
+    "v6.0.0": {
+      "key_sha256": "bb1a6f2930e94bfe8b35e794faf43133214534a17d2ad8e51358cad437b3c317",
+      "native_sha256": "e3b1bef0ec6fe897df93f22a83c2a9e0e8b16723f1b4f13dab375bafb69ac916",
+      "source": "https://github.com/succinctlabs/sp1-contracts/blob/d3629729c3216eb51bd4859d027a8eb729399fa4/contracts/test/SP1VerifierPlonkV6.t.sol",
+      "source_sha256": "33ac7470d160c3a9cfec26b345dcd6515f2ce6fa7da2734f384f787984d91f9f",
+      "words_sha256": "f4413c7565c738bef8471997f0124d5cae2f95cded488ca75cc321a72c50806c"
+    },
+    "v6.1.0": {
+      "key_sha256": "5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac",
+      "native_sha256": "ac9dcdbb31f49b1c25720339961ea0ff70548cd3bb9753a482f95a87e4ae0849",
+      "source": "https://github.com/AbdelStark/verifiable-inference-ethereum/blob/79e53c451c8db1acbd82dd22bab19cdd3a36a8d7/contracts/fixtures/tinyllama.plonk.json",
+      "source_sha256": "e27f39ff21309ab408ab7a094c40d0ec0d286baa60c279d16302d1c9e1cb3d16",
+      "words_sha256": "336306f515950be167a7fd68834dc76057d783b5e629de7991e628a500ed172d"
+    }
+  },
+  "native_settlement": "NOT_RUN",
+  "native_zeno_proof": "NOT_RUN",
+  "qualification": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47329855059",
+  "rows": {
+    "amd64": {
+      "go.mod": {
+        "benchmark": {
+          "v6.0.0": {
+            "median": {
+              "allocations_per_op": 909,
+              "bytes_per_op": 153742,
+              "ns_per_op": 1177509.0
+            },
+            "samples": [
+              {
+                "allocations_per_op": 909,
+                "bytes_per_op": 153898,
+                "iterations": 198,
+                "ns_per_op": 1184678.0
+              },
+              {
+                "allocations_per_op": 909,
+                "bytes_per_op": 153742,
+                "iterations": 201,
+                "ns_per_op": 1177509.0
+              },
+              {
+                "allocations_per_op": 909,
+                "bytes_per_op": 153742,
+                "iterations": 200,
+                "ns_per_op": 1174768.0
+              },
+              {
+                "allocations_per_op": 909,
+                "bytes_per_op": 153742,
+                "iterations": 201,
+                "ns_per_op": 1170551.0
+              },
+              {
+                "allocations_per_op": 909,
+                "bytes_per_op": 153742,
+                "iterations": 200,
+                "ns_per_op": 1184898.0
+              }
+            ]
+          },
+          "v6.1.0": {
+            "median": {
+              "allocations_per_op": 907,
+              "bytes_per_op": 153726,
+              "ns_per_op": 1185606.0
+            },
+            "samples": [
+              {
+                "allocations_per_op": 907,
+                "bytes_per_op": 153727,
+                "iterations": 196,
+                "ns_per_op": 1191551.0
+              },
+              {
+                "allocations_per_op": 907,
+                "bytes_per_op": 153726,
+                "iterations": 198,
+                "ns_per_op": 1188217.0
+              },
+              {
+                "allocations_per_op": 907,
+                "bytes_per_op": 153726,
+                "iterations": 198,
+                "ns_per_op": 1184759.0
+              },
+              {
+                "allocations_per_op": 907,
+                "bytes_per_op": 153726,
+                "iterations": 198,
+                "ns_per_op": 1185606.0
+              },
+              {
+                "allocations_per_op": 907,
+                "bytes_per_op": 153726,
+                "iterations": 200,
+                "ns_per_op": 1172550.0
+              }
+            ]
+          }
+        },
+        "go": "1.24.1",
+        "job": 145030424689,
+        "log_sha256": "e57f0788acd59c15fd523a9186d7dc239d6db0be1d355ac0d1e582bd06aeb7a7",
+        "tests": {
+          "sub": 1,
+          "top": 2
+        }
+      },
+      "sp1.mod": {
+        "benchmark": {
+          "v6.0.0": {
+            "median": {
+              "allocations_per_op": 909,
+              "bytes_per_op": 153745,
+              "ns_per_op": 1243206.0
+            },
+            "samples": [
+              {
+                "allocations_per_op": 909,
+                "bytes_per_op": 153911,
+                "iterations": 186,
+                "ns_per_op": 1269285.0
+              },
+              {
+                "allocations_per_op": 909,
+                "bytes_per_op": 153745,
+                "iterations": 186,
+                "ns_per_op": 1262364.0
+              },
+              {
+                "allocations_per_op": 909,
+                "bytes_per_op": 153745,
+                "iterations": 186,
+                "ns_per_op": 1243206.0
+              },
+              {
+                "allocations_per_op": 909,
+                "bytes_per_op": 153743,
+                "iterations": 193,
+                "ns_per_op": 1223264.0
+              },
+              {
+                "allocations_per_op": 909,
+                "bytes_per_op": 153743,
+                "iterations": 194,
+                "ns_per_op": 1213322.0
+              }
+            ]
+          },
+          "v6.1.0": {
+            "median": {
+              "allocations_per_op": 907,
+              "bytes_per_op": 153727,
+              "ns_per_op": 1209169.0
+            },
+            "samples": [
+              {
+                "allocations_per_op": 907,
+                "bytes_per_op": 153727,
+                "iterations": 194,
+                "ns_per_op": 1209169.0
+              },
+              {
+                "allocations_per_op": 907,
+                "bytes_per_op": 153727,
+                "iterations": 195,
+                "ns_per_op": 1208332.0
+              },
+              {
+                "allocations_per_op": 907,
+                "bytes_per_op": 153727,
+                "iterations": 195,
+                "ns_per_op": 1209359.0
+              },
+              {
+                "allocations_per_op": 907,
+                "bytes_per_op": 153727,
+                "iterations": 194,
+                "ns_per_op": 1211703.0
+              },
+              {
+                "allocations_per_op": 907,
+                "bytes_per_op": 153727,
+                "iterations": 195,
+                "ns_per_op": 1208112.0
+              }
+            ]
+          }
+        },
+        "go": "1.24.1",
+        "job": 145030425400,
+        "log_sha256": "4a04d677b1a9bc0e6f71150627ad8e60b9f0361197980d310a0cefdddcc61fea",
+        "tests": {
+          "sub": 1,
+          "top": 2
+        }
+      }
+    },
+    "arm64": {
+      "go.mod": {
+        "benchmark": {
+          "v6.0.0": {
+            "median": {
+              "allocations_per_op": 909,
+              "bytes_per_op": 153745,
+              "ns_per_op": 2234290.0
+            },
+            "samples": [
+              {
+                "allocations_per_op": 910,
+                "bytes_per_op": 154083,
+                "iterations": 92,
+                "ns_per_op": 2243583.0
+              },
+              {
+                "allocations_per_op": 909,
+                "bytes_per_op": 153745,
+                "iterations": 100,
+                "ns_per_op": 2239071.0
+              },
+              {
+                "allocations_per_op": 909,
+                "bytes_per_op": 153745,
+                "iterations": 100,
+                "ns_per_op": 2227851.0
+              },
+              {
+                "allocations_per_op": 909,
+                "bytes_per_op": 153749,
+                "iterations": 90,
+                "ns_per_op": 2234290.0
+              },
+              {
+                "allocations_per_op": 909,
+                "bytes_per_op": 153744,
+                "iterations": 106,
+                "ns_per_op": 2227385.0
+              }
+            ]
+          },
+          "v6.1.0": {
+            "median": {
+              "allocations_per_op": 907,
+              "bytes_per_op": 153729,
+              "ns_per_op": 2249015.0
+            },
+            "samples": [
+              {
+                "allocations_per_op": 907,
+                "bytes_per_op": 153729,
+                "iterations": 100,
+                "ns_per_op": 2221004.0
+              },
+              {
+                "allocations_per_op": 907,
+                "bytes_per_op": 153728,
+                "iterations": 105,
+                "ns_per_op": 2249015.0
+              },
+              {
+                "allocations_per_op": 907,
+                "bytes_per_op": 153730,
+                "iterations": 99,
+                "ns_per_op": 2253361.0
+              },
+              {
+                "allocations_per_op": 907,
+                "bytes_per_op": 153728,
+                "iterations": 105,
+                "ns_per_op": 2253883.0
+              },
+              {
+                "allocations_per_op": 907,
+                "bytes_per_op": 153729,
+                "iterations": 100,
+                "ns_per_op": 2225910.0
+              }
+            ]
+          }
+        },
+        "go": "1.24.1",
+        "job": 145030425083,
+        "log_sha256": "24a4feb3797c792ca847b7e4ff16e7a481abbd125b3facb96b7818019e17bedc",
+        "tests": {
+          "sub": 1,
+          "top": 2
+        }
+      },
+      "sp1.mod": {
+        "benchmark": {
+          "v6.0.0": {
+            "median": {
+              "allocations_per_op": 909,
+              "bytes_per_op": 153746,
+              "ns_per_op": 2236856.0
+            },
+            "samples": [
+              {
+                "allocations_per_op": 910,
+                "bytes_per_op": 154083,
+                "iterations": 92,
+                "ns_per_op": 2251991.0
+              },
+              {
+                "allocations_per_op": 909,
+                "bytes_per_op": 153746,
+                "iterations": 100,
+                "ns_per_op": 2242429.0
+              },
+              {
+                "allocations_per_op": 909,
+                "bytes_per_op": 153746,
+                "iterations": 100,
+                "ns_per_op": 2233695.0
+              },
+              {
+                "allocations_per_op": 909,
+                "bytes_per_op": 153744,
+                "iterations": 106,
+                "ns_per_op": 2233876.0
+              },
+              {
+                "allocations_per_op": 909,
+                "bytes_per_op": 153746,
+                "iterations": 100,
+                "ns_per_op": 2236856.0
+              }
+            ]
+          },
+          "v6.1.0": {
+            "median": {
+              "allocations_per_op": 907,
+              "bytes_per_op": 153729,
+              "ns_per_op": 2234590.0
+            },
+            "samples": [
+              {
+                "allocations_per_op": 907,
+                "bytes_per_op": 153729,
+                "iterations": 100,
+                "ns_per_op": 2231655.0
+              },
+              {
+                "allocations_per_op": 907,
+                "bytes_per_op": 153729,
+                "iterations": 100,
+                "ns_per_op": 2238656.0
+              },
+              {
+                "allocations_per_op": 907,
+                "bytes_per_op": 153727,
+                "iterations": 106,
+                "ns_per_op": 2232187.0
+              },
+              {
+                "allocations_per_op": 907,
+                "bytes_per_op": 153729,
+                "iterations": 100,
+                "ns_per_op": 2234590.0
+              },
+              {
+                "allocations_per_op": 907,
+                "bytes_per_op": 153729,
+                "iterations": 100,
+                "ns_per_op": 2234595.0
+              }
+            ]
+          }
+        },
+        "go": "1.24.1",
+        "job": 145030425011,
+        "log_sha256": "4415f30f65302adb8c95d2a0f6e95fc70d965a98bc83163d8d50b2709b69ae42",
+        "tests": {
+          "sub": 1,
+          "top": 2
+        }
+      }
+    }
+  },
+  "scope": "Positive published fixtures only. Linux Go 1.24.1 with CGO disabled and one Go CPU; release keys loaded before measurement. The v6.0.0 control is test-only.",
+  "source_sha256": {
+    ".github/workflows/r4-release-versions.yml": "86f2afb6e79350129e45e8b03187e948b799464263bdf690000832c846b16cc5",
+    "research/proving/sp1-plonk/go.mod": "42bbd1020456a85264fe9341edc93ac74f93e4b7e5ca05dd455656e09d557b0e",
+    "research/proving/sp1-plonk/go.sum": "80ae2b862f3f45880e9d3551c6c4b5e1d2d7bf226d674764d7566f226a97a3c7",
+    "research/proving/sp1-plonk/official_v60_proof_test.go": "b38817f111780c93a4e8c3ccac47190d030c0a036fb6fa6cbb135e3abdb46094",
+    "research/proving/sp1-plonk/sp1.mod": "8c3dc3aa62d5855f02dc07a916af0be6f6e944c05e9c562e8ca07e318f890099",
+    "research/proving/sp1-plonk/sp1.sum": "589b50aa8dc6dfbfbff21a2a680353898b22f044a9194ed56d1b5b4909a54d2a",
+    "research/proving/sp1-plonk/verifier.go": "da94950efc027fc55aa2a1d7e438b94f2169ece64ebe34f927d0bef5a55bf84d",
+    "research/proving/sp1-plonk/verifier_test.go": "f39832301b6059f35ef016aa45557696a3c1b1df6c9b99eb85193b3751e2dd46"
+  },
+  "tested_source": "c7b9f898fc3c4a1e7c0c2bf0aa854c03f8f9825c"
+}
