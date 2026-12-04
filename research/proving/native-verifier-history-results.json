@@ -1,0 +1,46 @@
+{
+  "acknowledged_height": 108,
+  "deployed_governance_rotation": "NOT_RUN",
+  "go": "1.25.14",
+  "job": 145012109610,
+  "log_sha256": "7966078bb6a81caa38e34dc847c68b565965cc2c3bd1a7ca3f64a7b80aab551d",
+  "native_chain_archive_discovery": "NOT_RUN",
+  "native_fixture_sha256": "54b420caed68b2025bf68fc31532e9cd4c116fb3a9e669208ec3cfbd7fa08af8",
+  "native_reference": "2835c436b197fece5c76adf4ba8dc1decca2e3ea",
+  "node": "26.5.0",
+  "predecessors": [
+    1,
+    4
+  ],
+  "proof_verification": "NOT_RUN",
+  "qualification": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47324514595",
+  "receive_heights": [
+    3,
+    6
+  ],
+  "registry_payload_bytes_per_entry": 34401,
+  "scope": "Synthetic account history through the native versioned in-memory account store and consensus ABI codecs. Fixture-only activation selector and unsigned account blocks.",
+  "selected_epochs": [
+    4,
+    5,
+    4
+  ],
+  "source_sha256": {
+    ".github/workflows/r8-history.yml": "06beddca9d2aaa3c19682f894409a7764e8d9147a861d32d066284a0ea3daba5",
+    "research/proving/settlement-claim/verifier_history_test.go": "7539cab46d440777f0419ade0d4482045bfd0bfc02a461eef56848eb80ea2c35",
+    "research/proving/validity-native-history.test.mjs": "578f3e3bcbc763655647508b7d082bacffbe2bd22de11b65a68b8b48322ab620"
+  },
+  "tested_source": "a5a65a6d4ada5ee73490cb848b224fbb112d236d",
+  "tests": {
+    "go": {
+      "TestHistoricalVerifierAccountStore": 3
+    },
+    "node": [
+      "R8 uses the authenticated account base even when a receive includes descendants",
+      "R8 resolves independent wrapper epochs under the same acknowledged momentum",
+      "R8 matches a separate domain rekey with the same wrapper",
+      "R8 uses the acknowledged height for activation and enforces the recorded pause and gas cap",
+      "R8 consumes historical verifier policy decoded by the native account store"
+    ]
+  }
+}
