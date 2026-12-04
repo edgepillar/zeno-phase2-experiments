@@ -2,7 +2,7 @@
 #![no_main]
 
 use sha2::{Digest, Sha256};
-use zeno_settlement_claim::compressed_smt::{
+use zeno_r3_smt_reference::compressed_smt::{
     Hash,
     multiproof::{MAX_PATHS, Profile, verify},
 };

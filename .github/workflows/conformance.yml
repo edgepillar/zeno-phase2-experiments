@@ -224,6 +224,9 @@ jobs:
           PY
           rustup toolchain install 1.90.0 --profile minimal
           cargo +1.90.0 test --locked --lib
+      - name: Test the separate compressed SMT Rust reference
+        working-directory: research/proving/r3-smt-bench/rust-reference
+        run: cargo +1.90.0 test --locked --lib
 
   r3:
     name: R3 Go SMT regressions

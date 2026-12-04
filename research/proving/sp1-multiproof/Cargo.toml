@@ -8,4 +8,4 @@ publish = false
 sha2 = { version = "=0.10.9", default-features = false }
 sha3 = { version = "=0.10.8", default-features = false }
 sp1-zkvm = { version = "=6.10.0", default-features = false, features = ["lib"] }
-zeno-settlement-claim = { path = "../settlement-claim" }
+zeno-r3-smt-reference = { path = "../r3-smt-bench/rust-reference" }

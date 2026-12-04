@@ -1,5 +1,5 @@
 use sha3::{Digest, Sha3_256};
-use zeno_settlement_claim::compressed_smt::{Hash, multiproof::MAX_PATHS};
+use zeno_r3_smt_reference::compressed_smt::{Hash, multiproof::MAX_PATHS};
 
 const DEPTH: usize = 256;
 const ZERO: Hash = [0; 32];
