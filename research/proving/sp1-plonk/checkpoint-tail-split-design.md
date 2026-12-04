@@ -71,9 +71,16 @@ Bind the draft with `bind_replay.py --guest-profile linux-rebuild
 --batch-id 1`, using the setup receipt from that ELF. The producer
 independently checks the expected program key and byte digests.
 Set `guest_profile="linux-rebuild"` in each managed stage.
-Build the producer from this source revision for this profile.
-The reviewed historical hosted producer supports `archived` and
-`relocatable`.
+Build the producer from this source revision or use the reviewed Linux
+workspace archive. Its manifest pins the run, attempt, archive hash,
+Cargo report and executable. Use `hosted_prover.py --check-archive
+--guest-profile linux-rebuild` for read-only verification. To capture
+the executable, call the same tool inside an owned storage task with
+`--guest-profile linux-rebuild` and the verified archive. After the
+artifact expires, rebuild from the pinned workspace source. The
+historical archive remains available for its supported profiles.
+[Workspace archive record](hosted-linux-rebuild-workspace-results.json) ·
+[Workspace build and input check](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47231599328/attempts/1)
 [Fixed-path build](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47224181325/attempts/1) ·
 [Linux setup and execution](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47226297963/attempts/1)
 

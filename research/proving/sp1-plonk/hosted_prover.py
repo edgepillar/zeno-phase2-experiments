@@ -1,5 +1,6 @@
-"""Intake for the reviewed Linux arm64 SP1 workspace build."""
+"""Intake for profile-pinned Linux arm64 SP1 workspace builds."""
 
+import argparse
 import hashlib
 import json
 import os
@@ -13,17 +14,29 @@ RECEIPT_PREFIX = "SP1_HOSTED_BUILD "
 EVIDENCE_SHA256 = "b7c272b5e32672f646c6d861d51a3df9cb488ae60e9c1c02721717ef1a20d543"
 EVIDENCE_FILE = Path(__file__).with_name("hosted-workspace-build-results.json")
 MAX_RECEIPT_BYTES = 32 << 10
+LINUX_REBUILD_EVIDENCE = Path(__file__).with_name("hosted-linux-rebuild-workspace-results.json")
+LINUX_REBUILD_EVIDENCE_SHA256 = "062972f897de738777faa5ba56b93eaf362842399c4e8453e93d2fec1e04985b"
+REVIEWED_BUILDS = {
+    "archived": (EVIDENCE_FILE, EVIDENCE_SHA256, "edgepillar/zeno-docs"),
+    "relocatable": (EVIDENCE_FILE, EVIDENCE_SHA256, "edgepillar/zeno-docs"),
+    "linux-rebuild": (LINUX_REBUILD_EVIDENCE, LINUX_REBUILD_EVIDENCE_SHA256,
+                      "edgepillar/zeno-phase2-experiments"),
+}
 
 
-def reviewed_evidence():
-    with prover_build.regular_input(EVIDENCE_FILE) as stream:
+def reviewed_evidence(guest_profile="archived"):
+    if guest_profile not in REVIEWED_BUILDS:
+        raise ValueError("Reviewed hosted producer does not support the selected guest profile")
+    path, digest, _ = REVIEWED_BUILDS[guest_profile]
+    with prover_build.regular_input(path) as stream:
         raw = stream.read(MAX_RECEIPT_BYTES + 1)
-    if len(raw) > MAX_RECEIPT_BYTES or hashlib.sha256(raw).hexdigest() != EVIDENCE_SHA256:
+    if len(raw) > MAX_RECEIPT_BYTES or hashlib.sha256(raw).hexdigest() != digest:
         raise ValueError("Hosted evidence differs from the reviewed workspace build")
     return json.loads(raw)
 
 
-def build_record(evidence):
+def build_record(evidence, *, guest_profile="archived"):
+    _, evidence_digest, repository = REVIEWED_BUILDS[guest_profile]
     build = evidence["build"]
     return {
         "configuration": "native-gnark",
@@ -36,22 +49,24 @@ def build_record(evidence):
         "cargo_report": build["cargo"]["stdout"],
         "binary": build["example"],
         "hosted": {
-            "repository": "edgepillar/zeno-docs",
+            "repository": repository,
             "run_id": evidence["run"]["id"],
             "run_attempt": evidence["run"]["run_attempt"],
             "workflow_head": evidence["run"]["head_sha"],
             "archive": evidence["archive"],
-            "evidence_sha256": EVIDENCE_SHA256,
+            "evidence_sha256": evidence_digest,
         },
     }
 
 
 def verify_build_record(record, artifact, *, target=None, guest_profile="archived"):
-    evidence = reviewed_evidence()
-    if record != build_record(evidence):
-        raise ValueError("Hosted producer receipt differs from the reviewed run and archive")
-    if guest_profile not in {"archived", "relocatable"}:
+    evidence = reviewed_evidence(guest_profile)
+    expected = build_record(evidence, guest_profile=guest_profile)
+    recorded_repo = record.get("hosted", {}).get("repository")
+    if recorded_repo is not None and recorded_repo != expected["hosted"]["repository"]:
         raise ValueError("Reviewed hosted producer does not support the selected guest profile")
+    if record != expected:
+        raise ValueError("Hosted producer receipt differs from the reviewed run and archive")
     prover_build.verify_build_record(record, artifact, target=target,
                                      example_digest=evidence["build"]["overlay_sha256"])
 
@@ -65,12 +80,11 @@ def checked_stream(bundle, name, expected):
     return data
 
 
-def capture(archive_path):
-    if not os.environ.get("SPV_TASK_SCRATCH"):
-        raise ValueError("Capture the hosted producer inside an owned storage task")
-    evidence = reviewed_evidence()
+def verify_archive(archive_path, *, guest_profile="archived", output=None):
+    """Authenticate a reviewed archive and optionally stream its bounded executable."""
+    evidence = reviewed_evidence(guest_profile)
     build = evidence["build"]
-    record = build_record(evidence)
+    record = build_record(evidence, guest_profile=guest_profile)
     artifact = record["binary"]
     # Intake may precede transfer to a matching native runner. The proof runner
     # verifies its own target against the same pinned build before execution.
@@ -118,23 +132,39 @@ def capture(archive_path):
                     raise ValueError("Hosted ELF differs from its pinned target")
                 h = hashlib.sha256(header)
                 emitted = len(header)
-                sys.stdout.buffer.write(header)
+                if output is not None:
+                    output.write(header)
                 for chunk in iter(lambda: binary.read(prover_build.MIB), b""):
                     emitted += len(chunk)
                     if emitted > artifact["bytes"]:
                         raise ValueError("Hosted ELF exceeded its pinned size")
                     h.update(chunk)
-                    sys.stdout.buffer.write(chunk)
+                    if output is not None:
+                        output.write(chunk)
             if {"bytes": emitted, "sha256": h.hexdigest()} != artifact:
                 raise ValueError("Hosted ELF differs from the reviewed build fingerprint")
         after = os.fstat(stream.fileno())
         if after.st_size != before.st_size or after.st_mtime_ns != before.st_mtime_ns:
             raise ValueError("Hosted build archive changed during capture")
+    return record
+
+
+def capture(archive_path, *, guest_profile="archived"):
+    if not os.environ.get("SPV_TASK_SCRATCH"):
+        raise ValueError("Capture the hosted producer inside an owned storage task")
+    record = verify_archive(archive_path, guest_profile=guest_profile, output=sys.stdout.buffer)
     sys.stdout.buffer.flush()
     print(RECEIPT_PREFIX + json.dumps(record, sort_keys=True), file=sys.stderr)
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        raise SystemExit("Usage: hosted_prover.py PINNED_HOSTED_BUILD_ZIP")
-    capture(sys.argv[1])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("archive", type=Path)
+    parser.add_argument("--guest-profile", choices=REVIEWED_BUILDS, default="archived")
+    parser.add_argument("--check-archive", action="store_true",
+                        help="verify the reviewed archive without streaming its executable")
+    args = parser.parse_args()
+    if args.check_archive:
+        print(json.dumps(verify_archive(args.archive, guest_profile=args.guest_profile), sort_keys=True))
+    else:
+        capture(args.archive, guest_profile=args.guest_profile)

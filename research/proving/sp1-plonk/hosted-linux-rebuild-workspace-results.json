@@ -1,0 +1,127 @@
+{
+  "archive": {
+    "artifact_id": 15787835999,
+    "bytes": 27817765,
+    "sha256": "0b8e25f36d5b255e72b111737ce9a69adee8da869dc358416a423a17f6a4d86d"
+  },
+  "archive_expires_at": "2026-12-05T00:09:06Z",
+  "build": {
+    "build_packages": [
+      "build-essential=12.10ubuntu1",
+      "libclang-dev=1:18.0-59~exp2",
+      "libssl-dev=3.0.13-0ubuntu3.18",
+      "pkg-config=1.8.1-2build1",
+      "unzip=6.0-28ubuntu4.1"
+    ],
+    "cargo": {
+      "actual_exit": 0,
+      "elapsed_seconds": 565,
+      "output_complete": true,
+      "reason": null,
+      "stderr": {
+        "bytes": 19232,
+        "sha256": "b962a4229e1e406cdb456aa0d0624fc1e0c13892169b53611dc0f9c7b0714eed"
+      },
+      "stdout": {
+        "bytes": 715144,
+        "sha256": "e50f6c3e39708a03b3c74be5bcdc9782c81c8898624f816aabfdb12c8040254f"
+      }
+    },
+    "companion_source": "f81fe506ff5d829c2c5dbe4a3e84d2f2a2c27fdc",
+    "example": {
+      "bytes": 76041840,
+      "sha256": "f241b99dad77f96a0b4bddc88800ea89267948e55704d07bebda5ac82be368dd"
+    },
+    "final_free_bytes": 100813254656,
+    "go_version": "go1.25.14",
+    "initial_free_bytes": 109890650112,
+    "input_preflight": {
+      "actual_exit": 0,
+      "elf": {
+        "bytes": 8517544,
+        "sha256": "1df75c502358f04309fa002df6890b87233d2aa3266e8582fe6190fa32307ba5"
+      },
+      "output_complete": true,
+      "pins": {
+        "digest": {
+          "bytes": 32,
+          "sha256": "5de42e5ed70f3e1589748ba5442e858be84556c017be00179cb3fd55c55c72a9"
+        },
+        "public": {
+          "bytes": 636,
+          "sha256": "ff7ac5df342e19bb5fb0211c41d0b9e82c174c7707a7d48e7d0708f683b0df4e"
+        },
+        "witness": {
+          "bytes": 3144,
+          "sha256": "6a95676b545d3c3c631119d0aa73c98f96fd31b002b41a6fdb28023bb9121a8d"
+        }
+      },
+      "profile": "linux-rebuild",
+      "program_vkey": "00328e6c6e2ee28f00c0d738dea997989698495545ea906cd27d3f192e7bd1e6",
+      "stdout": {
+        "bytes": 58,
+        "sha256": "6b226ec27c08cab6b2ef607d434a039df1ac6e3dadd6bc94f22edf2452ceb28b"
+      }
+    },
+    "native_build_record": {
+      "binary": {
+        "bytes": 76041840,
+        "sha256": "f241b99dad77f96a0b4bddc88800ea89267948e55704d07bebda5ac82be368dd"
+      },
+      "cargo_report": {
+        "bytes": 715144,
+        "sha256": "e50f6c3e39708a03b3c74be5bcdc9782c81c8898624f816aabfdb12c8040254f"
+      },
+      "configuration": "native-gnark",
+      "example_sha256": "19f4fc10af9cae3b8237e661d462941a3554ca65d2f2da803650dd659c7ac9b0",
+      "go_version": "go1.25.14",
+      "locks": {
+        "Cargo.lock": "fdaff98cd18d8671e7ead0c626dccdf832644d362cbfb9992a45a5e12143bdcd",
+        "crates/recursion/gnark-ffi/go/go.mod": "b1286654011c91fadc9178174fdd3e2475bcfe37d36b9045d79ff3e775cd7d39",
+        "crates/recursion/gnark-ffi/go/go.sum": "5e19d9a86d7a07302aab453b64c6ff5393e082df7c3a146d913ab6f6e6ed862c"
+      },
+      "rustc": {
+        "host": "aarch64-unknown-linux-gnu",
+        "release": "1.99.1"
+      },
+      "sdk_commit": "d83ed91f96701209613720708f36ffce0e98ed33",
+      "target": {
+        "GOARCH": "arm64",
+        "GOOS": "linux"
+      }
+    },
+    "overlay_sha256": "19f4fc10af9cae3b8237e661d462941a3554ca65d2f2da803650dd659c7ac9b0",
+    "proof_generation": "NOT_RUN",
+    "run_attempt": "1",
+    "run_id": "47231599328",
+    "rustc": {
+      "host": "aarch64-unknown-linux-gnu",
+      "release": "1.99.1"
+    },
+    "scope": "Native SP1 workspace example build",
+    "sdk_revision": "d83ed91f96701209613720708f36ffce0e98ed33",
+    "sdk_tree": "8a6efd6806ce9358a25fef47202d40bdb9b71750",
+    "stage": "complete",
+    "status": "PASSED",
+    "target": {
+      "GOARCH": "arm64",
+      "GOOS": "linux"
+    },
+    "workflow_head": "cb0162697aa2ff194d1a5a374cb4d1dc24265306"
+  },
+  "compression": "NOT_RUN",
+  "job": {
+    "id": 144699825601,
+    "url": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47231599328/job/144699825601"
+  },
+  "managed_proof_capture": "NOT_RUN",
+  "plonk_wrap": "NOT_RUN",
+  "run": {
+    "head_sha": "cb0162697aa2ff194d1a5a374cb4d1dc24265306",
+    "id": 47231599328,
+    "run_attempt": 1,
+    "url": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47231599328"
+  },
+  "scope": "Locked Linux arm64 SP1 workspace producer for the Linux checkpoint profile",
+  "synthetic_input_check": "PASS"
+}

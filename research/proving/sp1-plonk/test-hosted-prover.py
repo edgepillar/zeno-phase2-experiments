@@ -18,6 +18,16 @@ class HostedIntakeTests(unittest.TestCase):
         self.assertEqual(receipt["hosted"]["run_id"], 47190877307)
         self.assertEqual(receipt["hosted"]["run_attempt"], 1)
 
+    def test_authenticates_the_reviewed_linux_rebuild_producer(self):
+        profile = "linux-rebuild"
+        evidence = hosted.reviewed_evidence(profile)
+        record = hosted.build_record(evidence, guest_profile=profile)
+        target = {"GOOS": "linux", "GOARCH": "arm64"}
+        hosted.verify_build_record(record, record["binary"], target=target, guest_profile=profile)
+        self.assertEqual(record["example_sha256"], prover_build.example_sha256())
+        with self.assertRaisesRegex(ValueError, "does not support the selected guest profile"):
+            hosted.verify_build_record(record, record["binary"], target=target, guest_profile="archived")
+
     def test_refuses_a_historical_producer_for_linux_rebuild(self):
         receipt = hosted.build_record(hosted.reviewed_evidence())
         with self.assertRaisesRegex(ValueError, "does not support the selected guest profile"):
