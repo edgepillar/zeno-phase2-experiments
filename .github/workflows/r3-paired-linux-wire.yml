@@ -1,0 +1,178 @@
+name: Paired Linux Go and TypeScript R3 wire benchmark
+
+'on':
+  push:
+    branches: [qualification/r3-paired-linux-wire]
+
+permissions:
+  contents: read
+
+jobs:
+  paired:
+    name: Verify and measure both R3 implementations on Linux amd64
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      GOWORK: 'off'
+      GOTOOLCHAIN: local
+      CGO_ENABLED: '0'
+      LC_ALL: C
+      COMPANION_SHA: 90bdcd1aa818411c6f5afdf74a8c6e0b4a8045e1
+      GO_SOURCE_SHA: 2835c436b197fece5c76adf4ba8dc1decca2e3ea
+      TS_SOURCE_SHA: 75cd2565bd388c1df6b441bfcc1670e8da483c77
+    steps:
+      - name: Check out the companion harness
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: 90bdcd1aa818411c6f5afdf74a8c6e0b4a8045e1
+          path: companion
+          persist-credentials: false
+      - name: Check out the public Go reference
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: digitalSloth/go-zenon
+          ref: 2835c436b197fece5c76adf4ba8dc1decca2e3ea
+          path: reference-go
+          persist-credentials: false
+      - name: Check out the public TypeScript reference
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: digitalSloth/znn-typescript-sdk
+          ref: 75cd2565bd388c1df6b441bfcc1670e8da483c77
+          path: reference-ts
+          persist-credentials: false
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5
+        with:
+          go-version: '1.25.14'
+          cache: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '26.5.0'
+      - name: Verify source and runtime pins
+        shell: bash
+        run: |
+          test "$(git -C companion rev-parse HEAD)" = "$COMPANION_SHA"
+          test "$(git -C reference-go rev-parse HEAD)" = "$GO_SOURCE_SHA"
+          test "$(git -C reference-ts rev-parse HEAD)" = "$TS_SOURCE_SHA"
+          test "$(git -C reference-go rev-parse HEAD^{tree})" = f89d645c7f5be85dfe10dc7a510d80df7965d22f
+          test "$(git -C reference-ts rev-parse HEAD^{tree})" = 979909443a43fc08bf59c07b59559c85ecb0765c
+          test "$(go env GOVERSION)" = go1.25.14
+          test "$(go env GOHOSTOS)/$(go env GOHOSTARCH)" = linux/amd64
+          test "$(node --version)" = v26.5.0
+          cpu="$(python3 -B -c 'import os; print(min(os.sched_getaffinity(0)))')"
+          evidence="$RUNNER_TEMP/r3-paired"
+          mkdir -m 700 "$evidence"
+          printf 'PAIRED_CPU=%s\nR3_RESULT=%s\n' "$cpu" "$evidence" >> "$GITHUB_ENV"
+          printf 'R3_RUNNER %s %s %s\n' "$(go env GOVERSION)" "$(node --version)" "$(uname -sm)"
+      - name: Prove Go and TypeScript encoding parity
+        shell: bash
+        run: |
+          bench="$GITHUB_WORKSPACE/companion/research/proving/r3-smt-bench"
+          (
+            cd reference-go
+            go test -mod=readonly -count=1 -json -run '^Test(Phase3Model|V1MixedNeighborOpenings|MixedNeighborOpenings|PrehashedCheckpointReplay|PrehashedNodeProjection)$' \
+              "$bench/smt_bench_test.go"
+          ) > "$R3_RESULT/go-suite.jsonl"
+          go test -count=1 -json "$bench/leaf_openings_test.go" > "$R3_RESULT/go-openings.jsonl"
+          node --test --test-reporter=tap "$bench/leaf-openings.test.mts" > "$R3_RESULT/node-openings.tap"
+          (
+            cd reference-ts
+            npm ci --ignore-scripts --no-audit --no-fund
+            node_modules/.bin/esbuild src/state/smt.ts --bundle --format=esm --platform=node \
+              --outfile="$R3_RESULT/sdk-smt.mjs"
+          )
+          taskset -c "$PAIRED_CPU" node "$bench/smt-bench.mts" "$GITHUB_WORKSPACE/reference-ts" \
+            "$R3_RESULT/sdk-smt.mjs" --wire-timings-only > "$R3_RESULT/node-wire.txt"
+      - name: Measure Go wire verification on the same CPU
+        shell: bash
+        working-directory: reference-go
+        run: |
+          bench="$GITHUB_WORKSPACE/companion/research/proving/r3-smt-bench"
+          GOMAXPROCS=1 taskset -c "$PAIRED_CPU" go test -mod=readonly -run '^$' \
+            -bench '^BenchmarkMixedWireVerification$' -benchtime=180ms -count=5 -cpu=1 -benchmem \
+            "$bench/smt_bench_test.go" > "$R3_RESULT/go-wire.txt"
+      - name: Check and record the matched results
+        shell: bash
+        run: |
+          python3 -B - <<'PYCODE'
+          from collections import defaultdict
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import statistics
+
+          out = Path(os.environ["R3_RESULT"])
+          markers = ("SMT_MIXED", "SMT_MIXED_ENCODED", "SMT_MIXED_V1_ABSENCE", "SMT_MIXED_V1_MEMBERSHIP")
+
+          def fingerprints(raw):
+              matched = defaultdict(list)
+              for line in raw.splitlines():
+                  tag, _, row = line.partition(" ")
+                  if tag in markers:
+                      matched[tag].append(json.loads(row))
+              assert set(matched) == set(markers)
+              assert [len(matched[tag]) for tag in markers] == [2, 2, 1, 1]
+              return {tag: sorted(rows, key=lambda row: row.get("profile", "")) for tag, rows in matched.items()}
+
+          go = [json.loads(line) for line in (out / "go-suite.jsonl").read_text().splitlines()]
+          opens = [json.loads(line) for line in (out / "go-openings.jsonl").read_text().splitlines()]
+          assert all(row["Action"] not in {"fail", "skip"} for row in go + opens)
+          go_output = "".join(row.get("Output", "") for row in go)
+          ts_output = (out / "node-wire.txt").read_text()
+          series = fingerprints(go_output)
+          ts_series = fingerprints(ts_output)
+          for tag in ("SMT_MIXED", "SMT_MIXED_ENCODED"):
+              assert series[tag] == ts_series[tag], tag
+          for tag in ("SMT_MIXED_V1_ABSENCE", "SMT_MIXED_V1_MEMBERSHIP"):
+              fields = ("root", "openings", "proof_bytes", "proof_sha256")
+              for field in fields:
+                  go_row, node_row = series[tag][0], ts_series[tag][0]
+                  assert go_row[field] == node_row[field], (tag, field)
+              assert series[tag][0]["fold"] == ts_series[tag][0]["fold"], tag
+          go_samples = defaultdict(list)
+          for line in (out / "go-wire.txt").read_text().splitlines():
+              match = re.fullmatch(r"BenchmarkMixedWireVerification/(\S+)\s+\d+\s+([\d.]+)\s+ns/op.*", line)
+              if match:
+                  go_samples[match[1].removesuffix("-1")].append(float(match[2]))
+          node_samples = defaultdict(list)
+          for line in ts_output.splitlines():
+              if line.startswith("TIMING_DATA "):
+                  row = json.loads(line.partition(" ")[2])
+                  node_samples[row["workload"] + "/" + row["profile"]].append(row)
+          assert set(go_samples) == set(node_samples) and len(go_samples) == 6
+          assert all(len(items) == 5 for items in (*go_samples.values(), *node_samples.values()))
+          tap = (out / "node-openings.tap").read_text()
+          node_count = {k:int(v) for k,v in re.findall(r"(?m)^# (tests|pass|fail|skipped) (\d+)$", tap)}
+          assert node_count.get("pass") == node_count.get("tests") and not node_count.get("fail") and not node_count.get("skipped")
+
+          def go_counts(events):
+              passed = [row["Test"] for row in events if row["Action"] == "pass" and "Test" in row]
+              return {"tests":sum("/" not in t for t in passed), "subtests":sum("/" in t for t in passed)}
+
+          record = {"reference_go":os.environ["GO_SOURCE_SHA"], "reference_ts":os.environ["TS_SOURCE_SHA"],
+                    "companion":os.environ["COMPANION_SHA"], "go_tests":go_counts(go),
+                    "go_opening_tests":go_counts(opens), "node_opening_tests":node_count,
+                    "matched_proof_streams":series, "go_median_ns_per_batch":
+                    {key:statistics.median(items) for key,items in go_samples.items()},
+                    "go_samples_ns_per_batch":dict(go_samples), "node_timing_samples":dict(node_samples),
+                    "raw_sha256":{name:hashlib.sha256((out / name).read_bytes()).hexdigest() for name in
+                                  ("go-suite.jsonl", "go-openings.jsonl", "node-openings.tap", "go-wire.txt", "node-wire.txt")}}
+          (out / "paired-results.json").write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
+          print("R3_PAIRED_COMPLETE " + json.dumps(record, sort_keys=True))
+          PYCODE
+      - name: Retain the bounded public benchmark logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r3-paired-linux-wire-${{ github.run_attempt }}
+          path: |
+            ${{ env.R3_RESULT }}/go-suite.jsonl
+            ${{ env.R3_RESULT }}/go-openings.jsonl
+            ${{ env.R3_RESULT }}/node-openings.tap
+            ${{ env.R3_RESULT }}/go-wire.txt
+            ${{ env.R3_RESULT }}/node-wire.txt
+            ${{ env.R3_RESULT }}/paired-results.json
+          if-no-files-found: ignore
+          retention-days: 1
