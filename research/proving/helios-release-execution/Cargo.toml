@@ -1,0 +1,13 @@
+[package]
+name = "zeno-helios-release-execution"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "helios-release-execution"
+path = "main.rs"
+
+[dependencies]
+sp1-core-executor = "=6.8.1"
+sp1-primitives = "=6.8.1"
