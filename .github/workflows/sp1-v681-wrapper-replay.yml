@@ -1,0 +1,426 @@
+name: Verify the published proof with SP1 v6.8.1
+
+'on':
+  push:
+    branches: [qualification/sp1-v681-wrapper-replay]
+
+permissions:
+  contents: read
+
+jobs:
+  node:
+    name: Node regressions and Phase 1 vectors
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    steps:
+      - name: Check out the test revision
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Authenticate the released SP1 test inputs
+        shell: bash
+        run: |
+          inputs="$(mktemp -d "$RUNNER_TEMP/published-proof.XXXXXX")"
+          curl --fail --silent --show-error --proto '=https' --max-time 30 --max-filesize 2128 \
+            'https://raw.githubusercontent.com/AbdelStark/verifiable-inference-ethereum/79e53c451c8db1acbd82dd22bab19cdd3a36a8d7/contracts/fixtures/tinyllama.plonk.json' \
+            --output "$inputs/proof.json"
+          curl --fail --silent --show-error --proto '=https' --max-time 30 --max-filesize 34368 \
+            'https://raw.githubusercontent.com/succinctlabs/sp1/d454975ac7c1126097e36eceda9bce2cb9899da4/crates/verifier/vk-artifacts/plonk_vk.bin' \
+            --output "$inputs/plonk_vk.bin"
+          (
+            cd "$inputs"
+            sha256sum --check <<'CHECKSUMS'
+          e27f39ff21309ab408ab7a094c40d0ec0d286baa60c279d16302d1c9e1cb3d16  proof.json
+          5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac  plonk_vk.bin
+          CHECKSUMS
+          )
+          printf 'SP1_PLONK_FIXTURE=%s\nSP1_PLONK_KEY=%s\n' "$inputs/proof.json" "$inputs/plonk_vk.bin" >> "$GITHUB_ENV"
+      - name: Install pinned Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '26.5.0'
+      - name: Install pinned Go for the R6 PRNG reference
+        uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5
+        with:
+          go-version: '1.25.14'
+          cache: false
+      - name: Locate the pinned Go random source
+        shell: bash
+        run: |
+          printf 'GO_RAND_SOURCE=%s/src/math/rand/rng.go\n' "$(go env GOROOT)" >> "$GITHUB_ENV"
+      - name: Run the complete standalone Node suites
+        shell: bash
+        run: |
+          mapfile -t files < <(find . -name '*.test.mts' -type f | sort)
+          node --test --test-reporter=tap "${files[@]}" \
+            research/proving/sp1-plonk/circuit-archive.test.mjs research/proving/sp1-plonk/test-statement.mjs
+      - name: Authenticate and verify the pinned Phase 1 vectors
+        shell: bash
+        run: |
+          vectors="$RUNNER_TEMP/smt-v1-test-vectors.json"
+          curl --fail --silent --show-error --proto '=https' --max-time 30 --max-filesize 41255 \
+            'https://raw.githubusercontent.com/Zeno-L2/zeno-docs/d74ba1fc4b01583af0daf33a2dedfc84ea2b9419/artifacts/smt-v1-test-vectors.json' \
+            --output "$vectors"
+          printf '%s  %s\n' d57aa52a683b2b768de16e6212058af9079125aca54feb2fdf007e9ba8c5568f "$vectors" | sha256sum --check
+          node research/proving/verify-v1-positive-vectors.mjs < "$vectors"
+
+  python:
+    name: Python harness regressions
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    steps:
+      - name: Check out the test revision
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Run the complete public Python harness suites
+        shell: bash
+        working-directory: research/proving/sp1-plonk
+        run: |
+          python3 -B - <<'PY'
+          import importlib.util
+          import json
+          import sys
+          import unittest
+          from pathlib import Path
+
+          totals = {}
+          for filename in sorted(Path.cwd().glob("test-*.py")):
+              spec = importlib.util.spec_from_file_location(filename.stem.replace("-", "_"), filename)
+              module = importlib.util.module_from_spec(spec)
+              sys.modules[spec.name] = module
+              spec.loader.exec_module(module)
+              tests = unittest.defaultTestLoader.loadTestsFromModule(module)
+              print("PYTHON_SUITE " + filename.name, flush=True)
+              result = unittest.TextTestRunner().run(tests)
+              totals[filename.name] = {
+                  "tests": result.testsRun, "errors": len(result.errors), "fail": len(result.failures),
+                  "skipped": len(result.skipped),
+              }
+          print("PYTHON_TOTALS " + json.dumps(totals, sort_keys=True), flush=True)
+          assert len(totals) and all(row["tests"] and not (row["errors"] or row["fail"] or row["skipped"])
+                                     for row in totals.values())
+          PY
+
+  go:
+    name: Go release tests · ${{ matrix.modfile }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        modfile: [go.mod, sp1.mod]
+    env:
+      GOWORK: 'off'
+      GOTOOLCHAIN: local
+      CGO_ENABLED: '0'
+      MODFILE: ${{ matrix.modfile }}
+    steps:
+      - name: Check out the test revision
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Authenticate the released SP1 test inputs
+        shell: bash
+        run: |
+          inputs="$(mktemp -d "$RUNNER_TEMP/published-proof.XXXXXX")"
+          curl --fail --silent --show-error --proto '=https' --max-time 30 --max-filesize 2128 \
+            'https://raw.githubusercontent.com/AbdelStark/verifiable-inference-ethereum/79e53c451c8db1acbd82dd22bab19cdd3a36a8d7/contracts/fixtures/tinyllama.plonk.json' \
+            --output "$inputs/proof.json"
+          curl --fail --silent --show-error --proto '=https' --max-time 30 --max-filesize 34368 \
+            'https://raw.githubusercontent.com/succinctlabs/sp1/d454975ac7c1126097e36eceda9bce2cb9899da4/crates/verifier/vk-artifacts/plonk_vk.bin' \
+            --output "$inputs/plonk_vk.bin"
+          (
+            cd "$inputs"
+            sha256sum --check <<'CHECKSUMS'
+          e27f39ff21309ab408ab7a094c40d0ec0d286baa60c279d16302d1c9e1cb3d16  proof.json
+          5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac  plonk_vk.bin
+          CHECKSUMS
+          )
+          printf 'SP1_PLONK_FIXTURE=%s\nSP1_PLONK_KEY=%s\n' "$inputs/proof.json" "$inputs/plonk_vk.bin" >> "$GITHUB_ENV"
+      - name: Install pinned Go
+        uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5
+        with:
+          go-version: '1.25.14'
+          cache: false
+      - name: Run the locked module and positive fixture tests
+        shell: bash
+        working-directory: research/proving/sp1-plonk
+        run: |
+          go test -mod=readonly -modfile="$MODFILE" -count=1 -json ./... > "$RUNNER_TEMP/module.jsonl"
+          go test -mod=readonly -modfile="$MODFILE" -count=1 -json \
+            -tags sp1_prepared_proof -run '^TestPublishedProof$' . > "$RUNNER_TEMP/tagged.jsonl"
+          python3 - "$RUNNER_TEMP/module.jsonl" "$RUNNER_TEMP/tagged.jsonl" <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+
+          for label, path in zip(("module", "tagged"), sys.argv[1:], strict=True):
+              rows = [json.loads(line) for line in Path(path).read_text().splitlines()]
+              assert len(rows) and not any(row["Action"] in {"fail", "skip"} for row in rows)
+              outcomes = [row for row in rows if row["Action"] == "pass"]
+              tests = [row["Test"] for row in outcomes if "Test" in row]
+              report = {"top": sum("/" not in test for test in tests),
+                        "sub": sum("/" in test for test in tests), "packages": len(outcomes) - len(tests)}
+              print(label, json.dumps(report), flush=True)
+          PY
+
+  r9:
+    name: R9 Go and Rust shared vectors
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GOWORK: 'off'
+      GOTOOLCHAIN: local
+      CGO_ENABLED: '0'
+    steps:
+      - name: Check out the test revision
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Install pinned Go
+        uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5
+        with:
+          go-version: '1.25.14'
+          cache: false
+      - name: Verify the retained claim and run both reference suites
+        working-directory: research/proving/settlement-claim
+        shell: bash
+        run: |
+          python3 -B - <<'PY'
+          import hashlib
+          from pathlib import Path
+
+          words = Path("testdata/admission-prefix-v1.hex").read_text().split()
+          lengths = [len(bytes.fromhex(word)) for word in words]
+          assert len(words) == 17 and lengths[::2] == [32] * 9
+          claim = bytes.fromhex(Path("testdata/admission-claim-v1.hex").read_text())
+          digest = hashlib.sha256(claim).hexdigest()
+          assert len(claim) == 732 and digest == "bd2dbb4cf190ca592231f72daee7a77877caa07e00e65f080d2e931a6d644221"
+          first = int.from_bytes(claim[191:199], "big")
+          last = int.from_bytes(claim[199:207], "big")
+          assert (first, last) == (11, 14)
+          print(f"R9_CLAIM {len(claim)} {digest} {first} {last}", flush=True)
+          PY
+          go test -mod=readonly -count=1 -json ./... > "$RUNNER_TEMP/r9-go.jsonl"
+          python3 -B - "$RUNNER_TEMP/r9-go.jsonl" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          rows = [json.loads(line) for line in Path(sys.argv[1]).read_text().splitlines()]
+          assert not any(row["Action"] in {"fail", "skip"} for row in rows)
+          passed = [row["Test"] for row in rows if row["Action"] == "pass" and "Test" in row]
+          required = {"TestAdmissionPrefixSharedVector", "TestAggregateU256Bound",
+                      "TestRangeAndAssetBounds", "TestReplayClaimFromRetainedEndpoint", "TestSharedClaimVector"}
+          assert required.issubset(passed)
+          messages = [row["Output"].strip() for row in rows
+                      if "reconstructed claim 732 bytes SHA-256" in row.get("Output", "")]
+          assert len(messages) == 1 and messages[0].endswith("bd2dbb4cf190ca592231f72daee7a77877caa07e00e65f080d2e931a6d644221")
+          print("R9_GO_TESTS " + json.dumps(sorted(passed)), flush=True)
+          PY
+          rustup toolchain install 1.90.0 --profile minimal
+          cargo +1.90.0 test --locked --lib
+
+  r3:
+    name: R3 Go SMT regressions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GOWORK: 'off'
+      GOTOOLCHAIN: local
+      CGO_ENABLED: '0'
+    steps:
+      - name: Check out the experiments
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          path: experiments
+          persist-credentials: false
+      - name: Check out the pinned Go node reference
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: digitalSloth/go-zenon
+          ref: 2835c436b197fece5c76adf4ba8dc1decca2e3ea
+          path: reference-go
+          persist-credentials: false
+      - name: Install pinned Go
+        uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5
+        with:
+          go-version: '1.25.14'
+          cache: false
+      - name: Test SMT and checkpoint conformance
+        working-directory: reference-go
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = 2835c436b197fece5c76adf4ba8dc1decca2e3ea
+          bench="$GITHUB_WORKSPACE/experiments/research/proving/r3-smt-bench"
+          go test -mod=readonly -count=1 -json \
+            "$bench/smt_bench_test.go" "$bench/leaf_openings_test.go" \
+            "$bench/checkpoint_reopen_test.go" "$bench/signed_checkpoint_test.go" |
+            tee "$RUNNER_TEMP/r3-go.jsonl"
+          python3 -B - "$RUNNER_TEMP/r3-go.jsonl" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          rows = [json.loads(line) for line in Path(sys.argv[1]).read_text().splitlines()]
+          assert rows and not any(row["Action"] in {"fail", "skip"} for row in rows)
+          passed = [row["Test"] for row in rows if row["Action"] == "pass" and "Test" in row]
+          required = {"TestPhase3Model", "TestPrehashedDiskRestart", "TestSignedCheckpoint",
+                      "TestPrehashedCheckpointReplay", "TestV1MixedNeighborOpenings", "TestMixedNeighborOpenings"}
+          assert required.issubset(passed)
+          print("R3_GO_TESTS " + json.dumps({
+              "top": sum("/" not in name for name in passed),
+              "sub": sum("/" in name for name in passed),
+          }), flush=True)
+          PY
+
+  helios:
+    name: SP1 v6.8.1 wrapper and verifier guest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CARGO_BUILD_JOBS: '3'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - name: Check out the experiments
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          path: experiments
+          persist-credentials: false
+      - name: Check out the pinned Helios release
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: succinctlabs/sp1-helios
+          ref: 0dd8749f1e6c2c2302cd92931f8af63a6330af08
+          path: helios
+          persist-credentials: false
+      - name: Check out the pinned SP1 source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: succinctlabs/sp1
+          ref: c84ada1ed5911f28c4d3c9d0ed2f9e6cd7edb824
+          path: sp1-upstream
+          persist-credentials: false
+      - name: Check the original proof and the two release keys
+        working-directory: sp1-upstream
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = c84ada1ed5911f28c4d3c9d0ed2f9e6cd7edb824
+          mkdir "$RUNNER_TEMP/wrapper-fixture"
+          fixture="$RUNNER_TEMP/wrapper-fixture"
+          curl --fail --silent --show-error --proto '=https' --max-time 30 --max-filesize 2128 \
+            'https://raw.githubusercontent.com/AbdelStark/verifiable-inference-ethereum/79e53c451c8db1acbd82dd22bab19cdd3a36a8d7/contracts/fixtures/tinyllama.plonk.json' \
+            --output "$fixture/proof.json"
+          curl --fail --silent --show-error --proto '=https' --max-time 30 --max-filesize 34368 \
+            'https://raw.githubusercontent.com/succinctlabs/sp1/d454975ac7c1126097e36eceda9bce2cb9899da4/crates/verifier/vk-artifacts/plonk_vk.bin' \
+            --output "$fixture/v610-plonk-vk.bin"
+          cmp "$fixture/v610-plonk-vk.bin" crates/verifier/vk-artifacts/plonk_vk.bin
+          install -m 0644 crates/verifier/vk-artifacts/plonk_vk.bin "$fixture/v681-plonk-vk.bin"
+          printf '%s  %s\n' \
+            e27f39ff21309ab408ab7a094c40d0ec0d286baa60c279d16302d1c9e1cb3d16 "$fixture/proof.json" \
+            5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac "$fixture/v681-plonk-vk.bin" \
+            df454e19bd8bfed9d35c14ffb27393d35d16a0974ac119d48686e9702c734cc5 crates/verifier/guest-verify-programs/Cargo.lock | sha256sum --check
+          python3 -B - "$fixture" <<'PY'
+          import json
+          import re
+          import sys
+          from pathlib import Path
+
+          directory = Path(sys.argv[1])
+          fixture = json.loads((directory / "proof.json").read_bytes())
+          assert re.fullmatch(r"0x[0-9a-f]{64}", fixture["programVKey"])
+          assert re.fullmatch(r"0x[0-9a-f]{64}", fixture["publicValues"])
+          assert re.fullmatch(r"0x[0-9a-f]{1928}", fixture["proofBytes"])
+          (directory / "program-key.txt").write_text(fixture["programVKey"])
+          (directory / "public-values.bin").write_bytes(bytes.fromhex(fixture["publicValues"][2:]))
+          (directory / "wrapped-proof.bin").write_bytes(bytes.fromhex(fixture["proofBytes"][2:]))
+          PY
+      - name: Verify the Helios SDK dependency lock and prepare the host toolchain
+        working-directory: helios
+        shell: bash
+        run: |
+          printf '%s  %s\n' 1a2ad48cb2e6554121ceaf6350c24d93724141fff00184ee72c042e1ab11274f Cargo.lock | sha256sum --check
+          rustup toolchain install 1.96.0 --profile minimal
+      - name: Build the unmodified SP1 v6.8.1 verifier guest
+        working-directory: sp1-upstream/crates/verifier/guest-verify-programs
+        env:
+          SP1_DOCKER_IMAGE: ghcr.io/succinctlabs/sp1@sha256:2ddd7c1d74be98be628e5e58f9b177a739eb3e7c0a6b8f7b97b358682cb4677b
+        shell: bash
+        run: |
+          archive="$RUNNER_TEMP/cargo-prove.tar.gz"
+          curl --fail --silent --show-error --location --proto '=https' --max-time 120 --max-filesize 21053919 \
+            'https://github.com/succinctlabs/sp1/releases/download/v6.8.1/cargo_prove_v6.8.1_linux_amd64.tar.gz' \
+            --output "$archive"
+          printf '%s  %s\n' 0c120463d00d2aaebbacdbae4b965ac7b12b88f6ae87411b1e388ff32e6782a7 "$archive" | sha256sum --check
+          python3 -B - "$archive" "$RUNNER_TEMP/cargo-prove" <<'PY'
+          import shutil
+          import sys
+          import tarfile
+          from pathlib import Path, PurePosixPath
+
+          with tarfile.open(sys.argv[1], "r:gz") as archive:
+              binaries = [item for item in archive.getmembers()
+                          if item.isfile() and PurePosixPath(item.name).name == "cargo-prove"]
+              assert len(binaries) == 1 and 1024 <= binaries[0].size <= 128 << 20
+              with archive.extractfile(binaries[0]) as source, Path(sys.argv[2]).open("xb") as executable:
+                  shutil.copyfileobj(source, executable)
+          Path(sys.argv[2]).chmod(0o700)
+          PY
+          "$RUNNER_TEMP/cargo-prove" prove --version
+          docker pull "$SP1_DOCKER_IMAGE"
+          "$RUNNER_TEMP/cargo-prove" prove build --docker --tag v6.8.1 --locked \
+            --workspace-directory ../../.. --output-directory ../../../zeno-verifier-elf --binaries plonk_verify
+          git diff --exit-code -- Cargo.lock src/plonk_verify.rs
+          sha256sum ../../../zeno-verifier-elf/plonk_verify
+      - name: Resolve the executor from the release dependency lock
+        shell: bash
+        run: |
+          mkdir "$RUNNER_TEMP/helios-core"
+          harness="$GITHUB_WORKSPACE/experiments/research/proving/sp1-plonk/v681-wrapper-replay"
+          install -m 0644 "$harness/Cargo.toml" "$harness/main.rs" "$RUNNER_TEMP/helios-core/"
+          install -m 0644 "$GITHUB_WORKSPACE/helios/Cargo.lock" "$RUNNER_TEMP/helios-core/Cargo.lock"
+          cd "$RUNNER_TEMP/helios-core"
+          python3 -B - "$GITHUB_WORKSPACE/helios/Cargo.toml" <<'PY'
+          import sys
+          import tomllib
+          from pathlib import Path
+
+          release = Path(sys.argv[1]).read_text()
+          patches = tomllib.loads(release)["patch"]["crates-io"]
+          header = "[patch.crates-io]"
+          assert release.count(header) == 1 and {"sha2-v0-10-9", "tiny-keccak"}.issubset(patches)
+          manifest = Path("Cargo.toml")
+          updated = manifest.read_text() + "\n" + header + release.split(header, 1)[1]
+          assert tomllib.loads(updated)["patch"]["crates-io"] == patches
+          manifest.write_text(updated)
+          PY
+          cargo +1.96.0 metadata --format-version 1 > /dev/null
+          python3 -B - "$GITHUB_WORKSPACE/helios/Cargo.lock" Cargo.lock <<'PY'
+          import hashlib
+          import json
+          import sys
+          import tomllib
+          from pathlib import Path
+
+          def packages(path):
+              return {tuple(row.get(key) for key in ("name", "version", "source", "checksum"))
+                      for row in tomllib.loads(Path(path).read_text())["package"]}
+
+          released = packages(sys.argv[1])
+          selected = {row for row in packages(sys.argv[2]) if row[0] != "zeno-sp1-v681-wrapper-replay"}
+          unmatched = sorted(f"{row[0]} {row[1]}" for row in selected - released)
+          assert selected and not unmatched, unmatched
+          for expected in ("sp1-primitives", "sp1-core-executor"):
+              assert any(name == expected and version == "6.8.1" for name, version, _, _ in selected)
+          print("R7_MINIMAL_LOCK " + json.dumps({
+              "packages": len(selected),
+              "sha256": hashlib.sha256(Path(sys.argv[2]).read_bytes()).hexdigest(),
+          }), flush=True)
+          PY
+      - name: Verify the published proof on the host and in the SP1 guest
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/helios-core"
+          cargo +1.96.0 run --locked -- "$RUNNER_TEMP/wrapper-fixture" "$GITHUB_WORKSPACE/sp1-upstream/zeno-verifier-elf/plonk_verify"
