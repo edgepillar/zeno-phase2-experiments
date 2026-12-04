@@ -41,6 +41,12 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "requires the pinned Linux-rebuilt ELF and bound fixture"]
+    fn linux_checkpoint_tail_commits_expected_public_values() {
+        check_checkpoint_tail("linux-rebuild", "ZENO_LINUX_CHECKPOINT");
+    }
+
+    #[test]
     #[ignore = "requires the pinned relocatable ELF and bound fixture"]
     fn relocatable_checkpoint_tail_commits_expected_public_values() {
         check_checkpoint_tail("relocatable", "ZENO_RELOCATABLE");
