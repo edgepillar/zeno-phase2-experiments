@@ -6,6 +6,7 @@ import unittest
 from unittest.mock import patch
 
 import hosted_prover as hosted
+from hosted_fixture import fixture_archive_pins
 import proof_run
 import prover_build
 
@@ -71,6 +72,14 @@ class HostedIntakeTests(unittest.TestCase):
             proof_run.build_metadata_from_log("prover", mislabeled)
         with self.assertRaisesRegex(ValueError, "one completed build record"):
             proof_run.build_metadata_from_log("prover", hosted_line + mislabeled)
+
+    def test_pins_the_transferred_checkpoint_inputs(self):
+        archive, members = fixture_archive_pins()
+        self.assertEqual(archive["artifact_id"], 15789194517)
+        self.assertEqual(members["candidate.elf"], proof_run.guest_elf_pin("linux-rebuild"))
+        for kind, pin in proof_run.LINUX_REBUILD_INPUT_PINS.items():
+            self.assertEqual(members[f"linux.{kind}"], pin)
+        self.assertEqual(members["program.key"]["bytes"], 64)
 
     def test_capture_requires_owned_storage(self):
         with patch.dict(os.environ, {"SPV_TASK_SCRATCH": ""}):

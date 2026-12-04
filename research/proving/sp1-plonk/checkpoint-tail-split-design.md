@@ -130,6 +130,28 @@ and input pins intact.
 
 Native proof compression and PLONK wrapping for this profile remain open.
 
+### Check the hosted checkpoint inputs
+
+Use the [pinned input archive](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47237077256/artifacts/15789194517)
+for either native host architecture. It contains the verified Linux
+arm64 guest ELF, bound witness, expected public claim, masked digest and
+program key. The archive has SHA-256
+`cde17b14229d5cda9d4490b73634b7208495a296714d49433ddfc0b7dfe699c8`.
+On a runner that uses managed storage, import the archive using its
+pinned artifact and run IDs. Check the archive before extracting any
+inputs.
+
+```sh
+python3 -B hosted_fixture.py "$FIXTURE_ZIP"
+```
+
+The command checks the full archive, each input fingerprint, the
+program key in the witness and public claim, and the masked public
+digest. It prints a receipt and leaves the input archive untouched.
+If the hosted download expires, use the fixed-path arm64 build and
+fixture binding procedure above. Retained bytes remain usable against
+the same receipt.
+
 ### Direct invocation
 
 For direct invocation, set `PROVER` to the executable for the
