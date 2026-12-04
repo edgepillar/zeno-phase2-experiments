@@ -1,0 +1,48 @@
+name: Check the R7 local prover against the pinned SDK
+
+'on':
+  push:
+    branches: [qualification/r7-local-producer]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Type-check the local R7 producer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      SP1_SKIP_PROGRAM_BUILD: 'true'
+      CARGO_BUILD_JOBS: '3'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          path: experiments
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: succinctlabs/sp1-helios
+          ref: 0dd8749f1e6c2c2302cd92931f8af63a6330af08
+          persist-credentials: false
+          path: helios
+      - name: Check the upstream lock and stage the producer
+        working-directory: helios
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = 0dd8749f1e6c2c2302cd92931f8af63a6330af08
+          printf '%s  %s\n' 1a2ad48cb2e6554121ceaf6350c24d93724141fff00184ee72c042e1ab11274f Cargo.lock | sha256sum --check
+          install -D -m 0644 "$GITHUB_WORKSPACE/experiments/research/proving/helios-release-execution/r7_prove_fixture.rs" script/examples/r7_prove_fixture.rs
+          install -m 0644 "$GITHUB_WORKSPACE/experiments/research/proving/sp1-plonk/v681-wrapper-replay/helios-frames.txt" script/examples/helios-frames.txt
+          sha256sum script/examples/r7_prove_fixture.rs script/examples/helios-frames.txt
+      - name: Check the producer against the released SDK
+        working-directory: helios
+        shell: bash
+        run: |
+          rustup toolchain install 1.96.0 --profile minimal
+          cargo +1.96.0 check --locked -p sp1-helios-script --example r7_prove_fixture
+          git diff --exit-code -- Cargo.lock elf
+          printf 'R7_PRODUCER_TYPECHECK_OK SP1-SDK=6.8.1\n'
