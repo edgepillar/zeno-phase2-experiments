@@ -30,14 +30,16 @@ with SP1 SDK 6.8.1. See the [qualification record](local-producer-results.json).
 
 Install the pinned Protocol Buffers compiler using the
 [qualification workflow](../../../.github/workflows/r7-local-producer.yml).
-The [Linux amd64 release executable](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47314720882/artifacts/15831576766) is available through
-2027-01-03. The [linked build record](linked-producer-results.json)
-pins the binary and ZIP SHA-256 values. After verifying the extracted
-binary, set its executable permission and set R7_PRODUCER_BIN to its
-location. A second Ubuntu 24.04 runner downloaded the archive by ID,
-matched the binary SHA-256 and repeated the four read-only checks.
-The highest referenced glibc symbol version is 2.39.
-[Download verification](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47316971036)
+The [Linux amd64 split-producer executable](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47318087335/artifacts/15832654609)
+is available through 2027-01-03. The
+[linked build record](split-producer-results.json) pins the binary and
+ZIP SHA-256 values. Verify the extracted binary, set its executable
+permission and set R7_PRODUCER_BIN to its location. The build passed two
+handoff unit tests. A second Ubuntu 24.04 runner checked the downloaded
+binary and verified all four fixture selections. The highest referenced
+glibc symbol version is 2.39. The
+[earlier single-command build](linked-producer-results.json) has its own record.
+[Download verification](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47320611522)
 
 For a source build, follow the steps below. The
 [linked producer workflow](../../../.github/workflows/r7-local-producer.yml)
@@ -49,7 +51,10 @@ checkout at 0dd8749f1e6c2c2302cd92931f8af63a6330af08. Set SPV_TASK_SCRATCH
 and TMPDIR to the owned job scratch before building.
 
     cd "$R7_HELIOS"
+    git apply --check "$R7_EXPERIMENTS/research/proving/helios-release-execution/r7-split-sdk.patch"
+    git apply "$R7_EXPERIMENTS/research/proving/helios-release-execution/r7-split-sdk.patch"
     install -D -m 0644 "$R7_EXPERIMENTS/research/proving/helios-release-execution/r7_prove_fixture.rs" script/examples/r7_prove_fixture.rs
+    install -D -m 0644 "$R7_EXPERIMENTS/research/proving/helios-release-execution/r7_split_proof.rs" script/examples/r7_modules/r7_split_proof.rs
     install -m 0644 "$R7_EXPERIMENTS/research/proving/sp1-plonk/v681-wrapper-replay/helios-frames.txt" script/examples/helios-frames.txt
     CARGO_TARGET_DIR="$SPV_TASK_SCRATCH/r7-cargo-target" SP1_SKIP_PROGRAM_BUILD=true cargo +1.96.0 build --release --locked -p sp1-helios-script --example r7_prove_fixture
     R7_PRODUCER_BIN="$SPV_TASK_SCRATCH/r7-cargo-target/release/examples/r7_prove_fixture"
@@ -81,6 +86,33 @@ the generated PLONK proof and compares the exact public journal before
 writing the 964-byte wrapped proof. Use verifier.elf with the
 [Helios proof replay command](../sp1-plonk/v681-wrapper-replay/helios-replay.md)
 for the separate guest verification step.
+
+## Split Core and PLONK across runners
+
+Use the same fixture label and verified input artifact in both stages.
+On the compression runner, check the Linux allocation before generating
+the compressed proof. This uses the configured 16 CPU and 16 GB minimum
+for entering Core/Compress.
+
+    python3 -B "$R7_EXPERIMENTS/research/proving/sp1-plonk/runner_memory.py" --phase compression &&
+      "$R7_PRODUCER_BIN" --compressed current/execution-header "$R7_INPUTS" "$SPV_TASK_SCRATCH/compressed-proof.bin"
+
+Retain the compressed file and the SHA-256 printed by R7_COMPRESSED_PROOF.
+On the receiving runner, set R7_COMPRESSED_PROOF to the received file and
+R7_BUNDLE_SHA256 to the independently retained digest. The verifier checks the digest, bound program key,
+release version and exact journal before the SDK verifies the proof.
+
+    "$R7_PRODUCER_BIN" --verify-compressed current/execution-header "$R7_INPUTS" "$R7_COMPRESSED_PROOF" "$R7_BUNDLE_SHA256"
+
+For the wrap stage, use the same pinned circuit directory and Gnark image
+as the single-command path. With the PLONK allocation check passed, the
+producer verifies the compressed proof again and runs shrink, wrap and PLONK.
+
+    python3 -B "$R7_EXPERIMENTS/research/proving/sp1-plonk/runner_memory.py" --phase plonk &&
+      "$R7_PRODUCER_BIN" --wrap-compressed current/execution-header "$R7_INPUTS" "$R7_COMPRESSED_PROOF" "$R7_BUNDLE_SHA256" "$SPV_TASK_SCRATCH/wrapped-proof.bin"
+
+Native compression, wrapping and recursive Zeno verification remain
+qualification steps for these fixtures.
 
 ## Upstream source and license notices
 
