@@ -1,0 +1,120 @@
+import assert from "node:assert/strict";
+import { Buffer } from "node:buffer";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+import type { HeliosSourceProfile } from "./helios-source-journal.mts";
+import { encodeHeliosVerifierPolicy, verifyHeliosVerifierReceipt } from "./helios-source-journal.mts";
+
+const hashes = new Map([
+    ["current/execution-header", "52f18b1afe4f644598cb95dbbf09c45a1d705554e8f6651ad3119186b4385eb8"],
+    ["current/light-client", "51906f969b6b090b8c386c5a90d21d7d606804fd3713a1c307941bac9ad4d52b"],
+    ["transition/execution-header", "f09ecdc9991c977b9971a1e1b86053a8acc49fad032d9588fd824d3ef1a6c3d2"],
+    ["transition/light-client", "06336945fd4fbb10e37b766064697721a09c13b644340bd31d4814ed2b34a903"],
+]);
+const fixturePath = new URL("./sp1-plonk/v681-wrapper-replay/helios-frames.txt", import.meta.url);
+const fixtureLines = readFileSync(fixturePath, "utf8").trimEnd().split("\n");
+const forks = ["genesis", "altair", "bellatrix", "capella", "deneb", "electra", "fulu", "gloas"] as const;
+const sha256 = (value: Uint8Array) => createHash("sha256").update(value).digest("hex");
+const registryId = "23".repeat(32);
+const verifier = { registryId, programVKey: "34".repeat(32) };
+const proof = Buffer.from("synthetic authenticated receipt backend");
+
+function readFixture(line: string) {
+    const [label, policyHex, frameHash, frameHex] = line.split(" ");
+    const policy = Buffer.from(policyHex, "hex");
+    const frame = Buffer.from(frameHex, "hex");
+    const digest = hashes.get(label);
+    assert.ok(digest);
+    assert.equal(sha256(policy), digest);
+    assert.equal(sha256(frame), frameHash);
+
+    const profile: HeliosSourceProfile = {
+        genesisValidatorsRoot: policy.toString("hex", 37, 69),
+        forks: Object.fromEntries(forks.map((name, index) => {
+            const offset = 69 + 12 * index;
+            return [name, { epoch: policy.readBigUInt64BE(offset), version: policy.toString("hex", offset + 8, offset + 12) }];
+        })) as HeliosSourceProfile["forks"],
+    };
+    const source = {
+        mode: label.endsWith("/light-client") ? "light-client" as const : "execution-header" as const,
+        programVKey: policy.toString("hex", 5, 37),
+        maxStorageSlots: policy[253],
+        profile,
+    };
+    const checkpoint = {
+        slot: policy.readBigUInt64BE(165),
+        beaconRoot: policy.toString("hex", 173, 205),
+        syncCommitteeRoot: policy.toString("hex", 205, 237),
+    };
+    const window = { earliest: policy.readBigUInt64BE(237), latest: policy.readBigUInt64BE(245) };
+    const receipt = Buffer.concat([Buffer.from("ZHR1"), Buffer.from(digest, "hex"), frame]);
+    return { source, checkpoint, window, receipt, policy, frame, label };
+}
+
+const fixtures = fixtureLines.map(readFixture);
+
+test("R7 encodes the four frozen Rust policies and consumes the matching authenticated receipt layouts", async () => {
+    assert.equal(fixtures.length, hashes.size);
+    assert.equal(new Set(fixtures.map(({ label }) => label)).size, hashes.size);
+    for (const { source, checkpoint, window, receipt, policy, frame } of fixtures) {
+        assert.deepEqual(encodeHeliosVerifierPolicy(source, checkpoint, window), policy);
+        const backends = new Map([[registryId, (key: string, bytes: Uint8Array) => {
+            assert.equal(key, verifier.programVKey);
+            assert.equal(bytes, proof);
+            return receipt;
+        }]]);
+        const result = await verifyHeliosVerifierReceipt(proof, verifier, source, checkpoint, window, backends);
+        assert.equal(result.registryId, registryId);
+        assert.equal(result.expectedCurrentSlot, frame.readBigUInt64BE(133));
+        assert.equal(result.journal.mode, source.mode);
+        assert.deepEqual(result.journal.previous, checkpoint);
+        assert.equal(result.journal.finalized.slot, frame.readBigUInt64BE(141 + 4 * 32 + 24));
+        assert.equal(result.journal.storageSlots.length, 1);
+    }
+});
+
+test("R7 requires the full registered verifier guest identity and successful backend authentication", async () => {
+    const { source, checkpoint, window } = fixtures[0];
+    const rejected = new Map([[registryId, (key: string) => {
+        assert.equal(key, verifier.programVKey);
+        throw new Error("Verifier guest proof rejected");
+    }]]);
+    await assert.rejects(verifyHeliosVerifierReceipt(proof, verifier, source, checkpoint, window, rejected), /proof rejected/);
+    const alternate = { ...verifier, registryId: registryId.slice(0, 8) + "45".repeat(28) };
+    await assert.rejects(verifyHeliosVerifierReceipt(proof, alternate, source, checkpoint, window, rejected), /No backend/);
+    await assert.rejects(verifyHeliosVerifierReceipt(proof, { ...verifier, programVKey: "00".repeat(32) },
+        source, checkpoint, window, rejected), /Empty Helios verifier guest program/);
+});
+
+test("R7 matches the authenticated policy to the selected checkpoint, source and window", async () => {
+    const { source, checkpoint, window, receipt } = fixtures[0];
+    const backend = new Map([[registryId, () => receipt]]);
+    const alternate = { ...source, programVKey: fixtures[1].source.programVKey };
+    await assert.rejects(verifyHeliosVerifierReceipt(proof, verifier, source, fixtures[2].checkpoint, window, backend), /accepted policy/);
+    await assert.rejects(verifyHeliosVerifierReceipt(proof, verifier, alternate, checkpoint, window, backend), /accepted policy/);
+    await assert.rejects(verifyHeliosVerifierReceipt(proof, verifier, source, checkpoint, { ...window, latest: window.latest + 1n }, backend), /accepted policy/);
+    assert.throws(() => encodeHeliosVerifierPolicy({ ...source, maxStorageSlots: 16 }, checkpoint, window), /storage slot limit/);
+});
+
+test("R7 requires canonical receipt framing and a complete source frame", async () => {
+    const { source, checkpoint, window, receipt, frame } = fixtures[0];
+    const read = (publicValues: Uint8Array) => verifyHeliosVerifierReceipt(proof, verifier, source, checkpoint, window,
+        new Map([[registryId, () => publicValues]]));
+    await assert.rejects(read(receipt.subarray(0, 35)), /receipt size/);
+    await assert.rejects(read(Buffer.alloc(36 + 2077)), /receipt size/);
+    await assert.rejects(read(frame), /receipt tag/);
+    await assert.rejects(read(receipt.subarray(0, -1)), /journal length/);
+});
+
+test("R7 retains the selected pre-state across verifier guest authentication", async () => {
+    const { source, checkpoint, window, receipt } = fixtures[0];
+    const accepted = { ...checkpoint };
+    const selectedWindow = { ...window };
+    const result = await verifyHeliosVerifierReceipt(proof, verifier, source, accepted, selectedWindow, new Map([[registryId, () => {
+        accepted.slot += 32n;
+        selectedWindow.latest += 32n;
+        return receipt;
+    }]]));
+    assert.deepEqual(result.journal.previous, checkpoint);
+});

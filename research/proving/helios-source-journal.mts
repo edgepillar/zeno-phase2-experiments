@@ -1,4 +1,5 @@
 import { Buffer } from "node:buffer";
+import { createHash } from "node:crypto";
 import { decodeHeliosJournal, requireHeliosJournalAnchor } from "./helios-journal.mts";
 import type { HeliosCheckpoint, HeliosJournal, HeliosJournalMode } from "./helios-journal.mts";
 
@@ -9,6 +10,11 @@ const profileOffset = magic.length + 1;
 const slotOffset = profileOffset + profileBytes;
 const journalOffset = slotOffset + 8;
 const maxU64 = (1n << 64n) - 1n;
+const policyTag = Buffer.from("ZHI1", "ascii");
+const receiptTag = Buffer.from("ZHR1", "ascii");
+const policyBytes = 254;
+const receiptHeaderBytes = receiptTag.length + 32;
+const maxVerifierFrameBytes = 2076;
 
 interface Fork {
     readonly epoch: bigint;
@@ -26,6 +32,16 @@ export interface RegisteredHeliosSource {
     readonly mode: HeliosJournalMode;
     readonly profile: HeliosSourceProfile;
     readonly maxStorageSlots: number;
+}
+
+type HeliosVerifierPolicy = Omit<RegisteredHeliosSource, "registryId">;
+
+interface SelectedJournal {
+    readonly mode: HeliosJournalMode;
+    readonly profile: Buffer;
+    readonly maxStorageSlots: number;
+    readonly checkpoint: HeliosCheckpoint;
+    readonly window: HeliosSlotWindow;
 }
 
 export interface HeliosSlotWindow {
@@ -64,39 +80,114 @@ export function encodeHeliosSourceProfile(profile: HeliosSourceProfile): Buffer 
     return encoded;
 }
 
+function selectJournal(
+    source: HeliosVerifierPolicy, checkpoint: HeliosCheckpoint, window: HeliosSlotWindow,
+): SelectedJournal {
+    const { mode, profile, maxStorageSlots } = source;
+    const { earliest, latest } = window;
+    if (mode !== "light-client" && mode !== "execution-header") throw new Error("Unsupported Helios journal mode");
+    const sourceProfile = encodeHeliosSourceProfile(profile);
+    requireU64(earliest, "earliest verified slot");
+    requireU64(latest, "latest verified slot");
+    if (earliest > latest) throw new Error("Invalid Helios slot window");
+    return { mode, profile: sourceProfile, maxStorageSlots, checkpoint: { ...checkpoint }, window: { earliest, latest } };
+}
+
+function readSourceFrame(authenticated: Uint8Array, selected: SelectedJournal) {
+    const { mode, profile, checkpoint, window, maxStorageSlots } = selected;
+    const frame = Buffer.from(authenticated.buffer, authenticated.byteOffset, authenticated.byteLength);
+    if (frame.length < journalOffset || !frame.subarray(0, magic.length).equals(magic)) {
+        throw new Error("Missing authenticated Helios source journal");
+    }
+    if (frame[magic.length] !== (mode === "light-client" ? 0 : 1)) {
+        throw new Error("Helios journal mode differs from registered mode");
+    }
+    if (!frame.subarray(profileOffset, slotOffset).equals(profile)) {
+        throw new Error("Helios source profile differs from registered configuration");
+    }
+    const expectedCurrentSlot = frame.readBigUInt64BE(slotOffset);
+    if (expectedCurrentSlot < window.earliest || expectedCurrentSlot > window.latest) {
+        throw new Error("Helios verification slot is outside the accepted window");
+    }
+
+    const journal = decodeHeliosJournal(mode, frame.subarray(journalOffset), maxStorageSlots);
+    requireHeliosJournalAnchor(journal, checkpoint);
+    if (journal.finalized.slot > expectedCurrentSlot) throw new Error("Helios finalized slot exceeds the authenticated verification slot");
+    return { expectedCurrentSlot, journal };
+}
+
 /** Authenticate the selected SP1 program before checking the profile and inner journal. */
 export async function verifySourceBoundHeliosJournal(
     proof: Uint8Array, source: RegisteredHeliosSource, checkpoint: HeliosCheckpoint,
     window: HeliosSlotWindow, backends: HeliosProofBackends,
 ): Promise<{ registryId: string; expectedCurrentSlot: bigint; journal: HeliosJournal }> {
-    const { programVKey, registryId, mode, profile, maxStorageSlots } = source;
-    const { earliest, latest } = window;
-    const expectedCheckpoint = { ...checkpoint };
+    const { programVKey, registryId } = source;
     hex(programVKey, 32, "program verification key");
     hex(registryId, 32, "wrapper registry ID");
-    if (mode !== "light-client" && mode !== "execution-header") throw new Error("Unsupported Helios journal mode");
-    const expectedMode = mode === "light-client" ? 0 : 1;
-    const expectedProfile = encodeHeliosSourceProfile(profile);
-    requireU64(earliest, "earliest verified slot");
-    requireU64(latest, "latest verified slot");
-    if (earliest > latest) throw new Error("Invalid Helios slot window");
+    const selected = selectJournal(source, checkpoint, window);
 
     const authenticate = backends.get(registryId);
     if (!authenticate) throw new Error("No backend for the registered Helios wrapper");
     const authenticated = await authenticate(programVKey, proof);
-    const frame = Buffer.from(authenticated.buffer, authenticated.byteOffset, authenticated.byteLength);
-    if (frame.length < journalOffset || !frame.subarray(0, magic.length).equals(magic)) {
-        throw new Error("Missing authenticated Helios source journal");
-    }
-    if (frame[magic.length] !== expectedMode) throw new Error("Helios journal mode differs from registered mode");
-    if (!frame.subarray(profileOffset, slotOffset).equals(expectedProfile)) {
-        throw new Error("Helios source profile differs from registered configuration");
-    }
-    const expectedCurrentSlot = frame.readBigUInt64BE(slotOffset);
-    if (expectedCurrentSlot < earliest || expectedCurrentSlot > latest) throw new Error("Helios verification slot is outside the accepted window");
+    return { registryId, ...readSourceFrame(authenticated, selected) };
+}
 
-    const journal = decodeHeliosJournal(mode, frame.subarray(journalOffset), maxStorageSlots);
-    requireHeliosJournalAnchor(journal, expectedCheckpoint);
-    if (journal.finalized.slot > expectedCurrentSlot) throw new Error("Helios finalized slot exceeds the authenticated verification slot");
-    return { registryId, expectedCurrentSlot, journal };
+function encodeSelectedPolicy(programVKey: string, selected: SelectedJournal): Buffer {
+    const { mode, profile, maxStorageSlots, checkpoint, window } = selected;
+    const program = hex(programVKey, 32, "program verification key");
+    if (!program.some((byte) => byte !== 0)) throw new Error("Empty Helios program verification key");
+    const storageLimit = mode === "light-client" ? 16 : 15;
+    if (!Number.isInteger(maxStorageSlots) || maxStorageSlots < 0 || maxStorageSlots > storageLimit) {
+        throw new RangeError("Invalid Helios verifier storage slot limit");
+    }
+    requireU64(checkpoint.slot, "checkpoint slot");
+
+    const policy = Buffer.alloc(policyBytes);
+    policyTag.copy(policy);
+    policy[4] = mode === "light-client" ? 0 : 1;
+    program.copy(policy, 5);
+    profile.copy(policy, 37);
+    policy.writeBigUInt64BE(checkpoint.slot, 165);
+    hex(checkpoint.beaconRoot, 32, "checkpoint beacon root").copy(policy, 173);
+    hex(checkpoint.syncCommitteeRoot, 32, "checkpoint sync committee root").copy(policy, 205);
+    policy.writeBigUInt64BE(window.earliest, 237);
+    policy.writeBigUInt64BE(window.latest, 245);
+    policy[253] = maxStorageSlots;
+    return policy;
+}
+
+/** Encode the ZHI1 bytes supplied to the v6.8.1 Helios verifier guest. */
+export function encodeHeliosVerifierPolicy(
+    source: HeliosVerifierPolicy, checkpoint: HeliosCheckpoint, window: HeliosSlotWindow,
+): Buffer {
+    return encodeSelectedPolicy(source.programVKey, selectJournal(source, checkpoint, window));
+}
+
+/** Authenticate the registered verifier guest and bind its receipt to the accepted pre-state. */
+export async function verifyHeliosVerifierReceipt(
+    proof: Uint8Array, verifier: Pick<RegisteredHeliosSource, "registryId" | "programVKey">,
+    source: HeliosVerifierPolicy, checkpoint: HeliosCheckpoint, window: HeliosSlotWindow,
+    backends: HeliosProofBackends,
+): Promise<{ registryId: string; expectedCurrentSlot: bigint; journal: HeliosJournal }> {
+    const { registryId, programVKey } = verifier;
+    hex(registryId, 32, "verifier guest registry ID");
+    const program = hex(programVKey, 32, "verifier guest program verification key");
+    if (!program.some((byte) => byte !== 0)) throw new Error("Empty Helios verifier guest program verification key");
+    const selected = selectJournal(source, checkpoint, window);
+    const digest = createHash("sha256").update(encodeSelectedPolicy(source.programVKey, selected)).digest();
+
+    const authenticate = backends.get(registryId);
+    if (!authenticate) throw new Error("No backend for the registered Helios verifier guest");
+    const authenticated = await authenticate(programVKey, proof);
+    if (authenticated.byteLength < receiptHeaderBytes || authenticated.byteLength > receiptHeaderBytes + maxVerifierFrameBytes) {
+        throw new Error("Invalid authenticated Helios verifier receipt size");
+    }
+    const receipt = Buffer.from(authenticated);
+    if (!receipt.subarray(0, receiptTag.length).equals(receiptTag)) {
+        throw new Error("Missing authenticated Helios verifier receipt tag");
+    }
+    if (!receipt.subarray(receiptTag.length, receiptHeaderBytes).equals(digest)) {
+        throw new Error("Helios verifier receipt differs from the accepted policy");
+    }
+    return { registryId, ...readSourceFrame(receipt.subarray(receiptHeaderBytes), selected) };
 }
