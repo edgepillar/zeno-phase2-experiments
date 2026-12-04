@@ -1,0 +1,33 @@
+name: Verify the retained R7 input artifact
+
+'on':
+  push:
+    branches: [qualification/r7-input-artifact-roundtrip]
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  verify:
+    name: Verify the retained public input artifact
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Check out the experiments
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Download the recorded artifact by ID
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: '47309575369'
+          artifact-ids: '15828347714'
+          merge-multiple: true
+          path: ${{ runner.temp }}/r7-proof-inputs/
+      - name: Check the exact files and manifest
+        shell: bash
+        run: |
+          python3 -B research/proving/helios-release-execution/proof-input-bundle.py "$RUNNER_TEMP/r7-proof-inputs"
+          printf 'R7_PROOF_INPUT_ARTIFACT %s %s\n' '15828347714' '4333b93d34ad90e4b0568ba165c17421027211e345b307ff3a677bb9e68e194c'
