@@ -170,3 +170,18 @@ have separate qualification.
 
 [Guest execution run](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47341646835/attempts/1) ·
 [Execution and input records](research/proving/sp1-plonk/checkpoint-tail-fresh-guest-execution-results.json)
+
+### Run the source-built guest in the same arm64 job
+
+The arm64 checkpoint workflow uses the same build script as the
+standalone Linux guest workflow. It rebuilds the ELF, regenerates and
+binds the synthetic witness, and executes that new ELF in one job.
+The job requires the rebuild output and compares it byte for byte
+with the released guest. The amd64 job executes the verified release
+ELF as a separate control. Both committed the same 636-byte public
+claim and masked digest at 10,020,683 guest clock units.
+
+[Checkpoint execution workflow](.github/workflows/checkpoint-seed-export.yml) ·
+[Source-to-execution run](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47344594218/attempts/1) ·
+[Standalone build regression](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47344645419/attempts/1) ·
+[Source, input and execution records](research/proving/sp1-plonk/checkpoint-tail-source-built-guest-execution-results.json)
