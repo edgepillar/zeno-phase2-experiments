@@ -2,8 +2,15 @@ name: Measure checkpoint witness replay and guest execution
 
 'on':
   push:
-    branches: [qualification/r5-checkpoint-cost]
+    branches: [qualification/r5-checkpoint-cost, qualification/r2-checkpoint-matrix]
   workflow_dispatch:
+    inputs:
+      workload:
+        description: Checkpoint workloads to measure
+        required: true
+        type: choice
+        options: [single-input, matrix]
+        default: single-input
 
 permissions:
   contents: read
@@ -21,6 +28,7 @@ jobs:
       CARGO_INCREMENTAL: '0'
       CARGO_BUILD_JOBS: '3'
       CARGO_PROFILE_RELEASE_DEBUG: '0'
+      WORKLOAD: ${{ inputs.workload || (github.ref_name == 'qualification/r2-checkpoint-matrix' && 'matrix' || 'single-input') }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
@@ -83,7 +91,11 @@ jobs:
         shell: bash
         run: |
           mkdir -m 0700 "$R5_WORK/samples"
-          python3 -B experiments/research/proving/sp1-plonk/r5_checkpoint_host.py \
+          script=r5_checkpoint_host.py
+          if [ "$WORKLOAD" = matrix ]; then
+            script=r2_checkpoint_matrix.py
+          fi
+          python3 -B "experiments/research/proving/sp1-plonk/$script" \
             --scratch "$R5_WORK/samples" --fixture "$R5_WORK/fixture.zip" --executor "$R5_EXECUTOR" \
             --client "$GITHUB_WORKSPACE/client" --sdk "$GITHUB_WORKSPACE/sdk" --gas "$R5_WORK/gas.json"
           git -C client diff --exit-code
