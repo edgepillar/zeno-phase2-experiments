@@ -71,6 +71,14 @@ jobs:
           FRESH_SEEDS: ${{ steps.export.outputs.seeds }}
         run: bash experiments/research/proving/sp1-wasm/testdata/run-checkpoint-seed-replay.sh
 
+      - name: Rebuild the Linux guest from the checked source
+        if: ${{ runner.arch == 'ARM64' }}
+        id: rebuild-elf
+        shell: bash
+        run: |
+          bash experiments/research/proving/sp1-plonk/run-linux-guest-rebuild.sh \
+            "$GITHUB_WORKSPACE/experiments" "$GITHUB_WORKSPACE/executor-reference"
+
       - name: Build the locked SP1 guest executor
         id: build-executor
         shell: bash
@@ -98,6 +106,10 @@ jobs:
         env:
           FRESH_DRAFT: ${{ steps.replay.outputs.draft }}
           SP1_EXECUTOR: ${{ steps.build-executor.outputs.binary }}
+          REBUILT_ELF: ${{ steps.rebuild-elf.outputs.elf }}
         run: |
-          python3 -B experiments/research/proving/sp1-plonk/qualify_fresh_replay.py \
-            "$FRESH_DRAFT" "$RUNNER_TEMP" --executor "$SP1_EXECUTOR"
+          args=("$FRESH_DRAFT" "$RUNNER_TEMP" --executor "$SP1_EXECUTOR")
+          if [[ -n "$REBUILT_ELF" ]]; then
+            args+=(--rebuilt-elf "$REBUILT_ELF")
+          fi
+          python3 -B experiments/research/proving/sp1-plonk/qualify_fresh_replay.py "${args[@]}"

@@ -8,6 +8,7 @@ from pathlib import Path
 import shutil
 import tempfile
 
+from build_guest import LINUX_REBUILD_SCRATCH
 from bind_replay import bind_tail, read_regular, read_tail_draft_stream
 from hosted_fixture import _checked_fixture, fixture_archive_pins
 from hosted_prover import reviewed_evidence, verify_archive
@@ -63,7 +64,7 @@ def execute_guest(executor, work, inputs, environment):
     return result
 
 
-def qualify(draft, scratch, executor=None):
+def qualify(draft, scratch, executor=None, rebuilt_elf=None):
     target = native_target()
     if target["GOOS"] != "linux" or target["GOARCH"] not in PRODUCER_TAGS:
         raise ValueError("Use a supported native Linux runner")
@@ -94,8 +95,18 @@ def qualify(draft, scratch, executor=None):
         fixture_pin, _ = fixture_archive_pins()
         archive, fixture_transfer = transfer(FIXTURE, fixture_pin, work / "fixture-download")
         fixture, reviewed = _checked_fixture(archive)
-        elf = work / "candidate.elf"
-        elf.write_bytes(reviewed["candidate.elf"])
+        if rebuilt_elf is None:
+            elf_origin = "VERIFIED_RELEASE_FIXTURE"
+            elf = work / "candidate.elf"
+            elf.write_bytes(reviewed["candidate.elf"])
+        else:
+            elf_origin = "SAME_JOB_SOURCE_BUILD"
+            elf = rebuilt_elf
+            if elf != LINUX_REBUILD_SCRATCH.parent / "candidate.elf" or elf.resolve(strict=True) != elf:
+                raise ValueError("Use the detached output from the fixed Linux rebuild step")
+            archived = reviewed["candidate.elf"]
+            if read_regular(elf, len(archived), exact=True) != archived:
+                raise ValueError("The freshly built ELF differs from the published Linux fixture")
 
         archive_path, cli_transfer = transfer(asset["url"], asset, work / "cli-download")
         cli = work / "cargo-prove"
@@ -151,7 +162,7 @@ def qualify(draft, scratch, executor=None):
                 "guest_executor_binary": fingerprint(executor, executor.stat().st_size),
             }
         return {
-            **execution, "status": "MATCH", "target": target, "draft": _bytes_pin(stream),
+            **execution, "status": "MATCH", "target": target, "draft": _bytes_pin(stream), "elf_origin": elf_origin,
             "fixture": fixture, "transfers": {"fixture": fixture_transfer, "cli": cli_transfer, "producer": producer_transfer},
             "cli_executable": _bytes_pin(cli_bytes), "setup": setup, "binding": manifest,
             "producer": reviewed_producer["binary"], "native_input_check": native, "proof_generation": "NOT_RUN",
@@ -163,8 +174,9 @@ def main():
     parser.add_argument("draft", type=Path)
     parser.add_argument("scratch", type=Path)
     parser.add_argument("--executor", type=Path)
+    parser.add_argument("--rebuilt-elf", type=Path)
     args = parser.parse_args()
-    print("REPLAY_BIND_RESULT " + json.dumps(qualify(args.draft, args.scratch, args.executor), sort_keys=True))
+    print("REPLAY_BIND_RESULT " + json.dumps(qualify(args.draft, args.scratch, args.executor, args.rebuilt_elf), sort_keys=True))
 
 
 if __name__ == "__main__":
