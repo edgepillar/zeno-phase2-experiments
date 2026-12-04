@@ -38,6 +38,38 @@ jobs:
           install -D -m 0644 "$GITHUB_WORKSPACE/experiments/research/proving/helios-release-execution/r7_prove_fixture.rs" script/examples/r7_prove_fixture.rs
           install -m 0644 "$GITHUB_WORKSPACE/experiments/research/proving/sp1-plonk/v681-wrapper-replay/helios-frames.txt" script/examples/helios-frames.txt
           sha256sum script/examples/r7_prove_fixture.rs script/examples/helios-frames.txt
+      - name: Install the pinned Protocol Buffers compiler
+        shell: bash
+        run: |
+          archive="$RUNNER_TEMP/protoc.zip"
+          tools="$RUNNER_TEMP/r7-protoc"
+          curl --fail --silent --show-error --location --proto '=https' --max-time 90 --max-filesize 3561158 \
+            'https://github.com/protocolbuffers/protobuf/releases/download/v33.4/protoc-33.4-linux-x86_64.zip' \
+            --output "$archive"
+          printf '%s  %s\n' c0040ea9aef08fdeb2c74ca609b18d5fdbfc44ea0042fcfbfb38860d35f7dd66 "$archive" | sha256sum --check
+          python3 -B - "$archive" "$tools" <<'PY'
+          import shutil
+          import sys
+          from pathlib import Path, PurePosixPath
+          from zipfile import ZipFile
+
+          destination = Path(sys.argv[2])
+          destination.mkdir()
+          with ZipFile(sys.argv[1]) as archive:
+              for entry in archive.infolist():
+                  member = PurePosixPath(entry.filename)
+                  selected = entry.filename == "bin/protoc" or (member.parts[:1] == ("include",) and member.suffix == ".proto")
+                  if not selected or entry.is_dir():
+                      continue
+                  assert not member.is_absolute() and ".." not in member.parts and 0 < entry.file_size <= 16 << 20
+                  file = destination.joinpath(*member.parts)
+                  file.parent.mkdir(parents=True, exist_ok=True)
+                  with archive.open(entry) as source, file.open("xb") as output:
+                      shutil.copyfileobj(source, output)
+          (destination / "bin/protoc").chmod(0o700)
+          PY
+          "$tools/bin/protoc" --version
+          printf 'PROTOC=%s/bin/protoc\nPROTOC_INCLUDE=%s/include\n' "$tools" "$tools" >> "$GITHUB_ENV"
       - name: Check the producer against the released SDK
         working-directory: helios
         shell: bash
