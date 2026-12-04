@@ -1,5 +1,6 @@
 """Check the checkpoint runner process guard with ordinary subprocesses."""
 
+import json
 import os
 from pathlib import Path
 import sys
@@ -7,8 +8,8 @@ import tempfile
 from unittest import TestCase
 from unittest.mock import patch
 
-from proof_run import LOG_BYTES
-from run_linux_checkpoint import STAGING_RESERVE, VERIFY_OUTPUT, execute, run_native
+from proof_run import LOG_BYTES, _bytes_pin
+from run_linux_checkpoint import STAGING_RESERVE, VERIFY_OUTPUT, check_receiver_report, execute, run_native
 
 
 class CheckpointRunControlTests(TestCase):
@@ -87,3 +88,37 @@ class CheckpointReceiverWiringTests(TestCase):
         report = self.run_receiver_control(b"completed\n")
         self.assertEqual(report["status"], "failed")
         self.assertEqual(report["independent_proof_verification"], "NOT_ESTABLISHED")
+
+
+
+class WrapReceiverReportTests(TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.path = Path(temporary.name) / "receiver-report.json"
+        self.handoff = {"bundle": _bytes_pin(b"bundle transport fixture"), "receipt": _bytes_pin(b"receipt fixture")}
+        self.report = {
+            "mode": "verify-compressed", "status": "verified", "independent_proof_verification": "PASS",
+            **self.handoff, "command": {"actual_exit": 0, "output_complete": True, "stdout": _bytes_pin(VERIFY_OUTPUT)},
+        }
+
+    def write_report(self):
+        raw = json.dumps(self.report).encode()
+        self.path.write_bytes(raw)
+        return _bytes_pin(raw)["sha256"]
+
+    def test_records_the_digest_of_a_matching_receiver_report(self):
+        digest = self.write_report()
+        self.assertEqual(check_receiver_report(self.path, digest, self.handoff)["sha256"], digest)
+
+    def test_rejects_a_report_for_a_different_transport(self):
+        self.report["bundle"] = _bytes_pin(b"other transport fixture")
+        digest = self.write_report()
+        with self.assertRaisesRegex(ValueError, "does not confirm independent verification"):
+            check_receiver_report(self.path, digest, self.handoff)
+
+    def test_rejects_a_transport_only_report(self):
+        self.report["independent_proof_verification"] = "NOT_RUN"
+        digest = self.write_report()
+        with self.assertRaisesRegex(ValueError, "does not confirm independent verification"):
+            check_receiver_report(self.path, digest, self.handoff)

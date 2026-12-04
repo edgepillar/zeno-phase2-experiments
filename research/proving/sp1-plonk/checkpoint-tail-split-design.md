@@ -224,6 +224,28 @@ the received fingerprints. Retain `checkpoint-run/run-result.json`.
 Use the result for the wrap handoff after
 `independent_proof_verification` reports `PASS`.
 
+### Wrap the independently verified checkpoint
+
+Use a separate admitted Linux job and the verified PLONK circuit
+installation from the [circuit staging instructions](checkpoint-tail-runner.md#run-the-native-prover).
+Retain the independent verifier's `run-result.json` and its SHA-256
+across the transfer. Use the same bundle, receipt and sender digest.
+
+```sh
+python3 -B run_linux_checkpoint.py wrap-compressed "$FIXTURE_ZIP" "$PRODUCER_ZIP" \
+  --bundle "$BUNDLE" --receipt "$RECEIPT" --receipt-sha256 "$RECEIPT_SHA256" \
+  --receiver-report "$RECEIVER_REPORT" --receiver-report-sha256 "$RECEIVER_REPORT_SHA256" \
+  --circuit-base "$SP1_PLONK_CIRCUIT_PATH"
+```
+
+The command checks the Linux CPU allocation and 64 GiB job memory
+floor. It binds the independent result to the received bundle and
+receipt. The Rust producer verifies the compressed proof again and
+checks the installed release key before wrapping. Retain
+`wrapped-proof.bin`, `prover-public.bin` and `run-result.json` when it
+reports `wrapped`. Run the [two Go verification configurations](checkpoint-tail-runner.md#verify-in-both-go-configurations)
+on those exact outputs.
+
 ### Direct invocation
 
 With the staged inputs, use these paths on the compression runner.
