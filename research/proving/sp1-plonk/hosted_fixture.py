@@ -4,10 +4,11 @@ import argparse
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import zipfile
 
-from hosted_prover import checked_stream, reviewed_evidence
+from hosted_prover import checked_stream, reviewed_evidence, verify_archive
 from proof_run import (
     BINDING_OFFSETS,
     LINUX_REBUILD_INPUT_PINS,
@@ -15,7 +16,10 @@ from proof_run import (
     LINUX_REBUILD_PROGRAM_KEY,
     guest_elf_pin,
 )
-from prover_build import regular_input
+from prover_build import EXAMPLE, native_target, regular_input
+
+
+STAGED_DIRECTORY = "checkpoint-inputs"
 
 
 def fixture_archive_pins():
@@ -39,7 +43,7 @@ def fixture_archive_pins():
     }
 
 
-def verify_fixture_archive(path):
+def _checked_fixture(path):
     archive, pins = fixture_archive_pins()
     with regular_input(path) as stream:
         data = stream.read(archive["bytes"] + 1)
@@ -61,12 +65,59 @@ def verify_fixture_archive(path):
     if bytes(digest) != payloads["linux.digest"]:
         raise ValueError("Linux checkpoint public values differ from their masked digest")
 
-    return {"profile": LINUX_REBUILD_PROFILE, "archive": archive, "members": pins,
-            "program_vkey": LINUX_REBUILD_PROGRAM_KEY}
+    record = {"profile": LINUX_REBUILD_PROFILE, "archive": archive, "members": pins,
+              "program_vkey": LINUX_REBUILD_PROGRAM_KEY}
+    return record, payloads
+
+
+def verify_fixture_archive(path):
+    record, _ = _checked_fixture(path)
+    return record
+
+
+def stage_runner_inputs(fixture_path, producer_path, scratch):
+    """Stage two verified archives in a fresh directory inside owned scratch."""
+    if not scratch.is_absolute() or scratch.resolve(strict=True) != scratch or not scratch.is_dir():
+        raise ValueError("Use a real, absolute owned scratch directory")
+    target = native_target()
+    if target["GOOS"] != "linux":
+        raise ValueError("Checkpoint staging requires a Linux prover host")
+
+    fixture, payloads = _checked_fixture(fixture_path)
+    destination = scratch / STAGED_DIRECTORY
+    destination.mkdir(mode=0o700)
+    producer = destination / EXAMPLE
+    with producer.open("xb") as stream:
+        build = verify_archive(producer_path, guest_profile=LINUX_REBUILD_PROFILE,
+                               host_arch=target["GOARCH"], output=stream)
+    for name, payload in payloads.items():
+        with (destination / name).open("xb") as stream:
+            stream.write(payload)
+    producer.chmod(0o700)
+    return {
+        "directory": STAGED_DIRECTORY, "target": target, "fixture": fixture,
+        "producer": {"name": EXAMPLE, "archive": build["hosted"]["archive"], "binary": build["binary"]},
+    }
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
-    result = verify_fixture_archive(parser.parse_args().archive)
+    parser.add_argument("--stage-producer", type=Path, metavar="ARCHIVE",
+                        help="stage the fixture and reviewed native producer in owned scratch")
+    args = parser.parse_args()
+    if args.stage_producer is None:
+        result = verify_fixture_archive(args.archive)
+    else:
+        scratch = os.environ.get("SPV_TASK_SCRATCH")
+        if not scratch:
+            parser.error("Checkpoint staging requires SPV_TASK_SCRATCH")
+        try:
+            result = stage_runner_inputs(args.archive, args.stage_producer, Path(scratch))
+        except FileExistsError:
+            parser.exit(1, "Checkpoint input staging already exists in this task\n")
+        except OSError as error:
+            parser.exit(1, f"Unable to stage checkpoint inputs (errno {error.errno})\n")
+        except ValueError as error:
+            parser.exit(1, f"{error}\n")
     print(json.dumps(result, sort_keys=True))

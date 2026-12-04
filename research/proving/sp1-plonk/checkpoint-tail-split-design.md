@@ -153,10 +153,39 @@ digest. It prints a receipt and leaves the input archive untouched.
 If neither copy is available, use the fixed-path arm64 build and
 fixture binding procedure above.
 
+### Stage the reviewed Linux inputs
+
+For the `linux-rebuild` profile, select the producer archive for this
+host, set `SPV_TASK_SCRATCH` to the existing owned job scratch, and
+stage the verified fixture and producer together.
+
+```sh
+python3 -B hosted_fixture.py "$FIXTURE_ZIP" --stage-producer "$PRODUCER_ZIP"
+```
+
+The command prints the archive and file fingerprints without the
+scratch path. It creates `checkpoint-inputs/` inside the job scratch,
+refuses an existing staging directory, and leaves an incomplete
+producer without execute permission if archive validation fails.
+Retain the successful staging receipt with the run. The command
+leaves both source archives intact.
+
 ### Direct invocation
 
-For direct invocation, set `PROVER` to the executable for the
-selected profile. Use the same guest profile, ELF, expected public
+With the staged inputs, use these paths on the compression runner.
+
+```sh
+INPUTS="$SPV_TASK_SCRATCH/checkpoint-inputs"
+GUEST_PROFILE=linux-rebuild
+PROVER="$INPUTS/zeno_shortened_batch"
+ELF="$INPUTS/candidate.elf"
+BOUND_WITNESS="$INPUTS/linux.witness"
+EXPECTED_PUBLIC="$INPUTS/linux.public"
+PROGRAM_KEY=$(cat "$INPUTS/program.key")
+```
+
+For a locally built producer, set the same variables to the inputs
+verified for that build. Use the same guest profile, ELF, expected public
 claim and program key for both jobs. On the first job, prepare the
 bound witness and register empty bundle and receipt output files
 in managed scratch.

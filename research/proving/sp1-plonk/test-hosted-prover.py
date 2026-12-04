@@ -2,9 +2,11 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import tempfile
 import unittest
 from unittest.mock import patch
 
+import hosted_fixture
 import hosted_prover as hosted
 from hosted_fixture import fixture_archive_pins
 import proof_run
@@ -85,6 +87,58 @@ class HostedIntakeTests(unittest.TestCase):
         with patch.dict(os.environ, {"SPV_TASK_SCRATCH": ""}):
             with self.assertRaisesRegex(ValueError, "owned storage"):
                 hosted.capture(Path("archive.zip"))
+
+
+class HostedCheckpointStagingTests(unittest.TestCase):
+    def test_stages_the_verified_inputs_on_the_selected_native_architecture(self):
+        fixture = {"profile": "linux-rebuild"}
+        payloads = {"candidate.elf": b"fixture", "program.key": b"program key"}
+        target = {"GOOS": "linux", "GOARCH": "amd64"}
+        build = {"hosted": {"archive": {"bytes": 64}}, "binary": {"bytes": 6}}
+
+        def producer_archive(path, *, guest_profile, host_arch, output):
+            self.assertEqual(path, Path("producer.zip"))
+            self.assertEqual((guest_profile, host_arch), ("linux-rebuild", "amd64"))
+            output.write(b"binary")
+            return build
+
+        with tempfile.TemporaryDirectory() as directory, \
+                patch.object(hosted_fixture, "native_target", return_value=target), \
+                patch.object(hosted_fixture, "_checked_fixture", return_value=(fixture, payloads)), \
+                patch.object(hosted_fixture, "verify_archive", side_effect=producer_archive):
+            scratch = Path(directory).resolve()
+            result = hosted_fixture.stage_runner_inputs(Path("fixture.zip"), Path("producer.zip"), scratch)
+            self.assertEqual(result, {
+                "directory": "checkpoint-inputs", "target": target, "fixture": fixture,
+                "producer": {"name": "zeno_shortened_batch", "archive": {"bytes": 64}, "binary": {"bytes": 6}},
+            })
+            staged = scratch / result["directory"]
+            self.assertEqual((staged / "zeno_shortened_batch").read_bytes(), b"binary")
+            self.assertEqual((staged / "candidate.elf").read_bytes(), b"fixture")
+            self.assertEqual((staged / "program.key").read_bytes(), b"program key")
+            self.assertEqual((staged / "zeno_shortened_batch").stat().st_mode & 0o777, 0o700)
+            with self.assertRaises(FileExistsError):
+                hosted_fixture.stage_runner_inputs(Path("fixture.zip"), Path("producer.zip"), scratch)
+            self.assertEqual((staged / "candidate.elf").read_bytes(), b"fixture")
+
+    def test_keeps_a_refused_producer_nonexecutable(self):
+        target = {"GOOS": "linux", "GOARCH": "amd64"}
+
+        def fail_after_streaming(path, *, guest_profile, host_arch, output):
+            output.write(b"incomplete")
+            raise ValueError("Incomplete producer")
+
+        with tempfile.TemporaryDirectory() as directory, \
+                patch.object(hosted_fixture, "native_target", return_value=target), \
+                patch.object(hosted_fixture, "_checked_fixture", return_value=({}, {"candidate.elf": b"fixture"})), \
+                patch.object(hosted_fixture, "verify_archive", side_effect=fail_after_streaming):
+            scratch = Path(directory).resolve()
+            with self.assertRaisesRegex(ValueError, "Incomplete producer"):
+                hosted_fixture.stage_runner_inputs(Path("fixture.zip"), Path("producer.zip"), scratch)
+            staged = scratch / "checkpoint-inputs"
+            self.assertFalse((staged / "candidate.elf").exists())
+            self.assertEqual((staged / "zeno_shortened_batch").stat().st_mode & 0o111, 0)
+            self.assertEqual((staged / "zeno_shortened_batch").read_bytes(), b"incomplete")
 
 
 if __name__ == "__main__":
