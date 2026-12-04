@@ -1,0 +1,64 @@
+{
+  "artifact": {
+    "archive_bytes": 26925,
+    "archive_sha256": "9bf9726b763abb12b7218c2529af13943730941bca25fa4ddcfe4a7247ea03c2",
+    "expires_at": "2027-01-03T11:30:39Z",
+    "url": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47325748858/artifacts/15836932810"
+  },
+  "bridge_finality": "NOT_ESTABLISHED",
+  "cutoff_heights": [
+    30,
+    60
+  ],
+  "cutoff_timestamps": [
+    1300,
+    1600
+  ],
+  "fixture_sha256": "2abc6a298a1ef1f9873232f285a2b24551c7ab98768cc2b386b3181793d525cb",
+  "go": "1.25.14",
+  "guest_cost": "NOT_RUN",
+  "job": 145016367863,
+  "log_sha256": "95943fdbc13bcd07dde5ed76b2bd1b308f6b4a4610c47dddd588d2da1a44ccb9",
+  "missing_slot": {
+    "slot": 0,
+    "tick": 2
+  },
+  "native_reference": "2835c436b197fece5c76adf4ba8dc1decca2e3ea",
+  "node": "26.5.0",
+  "production_archive_authentication": "NOT_RUN",
+  "qualification": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47325748858",
+  "rosters": [
+    31,
+    30
+  ],
+  "rows": [
+    93,
+    93
+  ],
+  "scheduled_assignments": 60,
+  "scheduled_signed_headers": 59,
+  "scope": "Synthetic balances, registrations and key rotation using pinned native account processing, StateRoot and election selection. Linked v3 headers use public fixture keys.",
+  "source_sha256": {
+    ".github/workflows/r6-history.yml": "40cf38ad694fb49e40ac47d82ba351a7a294e266e8470220e766efad3839241b",
+    "research/proving/election-native-history.test.mjs": "6c48a5c5cc548afd574b3d0877dd29161163ccaab4e39634cc1f97eccb03db73",
+    "research/proving/settlement-claim/election_native_history_test.go": "a224e9ca55d33edbbfa43e727068fe2b37499685f6e3f5af13afaf845de17757"
+  },
+  "successor_timestamps": [
+    1300,
+    1610
+  ],
+  "tested_source": "970154122ba474c242093f98e0bcd09aabd0909a",
+  "tests": {
+    "go": {
+      "TestSignedNativeElectionHistory": 3
+    },
+    "node": [
+      "R6 replays both native cutoff rosters against signed linked momentums",
+      "R6 opens two V1 cutoff projections and schedules all 60 slots",
+      "R6 matches seven consecutive permutations from the pinned Go stream",
+      "R6 fills the 30 slots from the ranked and remaining pools",
+      "R6 matches the retained Go projection root for all 16,385 fixture rows"
+    ]
+  },
+  "verified_signatures": 119
+}
