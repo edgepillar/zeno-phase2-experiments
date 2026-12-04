@@ -321,6 +321,20 @@ jobs:
           install -m 0644 "$harness/Cargo.toml" "$harness/main.rs" "$RUNNER_TEMP/helios-core/"
           install -m 0644 "$GITHUB_WORKSPACE/helios/Cargo.lock" "$RUNNER_TEMP/helios-core/Cargo.lock"
           cd "$RUNNER_TEMP/helios-core"
+          python3 -B - "$GITHUB_WORKSPACE/helios/Cargo.toml" <<'PY'
+          import sys
+          import tomllib
+          from pathlib import Path
+
+          release = Path(sys.argv[1]).read_text()
+          patches = tomllib.loads(release)["patch"]["crates-io"]
+          header = "[patch.crates-io]"
+          assert release.count(header) == 1 and {"sha2-v0-10-9", "tiny-keccak"}.issubset(patches)
+          manifest = Path("Cargo.toml")
+          updated = manifest.read_text() + "\n" + header + release.split(header, 1)[1]
+          assert tomllib.loads(updated)["patch"]["crates-io"] == patches
+          manifest.write_text(updated)
+          PY
           cargo +1.96.0 metadata --format-version 1 > /dev/null
           python3 -B - "$GITHUB_WORKSPACE/helios/Cargo.lock" Cargo.lock <<'PY'
           import hashlib
