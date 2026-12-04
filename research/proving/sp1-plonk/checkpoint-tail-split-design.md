@@ -37,6 +37,34 @@ Verify the locked adapter build before scheduling either stage. Run Core and Com
 
 The [one-job runner](checkpoint-tail-runner.md) remains available. The source check establishes the upstream call boundary. Compressed bundle creation, a cross-runner transfer, and the native Zeno PLONK wrap are pending.
 
+### Check the Linux allocation before staging inputs
+
+For the reviewed Linux arm64 producer, confirm `uname -m` reports
+`aarch64`. Check the CPUs guaranteed by the job scheduler alongside the
+visible CPU count. Core and Compress requires at least 16 allocated CPUs
+and 16 GB of effective job memory. Allow at least 10 GB for the SP1
+runtime, plus space for the checkout, any producer build, and the
+managed store's required reserve.
+
+From this directory on the intended runner, check the allocation before
+staging inputs. `MANAGED_ROOT` is the existing store for this run.
+Report the allocated resources and measured limits without the storage
+path.
+
+```sh
+uname -s -m
+nproc
+df -Pk "$MANAGED_ROOT"
+python3 -B -c 'import json; from runner_memory import require_linux_producer_memory; print(json.dumps(require_linux_producer_memory(compressed=True)))'
+```
+
+Check the wrap runner independently with the
+[one-job memory preflight](checkpoint-tail-runner.md). The wrap requires
+at least 64 GiB of effective job memory and has a 106 GiB initial
+free-disk estimate. Reserve it after verifying a completed compressed
+bundle independently.
+[SP1 local-proving requirements](https://docs.succinct.xyz/docs/sp1/getting-started/hardware-requirements#local-proving)
+
 ## Build and invoke the split producer
 
 For managed execution, use the pinned SP1 workspace build from the
@@ -78,7 +106,7 @@ Cargo report and executable. Use `hosted_prover.py --check-archive
 the executable, call the same tool inside an owned storage task with
 `--guest-profile linux-rebuild` and the verified archive. After the
 artifact expires, rebuild from the pinned workspace source. The
-historical archive remains available for its supported profiles.
+historical archive remains usable for its supported profiles when retained.
 [Workspace archive record](hosted-linux-rebuild-workspace-results.json) ·
 [Workspace build and input check](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47231599328/attempts/1)
 [Fixed-path build](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47224181325/attempts/1) ·
@@ -122,6 +150,7 @@ running the two worker stages.
 
 ```sh
 ZENO_GUEST_PROFILE="$GUEST_PROFILE" SP1_CIRCUIT_MODE=release \
+  SP1_PLONK_CIRCUIT_PATH="$SP1_PLONK_CIRCUIT_PATH" \
   "$PROVER" --wrap-compressed "$ELF" "$WITNESS_SHA256" \
   "$EXPECTED_PUBLIC" "$PROGRAM_KEY" "$BUNDLE" "$RECEIPT" \
   "$RECEIPT_SHA256" "$PROOF_OUT" "$PUBLIC_OUT"
@@ -138,22 +167,28 @@ for final proof qualification.
 Use one owned task per stage and capture the local executables
 with the standard producer and Go build helpers. Compression and
 independent transfer verification use the producer executable.
-The PLONK job also needs both Go verifier captures.
+The PLONK job also needs both Go verifier captures. Set `guest_profile`
+once for every stage. The examples use the verified `linux-rebuild`
+inputs. An archived or relocatable run uses its own matching setup,
+fixture and producer capture.
 
 ```python
 from proof_run import run_captured_compression, run_captured_proof
 
+guest_profile = "linux-rebuild"
 compressed = run_captured_compression(
     sender_task, setup_receipt=setup, manifest=manifest, batch="shortened-tail",
     captures=sender_captures, method=storage_method,
-    prove_timeout=compression_timeout, guest_profile="relocatable",
+    prove_timeout=compression_timeout, guest_profile=guest_profile,
 )
 ```
 
-The pinned hosted Linux arm64 build can also be captured from its
-retained artifact. Use [the reviewed receipt](hosted-workspace-build-results.json)
-and the corresponding GitHub Actions archive. Verify the repository,
-run attempt and digest before importing the ZIP into owned storage.
+The pinned hosted Linux arm64 producer can also be captured from its
+retained archive. Use the [Linux rebuild receipt](hosted-linux-rebuild-workspace-results.json)
+for `linux-rebuild`. The [historical receipt](hosted-workspace-build-results.json)
+covers the archived and relocatable profiles. Verify the repository,
+run attempt, artifact ID, byte count and digest before importing the
+ZIP into owned storage.
 The intake checks the full archive, the completed Cargo example report
 and the matching ELF. The proof runner checks the native target and
 requires this exact provenance before using the executable.
@@ -161,14 +196,14 @@ requires this exact provenance before using the executable.
 ```python
 from hosted_prover import reviewed_evidence
 
-evidence = reviewed_evidence()
+evidence = reviewed_evidence(guest_profile)
 archive = evidence["archive"]
 binary = evidence["build"]["example"]
 verified_zip = sender_task.store.object(archive["sha256"], archive["bytes"])
 sender_captures = {
     "prover": sender_task.run(
         [python, "-B", str(companion / "research/proving/sp1-plonk/hosted_prover.py"),
-         str(verified_zip)],
+         "--guest-profile", guest_profile, str(verified_zip)],
         stdout_limit=binary["bytes"], expected_stdout_bytes=binary["bytes"],
         expected_stdout_sha=binary["sha256"],
     )
@@ -178,8 +213,9 @@ sender_captures = {
 Here `python` is the Python executable and `companion` is the reviewed
 companion checkout. This capture can be prepared on another host.
 Core/Compress and the wrap run still require their respective Linux
-job resources. The reviewed capture and prepared batch-1 input checks
-completed in owned storage. [Managed capture results](managed-hosted-prover-results.json)
+job resources. The historical producer was captured in owned storage.
+The Linux rebuild archive passed read-only intake on Linux arm64.
+[Historical managed capture](managed-hosted-prover-results.json) · [Linux archive verification](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47234530770/attempts/1)
 
 ### Recover the producer after hosted artifact expiry
 
@@ -193,8 +229,8 @@ the local build procedure above. Record the new Cargo report, executable
 digest and native target with `prover_build.py`. Repeat the read-only
 checkpoint input check on the new executable. Use the resulting local
 build capture as the `prover` input.
-[Hosted workflow](https://github.com/edgepillar/zeno-docs/blob/977f200911d84b4343317a8ab131d6805a46fd75/.github/workflows/sp1-linux-arm64-workspace.yml) ·
-[Hosted build inputs](https://github.com/edgepillar/zeno-docs/blob/977f200911d84b4343317a8ab131d6805a46fd75/.github/qualification/sp1-workspace.py)
+[Linux rebuild workflow](https://github.com/edgepillar/zeno-phase2-experiments/blob/cb0162697aa2ff194d1a5a374cb4d1dc24265306/.github/workflows/linux-sp1-workspace-handoff.yml) ·
+[Linux rebuild controller](https://github.com/edgepillar/zeno-phase2-experiments/blob/cb0162697aa2ff194d1a5a374cb4d1dc24265306/.github/qualification/sp1-workspace.py)
 
 The sender checks the memory budget before proving and retains the
 bundle and receipt by SHA-256. Retain the completed compression
@@ -216,7 +252,7 @@ verified_transfer = verify_captured_compression(
     verification_task, compressed_record=received_compression_record,
     setup_receipt=setup, manifest=manifest, batch="shortened-tail",
     captures=receiver_producer_capture, method=storage_method,
-    verify_timeout=verification_timeout, guest_profile="relocatable",
+    verify_timeout=verification_timeout, guest_profile=guest_profile,
 )
 ```
 
@@ -237,7 +273,7 @@ result = run_captured_proof(
     receiver_task, transfer=circuit_transfer, setup_receipt=setup,
     manifest=manifest, batch="shortened-tail", captures=receiver_captures,
     method=storage_method, decoded_limit=circuit_limit,
-    prove_timeout=wrap_timeout, guest_profile="relocatable",
+    prove_timeout=wrap_timeout, guest_profile=guest_profile,
     compressed_record=received_compression_record,
 )
 ```

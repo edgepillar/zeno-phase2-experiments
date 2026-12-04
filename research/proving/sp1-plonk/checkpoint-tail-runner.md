@@ -33,8 +33,10 @@ verify the input pins before serving the handoff.
 
 The [two-stage design](checkpoint-tail-split-design.md) records the pinned
 SP1 worker boundary for retrying the wrap from a verified compressed
-proof. Use the split adapter for the staged procedure in that guide. The
-native compressed-proof and wrap runs still need qualification.
+proof. For the source-rebuilt Linux arm64 fixture, use the
+[split runner allocation checks](checkpoint-tail-split-design.md#check-the-linux-allocation-before-staging-inputs)
+and the [Linux rebuild profile](checkpoint-tail-split-design.md#linux-rebuild-profile).
+The native compressed-proof and wrap runs still need qualification.
 
 ## Check the source and runner inputs
 
