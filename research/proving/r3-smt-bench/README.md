@@ -267,3 +267,9 @@ the locked Rust packages.
 [Execution record](paired-sp1-execution-results.json) ·
 [Input manifest](paired-sp1-inputs.tsv) ·
 [Hosted execution](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47348415606)
+
+The [separate Rust reference](rust-reference/) keeps the R3 experiment
+outside the pinned application guest source inventory. A fresh build
+matched all three public values. The two compressed profiles each used
+22 fewer guest clock units with the new benchmark ELF. The full-depth
+clock was unchanged. [Repeat execution](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47351259034)
