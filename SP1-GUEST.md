@@ -127,3 +127,16 @@ draft. Program binding and native proving are separate steps.
 
 [Go and TypeScript run](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47339481635/attempts/1) ·
 [Input, output and run records](research/proving/sp1-plonk/checkpoint-tail-fresh-seed-replay-results.json)
+
+### Bind the fresh draft to the Linux checkpoint guest
+
+The workflow also authenticates the released Linux checkpoint archive and
+the pinned SP1 v6.10.0 CLI. Each Linux job derives the program key from
+the archive's guest ELF and binds its own freshly regenerated witness and
+claim. The bound 3,144-byte witness, 636-byte claim and 32-byte digest
+match the release archive byte for byte. The architecture-matched native
+producer checks those fresh inputs. Guest execution, Core/Compress and
+PLONK wrapping have separate qualification.
+
+[Binding and native input check](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47340662056/attempts/1) ·
+[Program, input and run records](research/proving/sp1-plonk/checkpoint-tail-fresh-binding-results.json)
