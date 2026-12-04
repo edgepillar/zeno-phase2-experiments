@@ -9,6 +9,7 @@ inventory ties the archived ELF to the Rust sources, Cargo locks
 and embedded deployment compiler.
 
 [Source inventory](research/proving/sp1-plonk/checkpoint-tail-guest-source.json) ·
+[Public source handoff](research/proving/sp1-plonk/checkpoint-tail-public-source-handoff.json) ·
 [Handoff manifest](research/proving/sp1-plonk/checkpoint-tail-handoff.json) ·
 [Earlier isolated build results](research/proving/sp1-plonk/checkpoint-tail-elf-build.json)
 
@@ -46,6 +47,12 @@ COMPILER_WASM="$WORK/deploy-compiler.wasm"
 
 The pinned compiler output is 5,023,639 bytes with SHA-256
 `72eb8cf885a7bb95882e0c0e0f39877587268aabad37a7e41893285b20c3aa2c`.
+
+
+The public source handoff pins the companion revision used by the
+Linux build and fresh execution. Use that revision with
+the standalone source option. The earlier handoff retains the
+historical build record and its own fingerprints.
 
 ## Check the standalone guest inputs
 

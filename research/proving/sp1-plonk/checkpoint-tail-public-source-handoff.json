@@ -1,0 +1,97 @@
+{
+  "fixture_generator": {
+    "bytes": 8864,
+    "path": "research/proving/sp1-wasm/testdata/prepare-shortened-batch-replay.mjs",
+    "sha256": "b888598210ea6023758f1a23719303d3bd53ece93bafca8a5de039d279afc631"
+  },
+  "fixture_seed_manifest": {
+    "bytes": 2084,
+    "path": "research/proving/sp1-wasm/testdata/checkpoint-tail-seeds/manifest.json",
+    "sha256": "39bd4a21669f13b68fcab185433c83267f823f3c3539809f9a5e1a5142694d3a"
+  },
+  "guest_source": {
+    "build_driver": {
+      "bytes": 14331,
+      "path": "research/proving/sp1-plonk/build_guest.py",
+      "sha256": "335f250054c0bcdbef82d03b6aa93f841b578e555f6dbdaa55e8487ab33ea268"
+    },
+    "cargo_lock": {
+      "bytes": 26282,
+      "path": "research/proving/sp1-wasm/Cargo.lock",
+      "sha256": "360c3d8aa8321b289406a065eb82039c9e205bb6cc5441a09d651260eb1e8c45"
+    },
+    "git_tree": "22301df5fe0fec9587966001568b72feed251f70",
+    "linux_build_command": {
+      "bytes": 3116,
+      "path": "research/proving/sp1-plonk/run-linux-guest-rebuild.sh",
+      "sha256": "003941af88ccf15ba028155d8099b777d27957a9cd8d6cf9109a5b7e5d8871a7"
+    },
+    "repository": "edgepillar/zeno-phase2-experiments",
+    "revision": "072f7b66aae9945001b2849fe4b1bc8745b3fb20",
+    "source_inventory": {
+      "bytes": 8582,
+      "path": "research/proving/sp1-plonk/checkpoint-tail-guest-source.json",
+      "sha256": "ced7a3bb86bd359107a08553c6539ee6e47eb6e7a9d292bcb200b3a0651416a5"
+    },
+    "verified_files": 29,
+    "workspace": "research/proving/sp1-wasm"
+  },
+  "historical_handoff": {
+    "archived_elf": {
+      "bytes": 8516112,
+      "sha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc"
+    },
+    "byte_identical_rebuild": "NOT_ESTABLISHED",
+    "record": {
+      "bytes": 19213,
+      "path": "research/proving/sp1-plonk/checkpoint-tail-handoff.json",
+      "sha256": "e46baf02d1dcfd5e52fb86290d130d19318a5791e51344ac6d74202de5c3afb4"
+    }
+  },
+  "native_core_compress": "NOT_ESTABLISHED",
+  "native_settlement": "NOT_RUN",
+  "plonk_wrap": "NOT_RUN",
+  "released_linux_profile": {
+    "elf": {
+      "bytes": 8517544,
+      "sha256": "1df75c502358f04309fa002df6890b87233d2aa3266e8582fe6190fa32307ba5"
+    },
+    "fresh_source_execution": {
+      "arm64_job": 145080868051,
+      "record": {
+        "bytes": 34751,
+        "path": "research/proving/sp1-plonk/checkpoint-tail-source-built-guest-execution-results.json",
+        "revision": "d9e6e2154bd40dc37789000b242ee01e666e4500",
+        "sha256": "2ac8bf1fe64f091abd00d8cdee183bafba918fc7dbbcb45e9117f572712ce423"
+      },
+      "run": {
+        "attempt": 1,
+        "conclusion": "success",
+        "id": "47344594218",
+        "url": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47344594218"
+      }
+    },
+    "inputs": {
+      "shortened-tail.digest": {
+        "bytes": 32,
+        "sha256": "5de42e5ed70f3e1589748ba5442e858be84556c017be00179cb3fd55c55c72a9"
+      },
+      "shortened-tail.public": {
+        "bytes": 636,
+        "sha256": "ff7ac5df342e19bb5fb0211c41d0b9e82c174c7707a7d48e7d0708f683b0df4e"
+      },
+      "shortened-tail.witness": {
+        "bytes": 3144,
+        "sha256": "6a95676b545d3c3c631119d0aa73c98f96fd31b002b41a6fdb28023bb9121a8d"
+      }
+    },
+    "program_vkey": "00328e6c6e2ee28f00c0d738dea997989698495545ea906cd27d3f192e7bd1e6",
+    "source_rebuild": {
+      "attempt": 1,
+      "conclusion": "success",
+      "id": "47344645419",
+      "url": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47344645419"
+    }
+  },
+  "schema": "zeno:checkpoint-tail-public-source-handoff:v1"
+}
