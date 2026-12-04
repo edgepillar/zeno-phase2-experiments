@@ -16,7 +16,7 @@ jobs:
       matrix:
         runner: [ubuntu-24.04, ubuntu-24.04-arm]
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 12
+    timeout-minutes: 18
     env:
       CGO_ENABLED: '0'
       GOTOOLCHAIN: local
@@ -44,6 +44,28 @@ jobs:
           go-version: '1.25.14'
           cache: false
       - name: Run the positive seed generator
+        id: export
         shell: bash
         run: |
           bash experiments/research/proving/sp1-wasm/testdata/run-checkpoint-seed-export.sh
+
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: Zeno-L2/zeno-client-ts
+          ref: 62e07ed81b1fa561274847bf7e198ce5c7af5aac
+          path: client-reference
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: digitalSloth/znn-typescript-sdk
+          ref: 75cd2565bd388c1df6b441bfcc1670e8da483c77
+          path: sdk-reference
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '26.5.0'
+      - name: Reconstruct the draft from the new seed files
+        shell: bash
+        env:
+          FRESH_SEEDS: ${{ steps.export.outputs.seeds }}
+        run: bash experiments/research/proving/sp1-wasm/testdata/run-checkpoint-seed-replay.sh

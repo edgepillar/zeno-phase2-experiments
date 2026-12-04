@@ -62,3 +62,7 @@ print("SEED_EXPORT_RESULT " + json.dumps({
     "executor_go_sum_sha256": hashlib.sha256((work / "executor" / "go.sum").read_bytes()).hexdigest(),
 }, sort_keys=True))
 PY
+
+if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
+  printf 'seeds=%s\n' "$work/seeds" >> "$GITHUB_OUTPUT"
+fi
