@@ -1,22 +1,31 @@
-name: Check the R7 local prover against the pinned SDK
+name: Build and check the R7 local producer
 
 'on':
   push:
-    branches: [qualification/r7-local-producer]
+    branches: [qualification/r7-linked-producer]
   workflow_dispatch:
+    inputs:
+      input_run_id:
+        description: Actions run containing the verified R7 inputs
+        default: '47309575369'
+        required: true
+      input_artifact_id:
+        description: ID of the verified R7 input artifact
+        default: '15828347714'
+        required: true
 
 permissions:
+  actions: read
   contents: read
 
 jobs:
-  check:
-    name: Type-check the local R7 producer
+  build:
+    name: Link the Linux amd64 producer and check all four input sets
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 45
     env:
       SP1_SKIP_PROGRAM_BUILD: 'true'
       CARGO_BUILD_JOBS: '3'
-      CARGO_PROFILE_DEV_DEBUG: '0'
       CARGO_INCREMENTAL: '0'
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
@@ -70,11 +79,73 @@ jobs:
           PY
           "$tools/bin/protoc" --version
           printf 'PROTOC=%s/bin/protoc\nPROTOC_INCLUDE=%s/include\n' "$tools" "$tools" >> "$GITHUB_ENV"
-      - name: Check the producer against the released SDK
+      - name: Download the verified R7 inputs
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.input_run_id || '47309575369' }}
+          artifact-ids: ${{ inputs.input_artifact_id || '15828347714' }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/r7-proof-inputs/
+      - name: Validate the downloaded input files
+        shell: bash
+        run: |
+          python3 -B experiments/research/proving/helios-release-execution/proof-input-bundle.py "$RUNNER_TEMP/r7-proof-inputs"
+      - name: Build the release executable against the original lockfile
         working-directory: helios
         shell: bash
         run: |
+          df -Pk "$RUNNER_TEMP"
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/r7-native-target"
           rustup toolchain install 1.96.0 --profile minimal
-          cargo +1.96.0 check --locked -p sp1-helios-script --example r7_prove_fixture
+          cargo +1.96.0 build --release --locked -p sp1-helios-script --example r7_prove_fixture
           git diff --exit-code -- Cargo.lock elf
-          printf 'R7_PRODUCER_TYPECHECK_OK SP1-SDK=6.8.1\n'
+      - name: Run the linked executable on the four pinned input selections
+        shell: bash
+        run: |
+          producer="$RUNNER_TEMP/r7-native-target/release/examples/r7_prove_fixture"
+          python3 -B - "$producer" "$RUNNER_TEMP/r7-proof-inputs" <<'PY'
+          import hashlib
+          import json
+          import platform
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          producer, bundle = map(Path, sys.argv[1:])
+          assert platform.system() == "Linux" and platform.machine() == "x86_64"
+          assert producer.is_file() and 0 < producer.stat().st_size <= 192 << 20
+          with producer.open("rb") as binary:
+              assert binary.read(5) == b"\x7fELF\x02"
+              binary.seek(0)
+              digest = hashlib.file_digest(binary, "sha256").hexdigest()
+
+          rows = (bundle / "helios-frames.txt").read_text().splitlines()
+          assert len(rows) == 4
+          checked = set()
+          for row in rows:
+              label, policy, frame, _ = row.split()
+              program = bytes.fromhex(policy)[5:37].hex()
+              result = subprocess.run(
+                  [str(producer), "--check-inputs", label, str(bundle)],
+                  check=True, capture_output=True, text=True, timeout=15,
+              )
+              assert result.stdout == f"R7_INPUTS_CHECKED fixture={label} program_vkey={program} frame_sha256={frame}\n"
+              assert not result.stderr
+              print(result.stdout, end="", flush=True)
+              checked.add(label)
+
+          assert checked == {"current/light-client", "current/execution-header",
+                             "transition/light-client", "transition/execution-header"}
+          print("R7_LINKED_PRODUCER " + json.dumps({
+              "bytes": producer.stat().st_size, "sha256": digest, "platform": "linux-amd64",
+              "profile": "release", "pinned_inputs_checked": len(checked),
+          }, sort_keys=True), flush=True)
+          PY
+      - name: Retain the verified Linux producer binary
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r7-local-producer-linux-amd64
+          path: ${{ runner.temp }}/r7-native-target/release/examples/r7_prove_fixture
+          if-no-files-found: error
+          retention-days: 30
