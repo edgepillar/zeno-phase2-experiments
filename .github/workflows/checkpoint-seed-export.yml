@@ -109,7 +109,8 @@ jobs:
           REBUILT_ELF: ${{ steps.rebuild-elf.outputs.elf }}
         run: |
           args=("$FRESH_DRAFT" "$RUNNER_TEMP" --executor "$SP1_EXECUTOR")
-          if [[ -n "$REBUILT_ELF" ]]; then
+          if [[ "$RUNNER_ARCH" == ARM64 ]]; then
+            test -n "$REBUILT_ELF"
             args+=(--rebuilt-elf "$REBUILT_ELF")
           fi
           python3 -B experiments/research/proving/sp1-plonk/qualify_fresh_replay.py "${args[@]}"
