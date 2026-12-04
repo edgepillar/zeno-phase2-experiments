@@ -1,5 +1,15 @@
 # Zeno Phase 2 experiments
 
+## Conformance checks
+
+GitHub Actions runs the reference suites on changes to `main` and pull
+requests. You can also start the workflow manually from the Actions tab.
+Each run records the tested revision, the toolchain versions and the test
+counts. The workflow checks the frozen Phase 1 vectors, the R3 Go SMT and
+checkpoint controls, both SP1 Go module profiles, the Node and Python suites,
+and the Go and Rust claim vectors. Its external fixtures and reference
+checkout are pinned. [Conformance workflow](.github/workflows/conformance.yml)
+
 ## Phase 1 V1 conformance
 
 This repository contains the reference runner for the frozen positive
