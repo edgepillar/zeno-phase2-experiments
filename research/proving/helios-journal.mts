@@ -12,7 +12,7 @@ export interface HeliosCheckpoint {
     readonly syncCommitteeRoot: string;
 }
 
-interface HeliosStorageSlot {
+export interface HeliosStorageSlot {
     readonly key: string;
     readonly value: string;
     readonly contractAddress: string;

@@ -1,7 +1,7 @@
 import { Buffer } from "node:buffer";
 import { createHash } from "node:crypto";
 import { decodeHeliosJournal, requireHeliosJournalAnchor } from "./helios-journal.mts";
-import type { HeliosCheckpoint, HeliosJournal, HeliosJournalMode } from "./helios-journal.mts";
+import type { HeliosCheckpoint, HeliosJournal, HeliosJournalMode, HeliosStorageSlot } from "./helios-journal.mts";
 
 const magic = Buffer.from("ZHP1", "ascii");
 const forkOrder = ["genesis", "altair", "bellatrix", "capella", "deneb", "electra", "fulu", "gloas"] as const;
@@ -44,6 +44,14 @@ export interface RegisteredHeliosSource {
 }
 
 type HeliosVerifierPolicy = Omit<RegisteredHeliosSource, "registryId">;
+type RegisteredHeliosVerifier = Pick<RegisteredHeliosSource, "registryId" | "programVKey">;
+
+interface VerifiedHeliosJournal {
+    readonly registryId: string;
+    readonly expectedCurrentSlot: bigint;
+    readonly journal: HeliosJournal;
+}
+
 
 interface SelectedJournal {
     readonly mode: HeliosJournalMode;
@@ -172,12 +180,11 @@ export function encodeHeliosVerifierPolicy(
     return encodeSelectedPolicy(source.programVKey, selectJournal(source, checkpoint, window));
 }
 
-/** Authenticate the registered verifier guest and bind its receipt to the accepted pre-state. */
-export async function verifyHeliosVerifierReceipt(
-    proof: Uint8Array, verifier: Pick<RegisteredHeliosSource, "registryId" | "programVKey">,
+async function authenticateHeliosVerifierReceipt(
+    proof: Uint8Array, verifier: RegisteredHeliosVerifier,
     source: HeliosVerifierPolicy, checkpoint: HeliosCheckpoint, window: HeliosSlotWindow,
     backends: HeliosProofBackends,
-): Promise<{ registryId: string; expectedCurrentSlot: bigint; journal: HeliosJournal }> {
+) {
     const { registryId, programVKey } = verifier;
     hex(registryId, 32, "verifier guest registry ID");
     const program = hex(programVKey, 32, "verifier guest program verification key");
@@ -198,5 +205,48 @@ export async function verifyHeliosVerifierReceipt(
     if (!receipt.subarray(receiptTag.length, receiptHeaderBytes).equals(digest)) {
         throw new Error("Helios verifier receipt differs from the accepted policy");
     }
-    return { registryId, ...readSourceFrame(receipt.subarray(receiptHeaderBytes), selected) };
+    const verified = { registryId, ...readSourceFrame(receipt.subarray(receiptHeaderBytes), selected) };
+    return { verified, programVKey, receipt, policyDigest: digest };
+}
+
+/** Authenticate the registered verifier guest and bind its receipt to the accepted pre-state. */
+export async function verifyHeliosVerifierReceipt(
+    proof: Uint8Array, verifier: RegisteredHeliosVerifier,
+    source: HeliosVerifierPolicy, checkpoint: HeliosCheckpoint, window: HeliosSlotWindow,
+    backends: HeliosProofBackends,
+): Promise<VerifiedHeliosJournal> {
+    const result = await authenticateHeliosVerifierReceipt(proof, verifier, source, checkpoint, window, backends);
+    return result.verified;
+}
+
+/** Select the expected storage observation from a verified checkpoint update. */
+export async function verifyHeliosStorageObservation(
+    proof: Uint8Array, verifier: RegisteredHeliosVerifier,
+    source: HeliosVerifierPolicy, checkpoint: HeliosCheckpoint, window: HeliosSlotWindow,
+    expected: HeliosStorageSlot, backends: HeliosProofBackends,
+) {
+    const { contractAddress, key, value } = expected;
+    hex(contractAddress, 20, "storage contract address");
+    hex(key, 32, "storage key");
+    hex(value, 32, "storage value");
+    const { verified, programVKey, receipt, policyDigest } = await authenticateHeliosVerifierReceipt(
+        proof, verifier, source, checkpoint, window, backends,
+    );
+    const { journal, registryId, expectedCurrentSlot } = verified;
+    const slots = journal.storageSlots.filter((slot) => slot.contractAddress === contractAddress && slot.key === key);
+    if (slots.length !== 1) throw new Error("Expected one matching Helios storage observation");
+    const observation = slots[0];
+    if (observation.value !== value) throw new Error("Helios storage value differs from the expected value");
+
+    return {
+        registryId, programVKey, expectedCurrentSlot,
+        policySha256: policyDigest.toString("hex"),
+        receiptSha256: createHash("sha256").update(receipt).digest("hex"),
+        previous: journal.previous,
+        finalized: journal.finalized,
+        nextSyncCommitteeRoot: journal.nextSyncCommitteeRoot,
+        executionBlockNumber: journal.executionBlockNumber,
+        executionStateRoot: journal.executionStateRoot,
+        observation,
+    };
 }

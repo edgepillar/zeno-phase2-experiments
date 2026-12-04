@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import type { HeliosSourceProfile } from "./helios-source-journal.mts";
-import { encodeHeliosVerifierPolicy, verifyHeliosVerifierReceipt } from "./helios-source-journal.mts";
+import { encodeHeliosVerifierPolicy, verifyHeliosStorageObservation, verifyHeliosVerifierReceipt } from "./helios-source-journal.mts";
 import { createSp1V61HeliosBackends } from "./sp1-plonk/helios-backend.mts";
 import { encodeNativeRegisteredProof } from "./sp1-plonk/native-registered-verifier.mts";
 
@@ -168,4 +168,77 @@ test("R7 retains the selected pre-state across verifier guest authentication", a
         return receipt;
     }]]));
     assert.deepEqual(result.journal.previous, checkpoint);
+});
+
+function fixtureStorageFact(frame: Buffer, mode: "light-client" | "execution-header") {
+    const firstSlot = 141 + (mode === "light-client" ? 384 : 448);
+    return {
+        key: frame.toString("hex", firstSlot, firstSlot + 32),
+        value: frame.toString("hex", firstSlot + 32, firstSlot + 64),
+        contractAddress: frame.toString("hex", firstSlot + 76, firstSlot + 96),
+    };
+}
+
+test("R7 binds a selected storage observation to the authenticated checkpoint update", async () => {
+    for (const fixture of fixtures) {
+        const { source, checkpoint, window, receipt, frame, policy } = fixture;
+        const expected = fixtureStorageFact(frame, source.mode);
+        const backends = new Map([[registryId, (program: string) => {
+            assert.equal(program, verifier.programVKey);
+            return receipt;
+        }]]);
+        const result = await verifyHeliosStorageObservation(proof, verifier, source, checkpoint, window, expected, backends);
+
+        assert.deepEqual(result.observation, expected);
+        assert.deepEqual(result.previous, checkpoint);
+        assert.equal(result.finalized.slot, frame.readBigUInt64BE(293));
+        assert.equal(result.finalized.beaconRoot, frame.toString("hex", 301, 333));
+        const committeeOffset = source.mode === "light-client" ? 397 : 461;
+        assert.equal(result.finalized.syncCommitteeRoot, frame.toString("hex", committeeOffset, committeeOffset + 32));
+        assert.equal(result.nextSyncCommitteeRoot, frame.toString("hex", committeeOffset + 32, committeeOffset + 64));
+        assert.equal(result.executionBlockNumber, frame.readBigUInt64BE(389));
+        assert.equal(result.executionStateRoot, frame.toString("hex", 333, 365));
+        assert.equal(result.expectedCurrentSlot, frame.readBigUInt64BE(133));
+        assert.equal(result.policySha256, sha256(policy));
+        assert.equal(result.receiptSha256, sha256(receipt));
+        assert.equal(result.registryId, registryId);
+        assert.equal(result.programVKey, verifier.programVKey);
+    }
+});
+
+test("R7 requires the expected contract, storage key and value in the verified journal", async () => {
+    const { source, checkpoint, window, receipt, frame } = fixtures[0];
+    const expected = fixtureStorageFact(frame, source.mode);
+    const backends = new Map([[registryId, () => receipt]]);
+    const read = (fact: typeof expected) =>
+        verifyHeliosStorageObservation(proof, verifier, source, checkpoint, window, fact, backends);
+    await assert.rejects(read({ ...expected, contractAddress: "ff".repeat(20) }), /one matching Helios storage observation/);
+    await assert.rejects(read({ ...expected, key: "ff".repeat(32) }), /one matching Helios storage observation/);
+    await assert.rejects(read({ ...expected, value: "ff".repeat(32) }), /storage value differs/);
+    await assert.rejects(read({ ...expected, key: "00" }), /Invalid Helios storage key/);
+});
+
+test("R7 requires an unambiguous observation for the selected contract and storage key", async () => {
+    const { source, checkpoint, window, frame } = fixtures[0];
+    const expected = fixtureStorageFact(frame, source.mode);
+    const expanded = { ...source, maxStorageSlots: 2 };
+    const twoSlots = Buffer.concat([frame, frame.subarray(-96)]);
+    twoSlots.writeBigUInt64BE(2n, 141 + 448 - 8);
+    const digest = sha256(encodeHeliosVerifierPolicy(expanded, checkpoint, window));
+    const authenticated = Buffer.concat([Buffer.from("ZHR1"), Buffer.from(digest, "hex"), twoSlots]);
+    const backends = new Map([[registryId, () => authenticated]]);
+    await assert.rejects(verifyHeliosStorageObservation(proof, verifier, expanded, checkpoint, window, expected, backends),
+        /one matching Helios storage observation/);
+});
+
+test("R7 retains the expected observation over the proof backend call", async () => {
+    const { source, checkpoint, window, receipt, frame } = fixtures[0];
+    const expected = fixtureStorageFact(frame, source.mode);
+    const accepted = { ...expected };
+    const backends = new Map([[registryId, () => {
+        accepted.value = "ff".repeat(32);
+        return receipt;
+    }]]);
+    const result = await verifyHeliosStorageObservation(proof, verifier, source, checkpoint, window, accepted, backends);
+    assert.deepEqual(result.observation, expected);
 });
