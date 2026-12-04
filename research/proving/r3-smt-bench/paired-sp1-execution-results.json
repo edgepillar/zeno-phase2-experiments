@@ -1,0 +1,198 @@
+{
+  "cases": [
+    {
+      "guest_clock_units": 1640748659,
+      "guest_exit": 0,
+      "input_bytes": 160217,
+      "input_sha256": "6e9d7f75f43739c70dcbd826264bf32bc2721d3d263921eebc88f4deedf32c18",
+      "profile": "V1/phase3",
+      "public_values_hex": "9a0d422de5ea42b26af9379f5b125eba5b3c76d4edc2942c4eda9ea64cf1e68d"
+    },
+    {
+      "guest_clock_units": 40701178,
+      "guest_exit": 0,
+      "input_bytes": 163544,
+      "input_sha256": "7fc9cba0f320677f6cafac8c8284dc55d14d8e9da6ac2c598474a556e1213b52",
+      "profile": "ZMP1/phase3",
+      "public_values_hex": "bd02109ab3101ce22281f33b380de924548f249541b37c2ea5ca1358331d9ad5"
+    },
+    {
+      "guest_clock_units": 47022420,
+      "guest_exit": 0,
+      "input_bytes": 163544,
+      "input_sha256": "6a67160dea3896ac89156bd212a3a6e221b8948135677c66a7bef3f10383b58c",
+      "profile": "ZMV1/phase3",
+      "public_values_hex": "8069bbacfa9d7239e69de52643a5c7cf3a63c5970460ea539c6225b63ab55915"
+    }
+  ],
+  "compiler": {
+    "asset_sha256": "0feb8467a2f3452873f95d03d02f8e1e4b615ae3e0648d59af9307ad8f625adb",
+    "host_cargo": "1.99.1",
+    "release": "succinct-1.96.0-64bit-v3",
+    "target": "riscv64im-succinct-zkvm-elf"
+  },
+  "complete_stf_and_proving": "NOT_MEASURED",
+  "conformance_after": {
+    "commit": "30dd00a472c890c591ad50212970fca88a91b4b5",
+    "conclusion": "success",
+    "run_id": "47348637768",
+    "run_url": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47348637768",
+    "tests": {
+      "Go release tests \u00b7 go.mod": {
+        "job": 145094893062,
+        "log_sha256": "6773da5c6c351c797b55980b9b570c34c5e1098aa4424d69f877c04588ce0a25",
+        "module": {
+          "packages": 2,
+          "sub": 12,
+          "top": 10
+        },
+        "tagged": {
+          "packages": 1,
+          "sub": 1,
+          "top": 1
+        }
+      },
+      "Go release tests \u00b7 sp1.mod": {
+        "job": 145094893038,
+        "log_sha256": "f820c08a9296d76196257ff0b4b7faf6702bf6454c8608080bacaaeb51f26810",
+        "module": {
+          "packages": 2,
+          "sub": 12,
+          "top": 10
+        },
+        "tagged": {
+          "packages": 1,
+          "sub": 1,
+          "top": 1
+        }
+      },
+      "Node regressions and Phase 1 vectors": {
+        "counts": {
+          "fail": 0,
+          "pass": 157,
+          "skipped": 0,
+          "tests": 157
+        },
+        "job": 145094892755,
+        "log_sha256": "922d71096161dac24c1a680d13ee8540ec795c2b87e547d06e81b2db6c4e92c9",
+        "phase1_vectors": {
+          "checks": {
+            "absence": 6,
+            "inclusion": 11,
+            "roots": 16
+          },
+          "decoded": 17,
+          "emptyTreeAbsenceProofBytes": 99,
+          "leafHashChecks": 26,
+          "storedSiblingFieldChecks": 1,
+          "vectorSha256": "d57aa52a683b2b768de16e6212058af9079125aca54feb2fdf007e9ba8c5568f",
+          "vectors": 18
+        }
+      },
+      "Python harness regressions": {
+        "job": 145094893195,
+        "log_sha256": "c1d7fac22b40059e8c9e0253ecc3f534ef155413b767f2c1e99c1ae4eb92df3e",
+        "tests": 222
+      },
+      "R3 Go SMT regressions": {
+        "job": 145094893083,
+        "log_sha256": "f647db5df1cac701c40990540b72926f7c0604d1183ffee86e3b74eb16654740",
+        "sub": 19,
+        "top": 9
+      },
+      "R9 Go and Rust shared vectors": {
+        "go_tests": [
+          "TestAdmissionPrefixSharedVector",
+          "TestAggregateU256Bound",
+          "TestDecodeAdmissionRecord",
+          "TestRangeAndAssetBounds",
+          "TestReplayClaimFromRetainedEndpoint",
+          "TestSharedClaimVector"
+        ],
+        "job": 145094893243,
+        "log_sha256": "5ed8d8e98871a302783af6178de4f1a3d4019854017cd83ef7e9637ca2e865c9",
+        "rust_tests": [
+          "compressed_smt::multiproof::tests::verifies_present_empty_value_and_neighbor",
+          "compressed_smt::multiproof::tests::verifies_empty_root_at_query_limit",
+          "compressed_smt::tests::compressed_smt_accepts_the_value_budget",
+          "tests::range_and_asset_bounds",
+          "tests::admission_prefix_shared_vector",
+          "tests::shared_claim_vector",
+          "tests::replay_claim_from_retained_endpoint",
+          "compressed_smt::tests::compressed_smt_transitions_match_shared_vectors",
+          "compressed_smt::tests::compressed_smt_roots_match_the_phase3_host_fixtures"
+        ]
+      }
+    }
+  },
+  "conformance_before": {
+    "checks": {
+      "Go release tests \u00b7 go.mod": {
+        "conclusion": "success",
+        "job": 145094122516
+      },
+      "Go release tests \u00b7 sp1.mod": {
+        "conclusion": "success",
+        "job": 145094122628
+      },
+      "Node regressions and Phase 1 vectors": {
+        "conclusion": "success",
+        "job": 145094122622
+      },
+      "Python harness regressions": {
+        "conclusion": "success",
+        "job": 145094122443
+      },
+      "R3 Go SMT regressions": {
+        "conclusion": "success",
+        "job": 145094122571
+      },
+      "R9 Go and Rust shared vectors": {
+        "conclusion": "failure",
+        "job": 145094122106
+      }
+    },
+    "commit": "6c512732c28b59379fa8a03339c81f4df6bbc28b",
+    "conclusion": "failure",
+    "failed_job_log_sha256": "4264544256df6ee7a496fd6b5a0ac1e139f7116f2ebe339905751d4d277b245b",
+    "go_tests_in_failed_job": [
+      "TestAdmissionPrefixSharedVector",
+      "TestAggregateU256Bound",
+      "TestDecodeAdmissionRecord",
+      "TestRangeAndAssetBounds",
+      "TestReplayClaimFromRetainedEndpoint",
+      "TestSharedClaimVector"
+    ],
+    "run_id": "47348416785",
+    "run_url": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47348416785",
+    "rust": {
+      "compiler_diagnostic_count": 3,
+      "diagnostic": "couldn't read `testdata/compressed-smt-transitions.txt`",
+      "exit": 101,
+      "test_status": "COMPILE_FAILED"
+    }
+  },
+  "guest": {
+    "bytes": 127536,
+    "sha256": "52de328def4f35766e3d21b5cceb3c01e9159cfc0578a06b256354759ec5d7d1"
+  },
+  "production_codec": "NOT_QUALIFIED",
+  "qualification": {
+    "conclusion": "success",
+    "job": 145094110716,
+    "log_sha256": "583ed738ac843349773bd6be5ef2fba140f944a1e6704c9308699e6de60c381f",
+    "revision": "6c512732c28b59379fa8a03339c81f4df6bbc28b",
+    "run": 47348415606,
+    "runner_test_fail": 0,
+    "runner_test_filtered": 4,
+    "runner_test_pass": 1,
+    "url": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47348415606"
+  },
+  "scope": "SP1 v6.10.0 execution of three synthetic SMT membership multiproof profiles on Ubuntu 24.04 arm64",
+  "state_root_activation": "NOT_ESTABLISHED",
+  "workload": {
+    "members": 930,
+    "tree_leaves": 4096,
+    "value_bytes": 32
+  }
+}

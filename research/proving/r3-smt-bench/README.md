@@ -240,3 +240,30 @@ go test -mod=readonly -run '^TestSignedCheckpoint$' \
 
 [Paired signed-checkpoint results](signed-checkpoint-native-results.json) ·
 [Original TypeScript results](signed-checkpoint-results.json)
+
+## Paired SP1 guest execution
+
+The Linux arm64 run built one SP1 v6.10.0 guest and ran the same 930
+members of a synthetic 4,096-leaf tree with 32-byte values. Each profile
+verified the root and committed the 32-byte result digest from the pinned
+TypeScript reference. The guest input also carries a one-byte mode.
+
+| Profile | Witness bytes | SHA3-256 permutations | Guest clock units |
+| --- | ---: | ---: | ---: |
+| Full-depth V1 | 160,217 | 230,536 | 1,640,748,659 |
+| Compressed raw leaf | 163,544 | 4,940 | 40,701,178 |
+| Compressed pre-hashed leaf | 163,544 | 5,870 | 47,022,420 |
+
+The clock values come from SP1's executor. The workload covers
+membership multiproof verification and its public digest. Prover cost,
+the complete STF, persistent-state I/O, and release codec qualification
+remain separate measurements.
+
+Run the **Execute paired R3 SMT guests** workflow on a GitHub-hosted
+Ubuntu arm64 runner. It verifies each generated input against the pinned
+manifest, authenticates the guest toolchain, and builds the guest from
+the locked Rust packages.
+
+[Execution record](paired-sp1-execution-results.json) ·
+[Input manifest](paired-sp1-inputs.tsv) ·
+[Hosted execution](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47348415606)
