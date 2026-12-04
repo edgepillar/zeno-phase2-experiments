@@ -1,0 +1,278 @@
+{
+  "claims": {
+    "consumed-deployment-full": {
+      "authorized_gas": 20000000,
+      "da_hash": "f1a4ebd0ba97da745251d9e8d579c31f3cdf2b36da482429d5750661b4ae50ef",
+      "event": "0000000000000000000000000000000000000000000000000000000000000000",
+      "fees": 72,
+      "guest_clock_units": 2628812822,
+      "input": "8047e1a6cc0e28d84aa8a925a97172ed38ed359f26d006430623bf54992203d8",
+      "outbox": "0000000000000000000000000000000000000000000000000000000000000000",
+      "post": "3cd91ea5f5c7e841392f7d4942265bbae8d17935969f83c40cb3bd7465bd174c",
+      "pre": "0000000000000000000000000000000000000000000000000000000000000000",
+      "prefix_end": "67729ca51ab035c9c3ce21da1ee0e2fa0967076ee55794fb8e59aad296e52ebf",
+      "prefix_start": "db22a3679e846be4226419a8851a787f6812ef4015dca82bd3d450b59ba6ffaa",
+      "public_bytes": 540,
+      "public_sha256": "971858f589f1f91c74b26a6dad489c732a477d19952886286e6c44ee0422b918",
+      "range": [
+        0,
+        17
+      ],
+      "receipt": "7abfd29b86305cc749b848563825c922fadc51cdede40bfada4de1b5610dfe89",
+      "version": 2,
+      "witness_bytes": 67846,
+      "witness_sha256": "a1f512e361f085d442afc36969008e7f377118779a31f9b9a4f1193be4ce212d"
+    },
+    "consumed-deployment-resume": {
+      "authorized_gas": 20000000,
+      "da_hash": "a8d100288c3b946d391d9ec819ddb45c7a5fc2248629478620f0cd55c9267603",
+      "event": "0000000000000000000000000000000000000000000000000000000000000000",
+      "fees": 72,
+      "guest_clock_units": 2627029679,
+      "input": "ac57370b172ce905a90eece53abf68080e6ce60ae23967b44fb01c3253f54ced",
+      "outbox": "0000000000000000000000000000000000000000000000000000000000000000",
+      "post": "3cd91ea5f5c7e841392f7d4942265bbae8d17935969f83c40cb3bd7465bd174c",
+      "pre": "0000000000000000000000000000000000000000000000000000000000000000",
+      "prefix_end": "67729ca51ab035c9c3ce21da1ee0e2fa0967076ee55794fb8e59aad296e52ebf",
+      "prefix_start": "869077711df6b172d2d5e30e3303d9ede95c0566030e9058ee9f059b2571cdb2",
+      "public_bytes": 540,
+      "public_sha256": "d59914458edfbf156086794a9a42f18a361ca6704d497ef1d6d926194c4276c6",
+      "range": [
+        3,
+        17
+      ],
+      "receipt": "23a992a9486a1f1502ef3adb704859fe3963745e0d589f6505863b3be914fd29",
+      "version": 2,
+      "witness_bytes": 50604,
+      "witness_sha256": "765d56b49dee08b0cdcbf268f115226860f37aac36d8d0f233f317c75b676d1d"
+    },
+    "consumed-deployment-staging": {
+      "authorized_gas": 0,
+      "da_hash": "0d9cbd01b008b5ce0a19ae9663a7c5f5c8728a726ae623a2f1b1d6eb02228025",
+      "event": "0000000000000000000000000000000000000000000000000000000000000000",
+      "fees": 0,
+      "guest_clock_units": 1817758,
+      "input": "563210371cef20358e1e0122f859e548a864af487500d0940f120168e1e22341",
+      "outbox": "0000000000000000000000000000000000000000000000000000000000000000",
+      "post": "0000000000000000000000000000000000000000000000000000000000000000",
+      "pre": "0000000000000000000000000000000000000000000000000000000000000000",
+      "prefix_end": "869077711df6b172d2d5e30e3303d9ede95c0566030e9058ee9f059b2571cdb2",
+      "prefix_start": "db22a3679e846be4226419a8851a787f6812ef4015dca82bd3d450b59ba6ffaa",
+      "public_bytes": 540,
+      "public_sha256": "fcdbd2c28f9871861503f923627a7071cdd6ce826c2b5a935ced4edb6a2d487e",
+      "range": [
+        0,
+        3
+      ],
+      "receipt": "a5c2d1634203250a8a2610d47ef023efa03a49b809527d93e20c78d021fd52a3",
+      "version": 2,
+      "witness_bytes": 17571,
+      "witness_sha256": "a0ec01f0186603ddd92274a4c4421bfad683ca0ce5e055e4d883e6b8134c68e1"
+    },
+    "lifecycle-full": {
+      "authorized_gas": 20000000,
+      "da_hash": "f1a4ebd0ba97da745251d9e8d579c31f3cdf2b36da482429d5750661b4ae50ef",
+      "event": "0000000000000000000000000000000000000000000000000000000000000000",
+      "fees": 72,
+      "guest_clock_units": 2641912835,
+      "input": "8047e1a6cc0e28d84aa8a925a97172ed38ed359f26d006430623bf54992203d8",
+      "outbox": "0000000000000000000000000000000000000000000000000000000000000000",
+      "post": "3cd91ea5f5c7e841392f7d4942265bbae8d17935969f83c40cb3bd7465bd174c",
+      "pre": "0000000000000000000000000000000000000000000000000000000000000000",
+      "prefix_end": "4a616d0646430b5a28301526fdb4e94e9512dc3a1467a5b5b68abe0b4ddd0e64",
+      "prefix_start": "db22a3679e846be4226419a8851a787f6812ef4015dca82bd3d450b59ba6ffaa",
+      "public_bytes": 540,
+      "public_sha256": "1a5482d734f1c4c3e44412b7ffe0460575daef3618af601fbefc3240772c6d1c",
+      "range": [
+        0,
+        17
+      ],
+      "receipt": "7abfd29b86305cc749b848563825c922fadc51cdede40bfada4de1b5610dfe89",
+      "version": 1,
+      "witness_bytes": 68930,
+      "witness_sha256": "b4b9d4db620dae935b92f34fc0074a2dc219ffcb277200728b1a6efe787e1649"
+    },
+    "lifecycle-resume": {
+      "authorized_gas": 20000000,
+      "da_hash": "a8d100288c3b946d391d9ec819ddb45c7a5fc2248629478620f0cd55c9267603",
+      "event": "0000000000000000000000000000000000000000000000000000000000000000",
+      "fees": 72,
+      "guest_clock_units": 2640129354,
+      "input": "ac57370b172ce905a90eece53abf68080e6ce60ae23967b44fb01c3253f54ced",
+      "outbox": "0000000000000000000000000000000000000000000000000000000000000000",
+      "post": "3cd91ea5f5c7e841392f7d4942265bbae8d17935969f83c40cb3bd7465bd174c",
+      "pre": "0000000000000000000000000000000000000000000000000000000000000000",
+      "prefix_end": "4a616d0646430b5a28301526fdb4e94e9512dc3a1467a5b5b68abe0b4ddd0e64",
+      "prefix_start": "869077711df6b172d2d5e30e3303d9ede95c0566030e9058ee9f059b2571cdb2",
+      "public_bytes": 540,
+      "public_sha256": "4d56d6658a64cb501cfd9cdf74032898ecdb6545f7ab77d8d54203a72fc2d057",
+      "range": [
+        3,
+        17
+      ],
+      "receipt": "23a992a9486a1f1502ef3adb704859fe3963745e0d589f6505863b3be914fd29",
+      "version": 1,
+      "witness_bytes": 51688,
+      "witness_sha256": "4fcea984dd8201f62b1a27bfafe9450aab348b1dd80f156070cdfcb4a864734f"
+    },
+    "lifecycle-staging": {
+      "authorized_gas": 0,
+      "da_hash": "0d9cbd01b008b5ce0a19ae9663a7c5f5c8728a726ae623a2f1b1d6eb02228025",
+      "event": "0000000000000000000000000000000000000000000000000000000000000000",
+      "fees": 0,
+      "guest_clock_units": 1817734,
+      "input": "563210371cef20358e1e0122f859e548a864af487500d0940f120168e1e22341",
+      "outbox": "0000000000000000000000000000000000000000000000000000000000000000",
+      "post": "0000000000000000000000000000000000000000000000000000000000000000",
+      "pre": "0000000000000000000000000000000000000000000000000000000000000000",
+      "prefix_end": "869077711df6b172d2d5e30e3303d9ede95c0566030e9058ee9f059b2571cdb2",
+      "prefix_start": "db22a3679e846be4226419a8851a787f6812ef4015dca82bd3d450b59ba6ffaa",
+      "public_bytes": 540,
+      "public_sha256": "d4f22d61dc8a6e9f58fd5436ddf6c898759a582c9a2b61ca3a20b9830384ac72",
+      "range": [
+        0,
+        3
+      ],
+      "receipt": "a5c2d1634203250a8a2610d47ef023efa03a49b809527d93e20c78d021fd52a3",
+      "version": 1,
+      "witness_bytes": 17571,
+      "witness_sha256": "65402ca36786c041d62c3ab9cf3c3a7ceccabab204b47069997a4270e90d1023"
+    }
+  },
+  "core_compress_and_wrap": "NOT_RUN",
+  "fixture_hashes": {
+    "go_jsonl_sha256": "8363c13c248dd8dc3836888af90e2db6323ce5858a92daee44f51602b1c729cc",
+    "go_sum_sha256": "3a1dca46796eb11e73aa750157a5cd3175e3488a7320b55ca9b2a16b8a743e9a",
+    "manifest_sha256": "191da96482c002bacce52b1ee7c682304ece9067f6da81771a39d85e59faa795"
+  },
+  "guest": {
+    "bytes": 8517544,
+    "inventory_files": 29,
+    "program_key": "00328e6c6e2ee28f00c0d738dea997989698495545ea906cd27d3f192e7bd1e6",
+    "sha256": "1df75c502358f04309fa002df6890b87233d2aa3266e8582fe6190fa32307ba5",
+    "source_rebuilt": true
+  },
+  "key_evidence": {
+    "path": "research/proving/sp1-plonk/checkpoint-tail-source-built-guest-execution-results.json",
+    "revision": "94ce7a8635a767f234788deb0ce4c1d7edcbfe5f"
+  },
+  "native_v2_admission": "NOT_QUALIFIED",
+  "reference_conformance": {
+    "commit": "2d9a0561a7929f3b52e0700e2e03b90dc791934b",
+    "conclusion": "success",
+    "run_id": "47355041299",
+    "run_url": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47355041299",
+    "tests": {
+      "Go release tests \u00b7 go.mod": {
+        "job": 145117196608,
+        "log_sha256": "bd670e5942b78c233fd6b86c2f86a918d9b43bc812f33c5f146aaac3f9c024c3",
+        "module": {
+          "packages": 2,
+          "sub": 12,
+          "top": 10
+        },
+        "tagged": {
+          "packages": 1,
+          "sub": 1,
+          "top": 1
+        }
+      },
+      "Go release tests \u00b7 sp1.mod": {
+        "job": 145117196639,
+        "log_sha256": "09e0377e283159844f5e238f39c52ea313ba9f7920a0fd38b9a4b040965f707d",
+        "module": {
+          "packages": 2,
+          "sub": 12,
+          "top": 10
+        },
+        "tagged": {
+          "packages": 1,
+          "sub": 1,
+          "top": 1
+        }
+      },
+      "Node regressions and Phase 1 vectors": {
+        "counts": {
+          "fail": 0,
+          "pass": 157,
+          "skipped": 0,
+          "tests": 157
+        },
+        "job": 145117196746,
+        "log_sha256": "90025ab51357f3d78f606545ece7eb98636157bc81240db368977eaaf060e0e2",
+        "phase1_vectors": {
+          "checks": {
+            "absence": 6,
+            "inclusion": 11,
+            "roots": 16
+          },
+          "decoded": 17,
+          "emptyTreeAbsenceProofBytes": 99,
+          "leafHashChecks": 26,
+          "storedSiblingFieldChecks": 1,
+          "vectorSha256": "d57aa52a683b2b768de16e6212058af9079125aca54feb2fdf007e9ba8c5568f",
+          "vectors": 18
+        }
+      },
+      "Python harness regressions": {
+        "job": 145117196661,
+        "log_sha256": "c24c515a481abc1335407f240371022dcd8648a3dd383cdea3a2a305263636ea",
+        "tests": 222
+      },
+      "R3 Go SMT regressions": {
+        "job": 145117195882,
+        "log_sha256": "245938dfa9d43e9c78952981bcb24d5ca3bcb2479d7891f2a31a502495ab6da3",
+        "sub": 19,
+        "top": 9
+      },
+      "R9 Go and Rust shared vectors": {
+        "go_tests": [
+          "TestAdmissionPrefixSharedVector",
+          "TestAggregateU256Bound",
+          "TestDecodeAdmissionRecord",
+          "TestRangeAndAssetBounds",
+          "TestReplayClaimFromRetainedEndpoint",
+          "TestSharedClaimVector"
+        ],
+        "job": 145117196610,
+        "log_sha256": "897fa3b65f0e5c8f8561a5a289328cd50c6981541449513b3d840712f9fea6c4",
+        "rust_claim": [
+          "tests::range_and_asset_bounds",
+          "tests::shared_claim_vector",
+          "tests::replay_claim_from_retained_endpoint",
+          "tests::admission_prefix_shared_vector"
+        ],
+        "rust_r3": [
+          "compressed_smt::multiproof::tests::verifies_present_empty_value_and_neighbor",
+          "compressed_smt::multiproof::tests::verifies_empty_root_at_query_limit",
+          "compressed_smt::tests::compressed_smt_accepts_the_value_budget",
+          "compressed_smt::tests::compressed_smt_transitions_match_shared_vectors",
+          "compressed_smt::tests::compressed_smt_roots_match_the_phase3_host_fixtures"
+        ]
+      }
+    }
+  },
+  "references": {
+    "executor": "a14bf0e08dad8eabeb1a0e0add9bbaf1e2adac9f",
+    "go": "1.25.14",
+    "go_zenon": "2835c436b197fece5c76adf4ba8dc1decca2e3ea",
+    "host": "Ubuntu 24.04 arm64",
+    "sp1": "6.10.0"
+  },
+  "representative_maximum_workload": "NOT_MEASURED",
+  "run": {
+    "conclusion": "success",
+    "id": 47355036197,
+    "job": 145117170953,
+    "log_sha256": "3b7db1067c1bb186938ee8f1bbe1d275ad34dd938140102d50fefd9aa4331966",
+    "revision": "2d9a0561a7929f3b52e0700e2e03b90dc791934b",
+    "url": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47355036197"
+  },
+  "scope": "Synthetic 17-input batch lifecycle with anchored V1 and consumed-deployment V2 fixture admission",
+  "test_counts": {
+    "go_subtests": 2,
+    "go_top": 1,
+    "public_claims_matched": 6,
+    "sp1_host_test": 1
+  }
+}
