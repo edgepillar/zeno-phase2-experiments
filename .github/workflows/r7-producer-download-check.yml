@@ -1,0 +1,88 @@
+name: Verify the retained split R7 producer
+
+'on':
+  push:
+    branches: [qualification/r7-split-producer-archive]
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  verify:
+    name: Authenticate and execute the downloaded R7 producer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Download the linked producer by artifact ID
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: '47318087335'
+          artifact-ids: '15832654609'
+          merge-multiple: true
+          path: ${{ runner.temp }}/r7-downloaded-producer/
+      - name: Download the verified proof inputs
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: '47309575369'
+          artifact-ids: '15828347714'
+          merge-multiple: true
+          path: ${{ runner.temp }}/r7-proof-inputs/
+      - name: Verify the downloaded input files
+        shell: bash
+        run: python3 -B research/proving/helios-release-execution/proof-input-bundle.py "$RUNNER_TEMP/r7-proof-inputs"
+      - name: Run the linked executable on the four pinned input selections
+        shell: bash
+        run: |
+          producer="$RUNNER_TEMP/r7-downloaded-producer/r7_prove_fixture"
+          python3 -B - "$producer" "$RUNNER_TEMP/r7-proof-inputs" <<'PY'
+          import hashlib
+          import json
+          import platform
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          producer, bundle = map(Path, sys.argv[1:])
+          assert platform.system() == "Linux" and platform.machine() == "x86_64"
+          assert producer.is_file() and 0 < producer.stat().st_size <= 192 << 20
+          with producer.open("rb") as binary:
+              assert binary.read(5) == b"\x7fELF\x02"
+              binary.seek(0)
+              digest = hashlib.file_digest(binary, "sha256").hexdigest()
+          assert producer.stat().st_size == 66597488
+          assert digest == "cfc52f7be286b354997a64ad73de1f4ccf0bbab94997de98b478852bbdd566ea"
+          producer.chmod(0o700)
+          versions = subprocess.check_output(["readelf", "--version-info", str(producer)], text=True)
+          import re
+          glibc = sorted({tuple(map(int, value.split("."))) for value in re.findall(r"Name: GLIBC_(\d+(?:\.\d+)+)", versions)})
+          assert glibc
+          print("R7_BINARY_GLIBC " + ".".join(map(str, glibc[-1])), flush=True)
+
+          rows = (bundle / "helios-frames.txt").read_text().splitlines()
+          assert len(rows) == 4
+          checked = set()
+          for row in rows:
+              label, policy, frame, _ = row.split()
+              program = bytes.fromhex(policy)[5:37].hex()
+              result = subprocess.run(
+                  [str(producer), "--check-inputs", label, str(bundle)],
+                  check=True, capture_output=True, text=True, timeout=15,
+              )
+              assert result.stdout == f"R7_INPUTS_CHECKED fixture={label} program_vkey={program} frame_sha256={frame}\n"
+              assert not result.stderr
+              print(result.stdout, end="", flush=True)
+              checked.add(label)
+
+          assert checked == {"current/light-client", "current/execution-header",
+                             "transition/light-client", "transition/execution-header"}
+          print("R7_LINKED_PRODUCER " + json.dumps({
+              "bytes": producer.stat().st_size, "sha256": digest, "platform": "linux-amd64",
+              "profile": "release", "pinned_inputs_checked": len(checked),
+          }, sort_keys=True), flush=True)
+          PY
