@@ -1,0 +1,27 @@
+{
+  "circuit_profile": "v6.1.0",
+  "initial_check": {
+    "log_sha256": "9a886e2bf18603a76412d8a6d10db3e0fd4333ff7b3863d8fab18c69fb0d003f",
+    "outcome": "FAILED_MISSING_PROTOC",
+    "run": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47312287147"
+  },
+  "job_log_sha256": "c36eacbef96ec6300f7886d8a3cb1d38f9cc3c55da55c2174bd307d1ac219dc1",
+  "local_proof_generation": "NOT_RUN",
+  "locked_helios_commit": "0dd8749f1e6c2c2302cd92931f8af63a6330af08",
+  "locked_helios_lockfile_sha256": "1a2ad48cb2e6554121ceaf6350c24d93724141fff00184ee72c042e1ab11274f",
+  "outer_zeno_proof": "NOT_RUN",
+  "producer_binary_linked": "NOT_RUN",
+  "protoc": {
+    "archive_sha256": "c0040ea9aef08fdeb2c74ca609b18d5fdbfc44ea0042fcfbfb38860d35f7dd66",
+    "version": "33.4"
+  },
+  "qualification": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47313064919",
+  "qualification_job": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47313064919/job/144973055278",
+  "reference_conformance": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47313066709",
+  "rust": "1.96.0",
+  "schema_version": 1,
+  "sdk": "6.8.1",
+  "source_sha256": "d9c0660e5c26ac4d7a6b8b74b5481d107a997aeafd48d3165b886007f60b4eb5",
+  "tested_source": "1a038f4a082fcd0233d18566550ecf532148c691",
+  "type_check": "PASS"
+}
