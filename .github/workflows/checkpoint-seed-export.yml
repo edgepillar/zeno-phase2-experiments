@@ -16,7 +16,7 @@ jobs:
       matrix:
         runner: [ubuntu-24.04, ubuntu-24.04-arm]
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 18
+    timeout-minutes: 35
     env:
       CGO_ENABLED: '0'
       GOTOOLCHAIN: local
@@ -71,10 +71,33 @@ jobs:
           FRESH_SEEDS: ${{ steps.export.outputs.seeds }}
         run: bash experiments/research/proving/sp1-wasm/testdata/run-checkpoint-seed-replay.sh
 
-      - name: Derive the SP1 key and check the bound fixture
+      - name: Build the locked SP1 guest executor
+        id: build-executor
+        shell: bash
+        env:
+          CARGO_INCREMENTAL: '0'
+          CARGO_BUILD_JOBS: '3'
+          CARGO_PROFILE_RELEASE_DEBUG: '0'
+        run: |
+          free="$(df --output=avail -B1 "$RUNNER_TEMP" | tail -n 1)"
+          test "$free" -ge 21474836480
+          work="$(mktemp -d "$RUNNER_TEMP/checkpoint-core.XXXXXX")"
+          export CARGO_TARGET_DIR="$work/target"
+          rustup toolchain install 1.99.1 --profile minimal
+          manifest=experiments/research/proving/sp1-plonk/execution-check/Cargo.toml
+          cargo +1.99.1 test --manifest-path "$manifest" --release --locked --lib --no-run \
+            --message-format=json | head -c 8388609 > "$work/cargo.jsonl"
+          test "$(wc -c < "$work/cargo.jsonl")" -le 8388608
+          binary="$(jq -r 'select(.reason == "compiler-artifact" and .profile.test and .executable) | .executable' "$work/cargo.jsonl")"
+          test -f "$binary" && test -x "$binary"
+          rustc +1.99.1 --version
+          sha256sum "$manifest" "${manifest%/*}/Cargo.lock"
+          printf 'binary=%s\n' "$binary" >> "$GITHUB_OUTPUT"
+      - name: Bind the fresh checkpoint and execute the guest
         shell: bash
         env:
           FRESH_DRAFT: ${{ steps.replay.outputs.draft }}
+          SP1_EXECUTOR: ${{ steps.build-executor.outputs.binary }}
         run: |
           python3 -B experiments/research/proving/sp1-plonk/qualify_fresh_replay.py \
-            "$FRESH_DRAFT" "$RUNNER_TEMP"
+            "$FRESH_DRAFT" "$RUNNER_TEMP" --executor "$SP1_EXECUTOR"

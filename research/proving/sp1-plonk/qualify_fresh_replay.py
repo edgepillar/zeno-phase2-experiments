@@ -18,6 +18,7 @@ from proof_run import (
     FIXTURE_CLAIM_BYTES, LINUX_REBUILD_INPUT_PINS, LINUX_REBUILD_PROFILE, _bytes_pin, fingerprint,
 )
 from prover_build import EXAMPLE, native_target
+from r5_checkpoint_host import check_execution, measure
 from run_linux_checkpoint import CHECK_INPUTS_OUTPUT, DISK_FLOOR, STAGING_RESERVE, run_native
 
 
@@ -48,7 +49,21 @@ def transfer(url, pin, work):
     return target, {"url": url, "archive": observed, "command": capture}
 
 
-def qualify(draft, scratch):
+def execute_guest(executor, work, inputs, environment):
+    execution_work = work / "execution"
+    execution_work.mkdir(mode=0o700)
+    fixture_env = {f"ZENO_LINUX_CHECKPOINT_{field}": str(path) for field, path in inputs.items()}
+    result = measure(
+        execution_work,
+        [str(executor), "--ignored", "--exact", "tests::linux_checkpoint_tail_commits_expected_public_values",
+         "--nocapture", "--test-threads=1"],
+        {**environment, **fixture_env, "TMPDIR": str(execution_work)},
+    )
+    result.update(check_execution(execution_work / "native.stdout", None))
+    return result
+
+
+def qualify(draft, scratch, executor=None):
     target = native_target()
     if target["GOOS"] != "linux" or target["GOARCH"] not in PRODUCER_TAGS:
         raise ValueError("Use a supported native Linux runner")
@@ -57,6 +72,12 @@ def qualify(draft, scratch):
     if (draft.parent.parent != scratch or not draft.parent.name.startswith("checkpoint-draft-replay.")
             or draft.name != "draft.stream" or draft.parent.is_symlink()):
         raise ValueError("Use the draft stream from the preceding replay step")
+    if executor is not None:
+        if (not executor.is_absolute() or executor.resolve(strict=True) != executor
+                or not executor.is_file() or not os.access(executor, os.X_OK)
+                or not executor.is_relative_to(scratch)
+                or not executor.relative_to(scratch).parts[0].startswith("checkpoint-core.")):
+            raise ValueError("Use the locally built CI guest executor")
     if shutil.disk_usage(scratch).free < DISK_FLOOR + SETUP_ALLOCATION_BYTES + 2 * STAGING_RESERVE:
         raise ValueError("Insufficient free disk space for checkpoint binding")
 
@@ -119,8 +140,18 @@ def qualify(draft, scratch):
         )
         if not native["output_complete"] or (preflight_work / "native.stdout").read_bytes() != CHECK_INPUTS_OUTPUT:
             raise ValueError(f"Released native input check failed with exit {native['actual_exit']}")
+        execution = {}
+        if executor is not None:
+            digest = work / "fresh.digest"
+            digest.write_bytes(bound["digest"])
+            execution = {
+                "guest_execution": execute_guest(
+                    executor, work, {"ELF": elf, "WITNESS": witness, "PUBLIC": public, "DIGEST": digest}, environment,
+                ),
+                "guest_executor_binary": fingerprint(executor, executor.stat().st_size),
+            }
         return {
-            "status": "MATCH", "target": target, "draft": _bytes_pin(stream),
+            **execution, "status": "MATCH", "target": target, "draft": _bytes_pin(stream),
             "fixture": fixture, "transfers": {"fixture": fixture_transfer, "cli": cli_transfer, "producer": producer_transfer},
             "cli_executable": _bytes_pin(cli_bytes), "setup": setup, "binding": manifest,
             "producer": reviewed_producer["binary"], "native_input_check": native, "proof_generation": "NOT_RUN",
@@ -131,8 +162,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("draft", type=Path)
     parser.add_argument("scratch", type=Path)
+    parser.add_argument("--executor", type=Path)
     args = parser.parse_args()
-    print("REPLAY_BIND_RESULT " + json.dumps(qualify(args.draft, args.scratch), sort_keys=True))
+    print("REPLAY_BIND_RESULT " + json.dumps(qualify(args.draft, args.scratch, args.executor), sort_keys=True))
 
 
 if __name__ == "__main__":
