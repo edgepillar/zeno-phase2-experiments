@@ -1,4 +1,4 @@
-module github.com/Zeno-L2/zeno-docs/research/proving/sp1-plonk
+module github.com/edgepillar/zeno-phase2-experiments/research/proving/sp1-plonk
 
 go 1.24.0
 

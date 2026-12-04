@@ -32,7 +32,7 @@ func readFixtureFile(t testing.TB, env string, size int) []byte {
 	t.Helper()
 	path := os.Getenv(env)
 	if path == "" {
-		t.Fatalf("set %s to the pinned input described in README.md", env)
+		t.Skipf("set %s to the pinned input described in README.md", env)
 	}
 	f, err := os.Open(path)
 	if err != nil {

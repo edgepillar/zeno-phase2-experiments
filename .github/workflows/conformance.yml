@@ -56,7 +56,8 @@ jobs:
         run: |
           mapfile -t files < <(find . -name '*.test.mts' -type f | sort)
           node --test --test-reporter=tap "${files[@]}" \
-            research/proving/sp1-plonk/circuit-archive.test.mjs research/proving/sp1-plonk/test-statement.mjs
+            research/proving/sp1-plonk/circuit-archive.test.mjs research/proving/sp1-plonk/test-statement.mjs | tee "$RUNNER_TEMP/node-tests.tap"
+          awk '/^# skipped / { seen++; if ($3 != 0) bad=1 } END { exit !(seen == 1 && !bad) }' "$RUNNER_TEMP/node-tests.tap"
       - name: Authenticate and verify the pinned Phase 1 vectors
         shell: bash
         run: |

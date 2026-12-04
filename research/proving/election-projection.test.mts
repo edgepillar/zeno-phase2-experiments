@@ -72,7 +72,7 @@ function pinnedPermutation() {
     return loadGoElectionPermutation(readFileSync(file));
 }
 
-test("R6 opens two V1 cutoff projections and schedules all 60 slots", (t) => {
+test("R6 opens two V1 cutoff projections and schedules all 60 slots", { skip: !process.env.GO_RAND_SOURCE }, (t) => {
     const newPermutation = pinnedPermutation();
     const firstRows = [
         registration("alpha", 10), registration("beta", 11), registration("gamma", 12),
@@ -110,7 +110,7 @@ test("R6 opens two V1 cutoff projections and schedules all 60 slots", (t) => {
     t.diagnostic("R6_PROJECTION_TICKS 2 60");
 });
 
-test("R6 matches seven consecutive permutations from the pinned Go stream", () => {
+test("R6 matches seven consecutive permutations from the pinned Go stream", { skip: !process.env.GO_RAND_SOURCE }, () => {
     const permutation = pinnedPermutation()(0n);
     assert.deepEqual([0, 1, 5, 8, 9, 10, 16].map(permutation), [
         [], [0], [0, 4, 1, 3, 2], [3, 1, 0, 4, 7, 5, 2, 6], [5, 0, 3, 6, 7, 4, 2, 1, 8],

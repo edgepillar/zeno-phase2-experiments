@@ -60,7 +60,8 @@ jobs:
           )
           node --test --test-reporter=tap \
             "$proving/election-projection.test.mts" \
-            "$proving/election-native-history.test.mjs"
+            "$proving/election-native-history.test.mjs" | tee "$RUNNER_TEMP/node-tests.tap"
+          awk '/^# skipped / { seen++; if ($3 != 0) bad=1 } END { exit !(seen == 1 && !bad) }' "$RUNNER_TEMP/node-tests.tap"
           git -C "$GITHUB_WORKSPACE/reference-go" diff --exit-code
       - name: Publish the bounded synthetic fixture and checksum
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

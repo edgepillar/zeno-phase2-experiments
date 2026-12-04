@@ -55,5 +55,6 @@ jobs:
           test "$(wc -c < "$R8_HISTORY_EXPORT")" -le 131072
           printf 'R8_NATIVE_HANDOFF '
           sha256sum "$R8_HISTORY_EXPORT" | cut -d' ' -f1
-          node --test --test-reporter=tap "$proving/validity-acceptance-history.test.mts"             "$proving/validity-native-history.test.mjs"
+          node --test --test-reporter=tap "$proving/validity-acceptance-history.test.mts"             "$proving/validity-native-history.test.mjs" | tee "$RUNNER_TEMP/node-tests.tap"
+          awk '/^# skipped / { seen++; if ($3 != 0) bad=1 } END { exit !(seen == 1 && !bad) }' "$RUNNER_TEMP/node-tests.tap"
           git -C "$GITHUB_WORKSPACE/reference-go" diff --exit-code

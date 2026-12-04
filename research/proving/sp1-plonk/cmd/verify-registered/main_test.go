@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	sp1plonk "github.com/Zeno-L2/zeno-docs/research/proving/sp1-plonk"
+	sp1plonk "github.com/edgepillar/zeno-phase2-experiments/research/proving/sp1-plonk"
 )
 
 func TestVerifyRequestRejectsInvalidFrames(t *testing.T) {
