@@ -1,0 +1,79 @@
+{
+  "before": [
+    {
+      "job": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47289730410/job/144894958122",
+      "outcome": "CANCELLED_WITHOUT_JOURNAL_RECEIPT"
+    },
+    {
+      "job": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47295563131/job/144914150245",
+      "mismatched_packages": [
+        "sha2 0.10.9",
+        "tiny-keccak 2.0.2"
+      ],
+      "outcome": "LOCK_MISMATCH"
+    }
+  ],
+  "executor_dependency_lock": {
+    "packages": 303,
+    "sha256": "3057a43d3cc550c62d65d4179904b1d2773ef23451fb0a51b4ae3612173b1161"
+  },
+  "executor_version": "6.8.1",
+  "host_rust": "1.96.0",
+  "journals": [
+    {
+      "abi_sha256": "f4135f52cd3425a876a892c95f3a88b2fca0c9bbda339b1e1e9771a396c0b061",
+      "bytes": 480,
+      "clock_units": 65403417,
+      "finalized": 380480,
+      "fixture": "current",
+      "mode": "light-client",
+      "previous": 379968,
+      "storage_slots": 1
+    },
+    {
+      "abi_sha256": "b6cbb83052e7d78a0f7616e2901c7bb27b6517c248d15c98ae81443cff4683aa",
+      "bytes": 480,
+      "clock_units": 80130700,
+      "finalized": 56416,
+      "fixture": "transition",
+      "mode": "light-client",
+      "previous": 49120,
+      "storage_slots": 1
+    },
+    {
+      "abi_sha256": "ae7fbee0edd5002278ca458ee4109a601be22cff95389184f16058fff91828d3",
+      "bytes": 544,
+      "clock_units": 65402867,
+      "finalized": 380480,
+      "fixture": "current",
+      "mode": "execution-header",
+      "previous": 379968,
+      "storage_slots": 1
+    },
+    {
+      "abi_sha256": "2d06d70235b912bc026bd4d836d4fa6b58d7dcd65a582144f6778b77b4bb0451",
+      "bytes": 544,
+      "clock_units": 80129998,
+      "finalized": 56416,
+      "fixture": "transition",
+      "mode": "execution-header",
+      "previous": 49120,
+      "storage_slots": 1
+    }
+  ],
+  "qualification_workflow": "https://github.com/edgepillar/zeno-phase2-experiments/blob/ed19c5aab346270ea6e89bdf0dd43a6b241d8a64/.github/workflows/r7-core-execution.yml",
+  "qualified_job": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47295822180/job/144915019282",
+  "recursive_verification": "NOT_RUN",
+  "release_elf_execution": "PASS",
+  "schema_version": 1,
+  "source_bound_proof": "NOT_RUN",
+  "source_commit": "0dd8749f1e6c2c2302cd92931f8af63a6330af08",
+  "source_files_sha256": {
+    "Cargo.lock": "1a2ad48cb2e6554121ceaf6350c24d93724141fff00184ee72c042e1ab11274f",
+    "elf/execution_header": "efc7a65e74530780d1825092386738de42d13e9a09ac7b4be2745c7792771c9a",
+    "elf/light_client": "1cf9c9c9d2ec2b87442c51da0c4136dcae64038be97554e244b1193bda18fdaa",
+    "script/tests/fixtures/gloas_current.cbor": "eb94cee1512b488d759a3ed6a23a7a18e7903eb010ce73d0d1ac1bf90713417e",
+    "script/tests/fixtures/gloas_transition.cbor": "e620bde3689195d8e759e8c99ca37d9ac44950bb9a1177ffccdf22310b99e4bb"
+  },
+  "source_release": "SP1 Helios v1.3.0"
+}
