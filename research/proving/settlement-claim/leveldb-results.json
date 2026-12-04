@@ -1,0 +1,229 @@
+{
+  "backend": "github.com/syndtr/goleveldb v1.0.1-0.20210819022825-2ae1ddf74ef7",
+  "go": "1.25.14",
+  "go_reference_ci": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47322354212",
+  "initial_outcome": {
+    "job": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47321951620/job/145003394823",
+    "log_sha256": "5aad19d87032995615aba94b658fe5d5529369fc57b1e7963f45cabd7fe03071",
+    "result": "FAILED_GO_STRUCT_TAG_ESCAPING",
+    "run": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47321951620"
+  },
+  "interval_samples": [
+    {
+      "batch": 64,
+      "legacy": {
+        "after_retirement": {
+          "directory_bytes": 248264,
+          "table_bytes": 245367
+        },
+        "before_retirement": {
+          "directory_bytes": 250194,
+          "table_bytes": 248795
+        },
+        "gets": 128,
+        "puts": 8192,
+        "raw_bytes": 761856,
+        "retirement_deletes": 128
+      },
+      "prefix": {
+        "after_retirement": {
+          "directory_bytes": 174498,
+          "table_bytes": 171611
+        },
+        "before_retirement": {
+          "directory_bytes": 175763,
+          "table_bytes": 174367
+        },
+        "gets": 1,
+        "puts": 4096,
+        "raw_bytes": 184320,
+        "retirement_deletes": 64
+      },
+      "prefix_with_ordinal": {
+        "after_retirement": {
+          "directory_bytes": 357866,
+          "table_bytes": 354977
+        },
+        "before_retirement": {
+          "directory_bytes": 362593,
+          "table_bytes": 361197
+        },
+        "gets": 1,
+        "puts": 8192,
+        "raw_bytes": 499712,
+        "retirement_deletes": 128
+      },
+      "records": 4096
+    },
+    {
+      "batch": 64,
+      "legacy": {
+        "after_retirement": {
+          "directory_bytes": 497017,
+          "table_bytes": 494162
+        },
+        "before_retirement": {
+          "directory_bytes": 250191,
+          "table_bytes": 248795
+        },
+        "gets": 128,
+        "puts": 8192,
+        "raw_bytes": 761856,
+        "retirement_deletes": 128
+      },
+      "prefix": {
+        "after_retirement": {
+          "directory_bytes": 174496,
+          "table_bytes": 171611
+        },
+        "before_retirement": {
+          "directory_bytes": 175762,
+          "table_bytes": 174367
+        },
+        "gets": 1,
+        "puts": 4096,
+        "raw_bytes": 184320,
+        "retirement_deletes": 64
+      },
+      "prefix_with_ordinal": {
+        "after_retirement": {
+          "directory_bytes": 357867,
+          "table_bytes": 354977
+        },
+        "before_retirement": {
+          "directory_bytes": 362593,
+          "table_bytes": 361197
+        },
+        "gets": 1,
+        "puts": 8192,
+        "raw_bytes": 499712,
+        "retirement_deletes": 128
+      },
+      "records": 4096
+    },
+    {
+      "batch": 64,
+      "legacy": {
+        "after_retirement": {
+          "directory_bytes": 248265,
+          "table_bytes": 245367
+        },
+        "before_retirement": {
+          "directory_bytes": 250193,
+          "table_bytes": 248795
+        },
+        "gets": 128,
+        "puts": 8192,
+        "raw_bytes": 761856,
+        "retirement_deletes": 128
+      },
+      "prefix": {
+        "after_retirement": {
+          "directory_bytes": 174494,
+          "table_bytes": 171611
+        },
+        "before_retirement": {
+          "directory_bytes": 175761,
+          "table_bytes": 174367
+        },
+        "gets": 1,
+        "puts": 4096,
+        "raw_bytes": 184320,
+        "retirement_deletes": 64
+      },
+      "prefix_with_ordinal": {
+        "after_retirement": {
+          "directory_bytes": 719022,
+          "table_bytes": 716174
+        },
+        "before_retirement": {
+          "directory_bytes": 362593,
+          "table_bytes": 361197
+        },
+        "gets": 1,
+        "puts": 8192,
+        "raw_bytes": 499712,
+        "retirement_deletes": 128
+      },
+      "records": 4096
+    }
+  ],
+  "job": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47322352000/job/145004754199",
+  "log_sha256": "7068fa71035831fe1fa0cbd2c90ef88bdec29fdf25ee371628f430c89591e427",
+  "median_disk_bytes": {
+    "legacy": {
+      "after_retirement": {
+        "directory_bytes": 248265,
+        "table_bytes": 245367
+      },
+      "before_retirement": {
+        "directory_bytes": 250193,
+        "table_bytes": 248795
+      }
+    },
+    "prefix": {
+      "after_retirement": {
+        "directory_bytes": 174496,
+        "table_bytes": 171611
+      },
+      "before_retirement": {
+        "directory_bytes": 175762,
+        "table_bytes": 174367
+      }
+    },
+    "prefix_with_ordinal": {
+      "after_retirement": {
+        "directory_bytes": 357867,
+        "table_bytes": 354977
+      },
+      "before_retirement": {
+        "directory_bytes": 362593,
+        "table_bytes": 361197
+      }
+    }
+  },
+  "native_codec_commit": "2835c436b197fece5c76adf4ba8dc1decca2e3ea",
+  "native_l1_history_recovery": "NOT_RUN",
+  "qualification": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47322352000",
+  "reopened_claim_samples": [
+    {
+      "archive_gets": 2,
+      "archive_usage": {
+        "directory_bytes": 2095,
+        "table_bytes": 740
+      },
+      "claim_bytes": 732,
+      "claim_sha256": "bd2dbb4cf190ca592231f72daee7a77877caa07e00e65f080d2e931a6d644221",
+      "history_gets": 1
+    },
+    {
+      "archive_gets": 2,
+      "archive_usage": {
+        "directory_bytes": 2095,
+        "table_bytes": 740
+      },
+      "claim_bytes": 732,
+      "claim_sha256": "bd2dbb4cf190ca592231f72daee7a77877caa07e00e65f080d2e931a6d644221",
+      "history_gets": 1
+    },
+    {
+      "archive_gets": 2,
+      "archive_usage": {
+        "directory_bytes": 2094,
+        "table_bytes": 740
+      },
+      "claim_bytes": 732,
+      "claim_sha256": "bd2dbb4cf190ca592231f72daee7a77877caa07e00e65f080d2e931a6d644221",
+      "history_gets": 1
+    }
+  ],
+  "schema_version": 1,
+  "source_sha256": {
+    "archive_leveldb_test.go": "184f6bd7594f05d0f27354c2d99d219a22f4abaa48924ec26c23409cab00961c",
+    "prefix.go": "4186bb08fe24bd5d2014f48cfe0e234755f96e75b5d6e93e1b368f5ecc0736f9",
+    "prefix_test.go": "4306b88bf626d417627053a9401f46598bb20b3ebe970d48bb9a6cbf935eafa8"
+  },
+  "storage_scope": "Synthetic LevelDB databases using the pinned native record encoders and physical deletion wrapper.",
+  "tested_source": "172ab1696509c6a13b72d7aaae2b48673fba3ae2",
+  "versioned_rollback": "NOT_RUN"
+}
