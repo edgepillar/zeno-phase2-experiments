@@ -30,6 +30,16 @@ with SP1 SDK 6.8.1. See the [qualification record](local-producer-results.json).
 
 Install the pinned Protocol Buffers compiler using the
 [qualification workflow](../../../.github/workflows/r7-local-producer.yml).
+The [Linux amd64 release executable](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47314720882/artifacts/15831576766) is available through
+2027-01-03. The [linked build record](linked-producer-results.json)
+pins the binary and ZIP SHA-256 values. After verifying the extracted
+binary, set its executable permission and set R7_PRODUCER_BIN to its
+location. It ran the read-only input check for all four fixture labels.
+
+For a source build, follow the steps below. The
+[linked producer workflow](../../../.github/workflows/r7-local-producer.yml)
+accepts a fresh proof-input artifact ID and its run ID.
+
 Stage the example and the frozen vectors in the pinned Helios v1.3.0
 checkout. Set R7_EXPERIMENTS to the experiments checkout and R7_HELIOS to the
 checkout at 0dd8749f1e6c2c2302cd92931f8af63a6330af08. Set SPV_TASK_SCRATCH
@@ -48,9 +58,17 @@ guest, fixture and expected public journal before setting up the prover.
     "$R7_PRODUCER_BIN" --check-inputs current/execution-header "$R7_INPUTS"
 
 Set SP1_PLONK_CIRCUIT_PATH to the parent of the installed v6.1.0 release
-circuit directory used by SDK 6.8.1. The existing Linux allocation check
-requires at least
-16 effective CPUs and 64 GiB of job memory.
+circuit directory used by SDK 6.8.1. The
+[circuit staging section](../sp1-plonk/checkpoint-tail-runner.md#run-the-native-prover)
+describes how to verify the archive and its installation. The default SDK
+build uses Docker for the Gnark wrap. Use the recorded Linux amd64 image
+digest and verify Docker is available on the allocated runner.
+
+    export SP1_GNARK_IMAGE=ghcr.io/succinctlabs/sp1-gnark@sha256:ef84aae9bba2ac5b8c2626d36dd8e3dee587eac70616ec7333d36fcbf2441c49
+    docker info
+
+The Linux allocation check requires at least 16 effective CPUs and 64 GiB
+of job memory for the proof run.
 
     python3 -B "$R7_EXPERIMENTS/research/proving/sp1-plonk/runner_memory.py" --phase plonk &&
       "$R7_PRODUCER_BIN" current/execution-header "$R7_INPUTS" "$SPV_TASK_SCRATCH/wrapped-proof.bin"
