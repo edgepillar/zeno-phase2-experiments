@@ -10,6 +10,7 @@ import (
 	"os"
 
 	sp1plonk "github.com/Zeno-L2/zeno-docs/research/proving/sp1-plonk"
+	"github.com/consensys/gnark/logger"
 )
 
 const (
@@ -68,6 +69,8 @@ func verifyAndWriteReceipt(input io.Reader, output io.Writer) error {
 }
 
 func main() {
+	// Keep stdout reserved for the verifier receipt.
+	logger.SetOutput(os.Stderr)
 	if err := verifyAndWriteReceipt(os.Stdin, os.Stdout); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
