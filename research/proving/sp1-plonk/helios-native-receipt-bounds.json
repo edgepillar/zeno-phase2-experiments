@@ -1,0 +1,162 @@
+{
+  "after": {
+    "candidate": "58bc8aff293ea49d632b64d8d79e286cc51829b7",
+    "companion_base": "557c7cc89a1d3af08804e7c29e265dcf6745900d",
+    "qualification": "58bc8aff293ea49d632b64d8d79e286cc51829b7",
+    "run": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47307590166",
+    "tests": {
+      "Go release tests \u00b7 go.mod": {
+        "id": 144954442699,
+        "log_sha256": "911eed96c381b289f64642da5b9d92f5ece5770c1c5228646576c967e138ce57",
+        "module": {
+          "packages": 2,
+          "sub": 12,
+          "top": 10
+        },
+        "tagged": {
+          "packages": 1,
+          "sub": 1,
+          "top": 1
+        }
+      },
+      "Go release tests \u00b7 sp1.mod": {
+        "id": 144954442768,
+        "log_sha256": "bbb80bd24bd3459c7de70d3f596da2002294b7fda125ca939f4b33b38da8a4d4",
+        "module": {
+          "packages": 2,
+          "sub": 12,
+          "top": 10
+        },
+        "tagged": {
+          "packages": 1,
+          "sub": 1,
+          "top": 1
+        }
+      },
+      "Node regressions and Phase 1 vectors": {
+        "counts": {
+          "fail": 0,
+          "pass": 153,
+          "skipped": 0,
+          "tests": 153
+        },
+        "id": 144954442482,
+        "log_sha256": "678056df3c632de895a65e6bb51e3061a22957910e27fc0e9cfb8aa360ed2436",
+        "phase1_vectors": {
+          "checks": {
+            "absence": 6,
+            "inclusion": 11,
+            "roots": 16
+          },
+          "decoded": 17,
+          "emptyTreeAbsenceProofBytes": 99,
+          "leafHashChecks": 26,
+          "storedSiblingFieldChecks": 1,
+          "vectorSha256": "d57aa52a683b2b768de16e6212058af9079125aca54feb2fdf007e9ba8c5568f",
+          "vectors": 18
+        },
+        "r6_tests": 4,
+        "r7_tests": 22,
+        "r8_tests": 4,
+        "receipt_tests": [
+          "R7 encodes the four frozen Rust policies and consumes the matching authenticated receipt layouts",
+          "R7 requires the full registered verifier guest identity and successful backend authentication",
+          "R7 matches the authenticated policy to the selected checkpoint, source and window",
+          "R7 requires canonical receipt framing and a complete source frame",
+          "R7 carries maximum canonical receipts through the native verifier request",
+          "R7 retains the selected pre-state across verifier guest authentication"
+        ]
+      },
+      "Python harness regressions": {
+        "id": 144954442688,
+        "log_sha256": "1b1a7213b261046d3be241ba085e34e77febce773e9e9c490efb756dda174647",
+        "tests": 222
+      },
+      "R3 Go SMT regressions": {
+        "id": 144954442755,
+        "log_sha256": "846dd0bd8fb364bf779b9c79114c901cf16ad29339ed26a10e2c31230bb93082",
+        "r3_counts": {
+          "sub": 19,
+          "top": 9
+        }
+      },
+      "R9 Go and Rust shared vectors": {
+        "admitted_tip": 8,
+        "claim_bytes": 732,
+        "claim_sha256": "bd2dbb4cf190ca592231f72daee7a77877caa07e00e65f080d2e931a6d644221",
+        "global_indices": [
+          11,
+          14
+        ],
+        "go_tests": [
+          "TestAdmissionPrefixSharedVector",
+          "TestAggregateU256Bound",
+          "TestRangeAndAssetBounds",
+          "TestReplayClaimFromRetainedEndpoint",
+          "TestSharedClaimVector"
+        ],
+        "id": 144954442847,
+        "in_range": [
+          0,
+          2
+        ],
+        "log_sha256": "15943dc8c85fd10979628de0bde096432bad0e34f0dd021ee4f4929fa4b2751e",
+        "rust_tests": [
+          "admission_prefix_shared_vector",
+          "range_and_asset_bounds",
+          "replay_claim_from_retained_endpoint",
+          "shared_claim_vector"
+        ]
+      }
+    }
+  },
+  "before": {
+    "go": {
+      "modules": {
+        "go.mod": {
+          "job": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47307666967/job/144954692025",
+          "log_sha256": "eafaa3d39209f771b90fbc7ad607d40ba0e0e5e1727f4f9d9ac9f1ea5c3a680e",
+          "subtests_failed": 1,
+          "subtests_passed": 3
+        },
+        "sp1.mod": {
+          "job": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47307666967/job/144954692391",
+          "log_sha256": "4cdd3fdf1d61b25cfc7954245b946f9540cea5888801b0fb23571ad322e0cd2f",
+          "subtests_failed": 1,
+          "subtests_passed": 3
+        }
+      },
+      "qualification": "98d6d6a48d0028ef87e5f92d6b03a47c03caf180",
+      "run": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47307666967"
+    },
+    "node": {
+      "counts": {
+        "fail": 1,
+        "pass": 152,
+        "skipped": 0,
+        "tests": 153
+      },
+      "job": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47307583486/job/144954420011",
+      "log_sha256": "72de92583b8006001598818a57c17f2dc4f490a8456ba591d469c7f40bb4ba53",
+      "run": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47307583486"
+    },
+    "source": "bc4d221d048b0bff51e5ec642db46eaac76976eb"
+  },
+  "coverage": "Canonical journal encoding and the registered verifier transport. The maximum-size TypeScript fixture uses an injected verifier backend.",
+  "limits_bytes": {
+    "execution_header_receipt": 2065,
+    "legacy_public_values": 2076,
+    "light_client_receipt": 2097,
+    "native_request": 52224
+  },
+  "schema_version": 1,
+  "source_bound_helios_proof_verified": "NOT_RUN",
+  "source_sha256": {
+    "research/proving/helios-source-journal.mts": "3b3f8378f7b95355d290bd00f35aaf35134d01208d9f48e460e7193addef02b7",
+    "research/proving/helios-verifier-receipt.test.mts": "83ac3992d989f8d5ff040ffaf297f3acf65c75717b3bffb3b3c0ea06aae10407",
+    "research/proving/sp1-plonk/cmd/verify-registered/main.go": "80472d6e3f03579af5f89ddfb4215b5bbcb94f6c62634cfeca6070914dab2a22",
+    "research/proving/sp1-plonk/cmd/verify-registered/main_test.go": "cf030b508510758d558ea38c41f9ad4fb98b6b54a88d680942f741637268adcb",
+    "research/proving/sp1-plonk/helios-backend.mts": "2fdb792ff5ad0519ea7fc94bc3d12b3c41c2eced8b6915cede81459f8ade0572",
+    "research/proving/sp1-plonk/native-registered-verifier.mts": "0307b0f892ebda246ee15cfddbb0e88663ac134a08902ee8383fdd413b468aa5"
+  }
+}
