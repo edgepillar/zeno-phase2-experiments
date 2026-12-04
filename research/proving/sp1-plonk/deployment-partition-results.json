@@ -1,0 +1,331 @@
+{
+  "boundary": {
+    "at": 5,
+    "below": 4,
+    "bytes": 35971
+  },
+  "claims": {
+    "bounded-12": {
+      "authorizedGas": "0",
+      "batchId": "12",
+      "compilerInputOrdinals": [
+        "3"
+      ],
+      "daHash": "c1ff2b64b003fa7254944d3a8e97e0ad453f2b77627765ae4caad08d3bae074f",
+      "end": "5",
+      "endPrefixHash": "788e9f4521323ca58dd4edce5fa1d7a664e23e96991790be314e56ed1a51f234",
+      "guest_clock_units": 1565401082,
+      "postStateRoot": "ccab3bf149cf0ad29fa31ec854cb7eefbfba4a33f39cfd52e5c7e38b31452abd",
+      "preStateRoot": "0000000000000000000000000000000000000000000000000000000000000000",
+      "proposedGas": "3200",
+      "public_bytes": 540,
+      "public_sha256": "2a0b6753cd44e1e65fe186889d4f58803b3b2ecd3e79d3163bf0dce5316eaa31",
+      "start": "0",
+      "startPrefixHash": "db22a3679e846be4226419a8851a787f6812ef4015dca82bd3d450b59ba6ffaa",
+      "stopReason": "witness-byte-limit",
+      "witness": {
+        "bytes": 35971,
+        "name": "bounded-12.witness",
+        "sha256": "772c3958a485e40f1cac4ee2110babad68a6e292744f1742cad165e70606132d"
+      }
+    },
+    "bounded-13": {
+      "authorizedGas": "20000000",
+      "batchId": "13",
+      "compilerInputOrdinals": [
+        "9"
+      ],
+      "daHash": "ad2fd0fe375dfc6e7f8600569fb6c4875f5ca33750fa13726d21f6fd7844c219",
+      "end": "16",
+      "endPrefixHash": "b58bcf5127cf4506d62effce9aa93175727773b2b8c0363983b75fa9c4df7a38",
+      "guest_clock_units": 1433867991,
+      "postStateRoot": "3cd91ea5f5c7e841392f7d4942265bbae8d17935969f83c40cb3bd7465bd174c",
+      "preStateRoot": "ccab3bf149cf0ad29fa31ec854cb7eefbfba4a33f39cfd52e5c7e38b31452abd",
+      "proposedGas": "20005400",
+      "public_bytes": 540,
+      "public_sha256": "5740535cea4f98f92fbc341edd7817e5fdf4c4f93a10e0216c069ae0f758d7fd",
+      "start": "5",
+      "startPrefixHash": "788e9f4521323ca58dd4edce5fa1d7a664e23e96991790be314e56ed1a51f234",
+      "stopReason": "compiler-input-limit",
+      "witness": {
+        "bytes": 31635,
+        "name": "bounded-13.witness",
+        "sha256": "9e3a37519b414869b2fd5eb0400674f645f51d2fd0e7404b614af59bbc10da43"
+      }
+    },
+    "bounded-14": {
+      "authorizedGas": "0",
+      "batchId": "14",
+      "compilerInputOrdinals": [
+        "16"
+      ],
+      "daHash": "1e3fe5e29c96bbe06a1acd5c7cbc36d3e7a101cee0070ebca96ba7563d254a61",
+      "end": "17",
+      "endPrefixHash": "67729ca51ab035c9c3ce21da1ee0e2fa0967076ee55794fb8e59aad296e52ebf",
+      "guest_clock_units": 1113217660,
+      "postStateRoot": "3cd91ea5f5c7e841392f7d4942265bbae8d17935969f83c40cb3bd7465bd174c",
+      "preStateRoot": "3cd91ea5f5c7e841392f7d4942265bbae8d17935969f83c40cb3bd7465bd174c",
+      "proposedGas": "2500",
+      "public_bytes": 540,
+      "public_sha256": "b65c7764e5480599fb3e34834423f0c8c50c837b59342028d4d0e69788f3faf9",
+      "start": "16",
+      "startPrefixHash": "b58bcf5127cf4506d62effce9aa93175727773b2b8c0363983b75fa9c4df7a38",
+      "stopReason": "admitted-tip",
+      "witness": {
+        "bytes": 898,
+        "name": "bounded-14.witness",
+        "sha256": "82d900802f3dd6526dca74e20fb237593bed357698850f5aac2f93248b6ad16b"
+      }
+    },
+    "compiler-12": {
+      "authorizedGas": "10000000",
+      "batchId": "12",
+      "compilerInputOrdinals": [
+        "3"
+      ],
+      "daHash": "fcbc1b9bf69e34df85063d709f2b364b4e3f08e94efb1e36d88a3fbbe1b17f18",
+      "end": "9",
+      "endPrefixHash": "c7cc9c7a0729249c0565cc584a346f6cc0364a6fa2b19463eadb70c9db98aac6",
+      "guest_clock_units": 1602348732,
+      "postStateRoot": "ba93661874d055641e0e44334d52272ccf8da73e965cf4403dd2e9f42bff97a9",
+      "preStateRoot": "0000000000000000000000000000000000000000000000000000000000000000",
+      "proposedGas": "10004350",
+      "public_bytes": 540,
+      "public_sha256": "c53a9aeffdab5ba22ba30f90b4405139e770f07b7f8fa0f38abf5b22d35321f7",
+      "start": "0",
+      "startPrefixHash": "db22a3679e846be4226419a8851a787f6812ef4015dca82bd3d450b59ba6ffaa",
+      "stopReason": "compiler-input-limit",
+      "witness": {
+        "bytes": 56932,
+        "name": "compiler-12.witness",
+        "sha256": "896c6baa07c84c10aecba1af922b83aab51b9fa6b86ada1f083132e625a6d1c0"
+      }
+    },
+    "compiler-13": {
+      "authorizedGas": "10000000",
+      "batchId": "13",
+      "compilerInputOrdinals": [
+        "9"
+      ],
+      "daHash": "b2067b080d3dac77a3c04415f70877a8e8719cc209d65e61ff5cf1fca58cec3a",
+      "end": "16",
+      "endPrefixHash": "b58bcf5127cf4506d62effce9aa93175727773b2b8c0363983b75fa9c4df7a38",
+      "guest_clock_units": 1396885443,
+      "postStateRoot": "3cd91ea5f5c7e841392f7d4942265bbae8d17935969f83c40cb3bd7465bd174c",
+      "preStateRoot": "ba93661874d055641e0e44334d52272ccf8da73e965cf4403dd2e9f42bff97a9",
+      "proposedGas": "10004250",
+      "public_bytes": 540,
+      "public_sha256": "35d0a0f4588e06f9259bf8e53cf0c8e626ed85aa806be407c5526231f37e02e8",
+      "start": "9",
+      "startPrefixHash": "c7cc9c7a0729249c0565cc584a346f6cc0364a6fa2b19463eadb70c9db98aac6",
+      "stopReason": "compiler-input-limit",
+      "witness": {
+        "bytes": 10674,
+        "name": "compiler-13.witness",
+        "sha256": "4a681c80ae2d6dae128c2c7ac10c38fca173848dce07291e176bb60581478a91"
+      }
+    },
+    "compiler-14": {
+      "authorizedGas": "0",
+      "batchId": "14",
+      "compilerInputOrdinals": [
+        "16"
+      ],
+      "daHash": "1e3fe5e29c96bbe06a1acd5c7cbc36d3e7a101cee0070ebca96ba7563d254a61",
+      "end": "17",
+      "endPrefixHash": "67729ca51ab035c9c3ce21da1ee0e2fa0967076ee55794fb8e59aad296e52ebf",
+      "guest_clock_units": 1113217660,
+      "postStateRoot": "3cd91ea5f5c7e841392f7d4942265bbae8d17935969f83c40cb3bd7465bd174c",
+      "preStateRoot": "3cd91ea5f5c7e841392f7d4942265bbae8d17935969f83c40cb3bd7465bd174c",
+      "proposedGas": "2500",
+      "public_bytes": 540,
+      "public_sha256": "b65c7764e5480599fb3e34834423f0c8c50c837b59342028d4d0e69788f3faf9",
+      "start": "16",
+      "startPrefixHash": "b58bcf5127cf4506d62effce9aa93175727773b2b8c0363983b75fa9c4df7a38",
+      "stopReason": "admitted-tip",
+      "witness": {
+        "bytes": 898,
+        "name": "compiler-14.witness",
+        "sha256": "82d900802f3dd6526dca74e20fb237593bed357698850f5aac2f93248b6ad16b"
+      }
+    }
+  },
+  "comparison": {
+    "partitioned": {
+      "bounded": {
+        "guest_clock_units_delta_from_unsplit": 1483673911,
+        "max_batch_guest_clock_units": 1565401082,
+        "max_witness_bytes": 35971,
+        "total_guest_clock_units": 4112486733
+      },
+      "compiler": {
+        "guest_clock_units_delta_from_unsplit": 1483639013,
+        "max_batch_guest_clock_units": 1602348732,
+        "max_witness_bytes": 56932,
+        "total_guest_clock_units": 4112451835
+      }
+    },
+    "unsplit_guest_clock_units": 2628812822
+  },
+  "core_compress_and_wrap": "NOT_RUN",
+  "fixture_hashes": {
+    "go_jsonl_sha256": "80e0cdc77b6db110577273a8d96bbb3b7c5dbaf2936d1d644004e7382cb50a73",
+    "manifest_sha256": "ab4a8830dfd1abc65ea3912e92dd50b12bc2e77aff2eac68345030b2d81e7ad6"
+  },
+  "full_range": {
+    "public_sha256": "971858f589f1f91c74b26a6dad489c732a477d19952886286e6c44ee0422b918",
+    "witness_bytes": 67846,
+    "witness_sha256": "a1f512e361f085d442afc36969008e7f377118779a31f9b9a4f1193be4ce212d"
+  },
+  "guest": {
+    "bytes": 8517544,
+    "inventory_files": 29,
+    "program_key": "00328e6c6e2ee28f00c0d738dea997989698495545ea906cd27d3f192e7bd1e6",
+    "sha256": "1df75c502358f04309fa002df6890b87233d2aa3266e8582fe6190fa32307ba5",
+    "source_rebuilt": true
+  },
+  "metering_version_2": "NOT_CALIBRATED",
+  "native_settlement": "NOT_RUN",
+  "policy": {
+    "illustrative_max_batch_gas": 50000000,
+    "max_compiler_inputs": 1,
+    "max_witness_bytes_for_bounded_profile": 50000
+  },
+  "prior_plan": {
+    "guest_execution": "NOT_RUN",
+    "revision": "8f462518e4f02b6a465a3a37597f3b3bdfc38e88"
+  },
+  "profile_endpoints": {
+    "bounded": {
+      "manifest_sha256": "e72455f5a5ffcab16c94fcad1c3723ead96361d5abf7ab1ac1b9c8db9e88ea27",
+      "prefix_hash": "67729ca51ab035c9c3ce21da1ee0e2fa0967076ee55794fb8e59aad296e52ebf",
+      "state_root": "3cd91ea5f5c7e841392f7d4942265bbae8d17935969f83c40cb3bd7465bd174c"
+    },
+    "compiler": {
+      "manifest_sha256": "b3b300a62809508d85d467fedd3c1566ac5c22c31fbeaf75e1a86cf55ed1d693",
+      "prefix_hash": "67729ca51ab035c9c3ce21da1ee0e2fa0967076ee55794fb8e59aad296e52ebf",
+      "state_root": "3cd91ea5f5c7e841392f7d4942265bbae8d17935969f83c40cb3bd7465bd174c"
+    }
+  },
+  "reference_conformance": {
+    "commit": "fb0abf77d2b57b34d5d3e77fbbe375c430a61a2e",
+    "conclusion": "success",
+    "run_id": "47358600397",
+    "run_url": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47358600397",
+    "tests": {
+      "Go release tests \u00b7 go.mod": {
+        "job": 145129705567,
+        "log_sha256": "b9c7f00d7fa3ef925a7d678417610fd45493468eda32cef714f80e55f4ad6cef",
+        "module": {
+          "packages": 2,
+          "sub": 12,
+          "top": 10
+        },
+        "tagged": {
+          "packages": 1,
+          "sub": 1,
+          "top": 1
+        }
+      },
+      "Go release tests \u00b7 sp1.mod": {
+        "job": 145129705495,
+        "log_sha256": "4bf8535e3bab3037f8c16acfa9af4bb6f00abf9b7604ac3a4ec16070b63b5306",
+        "module": {
+          "packages": 2,
+          "sub": 12,
+          "top": 10
+        },
+        "tagged": {
+          "packages": 1,
+          "sub": 1,
+          "top": 1
+        }
+      },
+      "Node regressions and Phase 1 vectors": {
+        "counts": {
+          "fail": 0,
+          "pass": 157,
+          "skipped": 0,
+          "tests": 157
+        },
+        "job": 145129705652,
+        "log_sha256": "1f245b244068faa5f2a47f85068abf7de03218aa349b81ca58329c2de63a3a1f",
+        "phase1_vectors": {
+          "checks": {
+            "absence": 6,
+            "inclusion": 11,
+            "roots": 16
+          },
+          "decoded": 17,
+          "emptyTreeAbsenceProofBytes": 99,
+          "leafHashChecks": 26,
+          "storedSiblingFieldChecks": 1,
+          "vectorSha256": "d57aa52a683b2b768de16e6212058af9079125aca54feb2fdf007e9ba8c5568f",
+          "vectors": 18
+        }
+      },
+      "Python harness regressions": {
+        "job": 145129704928,
+        "log_sha256": "cfc2a271d548f2bdc705db597369e66f2ca43b277aac1e8f5eb02a944817f95b",
+        "tests": 222
+      },
+      "R3 Go SMT regressions": {
+        "job": 145129705529,
+        "log_sha256": "75d0f5831639f286782e50b3b417ccd8caefef9bf4362d1cfd8262010f6e9e84",
+        "sub": 19,
+        "top": 9
+      },
+      "R9 Go and Rust shared vectors": {
+        "go_tests": [
+          "TestAdmissionPrefixSharedVector",
+          "TestAggregateU256Bound",
+          "TestDecodeAdmissionRecord",
+          "TestRangeAndAssetBounds",
+          "TestReplayClaimFromRetainedEndpoint",
+          "TestSharedClaimVector"
+        ],
+        "job": 145129705535,
+        "log_sha256": "3c22ddc7ff9e21c1bd18a5abc3bd7420b251f2a289853fa933de2f738db5f330",
+        "rust_claim": [
+          "tests::shared_claim_vector",
+          "tests::range_and_asset_bounds",
+          "tests::replay_claim_from_retained_endpoint",
+          "tests::admission_prefix_shared_vector"
+        ],
+        "rust_r3": [
+          "compressed_smt::multiproof::tests::verifies_present_empty_value_and_neighbor",
+          "compressed_smt::multiproof::tests::verifies_empty_root_at_query_limit",
+          "compressed_smt::tests::compressed_smt_accepts_the_value_budget",
+          "compressed_smt::tests::compressed_smt_transitions_match_shared_vectors",
+          "compressed_smt::tests::compressed_smt_roots_match_the_phase3_host_fixtures"
+        ]
+      }
+    }
+  },
+  "references": {
+    "client": "62e07ed81b1fa561274847bf7e198ce5c7af5aac",
+    "executor": "a14bf0e08dad8eabeb1a0e0add9bbaf1e2adac9f",
+    "go": "1.25.14",
+    "go_zenon": "2835c436b197fece5c76adf4ba8dc1decca2e3ea",
+    "host": "Ubuntu 24.04 arm64",
+    "node": "26.5.0",
+    "sdk": "75cd2565bd388c1df6b441bfcc1670e8da483c77",
+    "sp1": "6.10.0"
+  },
+  "run": {
+    "conclusion": "success",
+    "id": 47358594392,
+    "job": 145129677733,
+    "log_sha256": "428e8953524d5a82b1d78c82d60a8abe04e9baa7da575fd63bc7aa1b75924c1b",
+    "revision": "fb0abf77d2b57b34d5d3e77fbbe375c430a61a2e",
+    "url": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47358594392"
+  },
+  "scope": "Synthetic lifecycle partition under an illustrative compiler-input limit with and without a witness byte limit",
+  "test_counts": {
+    "go_subtests": 2,
+    "go_top": 1,
+    "public_claims_matched": 6,
+    "sp1_host_test": 1,
+    "type_script_go_witnesses_matched": 6
+  }
+}
