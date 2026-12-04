@@ -132,14 +132,14 @@ Native proof compression and PLONK wrapping for this profile remain open.
 
 ### Check the hosted checkpoint inputs
 
-Use the [pinned input archive](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47237077256/artifacts/15789194517)
+Use the [pinned input archive](https://github.com/edgepillar/zeno-phase2-experiments/releases/download/checkpoint-inputs-linux-amd64-v1/zeno-synthetic-checkpoint-linux-rebuild.zip)
 for either native host architecture. It contains the verified Linux
 arm64 guest ELF, bound witness, expected public claim, masked digest and
 program key. The archive has SHA-256
 `cde17b14229d5cda9d4490b73634b7208495a296714d49433ddfc0b7dfe699c8`.
-On a runner that uses managed storage, import the archive using its
-pinned artifact and run IDs. Check the archive before extracting any
-inputs.
+The [original Actions artifact](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47237077256/artifacts/15789194517)
+has the same bytes as the release archive. Check the archive before
+importing or extracting any inputs.
 
 ```sh
 python3 -B hosted_fixture.py "$FIXTURE_ZIP"
@@ -148,9 +148,8 @@ python3 -B hosted_fixture.py "$FIXTURE_ZIP"
 The command checks the full archive, each input fingerprint, the
 program key in the witness and public claim, and the masked public
 digest. It prints a receipt and leaves the input archive untouched.
-If the hosted download expires, use the fixed-path arm64 build and
-fixture binding procedure above. Retained bytes remain usable against
-the same receipt.
+If neither copy is available, use the fixed-path arm64 build and
+fixture binding procedure above.
 
 ### Direct invocation
 
@@ -258,10 +257,17 @@ The Linux rebuild archive passed read-only intake on Linux arm64.
 
 ### Recover the producer after hosted artifact expiry
 
-The hosted workflow keeps its archive for one day. A retained archive
-remains usable after the download expires if its byte count and SHA-256
-match the reviewed receipt. The intake continues to check the Cargo
-report and ELF against that receipt.
+The [Linux amd64 producer release archive](https://github.com/edgepillar/zeno-phase2-experiments/releases/download/checkpoint-inputs-linux-amd64-v1/zeno-synthetic-producer-linux-amd64.zip)
+preserves the 28,717,180 bytes of the reviewed Actions archive. The Actions
+download expires after one day. Its SHA-256 is
+`0402622ab623317082b80934e5e8ec6d8986590f03931cceb3f90ce27088f8a2`.
+Use the existing archive intake to check the Cargo report and ELF before
+capturing the executable.
+
+```sh
+python3 -B hosted_prover.py --guest-profile linux-rebuild --host-arch amd64 \
+  --check-archive "$AMD64_PRODUCER_ZIP"
+```
 
 If the archive is unavailable, rebuild from the pinned workspace using
 the local build procedure above. Record the new Cargo report, executable
