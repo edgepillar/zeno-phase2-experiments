@@ -1,0 +1,50 @@
+name: Measure R9 on the pinned native LevelDB backend
+
+'on':
+  push:
+    branches: [qualification/r9-leveldb]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  archive:
+    name: Measure native-record lookups and replay the retired claim
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GOTOOLCHAIN: local
+      CGO_ENABLED: '0'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          path: experiments
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: digitalSloth/go-zenon
+          ref: 2835c436b197fece5c76adf4ba8dc1decca2e3ea
+          path: reference-go
+          persist-credentials: false
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5
+        with:
+          go-version: '1.25.14'
+          cache: false
+      - name: Run the native codec and storage controls
+        shell: bash
+        run: |
+          test "$(git -C reference-go rev-parse HEAD)" = 2835c436b197fece5c76adf4ba8dc1decca2e3ea
+          target="$GITHUB_WORKSPACE/experiments/research/proving/settlement-claim"
+          work="$(mktemp -d "$RUNNER_TEMP/r9-workspace.XXXXXX")"
+          (
+            cd "$work"
+            GOWORK=auto go work init "$target" "$GITHUB_WORKSPACE/reference-go"
+          )
+          export GOWORK="$work/go.work"
+          cd "$target"
+          go list -m github.com/syndtr/goleveldb | tee "$work/backend.txt"
+          grep -Fx 'github.com/syndtr/goleveldb v1.0.1-0.20210819022825-2ae1ddf74ef7' "$work/backend.txt"
+          gofmt -d prefix.go prefix_test.go archive_leveldb_test.go
+          go test -mod=readonly -count=1 -tags r9_leveldb -run '^TestLevelDB' -v
+          git -C "$GITHUB_WORKSPACE/reference-go" diff --exit-code

@@ -60,6 +60,49 @@ func (r AdmissionRecord) Encode() ([]byte, error) {
 	return r.appendEncoding(buf), nil
 }
 
+// DecodeAdmissionRecord opens one canonical archived admission preimage.
+func DecodeAdmissionRecord(data []byte) (AdmissionRecord, error) {
+	if len(data) < admissionRecordSize {
+		return AdmissionRecord{}, errors.New("incomplete admission record header")
+	}
+	header, input := data[:admissionRecordSize], data[admissionRecordSize:]
+	length := binary.BigEndian.Uint32(header[160:164])
+	consumed := length&consumedStageFlag != 0
+	length &^= consumedStageFlag
+	trailer := uint64(0)
+	if consumed {
+		trailer = 32
+	}
+	if uint64(len(input)) != uint64(length)+trailer {
+		return AdmissionRecord{}, errors.New("admission record length differs from its header")
+	}
+	record := AdmissionRecord{
+		DomainID: binary.BigEndian.Uint32(header[0:4]),
+		Ordinal: binary.BigEndian.Uint64(header[4:12]),
+		GlobalIndex: binary.BigEndian.Uint64(header[12:20]),
+		Sender: [20]byte(header[20:40]),
+		Anchor: AdmissionAnchor{
+			Version: binary.BigEndian.Uint64(header[40:48]),
+			Height: binary.BigEndian.Uint64(header[48:56]),
+			UnixTime: binary.BigEndian.Uint64(header[56:64]),
+			Hash: [32]byte(header[64:96]),
+			StateRoot: [32]byte(header[96:128]),
+		},
+		DeveloperFee: [32]byte(header[128:160]),
+		Input: bytes.Clone(input[:length]),
+	}
+	if consumed {
+		record.ConsumedDeployment = [32]byte(input[length:])
+		if record.ConsumedDeployment == ([32]byte{}) {
+			return AdmissionRecord{}, errors.New("consumed deployment commitment is empty")
+		}
+	}
+	if _, err := record.effects(); err != nil {
+		return AdmissionRecord{}, err
+	}
+	return record, nil
+}
+
 func (r AdmissionRecord) appendEncoding(dst []byte) []byte {
 	header := r.header()
 	dst = append(dst, header[:]...)

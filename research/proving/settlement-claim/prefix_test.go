@@ -113,15 +113,7 @@ func TestReplayClaimFromRetainedEndpoint(t *testing.T) {
 		summary.Deposits[0].DepositCredit[31] != 2 || summary.Deposits[1].DepositCredit[31] != 1 {
 		t.Fatal("replayed deposit credits or gas limits differ from the accepted inputs")
 	}
-	claim := testClaim()
-	claim.StartOrdinal, claim.EndOrdinal = 0, 2
-	claim.StartPrefixHash, claim.EndPrefixHash = summary.Start.Endpoint.Hash, summary.End.Endpoint.Hash
-	claim.FirstGlobalIndex, claim.LastGlobalIndex = summary.FirstGlobalIndex, summary.End.LastGlobalIndex
-	claim.InputRoot = summary.InputRoot
-	claim.TotalBatchFees = summary.TotalFees
-	claim.TotalBatchGas = summary.AuthorizedGas + 25
-	claim.AssetFlows = append([]AssetFlow(nil), summary.Deposits...)
-	claim.AssetFlows[1].WithdrawalDebit[31] = 1
+	claim := replayFixtureClaim(summary)
 	if err := summary.CheckClaimInputs(claim); err != nil {
 		t.Fatal(err)
 	}
@@ -159,5 +151,59 @@ func TestAggregateU256Bound(t *testing.T) {
 	}
 	if got, overflow := addU256([32]byte{31: 255}, one); overflow || got != ([32]byte{30: 1}) {
 		t.Fatal("sum must carry into the next byte")
+	}
+}
+
+func replayFixtureClaim(summary InputSummary) Claim {
+	claim := testClaim()
+	claim.StartOrdinal, claim.EndOrdinal = 0, 2
+	claim.StartPrefixHash, claim.EndPrefixHash = summary.Start.Endpoint.Hash, summary.End.Endpoint.Hash
+	claim.FirstGlobalIndex, claim.LastGlobalIndex = summary.FirstGlobalIndex, summary.End.LastGlobalIndex
+	claim.InputRoot = summary.InputRoot
+	claim.TotalBatchFees = summary.TotalFees
+	claim.TotalBatchGas = summary.AuthorizedGas + 25
+	claim.AssetFlows = append([]AssetFlow(nil), summary.Deposits...)
+	claim.AssetFlows[1].WithdrawalDebit[31] = 1
+	return claim
+}
+
+func TestDecodeAdmissionRecord(t *testing.T) {
+	records, _ := prefixVector(t)
+	for _, record := range records {
+		encoded, err := record.Encode()
+		if err != nil {
+			t.Fatal(err)
+		}
+		restored, err := DecodeAdmissionRecord(encoded)
+		if err != nil {
+			t.Fatal(err)
+		}
+		got, err := restored.Encode()
+		if err != nil || !bytes.Equal(got, encoded) {
+			t.Fatalf("archive round trip changed the record: %v", err)
+		}
+		if _, err := DecodeAdmissionRecord(append(bytes.Clone(encoded), 0)); err == nil {
+			t.Fatal("record accepted an extra byte")
+		}
+		if _, err := DecodeAdmissionRecord(encoded[:len(encoded)-1]); err == nil {
+			t.Fatal("record accepted a truncated input")
+		}
+	}
+
+	record := records[0]
+	record.Input = make([]byte, inputHeaderSize+32)
+	record.Input[0] = 4
+	record.ConsumedDeployment[31] = 1
+	encoded, err := record.Encode()
+	if err != nil {
+		t.Fatal(err)
+	}
+	decoded, err := DecodeAdmissionRecord(encoded)
+	if err != nil || decoded.ConsumedDeployment != record.ConsumedDeployment {
+		t.Fatalf("consumed deployment did not survive archive decoding: %v", err)
+	}
+	clear(encoded[len(encoded)-32:])
+	if _, err := DecodeAdmissionRecord(encoded); err == nil {
+		t.Fatal("an empty flagged deployment commitment was accepted")
 	}
 }
