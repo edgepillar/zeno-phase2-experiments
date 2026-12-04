@@ -1,0 +1,23 @@
+{
+  "candidate_elf_sha256": "ef5883017de7e40edae77e4cb976647c2502c0f2dc9b9da643f119d796b390e1",
+  "candidate_guest_build": "PASS",
+  "candidate_guest_execution_with_helios_proof": "NOT_RUN",
+  "frozen_helios_frames": 4,
+  "guest_source_sha256": {
+    "helios-frames.txt": "a2c00302283b2c1eb5e4dc5810da1a8c6f925e225557de9f97d70d2d09cded00",
+    "helios_guest.rs": "cf0e62ec75978b6acae07ac4c5f132e46bb471ba16db0288e26fdd675bc94fe8",
+    "helios_inner.rs": "79a206049916380e75285600f3076503f6a64615cfe995f218069cfba6eda722"
+  },
+  "host_rust_tests": 2,
+  "outer_proof": "NOT_RUN",
+  "published_tinyllama_sha256_proof_control": "PASS",
+  "qualification": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47302527238",
+  "receipt": {
+    "encoding": "tag || SHA256(canonical ZHI1 policy) || authenticated ZHP1 frame",
+    "max_frame_bytes": 2076,
+    "policy_bytes": 254,
+    "tag": "ZHR1"
+  },
+  "schema_version": 1,
+  "sp1_verifier_release": "6.8.1"
+}
