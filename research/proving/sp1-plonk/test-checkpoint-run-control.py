@@ -8,7 +8,7 @@ from unittest import TestCase
 from unittest.mock import patch
 
 from proof_run import LOG_BYTES
-from run_linux_checkpoint import STAGING_RESERVE, run_native
+from run_linux_checkpoint import STAGING_RESERVE, VERIFY_OUTPUT, execute, run_native
 
 
 class CheckpointRunControlTests(TestCase):
@@ -40,3 +40,50 @@ class CheckpointRunControlTests(TestCase):
         self.assertFalse(result["output_complete"])
         self.assertEqual(result["stop_reason"], "timeout")
         self.assertNotEqual(result["actual_exit"], 0)
+
+
+
+class CheckpointReceiverWiringTests(TestCase):
+    def run_receiver_control(self, announcement):
+        received = {
+            "bundle": {"bytes": 7, "sha256": "a" * 64},
+            "receipt": {"bytes": 8, "sha256": "b" * 64},
+            "inputs": {"witness": {"sha256": "c" * 64}},
+        }
+        fixture = {"directory": "checkpoint-inputs", "producer": {"name": "producer"},
+                   "fixture": {"program_vkey": "d" * 64}}
+        with tempfile.TemporaryDirectory() as directory:
+            scratch = Path(directory).resolve()
+            handoff = (scratch / "received-bundle", scratch / "received-receipt", "b" * 64)
+
+            def native(command, work, environment, timeout, reserve, outputs):
+                inputs = scratch / "checkpoint-inputs"
+                self.assertEqual(command, [inputs / "producer", "--verify-compressed", inputs / "candidate.elf",
+                                           "c" * 64, inputs / "linux.public", "d" * 64, *handoff])
+                self.assertEqual(environment["SP1_CIRCUIT_MODE"], "release")
+                self.assertFalse(outputs)
+                (work / "native.stdout").write_bytes(announcement)
+                return {"actual_exit": 0, "output_complete": True}
+
+            with patch("run_linux_checkpoint.sys.platform", "linux"), \
+                    patch("run_linux_checkpoint.DISK_FLOOR", 0), \
+                    patch("run_linux_checkpoint.STAGING_RESERVE", 0), \
+                    patch("run_linux_checkpoint.check_compressed_handoff", return_value=received) as preflight, \
+                    patch("run_linux_checkpoint.stage_runner_inputs", return_value=fixture) as stage, \
+                    patch("run_linux_checkpoint.run_native", side_effect=native):
+                result = execute("verify-compressed", Path("fixture.zip"), Path("producer.zip"),
+                                 scratch, 10, handoff=handoff)
+            stage.assert_called_once_with(Path("fixture.zip"), Path("producer.zip"), scratch, omit_witness=True)
+            preflight.assert_called_once_with(*handoff)
+            return result
+
+    def test_records_the_mocked_native_confirmation_and_the_received_pins(self):
+        report = self.run_receiver_control(VERIFY_OUTPUT)
+        self.assertEqual(report["status"], "verified")
+        self.assertEqual(report["independent_proof_verification"], "PASS")
+        self.assertEqual(report["receipt"]["sha256"], "b" * 64)
+
+    def test_does_not_accept_process_exit_without_the_expected_confirmation(self):
+        report = self.run_receiver_control(b"completed\n")
+        self.assertEqual(report["status"], "failed")
+        self.assertEqual(report["independent_proof_verification"], "NOT_ESTABLISHED")

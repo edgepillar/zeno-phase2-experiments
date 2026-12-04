@@ -1,4 +1,4 @@
-"""Check or compress the pinned synthetic Linux checkpoint in owned scratch."""
+"""Run or verify the pinned synthetic Linux checkpoint in owned scratch."""
 
 import argparse
 import contextlib
@@ -27,6 +27,7 @@ COMPRESSION_RESERVE = 32 << 30
 BUNDLE_NAME = "checkpoint-compressed.bin"
 RECEIPT_NAME = "checkpoint-compressed.txt"
 CHECK_INPUTS_OUTPUT = b"prepared fixture inputs match guest profile linux-rebuild\n"
+VERIFY_OUTPUT = b"verified compressed checkpoint proof\n"
 RECEIPT_LINE = re.compile(rb"verified compressed handoff receipt SHA-256 ([0-9a-f]{64})\n")
 
 
@@ -96,12 +97,15 @@ def run_native(command, work, environment, timeout, reserve, outputs):
     }
 
 
-def execute(mode, fixture, producer, scratch, timeout):
+def execute(mode, fixture, producer, scratch, timeout, *, handoff=None):
     if sys.platform != "linux" or not scratch.is_absolute() or scratch.resolve(strict=True) != scratch:
         raise ValueError("Use a real, absolute owned scratch directory on Linux")
     if not scratch.is_dir() or scratch.stat().st_uid != os.getuid():
         raise ValueError("Expected a job scratch directory owned by the current user")
     compress = mode == "compress"
+    verify = mode == "verify-compressed"
+    if verify != (handoff is not None):
+        raise ValueError("Provide the transferred bundle, receipt and digest for verification")
     report = {"mode": mode, "status": "allocation_refused", "independent_proof_verification": "NOT_RUN"}
     if compress:
         report["cpu"] = linux_cpu_capacity()
@@ -122,13 +126,23 @@ def execute(mode, fixture, producer, scratch, timeout):
         stream.write("\n")
     outputs = {}
     try:
-        staged = stage_runner_inputs(fixture, producer, scratch)
+        if verify:
+            bundle, receipt, receipt_sha256 = handoff
+            bundle, receipt = bundle.absolute(), receipt.absolute()
+            received = check_compressed_handoff(bundle, receipt, receipt_sha256)
+            report.update(bundle=received["bundle"], receipt=received["receipt"])
+        staged = stage_runner_inputs(fixture, producer, scratch, omit_witness=verify)
         report["staged"] = staged
         inputs = scratch / staged["directory"]
         key = staged["fixture"]["program_vkey"]
-        action = "--compressed" if compress else "--check-inputs"
+        action = {"check-inputs": "--check-inputs", "compress": "--compressed",
+                  "verify-compressed": "--verify-compressed"}[mode]
+        witness = received["inputs"]["witness"]["sha256"] if verify else inputs / "linux.witness"
         command = [inputs / staged["producer"]["name"], action, inputs / "candidate.elf",
-                   inputs / "linux.witness", inputs / "linux.public", key]
+                   witness, inputs / "linux.public", key]
+        if verify:
+            command.extend((bundle, receipt, receipt_sha256))
+            report["independent_proof_verification"] = "NOT_ESTABLISHED"
         if compress:
             outputs = {work / BUNDLE_NAME: MAX_COMPRESSED_BYTES, work / RECEIPT_NAME: MAX_COMPRESSED_RECEIPT_BYTES}
             for output in outputs:
@@ -149,6 +163,10 @@ def execute(mode, fixture, producer, scratch, timeout):
                 raise ValueError("The native producer did not announce a completed receipt")
             result = check_compressed_handoff(work / BUNDLE_NAME, work / RECEIPT_NAME, match[1].decode("ascii"))
             report.update(bundle=result["bundle"], receipt=result["receipt"], status="compressed")
+        elif verify:
+            if announcement != VERIFY_OUTPUT:
+                raise ValueError("The native receiver did not confirm the pinned checkpoint proof")
+            report.update(status="verified", independent_proof_verification="PASS")
         elif announcement == CHECK_INPUTS_OUTPUT:
             report["status"] = "inputs_checked"
         else:
@@ -164,20 +182,29 @@ def execute(mode, fixture, producer, scratch, timeout):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("check-inputs", "compress"))
+    parser.add_argument("mode", choices=("check-inputs", "compress", "verify-compressed"))
     parser.add_argument("fixture", type=Path)
     parser.add_argument("producer", type=Path)
     parser.add_argument("--timeout-seconds", type=int)
+    parser.add_argument("--bundle", type=Path)
+    parser.add_argument("--receipt", type=Path)
+    parser.add_argument("--receipt-sha256")
     arguments = parser.parse_args()
+    supplied = (arguments.bundle, arguments.receipt, arguments.receipt_sha256)
+    verifying = arguments.mode == "verify-compressed"
+    if verifying and not all(supplied):
+        parser.error("Verification requires --bundle, --receipt and --receipt-sha256")
+    if not verifying and any(supplied):
+        parser.error("Handoff options require verify-compressed")
     seconds = arguments.timeout_seconds
     if seconds is None:
-        seconds = 3600 if arguments.mode == "compress" else 30
+        seconds = {"check-inputs": 30, "compress": 3600, "verify-compressed": 300}[arguments.mode]
     if seconds <= 0 or not os.environ.get("SPV_TASK_SCRATCH"):
         parser.error("Use a positive timeout and set SPV_TASK_SCRATCH to the owned job directory")
     try:
         report = execute(arguments.mode, arguments.fixture, arguments.producer,
-                         Path(os.environ["SPV_TASK_SCRATCH"]), seconds)
+                         Path(os.environ["SPV_TASK_SCRATCH"]), seconds, handoff=supplied if verifying else None)
     except (OSError, ValueError, RuntimeError) as error:
         parser.exit(1, f"Checkpoint run could not begin ({type(error).__name__})\n")
     print(json.dumps(report, sort_keys=True))
-    sys.exit(0 if report["status"] in {"inputs_checked", "compressed"} else 1)
+    sys.exit(0 if report["status"] in {"inputs_checked", "compressed", "verified"} else 1)

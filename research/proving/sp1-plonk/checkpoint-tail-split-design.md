@@ -206,6 +206,24 @@ unknown. The receiver runs its own native verification.
 Use `check-inputs` in a separate owned job directory to confirm
 the staged inputs on a smaller Linux host before scheduling compression.
 
+### Independently verify the compressed checkpoint
+
+On a separate Linux job, use the same verified fixture archive and the
+reviewed producer for that host. Set `SPV_TASK_SCRATCH` to the owned
+receiver scratch. Set `RECEIPT_SHA256` from the completed compression
+record and supply the received bundle and receipt.
+
+```sh
+python3 -B run_linux_checkpoint.py verify-compressed "$FIXTURE_ZIP" "$PRODUCER_ZIP" \
+  --bundle "$BUNDLE" --receipt "$RECEIPT" --receipt-sha256 "$RECEIPT_SHA256"
+```
+
+The command checks the received bytes, stages the native verifier
+without writing the witness, and records the native verification with
+the received fingerprints. Retain `checkpoint-run/run-result.json`.
+Use the result for the wrap handoff after
+`independent_proof_verification` reports `PASS`.
+
 ### Direct invocation
 
 With the staged inputs, use these paths on the compression runner.
