@@ -135,8 +135,20 @@ the pinned SP1 v6.10.0 CLI. Each Linux job derives the program key from
 the archive's guest ELF and binds its own freshly regenerated witness and
 claim. The bound 3,144-byte witness, 636-byte claim and 32-byte digest
 match the release archive byte for byte. The architecture-matched native
-producer checks those fresh inputs. Guest execution, Core/Compress and
-PLONK wrapping have separate qualification.
+producer checks those fresh inputs.
 
 [Binding and native input check](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47340662056/attempts/1) ·
 [Program, input and run records](research/proving/sp1-plonk/checkpoint-tail-fresh-binding-results.json)
+
+### Execute the guest with the freshly bound witness
+
+The same workflow builds the locked SP1 v6.10.0 core executor with
+Rust 1.99.1 on Linux amd64 and arm64. Each job runs the released guest
+ELF with the witness regenerated and bound in that job. Both executed
+10,020,683 guest clock units and exited with code zero. The test compared
+all 636 committed public bytes and the masked digest with the fresh
+bound values. Core/Compress, PLONK wrapping and Settlement integration
+have separate qualification.
+
+[Guest execution run](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47341646835/attempts/1) ·
+[Execution and input records](research/proving/sp1-plonk/checkpoint-tail-fresh-guest-execution-results.json)
