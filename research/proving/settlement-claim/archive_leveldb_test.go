@@ -106,7 +106,7 @@ func saveLegacy(t *testing.T, store db.DB, record AdmissionRecord) {
 	saveOrdinal(t, store, record)
 	must(t, (&definition.AssignedIndexRecord{
 		AssignedIndexRecordKey: definition.AssignedIndexRecordKey{DomainId: record.DomainID, GlobalInputIndex: record.GlobalIndex},
-		AssetId: types.Hash(effects.asset), Amount: new(big.Int).SetBytes(effects.deposit[:]),
+		AssetId:                types.Hash(effects.asset), Amount: new(big.Int).SetBytes(effects.deposit[:]),
 		Fee: new(big.Int).SetBytes(record.DeveloperFee[:]),
 	}).Save(store))
 }
