@@ -115,3 +115,15 @@ replay command above.
 [Positive exporter source](research/proving/sp1-wasm/testdata/checkpoint-tail-seed-export) ·
 [Linux run](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47338131707/attempts/1) ·
 [Per-job results](research/proving/sp1-plonk/checkpoint-tail-portable-seed-export-results.json)
+
+### Reconstruct the draft from freshly exported seeds
+
+The same workflow passes its new seed files directly to the pinned
+client and SDK replay with Node.js 26.5.0. Both Linux jobs produced a
+3,144-byte witness and a 636-byte public claim. Each output matched its
+retained SHA-256, and the complete 3,780-byte stream matched across
+amd64 and arm64. The outputs are the unbound synthetic checkpoint
+draft. Program binding and native proving are separate steps.
+
+[Go and TypeScript run](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47339481635/attempts/1) ·
+[Input, output and run records](research/proving/sp1-plonk/checkpoint-tail-fresh-seed-replay-results.json)

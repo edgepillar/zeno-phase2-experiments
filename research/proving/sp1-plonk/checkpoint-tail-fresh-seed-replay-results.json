@@ -1,0 +1,240 @@
+{
+  "baseline_export_run": {
+    "attempt": 1,
+    "conclusion": "success",
+    "id": "47338131707",
+    "url": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47338131707"
+  },
+  "initial_attempt": {
+    "conclusion": "failure",
+    "jobs": {
+      "Seed export \u00b7 ubuntu-24.04": {
+        "error": "ERR_MODULE_NOT_FOUND for the locked SDK ESM entry point",
+        "exit": 1,
+        "go_seed_export": {
+          "executor_go_sum_sha256": "3a1dca46796eb11e73aa750157a5cd3175e3488a7320b55ca9b2a16b8a743e9a",
+          "outputs": {
+            "batch-main.public": {
+              "bytes": 732,
+              "sha256": "ab077fea67823ad0c942adaf0e1fabb9e408c4030775ffb65d82655aec43119d"
+            },
+            "batch-main.witness": {
+              "bytes": 11023,
+              "sha256": "3eedf2a83bb8ea992db6cafd4e6d5048cb52be5d8e6850e049a6c6bba78f5717"
+            },
+            "batch-resume.public": {
+              "bytes": 732,
+              "sha256": "286e488ee8887d047656f8bc23f6f81ac03dffff37745b77ecf961b244cbb285"
+            }
+          },
+          "status": "MATCH",
+          "test_events": {
+            "fail": 0,
+            "pass": 1,
+            "skip": 0
+          },
+          "test_stdout_sha256": "fce58ce3f0ef5eca92ab33b5359a3c89fb4262c35bdf9b4320e6a4d54057c423"
+        },
+        "job": 145062430111,
+        "job_log_sha256": "3ec3a4c08078bead1186c5c13284be90187c691b92b9f818234513e6555616c0",
+        "replay": "FAILED_BEFORE_DRAFT_OUTPUT"
+      },
+      "Seed export \u00b7 ubuntu-24.04-arm": {
+        "error": "ERR_MODULE_NOT_FOUND for the locked SDK ESM entry point",
+        "exit": 1,
+        "go_seed_export": {
+          "executor_go_sum_sha256": "3a1dca46796eb11e73aa750157a5cd3175e3488a7320b55ca9b2a16b8a743e9a",
+          "outputs": {
+            "batch-main.public": {
+              "bytes": 732,
+              "sha256": "ab077fea67823ad0c942adaf0e1fabb9e408c4030775ffb65d82655aec43119d"
+            },
+            "batch-main.witness": {
+              "bytes": 11023,
+              "sha256": "3eedf2a83bb8ea992db6cafd4e6d5048cb52be5d8e6850e049a6c6bba78f5717"
+            },
+            "batch-resume.public": {
+              "bytes": 732,
+              "sha256": "286e488ee8887d047656f8bc23f6f81ac03dffff37745b77ecf961b244cbb285"
+            }
+          },
+          "status": "MATCH",
+          "test_events": {
+            "fail": 0,
+            "pass": 1,
+            "skip": 0
+          },
+          "test_stdout_sha256": "e3f5c0193f79f8c464e478c7b8d85208b1de3d3f942a2f4e86997fbef7cff9c8"
+        },
+        "job": 145062429648,
+        "job_log_sha256": "dded9e3d8f68c7e0403bc30d6d28add849c4aaa9fa41cb90693466e2d203f56c",
+        "replay": "FAILED_BEFORE_DRAFT_OUTPUT"
+      }
+    },
+    "run_id": "47339222942",
+    "source": "9b67dfd3a541f5893477e2f4f0c8feb6193cee1a",
+    "url": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47339222942"
+  },
+  "native_zeno_proof": "NOT_RUN",
+  "profiles": {
+    "amd64": {
+      "export": {
+        "executor_go_sum_sha256": "3a1dca46796eb11e73aa750157a5cd3175e3488a7320b55ca9b2a16b8a743e9a",
+        "outputs": {
+          "batch-main.public": {
+            "bytes": 732,
+            "sha256": "ab077fea67823ad0c942adaf0e1fabb9e408c4030775ffb65d82655aec43119d"
+          },
+          "batch-main.witness": {
+            "bytes": 11023,
+            "sha256": "3eedf2a83bb8ea992db6cafd4e6d5048cb52be5d8e6850e049a6c6bba78f5717"
+          },
+          "batch-resume.public": {
+            "bytes": 732,
+            "sha256": "286e488ee8887d047656f8bc23f6f81ac03dffff37745b77ecf961b244cbb285"
+          }
+        },
+        "status": "MATCH",
+        "test_events": {
+          "fail": 0,
+          "pass": 1,
+          "skip": 0
+        },
+        "test_stdout_sha256": "06c6ed2a83ff84d26bf2985aa34212aad71d54dff6b3e1e7a043a329b8a59298"
+      },
+      "go": "go1.25.14 linux/amd64",
+      "go_binary_sha256": "9347e73e5188af1ef4c2046cbc9c985473f0155c187d4005ae44c21b300062eb",
+      "job": 145063337638,
+      "job_log_sha256": "c8e241911e209272d0bcb51c6609251b917d182c11b8b8027cf0a266c04bac39",
+      "replay": {
+        "input_source": "SAME_JOB_FRESH_GO_EXPORT",
+        "inputs": {
+          "batch-main.public": {
+            "bytes": 732,
+            "sha256": "ab077fea67823ad0c942adaf0e1fabb9e408c4030775ffb65d82655aec43119d"
+          },
+          "batch-main.witness": {
+            "bytes": 11023,
+            "sha256": "3eedf2a83bb8ea992db6cafd4e6d5048cb52be5d8e6850e049a6c6bba78f5717"
+          },
+          "batch-resume.public": {
+            "bytes": 732,
+            "sha256": "286e488ee8887d047656f8bc23f6f81ac03dffff37745b77ecf961b244cbb285"
+          }
+        },
+        "node": "v26.5.0",
+        "outputs": {
+          "shortened-tail.draft.public": {
+            "bytes": 636,
+            "sha256": "8bf98c213d4240bbfab9100b22ce485d613a47c45e76aaeb8bf548e088a49297"
+          },
+          "shortened-tail.draft.witness": {
+            "bytes": 3144,
+            "sha256": "91fe1816c033a88314c22a19237d9a1162d6734c5736941f0fba0e791463f37d"
+          }
+        },
+        "status": "MATCH",
+        "stream": {
+          "bytes": 3780,
+          "sha256": "cb27faf2c5a44460d405b108fc64e8069b75016919f26c46c6935298e35e3740"
+        }
+      }
+    },
+    "arm64": {
+      "export": {
+        "executor_go_sum_sha256": "3a1dca46796eb11e73aa750157a5cd3175e3488a7320b55ca9b2a16b8a743e9a",
+        "outputs": {
+          "batch-main.public": {
+            "bytes": 732,
+            "sha256": "ab077fea67823ad0c942adaf0e1fabb9e408c4030775ffb65d82655aec43119d"
+          },
+          "batch-main.witness": {
+            "bytes": 11023,
+            "sha256": "3eedf2a83bb8ea992db6cafd4e6d5048cb52be5d8e6850e049a6c6bba78f5717"
+          },
+          "batch-resume.public": {
+            "bytes": 732,
+            "sha256": "286e488ee8887d047656f8bc23f6f81ac03dffff37745b77ecf961b244cbb285"
+          }
+        },
+        "status": "MATCH",
+        "test_events": {
+          "fail": 0,
+          "pass": 1,
+          "skip": 0
+        },
+        "test_stdout_sha256": "8b207a015e60f683f88de3673ff48b6c5f96e7863afc3fca84bb64765421526a"
+      },
+      "go": "go1.25.14 linux/arm64",
+      "go_binary_sha256": "4a78f4a4f9c8105e359b4b3877228c732b6084239cc1e17bab9a4819d0ff4374",
+      "job": 145063337032,
+      "job_log_sha256": "cd408748b50af8c7e6f793369cab271c6e26386a24df6853e81824763a40d46c",
+      "replay": {
+        "input_source": "SAME_JOB_FRESH_GO_EXPORT",
+        "inputs": {
+          "batch-main.public": {
+            "bytes": 732,
+            "sha256": "ab077fea67823ad0c942adaf0e1fabb9e408c4030775ffb65d82655aec43119d"
+          },
+          "batch-main.witness": {
+            "bytes": 11023,
+            "sha256": "3eedf2a83bb8ea992db6cafd4e6d5048cb52be5d8e6850e049a6c6bba78f5717"
+          },
+          "batch-resume.public": {
+            "bytes": 732,
+            "sha256": "286e488ee8887d047656f8bc23f6f81ac03dffff37745b77ecf961b244cbb285"
+          }
+        },
+        "node": "v26.5.0",
+        "outputs": {
+          "shortened-tail.draft.public": {
+            "bytes": 636,
+            "sha256": "8bf98c213d4240bbfab9100b22ce485d613a47c45e76aaeb8bf548e088a49297"
+          },
+          "shortened-tail.draft.witness": {
+            "bytes": 3144,
+            "sha256": "91fe1816c033a88314c22a19237d9a1162d6734c5736941f0fba0e791463f37d"
+          }
+        },
+        "status": "MATCH",
+        "stream": {
+          "bytes": 3780,
+          "sha256": "cb27faf2c5a44460d405b108fc64e8069b75016919f26c46c6935298e35e3740"
+        }
+      }
+    }
+  },
+  "public_dependency_pins": {
+    "client": {
+      "repository": "Zeno-L2/zeno-client-ts",
+      "revision": "62e07ed81b1fa561274847bf7e198ce5c7af5aac"
+    },
+    "executor": "a14bf0e08dad8eabeb1a0e0add9bbaf1e2adac9f",
+    "executor_tree": "00323994f2165d6dc81da300eabe311ddb30cf43",
+    "gas_table_sha256": "1a1cab016d17033fddea289e0e56ba8d382a61f6bf8d65f6b939012b905cbe02",
+    "node": "v26.5.0",
+    "node_tree": "f89d645c7f5be85dfe10dc7a510d80df7965d22f",
+    "sdk": {
+      "repository": "digitalSloth/znn-typescript-sdk",
+      "revision": "75cd2565bd388c1df6b441bfcc1670e8da483c77"
+    }
+  },
+  "qualification": "SAME_JOB_PUBLIC_SOURCE_SYNTHETIC_SEED_EXPORT_AND_DRAFT_REPLAY",
+  "run": {
+    "attempt": 1,
+    "conclusion": "success",
+    "id": "47339481635",
+    "url": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47339481635"
+  },
+  "source_sha256": {
+    ".github/workflows/checkpoint-seed-export.yml": "6f2af1738f66620a0d08d7b35e134df353b77f8baed0a69ec06de594936b9581",
+    "research/proving/sp1-wasm/testdata/checkpoint-tail-native-export-lock.json": "38a6ec4a0274ac8889921c5bfca1d9ab3a239374863d1d38213da4097940de55",
+    "research/proving/sp1-wasm/testdata/checkpoint-tail-seeds/manifest.json": "39bd4a21669f13b68fcab185433c83267f823f3c3539809f9a5e1a5142694d3a",
+    "research/proving/sp1-wasm/testdata/prepare-shortened-batch-replay.mjs": "b888598210ea6023758f1a23719303d3bd53ece93bafca8a5de039d279afc631",
+    "research/proving/sp1-wasm/testdata/reconstruct-shortened-batch-claims.mjs": "3ecec665040fce29630256930e0ccf737e2f7ea98fb7f1e75d142d133a09e2c7",
+    "research/proving/sp1-wasm/testdata/run-checkpoint-seed-export.sh": "b0e09bd166d4658152dcf86608d724edbd17c30a4e8d081ca383e6b3e774e89b",
+    "research/proving/sp1-wasm/testdata/run-checkpoint-seed-replay.sh": "a2519c7e3b04cce3eadb15425dcad515aa22f3a4670f214a6e53507bf941a447"
+  },
+  "statement": "UNBOUND_SYNTHETIC_TAIL_FIXTURE",
+  "tested_source": "08bb11b977a2cd3afcd68ffbb802595fffeae399"
+}
