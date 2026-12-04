@@ -77,6 +77,20 @@ export function readRegistryPayload(keyPath) {
 async function main() {
     const [client, sdk, gasTable, ...selection] = process.argv.slice(2);
     assert(client && sdk && gasTable, "Supply the pinned client, SDK and gas table");
+    if (selection[0] === "--checkpoint-head-draft" || selection[0] === "--checkpoint-bounded-head-draft") {
+        const [mode, output, seedFlag, ...paths] = selection;
+        assert(output === "stream" && seedFlag === "--seed-files" && paths.length === 3,
+            "Supply stream and three ordered seed files for the checkpoint head draft");
+        const { reconstructCheckpointHeadDraft } = await import("./reconstruct-shortened-batch-claims.mjs");
+        const bounded = mode === "--checkpoint-bounded-head-draft";
+        const { prepared, publicValues } = reconstructCheckpointHeadDraft(bounded ? 6_660 : undefined);
+        assert.equal(prepared.start, 0n);
+        assert.equal(prepared.end, bounded ? 2n : 3n);
+        assert.equal(prepared.batchId, 0n);
+        process.stdout.write(prepared.witness);
+        process.stdout.write(publicValues);
+        return;
+    }
     if (selection[0] === "--tail-draft" || selection[0] === "--checkpoint-tail-draft") {
         const [mode, draftArtifact, seedOption, ...seedPaths] = selection;
         assert(["manifest", "witness", "public", "stream"].includes(draftArtifact),
