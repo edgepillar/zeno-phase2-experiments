@@ -1,0 +1,49 @@
+name: Reproduce the synthetic Zeno checkpoint seeds
+
+'on':
+  push:
+    branches: [qualification/checkpoint-seed-export]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    name: Seed export · \${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: \${{ matrix.runner }}
+    timeout-minutes: 12
+    env:
+      CGO_ENABLED: '0'
+      GOTOOLCHAIN: local
+      GOWORK: 'off'
+      GOENV: 'off'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          path: experiments
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: digitalSloth/go-zenon
+          ref: 2835c436b197fece5c76adf4ba8dc1decca2e3ea
+          path: node-reference
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: Zeno-L2/zeno-executor
+          ref: a14bf0e08dad8eabeb1a0e0add9bbaf1e2adac9f
+          path: executor-reference
+          persist-credentials: false
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5
+        with:
+          go-version: '1.25.14'
+          cache: false
+      - name: Run the positive seed generator
+        shell: bash
+        run: |
+          bash experiments/research/proving/sp1-wasm/testdata/run-checkpoint-seed-export.sh
