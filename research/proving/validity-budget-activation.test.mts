@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import test from "node:test";
 import { assertPagedValidityBudgetTransitionAtActivation, auditValidityBudgetTransitionAtCheckpoint } from "./validity-batch-planning.mts";
-import { maxWitnessBytes } from "./sp1-wasm/batch-witness-range.mts";
-import { inputKinds, maxBatchInputs } from "./batch-budget.mts";
+import { maxWitnessBytes, prepareBatchWitnessPrefixWithinBytes } from "./sp1-wasm/batch-witness-range.mts";
+import { inputKinds, maxBatchInputs, selectBatchBudgetPrefix } from "./batch-budget.mts";
 import type { BatchBudgetPolicy } from "./batch-budget.mts";
 
 const endpoint = {
@@ -125,4 +126,140 @@ test("checks page size before reading the replay witness", () => {
             /Unexpected pending page size/,
         );
     }
+});
+
+function encodeU64(value: bigint): Buffer {
+    const field = Buffer.alloc(8);
+    field.writeBigUInt64BE(value);
+    return field;
+}
+
+function lengthPrefixed(bytes: Buffer): Buffer {
+    const length = Buffer.alloc(4);
+    length.writeUInt32BE(bytes.length);
+    return Buffer.concat([length, bytes]);
+}
+
+function decodeActivationDa(bytes: Uint8Array) {
+    const source = Buffer.from(bytes);
+    const records = [];
+    let offset = 0;
+    while (offset < source.length) {
+        const globalInputIndex = source.readBigUInt64BE(offset);
+        const inputEnd = offset + 12 + source.readUInt32BE(offset + 8);
+        const inputData = source.subarray(offset + 12, inputEnd);
+        assert.equal(source.readUInt32BE(inputEnd), 0);
+        const end = inputEnd + 8 + source.readUInt32BE(inputEnd + 4);
+        records.push({
+            globalInputIndex, inputData, executionResult: source.subarray(inputEnd + 8, end),
+            witnesses: [], deployChunkData: null,
+        });
+        offset = end;
+    }
+    assert.equal(offset, source.length);
+    return records;
+}
+
+function activationFixture() {
+    const count = maxBatchInputs + 1;
+    const context = Buffer.alloc(44);
+    context.writeBigUInt64BE(BigInt(window.checkpoint.chainIdentifier));
+    context.set(window.genesisHash.getBytes(), 8);
+    context.writeUInt32BE(window.domainId, 40);
+    const sha3 = (...values: Buffer[]) => createHash("sha3-256").update(Buffer.concat(values)).digest();
+    const roots = Array.from({ length: count + 1 }, (_, index) => Buffer.alloc(32, index + 1));
+    const prefix = [sha3(Buffer.from("zeno:input-prefix:genesis:v1\0"), context)];
+    const admitted: Buffer[] = [];
+    const da: Buffer[] = [];
+    const transitions: Buffer[] = [];
+    const inputs = Array.from({ length: count }, (_, ordinal) => ({
+        ordinal: BigInt(ordinal), kind: "CallL2" as const, authorizedGas: BigInt(10 + ordinal),
+    }));
+    const globalIndex = (ordinal: number) => BigInt(20 + 2 * ordinal);
+    for (const [index, input] of inputs.entries()) {
+        const data = Buffer.alloc(141);
+        data[1] = index + 1;
+        data.writeBigUInt64BE(input.authorizedGas, 65);
+        const header = Buffer.alloc(164);
+        header.writeUInt32BE(window.domainId);
+        header.writeBigUInt64BE(input.ordinal, 4);
+        header.writeBigUInt64BE(globalIndex(index), 12);
+        header.writeBigUInt64BE(8n, 48);
+        header.set(Buffer.alloc(32, 0x53), 64);
+        header.writeUInt32BE(data.length, 160);
+        const record = Buffer.concat([header, data]);
+        admitted.push(record);
+        prefix.push(sha3(Buffer.from("zeno:input-prefix:link:v1\0"), prefix[index], record));
+        const result = Buffer.alloc(index === count - 1 ? 138 : 122);
+        result.writeUInt16BE(1);
+        result.writeBigUInt64BE(globalIndex(index), 2);
+        result.set(roots[index], 10);
+        result.set(roots[index + 1], 42);
+        da.push(Buffer.concat([encodeU64(globalIndex(index)), lengthPrefixed(data), Buffer.alloc(4), lengthPrefixed(result)]));
+        transitions.push(Buffer.concat([Buffer.alloc(4), roots[index], Buffer.alloc(7)]));
+    }
+    const boundary = (index: number) => ({
+        ordinal: BigInt(index), hash: { getBytes: () => prefix[index] },
+        lastGlobalIndex: index === 0 ? 0n : globalIndex(index - 1),
+    });
+    const anchor = {
+        ...window, preStateRoot: roots[0], start: boundary(0), admittedEnd: BigInt(count),
+        replayEnd: boundary(maxBatchInputs), admittedTip: boundary(count),
+    };
+    const pages = [[0, maxBatchInputs], [maxBatchInputs, count]].map(([start, end]) => {
+        const admissionData = Buffer.concat([
+            Buffer.from("zeno:admission-witness:v1\0"), context, encodeU64(BigInt(start)), prefix[start],
+            encodeU64(boundary(start).lastGlobalIndex), encodeU64(BigInt(end)), prefix[end], ...admitted.slice(start, end),
+        ]);
+        return {
+            anchor, inputs: inputs.slice(start, end), endHash: boundary(end).hash,
+            source: Buffer.concat([
+                Buffer.from("zeno:admitted-batch-witness:v2\0"), encodeU64(window.nextBatchId), roots[start], Buffer.alloc(92),
+                lengthPrefixed(admissionData), lengthPrefixed(Buffer.concat(da.slice(start, end))),
+                ...transitions.slice(start, end),
+            ]),
+        };
+    });
+    return { anchor, pages, count };
+}
+
+test("activates exact limits and drains both pages of a 65-input queue", (t) => {
+    const { anchor, pages, count } = activationFixture();
+    const policy = { ...candidate, maxAuthorizedInputGas: 74n, maxBatchGas: 77n, batchOverheadGas: 2n };
+    const maxBytes = pages[1].source.byteLength;
+    const activation = assertPagedValidityBudgetTransitionAtActivation(
+        () => anchor, policy, { maxBytes, decodeDaBundle: decodeActivationDa }, pages,
+    );
+    assert.equal(activation.audit.gas.checked, 65n);
+    assert.equal(activation.audit.fits, true);
+    assert.equal(activation.maxWitnessBytes, maxBytes);
+    assert.deepEqual(activation.audit.witness?.limitingInput, { ordinal: 64n, requiredBytes: maxBytes });
+    assert.deepEqual(activation.audit.witness?.pages, pages.map(({ inputs, source }, index) => ({
+        start: inputs[0].ordinal, end: index === 0 ? 64n : 65n,
+        sourceSha256: createHash("sha256").update(source).digest("hex"),
+    })));
+
+    let cursor = 0n;
+    let batches = 0;
+    for (const page of pages) {
+        const pageStart = page.inputs[0].ordinal;
+        const pageEnd = pageStart + BigInt(page.inputs.length);
+        while (cursor < pageEnd) {
+            const remaining = page.inputs.slice(Number(cursor - pageStart));
+            const gas = selectBatchBudgetPrefix(activation.policy, cursor, pageEnd, remaining);
+            assert(gas.end > cursor);
+            const witness = prepareBatchWitnessPrefixWithinBytes(
+                page.source, { start: cursor, end: gas.end, version: 2 },
+                activation.maxWitnessBytes, decodeActivationDa,
+            );
+            assert.equal(witness.start, cursor);
+            assert(witness.end > cursor && witness.end <= gas.end);
+            assert(witness.witness.byteLength <= activation.maxWitnessBytes);
+            cursor = witness.end;
+            batches++;
+        }
+    }
+    assert.equal(cursor, BigInt(count));
+    assert.equal(batches, count);
+    t.diagnostic(`Activated 65 inputs over witness pages of 64 and 1 at a ${maxBytes}-byte limit. Drained 65 contiguous batches.`);
 });
