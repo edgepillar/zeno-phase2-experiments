@@ -99,3 +99,19 @@ a Zeno checkpoint PLONK wrap remain open.
 
 [Seed manifest](research/proving/sp1-wasm/testdata/checkpoint-tail-seeds/manifest.json) ·
 [Replay evidence](research/proving/sp1-plonk/checkpoint-tail-seed-replay.json)
+
+### Regenerate the three synthetic seeds from public source
+
+Run the checkpoint seed export workflow from the repository's Actions tab
+at the tested revision. It uses Go 1.25.14 on Linux amd64 and arm64.
+Each job stages the positive fixture test with the pinned executor, node
+and companion sources. The test regenerates the main public values, main
+witness and resumed public values, then checks them against the retained
+lengths and SHA-256 values. Both jobs passed with all three outputs
+matching. The retained copies with those digests are the inputs to the
+replay command above.
+
+[Workflow](.github/workflows/checkpoint-seed-export.yml) ·
+[Positive exporter source](research/proving/sp1-wasm/testdata/checkpoint-tail-seed-export) ·
+[Linux run](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47338131707/attempts/1) ·
+[Per-job results](research/proving/sp1-plonk/checkpoint-tail-portable-seed-export-results.json)
