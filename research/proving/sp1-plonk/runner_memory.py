@@ -1,6 +1,8 @@
-"""Check the job memory budget before staging SP1 PLONK circuits."""
+"""Check Linux SP1 prover capacity and the platform memory budget."""
 
+from fractions import Fraction
 from pathlib import Path, PurePosixPath
+import os
 import re
 import subprocess
 import sys
@@ -8,6 +10,7 @@ import sys
 
 MIN_PLONK_RAM_BYTES = 64 << 30
 MIN_COMPRESSION_RAM_BYTES = 16_000_000_000
+MIN_PROVING_CPUS = 16
 
 
 def _mount_path(text):
@@ -18,29 +21,26 @@ def _mount_path(text):
     return result
 
 
-def _cgroup_memory_limit(read_text):
+def _controller_paths(read_text, controller):
     memberships = {}
     for line in read_text(Path("/proc/self/cgroup")).splitlines():
         hierarchy, controllers, group = line.split(":", 2)
-        if "memory" in controllers.split(","):
+        if controller in controllers.split(","):
             memberships["cgroup"] = group
         elif hierarchy == "0" and not controllers:
             memberships["cgroup2"] = group
     if not memberships:
-        return None
+        return None, ()
 
     system = "cgroup" if "cgroup" in memberships else "cgroup2"
     group = PurePosixPath(memberships[system])
     if not group.is_absolute() or ".." in group.parts:
         raise ValueError("Invalid cgroup membership path")
-    limit_name = "memory.max" if system == "cgroup2" else "memory.limit_in_bytes"
-    found_mount = False
-    found_limit_file = False
-    limits = []
+    paths = []
     for line in read_text(Path("/proc/self/mountinfo")).splitlines():
         description, _, filesystem = line.partition(" - ")
         kind, _, options = filesystem.split()
-        if kind != system or (system == "cgroup" and "memory" not in options.split(",")):
+        if kind != system or (system == "cgroup" and controller not in options.split(",")):
             continue
         mount_root, mount_field = description.split()[3:5]
         try:
@@ -49,27 +49,80 @@ def _cgroup_memory_limit(read_text):
             continue
         mount = Path(_mount_path(mount_field))
         current = mount.joinpath(*suffix.parts)
-        found_mount = True
-        while True:
-            try:
-                value = read_text(current / limit_name).strip()
-            except FileNotFoundError:
-                # The unified controller exposes no limit file at the root or
-                # in a subtree in which memory accounting is disabled.
-                if system != "cgroup2":
-                    raise
-            else:
-                found_limit_file = True
-                if not (system == "cgroup2" and value == "max"):
-                    if re.fullmatch(r"[0-9]+", value) is None:
-                        raise ValueError("Invalid cgroup memory limit")
-                    limits.append(int(value))
-            if current == mount:
-                break
+        while current != mount:
+            paths.append(current)
             current = current.parent
-    if not found_mount or (system == "cgroup" and not found_limit_file):
-        raise ValueError("Unable to resolve the process memory cgroup")
+        paths.append(mount)
+    if not paths:
+        raise ValueError(f"Unable to resolve the process {controller} cgroup")
+    return system, tuple(dict.fromkeys(paths))
+
+
+def _cgroup_memory_limit(read_text):
+    system, paths = _controller_paths(read_text, "memory")
+    limit_name = "memory.max" if system == "cgroup2" else "memory.limit_in_bytes"
+    limits = []
+    for current in paths:
+        try:
+            value = read_text(current / limit_name).strip()
+        except FileNotFoundError:
+            # The unified controller can omit memory.max at its root and in
+            # subtrees without memory accounting.
+            if system != "cgroup2":
+                raise
+            continue
+        if system == "cgroup2" and value == "max":
+            continue
+        if re.fullmatch(r"[0-9]+", value) is None:
+            raise ValueError("Invalid cgroup memory limit")
+        limits.append(int(value))
     return min(limits, default=None)
+
+
+def _cgroup_cpu_quota(read_text):
+    system, paths = _controller_paths(read_text, "cpu")
+    limits = []
+    for current in paths:
+        if system == "cgroup2":
+            try:
+                quota, period = read_text(current / "cpu.max").split()
+            except FileNotFoundError:
+                # The root and subtrees without CPU accounting omit cpu.max.
+                continue
+            unlimited = quota == "max"
+        else:
+            quota = read_text(current / "cpu.cfs_quota_us").strip()
+            period = read_text(current / "cpu.cfs_period_us").strip()
+            unlimited = quota == "-1"
+        if re.fullmatch(r"[1-9][0-9]*", period) is None:
+            raise ValueError("Invalid cgroup CPU period")
+        if not unlimited:
+            if re.fullmatch(r"[1-9][0-9]*", quota) is None:
+                raise ValueError("Invalid cgroup CPU quota")
+            limits.append(Fraction(int(quota), int(period)))
+    return min(limits, default=None)
+
+
+def linux_cpu_capacity(read_text=Path.read_text, *, affinity=None):
+    """Report the process CPU affinity and the tightest visible bandwidth cap."""
+    try:
+        if affinity is None:
+            affinity = os.sched_getaffinity(0)
+        visible = len(affinity)
+        if visible == 0:
+            raise ValueError("Empty process CPU affinity")
+        quota = _cgroup_cpu_quota(read_text)
+    except (OSError, ValueError) as error:
+        raise RuntimeError("Unable to determine the Linux job CPU capacity") from error
+
+    upper_bound = visible if quota is None else min(visible, quota)
+    return {
+        "affinity_cpus": visible,
+        "visible_cgroup_quota_cpus": None if quota is None else float(quota),
+        "cpu_capacity_upper_bound": float(upper_bound),
+        "minimum_cpus": MIN_PROVING_CPUS,
+        "meets_cpu_minimum": upper_bound >= MIN_PROVING_CPUS,
+    }
 
 
 def _process_address_space_limit():
@@ -140,3 +193,23 @@ def require_producer_memory(*, compressed=False):
         return require_darwin_producer_memory(compressed=compressed)
     phase = "compression" if compressed else "PLONK"
     raise RuntimeError(f"Unable to determine the SP1 {phase} job memory limit on this platform")
+
+
+if __name__ == "__main__":
+    import argparse
+    import json
+
+    parser = argparse.ArgumentParser(description="Check visible Linux SP1 prover resource limits")
+    parser.add_argument("--phase", choices=("compression", "plonk"), required=True)
+    args = parser.parse_args()
+    if sys.platform != "linux":
+        parser.exit(2, "This allocation check requires a Linux prover job\n")
+
+    try:
+        cpu = linux_cpu_capacity()
+        memory = require_linux_producer_memory(compressed=args.phase == "compression")
+    except RuntimeError as error:
+        parser.exit(2, f"{error}\n")
+    print(json.dumps({"phase": args.phase, "cpu": cpu, "memory": memory}, sort_keys=True))
+    if not cpu["meets_cpu_minimum"]:
+        parser.exit(2, "The visible Linux CPU capacity is below the SP1 minimum\n")

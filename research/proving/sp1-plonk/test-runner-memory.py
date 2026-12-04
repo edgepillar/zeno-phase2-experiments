@@ -7,7 +7,12 @@ from unittest import TestCase
 from unittest.mock import patch
 
 import proof_run
-from runner_memory import MIN_COMPRESSION_RAM_BYTES, require_linux_producer_memory, require_producer_memory
+from runner_memory import (
+    MIN_COMPRESSION_RAM_BYTES,
+    linux_cpu_capacity,
+    require_linux_producer_memory,
+    require_producer_memory,
+)
 
 
 GIB = 1 << 30
@@ -148,3 +153,55 @@ class RunnerMemoryTests(TestCase):
                     object(), transfer=None, setup_receipt=None, manifest=None, batch=None, inputs=None,
                     binaries=None, decoded_limit=0, prove_timeout=0,
                 )
+
+
+class RunnerCpuCapacityTests(TestCase):
+    def test_parent_quota_can_be_smaller_than_affinity_or_the_leaf(self):
+        limits = {
+            "/sys/fs/cgroup/jobs/prove/cpu.max": "max 100000",
+            "/sys/fs/cgroup/jobs/cpu.max": "1599999 100000",
+        }
+        report = linux_cpu_capacity(input_files(128, limits=limits), affinity=range(32))
+        self.assertEqual(report["affinity_cpus"], 32)
+        self.assertEqual(report["visible_cgroup_quota_cpus"], 15.99999)
+        self.assertEqual(report["cpu_capacity_upper_bound"], 15.99999)
+        self.assertFalse(report["meets_cpu_minimum"])
+
+    def test_legacy_cpu_bandwidth_uses_ancestor_periods_and_affinity(self):
+        mount = "22 1 0:19 / /sys/fs/cgroup/cpu rw - cgroup cgroup rw,cpu,cpuacct\n"
+        limits = {
+            "/sys/fs/cgroup/cpu/jobs/prove/cpu.cfs_quota_us": "-1",
+            "/sys/fs/cgroup/cpu/jobs/prove/cpu.cfs_period_us": "100000",
+            "/sys/fs/cgroup/cpu/jobs/cpu.cfs_quota_us": "3600000",
+            "/sys/fs/cgroup/cpu/jobs/cpu.cfs_period_us": "200000",
+            "/sys/fs/cgroup/cpu/cpu.cfs_quota_us": "-1",
+            "/sys/fs/cgroup/cpu/cpu.cfs_period_us": "100000",
+        }
+        read = input_files(128, group="4:cpu,cpuacct:/jobs/prove\n", mounts=mount, limits=limits)
+        self.assertEqual(linux_cpu_capacity(read, affinity=range(16)), {
+            "affinity_cpus": 16, "visible_cgroup_quota_cpus": 18.0,
+            "cpu_capacity_upper_bound": 16.0, "minimum_cpus": 16, "meets_cpu_minimum": True,
+        })
+
+    def test_unlimited_cpu_group_still_respects_the_affinity_mask(self):
+        read = input_files(128, group="0::/\n")
+        report = linux_cpu_capacity(read, affinity=range(4))
+        self.assertIsNone(report["visible_cgroup_quota_cpus"])
+        self.assertEqual(report["cpu_capacity_upper_bound"], 4.0)
+        self.assertFalse(report["meets_cpu_minimum"])
+
+    def test_delegated_mount_keeps_the_visible_parent_quota(self):
+        mount = r"22 1 0:19 /jobs /sys/fs/cgroup/worker\040view rw - cgroup2 cgroup rw"
+        limits = {"/sys/fs/cgroup/worker view/prove/cpu.max": "max 100000",
+                  "/sys/fs/cgroup/worker view/cpu.max": "1600000 100000"}
+        read = input_files(128, mounts=mount, limits=limits)
+        report = linux_cpu_capacity(read, affinity=range(24))
+        self.assertEqual(report["cpu_capacity_upper_bound"], 16.0)
+        self.assertTrue(report["meets_cpu_minimum"])
+
+    def test_invalid_or_unreachable_cpu_controls_return_a_diagnostic(self):
+        for settings in ({"mounts": ""}, {"limits": {"/sys/fs/cgroup/jobs/prove/cpu.max": "max 0"}},
+                         {"limits": {"/sys/fs/cgroup/jobs/prove/cpu.max": "unknown 100000"}}):
+            with self.subTest(settings=settings):
+                with self.assertRaisesRegex(RuntimeError, "Unable to determine the Linux job CPU"):
+                    linux_cpu_capacity(input_files(128, **settings), affinity=range(32))

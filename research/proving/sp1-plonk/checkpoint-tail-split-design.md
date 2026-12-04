@@ -50,17 +50,19 @@ managed store's required reserve.
 
 From this directory on the intended runner, check the allocation before
 staging inputs. `MANAGED_ROOT` is the existing store for this run.
-Report the allocated resources and measured limits without the storage
-path.
+Report the scheduler allocation and the measured limits without the
+storage path. The Python check reports the process CPU affinity and the
+tightest visible cgroup CPU quota. This is an upper bound on CPU
+capacity. Confirm the scheduler allocation separately.
 
 ```sh
 uname -s -m
-nproc
 df -Pk "$MANAGED_ROOT"
-python3 -B -c 'import json; from runner_memory import require_linux_producer_memory; print(json.dumps(require_linux_producer_memory(compressed=True)))'
+python3 -B runner_memory.py --phase compression
 ```
 
-Check the wrap runner independently with the
+Use `python3 -B runner_memory.py --phase plonk` on the wrap
+runner and check its free space with the
 [one-job memory preflight](checkpoint-tail-runner.md). The wrap requires
 at least 64 GiB of effective job memory and has a 106 GiB initial
 free-disk estimate. Reserve it after verifying a completed compressed
