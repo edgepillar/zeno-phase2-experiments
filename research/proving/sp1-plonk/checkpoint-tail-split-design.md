@@ -171,6 +171,15 @@ producer without execute permission if archive validation fails.
 Retain the successful staging receipt with the run. The command
 leaves both source archives intact.
 
+On the independent verifier, use the same source archives and add
+`--omit-witness` to stage the producer, ELF and public inputs.
+The command still authenticates the full fixture archive. The
+receiver needs the witness fingerprint in its receipt.
+
+```sh
+python3 -B hosted_fixture.py "$FIXTURE_ZIP" --stage-producer "$PRODUCER_ZIP" --omit-witness
+```
+
 ### Direct invocation
 
 With the staged inputs, use these paths on the compression runner.
@@ -197,13 +206,22 @@ ZENO_GUEST_PROFILE="$GUEST_PROFILE" "$PROVER" --compressed "$ELF" \
 ```
 
 Retain the completed job's bundle, receipt, and printed receipt
-SHA-256. Obtain `RECEIPT_SHA256` from the completed job record and
-`WITNESS_SHA256` from the independently bound fixture. Move the
-bundle and receipt through the pinned handoff. The second job
-requires the witness digest.
+SHA-256 from its completion log. Transfer the bundle and receipt
+to the independent receiver. Set `RECEIPT_SHA256` from the completed
+producer record and `WITNESS_SHA256` from the independently bound
+fixture.
 
-The verifier can check the handoff and compressed proof before
-reserving PLONK resources.
+For the `linux-rebuild` fixture, check the transferred bytes before
+starting native verification.
+
+```sh
+python3 -B check_compressed_handoff.py "$BUNDLE" "$RECEIPT" --receipt-sha256 "$RECEIPT_SHA256"
+```
+
+The command fingerprints the bounded bundle and checks the exact
+receipt against the pinned fixture and the producer's reported
+SHA-256. It reports `proof_verification: NOT_RUN`.
+Run the native verifier before reserving PLONK resources.
 
 ```sh
 ZENO_GUEST_PROFILE="$GUEST_PROFILE" "$PROVER" --verify-compressed "$ELF" \

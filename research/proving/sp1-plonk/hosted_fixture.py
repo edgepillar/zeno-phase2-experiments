@@ -75,7 +75,7 @@ def verify_fixture_archive(path):
     return record
 
 
-def stage_runner_inputs(fixture_path, producer_path, scratch):
+def stage_runner_inputs(fixture_path, producer_path, scratch, *, omit_witness=False):
     """Stage two verified archives in a fresh directory inside owned scratch."""
     if not scratch.is_absolute() or scratch.resolve(strict=True) != scratch or not scratch.is_dir():
         raise ValueError("Use a real, absolute owned scratch directory")
@@ -84,6 +84,8 @@ def stage_runner_inputs(fixture_path, producer_path, scratch):
         raise ValueError("Checkpoint staging requires a Linux prover host")
 
     fixture, payloads = _checked_fixture(fixture_path)
+    if omit_witness:
+        payloads.pop("linux.witness")
     destination = scratch / STAGED_DIRECTORY
     destination.mkdir(mode=0o700)
     producer = destination / EXAMPLE
@@ -105,7 +107,11 @@ if __name__ == "__main__":
     parser.add_argument("archive", type=Path)
     parser.add_argument("--stage-producer", type=Path, metavar="ARCHIVE",
                         help="stage the fixture and reviewed native producer in owned scratch")
+    parser.add_argument("--omit-witness", action="store_true",
+                        help="stage the receiver inputs without writing the witness")
     args = parser.parse_args()
+    if args.omit_witness and args.stage_producer is None:
+        parser.error("--omit-witness is only available with --stage-producer")
     if args.stage_producer is None:
         result = verify_fixture_archive(args.archive)
     else:
@@ -113,7 +119,8 @@ if __name__ == "__main__":
         if not scratch:
             parser.error("Checkpoint staging requires SPV_TASK_SCRATCH")
         try:
-            result = stage_runner_inputs(args.archive, args.stage_producer, Path(scratch))
+            result = stage_runner_inputs(args.archive, args.stage_producer, Path(scratch),
+                                         omit_witness=args.omit_witness)
         except FileExistsError:
             parser.exit(1, "Checkpoint input staging already exists in this task\n")
         except OSError as error:
