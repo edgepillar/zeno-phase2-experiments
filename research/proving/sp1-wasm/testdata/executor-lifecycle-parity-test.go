@@ -57,6 +57,12 @@ func TestExportDeploymentLifecycle(t *testing.T) {
 func lifecycleAdmissions(t *testing.T, profile uint16) ([]lifecycleInput, []ledger.Input, []claim.AdmissionRecord, []claim.InputPrefix) {
 	t.Helper()
 	plans := lifecycleInputs(t, profile)
+	inputs, records, prefixes := encodeLifecycleAdmissions(t, plans)
+	return plans, inputs, records, prefixes
+}
+
+func encodeLifecycleAdmissions(t *testing.T, plans []lifecycleInput) ([]ledger.Input, []claim.AdmissionRecord, []claim.InputPrefix) {
+	t.Helper()
 	inputs := make([]ledger.Input, 0, len(plans))
 	records := make([]claim.AdmissionRecord, 0, len(plans))
 	start := claim.NewInputPrefix(plans[0].anchor.ChainIdentifier, repeatedHash(0xc1), admittedFixtureDomain)
@@ -85,7 +91,7 @@ func lifecycleAdmissions(t *testing.T, profile uint16) ([]lifecycleInput, []ledg
 		records = append(records, record)
 		inputs = append(inputs, input)
 	}
-	return plans, inputs, records, prefixes
+	return inputs, records, prefixes
 }
 
 func exportLifecycleClaims(t *testing.T, name string, profile uint16) {

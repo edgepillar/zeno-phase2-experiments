@@ -1,0 +1,85 @@
+name: Measure approved deployment source sizes in SP1
+
+'on':
+  push:
+    branches: [qualification/r2-deployment-sizes]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  parity:
+    name: Go and SP1 deployment source sizes
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 35
+    env:
+      CGO_ENABLED: '0'
+      GOENV: 'off'
+      GOTOOLCHAIN: local
+      GOWORK: 'off'
+      CARGO_INCREMENTAL: '0'
+      CARGO_BUILD_JOBS: '3'
+      CARGO_PROFILE_RELEASE_DEBUG: '0'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          path: experiments
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: digitalSloth/go-zenon
+          ref: 2835c436b197fece5c76adf4ba8dc1decca2e3ea
+          path: node-reference
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: Zeno-L2/zeno-executor
+          ref: a14bf0e08dad8eabeb1a0e0add9bbaf1e2adac9f
+          path: executor-reference
+          persist-credentials: false
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5
+        with:
+          go-version: '1.25.14'
+          cache: false
+      - name: Export the paired lifecycle ranges from the native Go driver
+        id: native
+        shell: bash
+        run: bash experiments/research/proving/sp1-wasm/testdata/run-lifecycle-seed-export.sh
+      - name: Generate and verify deployment size fixtures with the native Go driver
+        id: sizes
+        shell: bash
+        env:
+          STAGED_EXECUTOR: ${{ steps.native.outputs.executor }}
+        run: |
+          testdata="$GITHUB_WORKSPACE/experiments/research/proving/sp1-wasm/testdata"
+          work="$(mktemp -d "$RUNNER_TEMP/deployment-size.XXXXXX")"
+          mkdir -m 700 "$work/output"
+          cp "$testdata/executor-deployment-size-test.go" "$STAGED_EXECUTOR/plugins/wasm/deployment_size_export_test.go"
+          (
+            export ZENO_SP1_REPLAY_FIXTURES="$work/output"
+            cd "$STAGED_EXECUTOR"
+            go test -mod=readonly -trimpath -buildvcs=false -count=1 -p 1 -json \
+              -run '^TestExportDeploymentSizes$' ./plugins/wasm |
+              head -c 196609 | tee "$work/go.jsonl"
+          )
+          python3 -B "$testdata/check-deployment-size.py" "$work/output" "$work/go.jsonl"
+          printf 'output=%s\n' "$work/output" >> "$GITHUB_OUTPUT"
+      - name: Rebuild the released Linux guest from pinned source
+        id: guest
+        shell: bash
+        run: |
+          bash experiments/research/proving/sp1-plonk/run-linux-guest-rebuild.sh \
+            "$GITHUB_WORKSPACE/experiments" "$GITHUB_WORKSPACE/executor-reference"
+      - name: Compare the three deployment-size claims in SP1
+        shell: bash
+        env:
+          ZENO_TRANSITION_ELF: ${{ steps.guest.outputs.elf }}
+          ZENO_TRANSITION_OUTPUT: ${{ steps.sizes.outputs.output }}
+        run: |
+          manifest=experiments/research/proving/sp1-plonk/execution-check/Cargo.toml
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/transition-target"
+          rustup toolchain install 1.99.1 --profile minimal
+          cargo +1.99.1 test --manifest-path "$manifest" --locked --release --lib --no-run
+          timeout 480 cargo +1.99.1 test --manifest-path "$manifest" --locked --release --lib \
+            transitions::deployment_sizes_match_go -- --exact --ignored --nocapture

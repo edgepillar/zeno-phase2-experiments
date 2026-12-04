@@ -83,6 +83,12 @@ fn deployment_partitions_match_go() {
     ], "R2_PARTITION");
 }
 
+#[test]
+#[ignore = "requires the rebuilt Linux guest and source-size deployment claims"]
+fn deployment_sizes_match_go() {
+    compare_batch_claims(&["deploy-15kib", "deploy-128kib", "deploy-256kib"], "R2_DEPLOY_SIZE");
+}
+
 fn compare_batch_claims(expected: &[&str], marker: &str) {
     let dir = PathBuf::from(env::var_os("ZENO_TRANSITION_OUTPUT").expect("batch fixture directory"));
     let program = load_guest();
