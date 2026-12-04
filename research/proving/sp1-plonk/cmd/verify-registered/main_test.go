@@ -9,6 +9,8 @@ import (
 	"os"
 	"strings"
 	"testing"
+
+	sp1plonk "github.com/Zeno-L2/zeno-docs/research/proving/sp1-plonk"
 )
 
 func TestVerifyRequestRejectsInvalidFrames(t *testing.T) {
@@ -29,6 +31,42 @@ func TestVerifyRequestRejectsInvalidFrames(t *testing.T) {
 		if receipt.Len() != 0 {
 			t.Fatal("rejected request returned a verification receipt")
 		}
+	}
+}
+
+func TestVerifyRequestBoundsHeliosReceiptPublicValues(t *testing.T) {
+	for _, test := range []struct {
+		name  string
+		bytes int
+		tag   string
+		want  string
+	}{
+		{"legacy maximum", 2_076, "", "SP1 verification key digest mismatch"},
+		{"Helios receipt maximum", 2_097, "ZHR1", "SP1 verification key digest mismatch"},
+		{"Helios receipt over maximum", 2_098, "ZHR1", "invalid verification input size"},
+		{"untagged above legacy maximum", 2_077, "", "invalid verification input size"},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			publicValues := make([]byte, test.bytes)
+			copy(publicValues, test.tag)
+			request, err := json.Marshal(verificationRequest{
+				RegistryPayload: make([]byte, registrySize),
+				ProgramVKey:     make([]byte, 32),
+				PublicValues:    publicValues,
+				WrappedProof:    make([]byte, sp1plonk.WrappedProofSize),
+			})
+			if err != nil {
+				t.Fatal(err)
+			}
+			var receipt bytes.Buffer
+			err = verifyAndWriteReceipt(bytes.NewReader(request), &receipt)
+			if err == nil || err.Error() != test.want {
+				t.Fatalf("expected %q, got %v", test.want, err)
+			}
+			if receipt.Len() != 0 {
+				t.Fatal("invalid proof request returned a verification receipt")
+			}
+		})
 	}
 }
 
