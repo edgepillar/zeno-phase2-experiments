@@ -8,7 +8,8 @@ import {
     auditPagedValidityBudgetTransitionAtCheckpoint, auditPagedValidityFallbackAtCheckpoint, preparePlannedValidityBatchWitness,
     selectValidityBatchPrefix, selectValidityBatchPrefixAtCheckpoint,
 } from "../../validity-batch-planning.mts";
-import { measureBatchWitnessAtCheckpoint, prepareBatchWitnessAtCheckpoint, prepareBatchWitnessRange } from "../batch-witness-range.mts";
+import { measureBatchWitnessAtCheckpoint, prepareBatchWitnessAtCheckpoint,
+    prepareBatchWitnessPrefixWithinBytes, prepareBatchWitnessRange } from "../batch-witness-range.mts";
 
 const [client, sdk, gasPath] = process.argv.slice(2);
 assert(client && sdk && gasPath, "Supply the pinned client, SDK and executor gas table");
@@ -61,7 +62,8 @@ function readSeedFile(path, pin) {
 }
 
 const mode = process.argv[5];
-const namedSeeds = (mode === "--checkpoint-tail-draft" || mode === "--tail-draft") && process.argv[7] === "--seed-files";
+const fileSeedModes = ["--checkpoint-tail-draft", "--tail-draft", "--checkpoint-head-draft", "--checkpoint-bounded-head-draft"];
+const namedSeeds = fileSeedModes.includes(mode) && process.argv[7] === "--seed-files";
 let offset = 0;
 const stream = namedSeeds ? undefined : readExact(0, seedPins.reduce((total, pin) => total + pin.bytes, 0));
 const [source, main, resumed] = seedPins.map((pin, index) => {
@@ -331,6 +333,12 @@ function claim(range) {
 /** Reconstruct the pinned fixture claim and its receipts using the checkpoint's selected batch ID. */
 export function reconstructShortenedFixtureBatchAtCheckpoint(checkpoint, maxWitnessBytes) {
     return reconstructClaim(prepareBatchWitnessAtCheckpoint(source, checkpoint, decodeBundle, 2, maxWitnessBytes));
+}
+
+export function reconstructCheckpointHeadDraft(maxWitnessBytes) {
+    const range = { start: 0n, end: 3n, batchId: 0n, version: 2 };
+    if (maxWitnessBytes === undefined) return claim(range);
+    return reconstructClaim(prepareBatchWitnessPrefixWithinBytes(source, range, maxWitnessBytes, decodeBundle));
 }
 
 export function reconstructPlannedShortenedFixtureBatch(plan, selection) {
