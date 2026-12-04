@@ -1,0 +1,71 @@
+name: Check both published SP1 v6 release proofs
+
+'on':
+  push:
+    branches: [qualification/r4-release-versions]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Release proof · ${{ matrix.runner }} · ${{ matrix.modfile }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+        modfile: [go.mod, sp1.mod]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 12
+    env:
+      GOWORK: 'off'
+      GOTOOLCHAIN: local
+      CGO_ENABLED: '0'
+      MODFILE: ${{ matrix.modfile }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5
+        with:
+          go-version: '1.24.1'
+          cache: false
+      - name: Authenticate the two published proof fixtures
+        shell: bash
+        run: |
+          inputs="$(mktemp -d "$RUNNER_TEMP/r4-release.XXXXXX")"
+          curl --fail --silent --show-error --proto '=https' --max-time 30 --max-filesize 3052 \
+            'https://raw.githubusercontent.com/succinctlabs/sp1-contracts/d3629729c3216eb51bd4859d027a8eb729399fa4/contracts/test/SP1VerifierPlonkV6.t.sol' \
+            --output "$inputs/v60.sol"
+          curl --fail --silent --show-error --proto '=https' --max-time 30 --max-filesize 34368 \
+            'https://raw.githubusercontent.com/succinctlabs/sp1/f87f8d6ff005d542db22e241928319f5e96a4609/crates/verifier/vk-artifacts/plonk_vk.bin' \
+            --output "$inputs/v60.bin"
+          curl --fail --silent --show-error --proto '=https' --max-time 30 --max-filesize 2128 \
+            'https://raw.githubusercontent.com/AbdelStark/verifiable-inference-ethereum/79e53c451c8db1acbd82dd22bab19cdd3a36a8d7/contracts/fixtures/tinyllama.plonk.json' \
+            --output "$inputs/v61.json"
+          curl --fail --silent --show-error --proto '=https' --max-time 30 --max-filesize 34368 \
+            'https://raw.githubusercontent.com/succinctlabs/sp1/d454975ac7c1126097e36eceda9bce2cb9899da4/crates/verifier/vk-artifacts/plonk_vk.bin' \
+            --output "$inputs/v61.bin"
+          (
+            cd "$inputs"
+            sha256sum --check <<'CHECKSUMS'
+          33ac7470d160c3a9cfec26b345dcd6515f2ce6fa7da2734f384f787984d91f9f  v60.sol
+          bb1a6f2930e94bfe8b35e794faf43133214534a17d2ad8e51358cad437b3c317  v60.bin
+          e27f39ff21309ab408ab7a094c40d0ec0d286baa60c279d16302d1c9e1cb3d16  v61.json
+          5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac  v61.bin
+          CHECKSUMS
+          )
+          printf 'SP1_V60_SOLIDITY_FIXTURE=%s\nSP1_V60_KEY=%s\nSP1_PLONK_FIXTURE=%s\nSP1_PLONK_KEY=%s\n' \
+            "$inputs/v60.sol" "$inputs/v60.bin" "$inputs/v61.json" "$inputs/v61.bin" >> "$GITHUB_ENV"
+      - name: Verify both positive fixtures and measure the paired profiles
+        shell: bash
+        working-directory: research/proving/sp1-plonk
+        run: |
+          go version
+          test -z "$(gofmt -l verifier.go official_v60_proof_test.go)"
+          go test -mod=readonly -modfile="$MODFILE" -tags sp1_published_legacy -cpu=1 -count=1 \
+            -run '^(TestOfficialV60Proof|TestPublishedProof)$' -v .
+          go test -mod=readonly -modfile="$MODFILE" -tags sp1_published_legacy -cpu=1 -count=5 \
+            -run '^$' -bench '^(BenchmarkVerifyOfficialV60|BenchmarkVerifyWrappedProof)$' -benchtime=200ms -benchmem .
+          git diff --exit-code
