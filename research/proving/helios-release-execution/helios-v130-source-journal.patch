@@ -1,0 +1,86 @@
+diff --git a/program/src/light_client.rs b/program/src/light_client.rs
+--- a/program/src/light_client.rs
++++ b/program/src/light_client.rs
+@@ -1,4 +1,6 @@
+ #![no_main]
+ sp1_zkvm::entrypoint!(main);
++
++mod zeno_source_journal;
+
+ use alloy_primitives::{B256, U256};
+@@ -126,4 +128,10 @@
+     };
+
+-    sp1_zkvm::io::commit_slice(&proof_outputs.abi_encode());
++    zeno_source_journal::commit(
++        zeno_source_journal::Mode::LightClient,
++        genesis_root,
++        &forks,
++        expected_current_slot,
++        &proof_outputs.abi_encode(),
++    );
+ }
+diff --git a/program/src/execution_header.rs b/program/src/execution_header.rs
+--- a/program/src/execution_header.rs
++++ b/program/src/execution_header.rs
+@@ -1,4 +1,6 @@
+ #![no_main]
+ sp1_zkvm::entrypoint!(main);
++
++mod zeno_source_journal;
+
+ use alloy_primitives::{B256, U256};
+@@ -98,4 +100,10 @@
+     };
+
+-    sp1_zkvm::io::commit_slice(&proof_outputs.abi_encode());
++    zeno_source_journal::commit(
++        zeno_source_journal::Mode::ExecutionHeader,
++        genesis_root,
++        &forks,
++        expected_current_slot,
++        &proof_outputs.abi_encode(),
++    );
+ }
+diff --git a/program/src/zeno_source_journal.rs b/program/src/zeno_source_journal.rs
+new file mode 100644
+--- /dev/null
++++ b/program/src/zeno_source_journal.rs
+@@ -0,0 +1,37 @@
++use alloy_primitives::B256;
++use helios_consensus_core::types::Forks;
++
++#[repr(u8)]
++pub(crate) enum Mode {
++    LightClient = 0,
++    ExecutionHeader = 1,
++}
++
++pub(crate) fn commit(
++    mode: Mode,
++    genesis_validators_root: B256,
++    forks: &Forks,
++    expected_current_slot: u64,
++    journal: &[u8],
++) {
++    let mut frame = Vec::with_capacity(141 + journal.len());
++    frame.extend_from_slice(b"ZHP1");
++    frame.push(mode as u8);
++    frame.extend_from_slice(genesis_validators_root.as_slice());
++    for fork in [
++        &forks.genesis,
++        &forks.altair,
++        &forks.bellatrix,
++        &forks.capella,
++        &forks.deneb,
++        &forks.electra,
++        &forks.fulu,
++        &forks.gloas,
++    ] {
++        frame.extend_from_slice(&fork.epoch.to_be_bytes());
++        frame.extend_from_slice(fork.fork_version.as_slice());
++    }
++    frame.extend_from_slice(&expected_current_slot.to_be_bytes());
++    frame.extend_from_slice(journal);
++    sp1_zkvm::io::commit_slice(&frame);
++}
