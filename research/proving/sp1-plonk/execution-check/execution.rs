@@ -47,6 +47,12 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "requires a pinned Linux checkpoint benchmark fixture"]
+    fn linux_checkpoint_head_commits_expected_public_values() {
+        check_checkpoint_tail("linux-checkpoint-head", "ZENO_LINUX_CHECKPOINT");
+    }
+
+    #[test]
     #[ignore = "requires the pinned relocatable ELF and bound fixture"]
     fn relocatable_checkpoint_tail_commits_expected_public_values() {
         check_checkpoint_tail("relocatable", "ZENO_RELOCATABLE");
