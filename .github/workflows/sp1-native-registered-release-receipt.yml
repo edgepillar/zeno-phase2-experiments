@@ -1,0 +1,181 @@
+name: Qualify the native registered SP1 release path
+
+'on':
+  push:
+    branches: [qualification/sp1-native-registered-release-receipt]
+
+permissions:
+  contents: read
+
+jobs:
+  node:
+    name: Node regressions and Phase 1 vectors
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    steps:
+      - name: Check out the candidate
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: 8b72d029a18a5997901145e8b2de78ecfb83234d
+          persist-credentials: false
+      - name: Authenticate the released SP1 test inputs
+        shell: bash
+        run: |
+          inputs="$(mktemp -d "$RUNNER_TEMP/published-proof.XXXXXX")"
+          curl --fail --silent --show-error --proto '=https' --max-time 30 --max-filesize 2128 \
+            'https://raw.githubusercontent.com/AbdelStark/verifiable-inference-ethereum/79e53c451c8db1acbd82dd22bab19cdd3a36a8d7/contracts/fixtures/tinyllama.plonk.json' \
+            --output "$inputs/proof.json"
+          curl --fail --silent --show-error --proto '=https' --max-time 30 --max-filesize 34368 \
+            'https://raw.githubusercontent.com/succinctlabs/sp1/d454975ac7c1126097e36eceda9bce2cb9899da4/crates/verifier/vk-artifacts/plonk_vk.bin' \
+            --output "$inputs/plonk_vk.bin"
+          (
+            cd "$inputs"
+            sha256sum --check <<'CHECKSUMS'
+          e27f39ff21309ab408ab7a094c40d0ec0d286baa60c279d16302d1c9e1cb3d16  proof.json
+          5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac  plonk_vk.bin
+          CHECKSUMS
+          )
+          printf 'SP1_PLONK_FIXTURE=%s\nSP1_PLONK_KEY=%s\n' "$inputs/proof.json" "$inputs/plonk_vk.bin" >> "$GITHUB_ENV"
+      - name: Install pinned Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '26.5.0'
+      - name: Run the complete standalone Node suites
+        shell: bash
+        run: |
+          mapfile -t files < <(find . -name '*.test.mts' -type f | sort)
+          node --test --test-reporter=tap "${files[@]}" \
+            research/proving/sp1-plonk/circuit-archive.test.mjs research/proving/sp1-plonk/test-statement.mjs
+      - name: Authenticate and verify the pinned Phase 1 vectors
+        shell: bash
+        run: |
+          vectors="$RUNNER_TEMP/smt-v1-test-vectors.json"
+          curl --fail --silent --show-error --proto '=https' --max-time 30 --max-filesize 41255 \
+            'https://raw.githubusercontent.com/Zeno-L2/zeno-docs/d74ba1fc4b01583af0daf33a2dedfc84ea2b9419/artifacts/smt-v1-test-vectors.json' \
+            --output "$vectors"
+          printf '%s  %s\n' d57aa52a683b2b768de16e6212058af9079125aca54feb2fdf007e9ba8c5568f "$vectors" | sha256sum --check
+          node research/proving/verify-v1-positive-vectors.mjs < "$vectors"
+
+  python:
+    name: Python harness regressions
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    steps:
+      - name: Check out the candidate
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: 8b72d029a18a5997901145e8b2de78ecfb83234d
+          persist-credentials: false
+      - name: Run the complete public Python harness suites
+        shell: bash
+        working-directory: research/proving/sp1-plonk
+        run: |
+          python3 -B - <<'PY'
+          import importlib.util
+          import json
+          import sys
+          import unittest
+          from pathlib import Path
+
+          totals = {}
+          for filename in sorted(Path.cwd().glob("test-*.py")):
+              spec = importlib.util.spec_from_file_location(filename.stem.replace("-", "_"), filename)
+              module = importlib.util.module_from_spec(spec)
+              sys.modules[spec.name] = module
+              spec.loader.exec_module(module)
+              tests = unittest.defaultTestLoader.loadTestsFromModule(module)
+              print("PYTHON_SUITE " + filename.name, flush=True)
+              result = unittest.TextTestRunner().run(tests)
+              totals[filename.name] = {
+                  "tests": result.testsRun, "errors": len(result.errors), "fail": len(result.failures),
+                  "skipped": len(result.skipped),
+              }
+          print("PYTHON_TOTALS " + json.dumps(totals, sort_keys=True), flush=True)
+          assert len(totals) and all(row["tests"] and not (row["errors"] or row["fail"] or row["skipped"])
+                                     for row in totals.values())
+          PY
+
+  go:
+    name: Registered fixture · ${{ matrix.modfile }} · ${{ matrix.runner }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        modfile: [go.mod, sp1.mod]
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    env:
+      GOWORK: 'off'
+      GOTOOLCHAIN: local
+      CGO_ENABLED: '0'
+      MODFILE: ${{ matrix.modfile }}
+    steps:
+      - name: Check out the candidate
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: 8b72d029a18a5997901145e8b2de78ecfb83234d
+          persist-credentials: false
+      - name: Authenticate the released SP1 test inputs
+        shell: bash
+        run: |
+          inputs="$(mktemp -d "$RUNNER_TEMP/published-proof.XXXXXX")"
+          curl --fail --silent --show-error --proto '=https' --max-time 30 --max-filesize 2128 \
+            'https://raw.githubusercontent.com/AbdelStark/verifiable-inference-ethereum/79e53c451c8db1acbd82dd22bab19cdd3a36a8d7/contracts/fixtures/tinyllama.plonk.json' \
+            --output "$inputs/proof.json"
+          curl --fail --silent --show-error --proto '=https' --max-time 30 --max-filesize 34368 \
+            'https://raw.githubusercontent.com/succinctlabs/sp1/d454975ac7c1126097e36eceda9bce2cb9899da4/crates/verifier/vk-artifacts/plonk_vk.bin' \
+            --output "$inputs/plonk_vk.bin"
+          (
+            cd "$inputs"
+            sha256sum --check <<'CHECKSUMS'
+          e27f39ff21309ab408ab7a094c40d0ec0d286baa60c279d16302d1c9e1cb3d16  proof.json
+          5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac  plonk_vk.bin
+          CHECKSUMS
+          )
+          printf 'SP1_PLONK_FIXTURE=%s\nSP1_PLONK_KEY=%s\n' "$inputs/proof.json" "$inputs/plonk_vk.bin" >> "$GITHUB_ENV"
+      - name: Install pinned Go
+        uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5
+        with:
+          go-version: '1.25.14'
+          cache: false
+      - name: Run the locked module and positive fixture tests
+        shell: bash
+        working-directory: research/proving/sp1-plonk
+        run: |
+          go test -mod=readonly -modfile="$MODFILE" -count=1 -json ./... > "$RUNNER_TEMP/module.jsonl"
+          go test -mod=readonly -modfile="$MODFILE" -count=1 -json \
+            -tags sp1_prepared_proof -run '^TestPublishedProof$' . > "$RUNNER_TEMP/tagged.jsonl"
+          python3 - "$RUNNER_TEMP/module.jsonl" "$RUNNER_TEMP/tagged.jsonl" <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+
+          for label, path in zip(("module", "tagged"), sys.argv[1:], strict=True):
+              rows = [json.loads(line) for line in Path(path).read_text().splitlines()]
+              assert len(rows) and not any(row["Action"] in {"fail", "skip"} for row in rows)
+              outcomes = [row for row in rows if row["Action"] == "pass"]
+              tests = [row["Test"] for row in outcomes if "Test" in row]
+              report = {"top": sum("/" not in test for test in tests),
+                        "sub": sum("/" in test for test in tests), "packages": len(outcomes) - len(tests)}
+              print(label, json.dumps(report), flush=True)
+          PY
+
+      - name: Install pinned Node for the TypeScript bridge
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '26.5.0'
+      - name: Build and call the native executable using the unchanged released proof
+        shell: bash
+        working-directory: research/proving/sp1-plonk
+        run: |
+          test -z "$(gofmt -l cmd/verify-registered/main.go)"
+          native="$RUNNER_TEMP/verify-registered"
+          go build -mod=readonly -modfile="$MODFILE" -trimpath -buildvcs=false -o "$native" ./cmd/verify-registered
+          test "$(go env GOOS)" = linux
+          test "$(go env GOARCH)" = "$(case "$(uname -m)" in x86_64) echo amd64 ;; aarch64) echo arm64 ;; *) exit 1 ;; esac)"
+          printf 'GO_NATIVE_VERIFIER %s %s/%s\n' "$(go env GOVERSION)" "$(go env GOOS)" "$(go env GOARCH)"
+          export SP1_PLONK_NATIVE_VERIFIER="$native"
+          export SP1_PLONK_NATIVE_VERIFIER_SHA256="$(sha256sum "$native" | cut -d ' ' -f 1)"
+          export SP1_PLONK_NATIVE_VERIFIER_BYTES="$(wc -c < "$native")"
+          export SP1_PLONK_NATIVE_VERIFIER_MODFILE="$MODFILE"
+          node --test --test-reporter=tap native-registered-release-check.mts
