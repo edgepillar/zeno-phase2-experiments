@@ -1,0 +1,55 @@
+{
+  "checks": [
+    "R7 binds a selected storage observation to the authenticated checkpoint update",
+    "R7 requires the expected contract, storage key and value in the verified journal",
+    "R7 requires an unambiguous observation for the selected contract and storage key",
+    "R7 retains the expected observation over the proof backend call"
+  ],
+  "fixture_scope": "Frozen Helios journals with an injected verifier backend.",
+  "fixtures": {
+    "current/execution-header": {
+      "finalized_slot": 380480,
+      "policy_sha256": "52f18b1afe4f644598cb95dbbf09c45a1d705554e8f6651ad3119186b4385eb8",
+      "previous_slot": 379968,
+      "receipt_sha256": "35383fa4de567688cc764a9e3ad6f07e49e881f9727fa0d325f5412a429ba7d5",
+      "storage_observation_sha256": "0a908efdcf6950808dd06bd479c60df8f5807086a71f6dc44f0f2578b08e4dde",
+      "verification_slot": 380575
+    },
+    "current/light-client": {
+      "finalized_slot": 380480,
+      "policy_sha256": "51906f969b6b090b8c386c5a90d21d7d606804fd3713a1c307941bac9ad4d52b",
+      "previous_slot": 379968,
+      "receipt_sha256": "f509afaea6ea695f8ef0efc159e6bb10b02db6a5d09a560fd6ee7d47bc51c0b1",
+      "storage_observation_sha256": "0a908efdcf6950808dd06bd479c60df8f5807086a71f6dc44f0f2578b08e4dde",
+      "verification_slot": 380575
+    },
+    "transition/execution-header": {
+      "finalized_slot": 56416,
+      "policy_sha256": "f09ecdc9991c977b9971a1e1b86053a8acc49fad032d9588fd824d3ef1a6c3d2",
+      "previous_slot": 49120,
+      "receipt_sha256": "687cd418af1e4deb26767447a49d1e2dbed28a2604d12fe4e42414527c20301d",
+      "storage_observation_sha256": "fb6efa54b2d9dfc8dd36021cc938aa8f69aa639d6d0e75af57c734ac1d322573",
+      "verification_slot": 380590
+    },
+    "transition/light-client": {
+      "finalized_slot": 56416,
+      "policy_sha256": "06336945fd4fbb10e37b766064697721a09c13b644340bd31d4814ed2b34a903",
+      "previous_slot": 49120,
+      "receipt_sha256": "4ab0bb32ce529871058372fd7285cf6086034df3f4c53de1aa90102bfb054293",
+      "storage_observation_sha256": "fb6efa54b2d9dfc8dd36021cc938aa8f69aa639d6d0e75af57c734ac1d322573",
+      "verification_slot": 380590
+    }
+  },
+  "node_job": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47308558821/job/144957725254",
+  "outer_zeno_stf_proof": "NOT_RUN",
+  "qualification": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47308558821",
+  "schema_version": 1,
+  "source_bound_helios_proof": "NOT_RUN",
+  "source_sha256": {
+    "research/proving/helios-journal.mts": "b9a93b85f6f8dc6b20b03a2ab9c44b4c13ffef272df1ea827c3dfd78aa0570fb",
+    "research/proving/helios-source-journal.mts": "bfb7e2bfcb1d494921e41f6656a9a67f9e4e98769f8d9e0de41d9838149d7e5f",
+    "research/proving/helios-verifier-receipt.test.mts": "b3c6844145872e1be66d54791d42354ff6ca74f11c779a6482db67e4914b56fd"
+  },
+  "storage_observation_digest_encoding": "SHA256(contract address [20] || storage key [32] || storage value [32])",
+  "tested_source": "06637b72a4fc779096345a1660c173cc463b2280"
+}
