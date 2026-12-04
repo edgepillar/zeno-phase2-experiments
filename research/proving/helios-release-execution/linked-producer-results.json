@@ -13,6 +13,15 @@
     "profile": "release",
     "sha256": "4227578feb00ec70064cd51be95a895836dfd3dd99b9ff8e31f4a568f92abb14"
   },
+  "download_check": {
+    "archive_verification": "PASS",
+    "commit": "3745faa4273c69e31a6c3d2daa580f910b9fbc37",
+    "job": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47316971036/job/144986391927",
+    "log_sha256": "0139b43bcbadcb9d5e631282fb96630739547d40a5e64220177a6996d10e088d",
+    "max_referenced_glibc_symbol_version": "2.39",
+    "read_only_input_checks_passed": 4,
+    "run": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47316971036"
+  },
   "gnark_image": {
     "circuit_version": "v6.1.0",
     "compressed_linux_amd64_layer_bytes": 39800392,
