@@ -72,9 +72,20 @@
       "verification_slot": 380590
     }
   ],
-  "program_key_derivation": "PENDING",
-  "program_key_qualification": null,
-  "program_keys": [],
+  "program_key_derivation": "PASS",
+  "program_key_qualification": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47298308993/job/144923221595",
+  "program_keys": [
+    {
+      "guest": "light_client",
+      "published": "000b9243d38b9e6376539f2820bf863b74dfcc4f65557ff279df70ca0998befd",
+      "source_bound": "000537b51a9f4e2602eb5fe773346f9070f4a30857cf9ca53a6c35f108549b7b"
+    },
+    {
+      "guest": "execution_header",
+      "published": "00068b477729118e92a91aaa7d3e5ec310633d1484b9598c3253cae9dfb40067",
+      "source_bound": "00c850a21ca18f18c89cfa44fae3f148e306efa0ee16837614624081c6abcc93"
+    }
+  ],
   "qualification": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47297309100",
   "qualification_workflow": "https://github.com/edgepillar/zeno-phase2-experiments/blob/30e4e37289a7cdc37f320ebd0e9c1c7830de66ca/.github/workflows/r7-source-profile-execution.yml",
   "recursive_verification": "NOT_RUN",
