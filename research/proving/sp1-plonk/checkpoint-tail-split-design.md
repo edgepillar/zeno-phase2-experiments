@@ -180,6 +180,32 @@ receiver needs the witness fingerprint in its receipt.
 python3 -B hosted_fixture.py "$FIXTURE_ZIP" --stage-producer "$PRODUCER_ZIP" --omit-witness
 ```
 
+### Run the Linux checkpoint compression command
+
+Set `SPV_TASK_SCRATCH` to a fresh owned job directory. Confirm the
+scheduler allocation and select the verified producer archive for
+that host. The command checks the visible CPU and memory limits
+before staging the pinned fixture and producer.
+
+```sh
+python3 -B run_linux_checkpoint.py compress "$FIXTURE_ZIP" "$PRODUCER_ZIP"
+```
+
+The command reserves 32 GiB for observed filesystem growth in
+addition to the 10 GiB free-space floor and the staged inputs.
+It writes the bounded native logs and separate start and result records
+under `checkpoint-run/`. The default timeout is one hour. Set
+`--timeout-seconds` if the allocation requires another duration.
+
+Retain `checkpoint-compressed.bin`, `checkpoint-compressed.txt`
+and `run-result.json` when the result reports `compressed`.
+The record includes the bundle and receipt fingerprints and the actual
+native exit. A start record without a terminal result leaves the outcome
+unknown. The receiver runs its own native verification.
+
+Use `check-inputs` in a separate owned job directory to confirm
+the staged inputs on a smaller Linux host before scheduling compression.
+
 ### Direct invocation
 
 With the staged inputs, use these paths on the compression runner.
