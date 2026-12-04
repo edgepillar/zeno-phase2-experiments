@@ -39,8 +39,10 @@ The [one-job runner](checkpoint-tail-runner.md) remains available. The source ch
 
 ### Check the Linux allocation before staging inputs
 
-For the reviewed Linux arm64 producer, confirm `uname -m` reports
-`aarch64`. Check the CPUs guaranteed by the job scheduler alongside the
+The reviewed native producers support Linux arm64 and amd64 for the
+`linux-rebuild` fixture. Confirm `uname -m` reports `aarch64` for arm64 or
+`x86_64` for amd64 and select the matching producer. Check the CPUs
+guaranteed by the job scheduler alongside the
 visible CPU count. Core and Compress requires at least 16 allocated CPUs
 and 16 GB of effective job memory. Allow at least 10 GB for the SP1
 runtime, plus space for the checkout, any producer build, and the
@@ -111,6 +113,20 @@ historical archive remains usable for its supported profiles when retained.
 [Workspace build and input check](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47231599328/attempts/1)
 [Fixed-path build](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47224181325/attempts/1) ·
 [Linux setup and execution](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47226297963/attempts/1)
+
+### Linux amd64 host
+
+The native amd64 producer accepts the same fixture and program key as
+the arm64 producer. The official amd64 CLI independently derived the
+expected program key from the transferred ELF. Rebuild that exact guest
+with the pinned arm64 path and transfer the checked ELF when the hosted
+input archive expires. A separate source build with the amd64 guest
+toolchain produced a different ELF and stopped at the hash check.
+[amd64 producer and host comparison](hosted-linux-amd64-workspace-results.json)
+
+Select `host_arch = "amd64"` for the amd64 producer archive. That setting
+changes the host executable and leaves the `linux-rebuild` guest profile
+and input pins intact.
 
 Native proof compression and PLONK wrapping for this profile remain open.
 
@@ -185,7 +201,7 @@ compressed = run_captured_compression(
 
 The pinned hosted Linux arm64 producer can also be captured from its
 retained archive. Use the [Linux rebuild receipt](hosted-linux-rebuild-workspace-results.json)
-for `linux-rebuild`. The [historical receipt](hosted-workspace-build-results.json)
+for the `linux-rebuild` profile on arm64, or its [amd64 counterpart](hosted-linux-amd64-workspace-results.json). The [historical receipt](hosted-workspace-build-results.json)
 covers the archived and relocatable profiles. Verify the repository,
 run attempt, artifact ID, byte count and digest before importing the
 ZIP into owned storage.
@@ -196,14 +212,15 @@ requires this exact provenance before using the executable.
 ```python
 from hosted_prover import reviewed_evidence
 
-evidence = reviewed_evidence(guest_profile)
+host_arch = "arm64"  # Set to "amd64" when using the reviewed amd64 producer.
+evidence = reviewed_evidence(guest_profile, host_arch=host_arch)
 archive = evidence["archive"]
 binary = evidence["build"]["example"]
 verified_zip = sender_task.store.object(archive["sha256"], archive["bytes"])
 sender_captures = {
     "prover": sender_task.run(
         [python, "-B", str(companion / "research/proving/sp1-plonk/hosted_prover.py"),
-         "--guest-profile", guest_profile, str(verified_zip)],
+         "--guest-profile", guest_profile, "--host-arch", host_arch, str(verified_zip)],
         stdout_limit=binary["bytes"], expected_stdout_bytes=binary["bytes"],
         expected_stdout_sha=binary["sha256"],
     )

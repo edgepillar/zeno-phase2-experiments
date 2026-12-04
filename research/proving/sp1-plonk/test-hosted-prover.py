@@ -28,6 +28,21 @@ class HostedIntakeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "does not support the selected guest profile"):
             hosted.verify_build_record(record, record["binary"], target=target, guest_profile="archived")
 
+    def test_binds_linux_rebuild_receipts_to_the_native_host_architecture(self):
+        profile = "linux-rebuild"
+        evidence = hosted.reviewed_evidence(profile, host_arch="amd64")
+        record = hosted.build_record(evidence, guest_profile=profile, host_arch="amd64")
+        amd64 = {"GOOS": "linux", "GOARCH": "amd64"}
+        arm64 = {"GOOS": "linux", "GOARCH": "arm64"}
+        hosted.verify_build_record(record, record["binary"], target=amd64, guest_profile=profile)
+        self.assertEqual(record["hosted"]["run_id"], 47237077256)
+        with self.assertRaisesRegex(ValueError, "differs from the reviewed run"):
+            hosted.verify_build_record(record, record["binary"], target=arm64, guest_profile=profile)
+        with self.assertRaisesRegex(ValueError, "differs from the selected architecture"):
+            hosted.build_record(evidence, guest_profile=profile)
+        with self.assertRaisesRegex(ValueError, "does not support the selected guest profile"):
+            hosted.reviewed_evidence("archived", host_arch="amd64")
+
     def test_refuses_a_historical_producer_for_linux_rebuild(self):
         receipt = hosted.build_record(hosted.reviewed_evidence())
         with self.assertRaisesRegex(ValueError, "does not support the selected guest profile"):

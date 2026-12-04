@@ -1,0 +1,321 @@
+{
+  "archive": {
+    "artifact_id": 15791645846,
+    "bytes": 28717180,
+    "sha256": "0402622ab623317082b80934e5e8ec6d8986590f03931cceb3f90ce27088f8a2"
+  },
+  "archive_expires_at": "2026-12-05T01:00:47Z",
+  "build": {
+    "build_packages": [
+      "build-essential=12.10ubuntu1",
+      "libclang-dev=1:18.0-59~exp2",
+      "libssl-dev=3.0.13-0ubuntu3.18",
+      "pkg-config=1.8.1-2build1",
+      "unzip=6.0-28ubuntu4.1"
+    ],
+    "cargo": {
+      "actual_exit": 0,
+      "elapsed_seconds": 516,
+      "output_complete": true,
+      "reason": null,
+      "stderr": {
+        "bytes": 19308,
+        "sha256": "39aa47618a36f7aa4736aa95b328b13fc4e4a3222d015d5e077acb6bba1d7d86"
+      },
+      "stdout": {
+        "bytes": 718522,
+        "sha256": "e2b27b503ba50c9fce42126c5f55922961cfb5bb18945bc52033cd10add1fe8f"
+      }
+    },
+    "companion_source": "90bdcd1aa818411c6f5afdf74a8c6e0b4a8045e1",
+    "example": {
+      "bytes": 87955560,
+      "sha256": "55bb7bc801f98aed4f947fda27a0dcf3d3640de9b30ab5366ebf843464841fbe"
+    },
+    "final_free_bytes": 85308489728,
+    "go_version": "go1.25.14",
+    "initial_free_bytes": 94343430144,
+    "input_preflight": {
+      "actual_exit": 0,
+      "elf": {
+        "bytes": 8517544,
+        "sha256": "1df75c502358f04309fa002df6890b87233d2aa3266e8582fe6190fa32307ba5"
+      },
+      "output_complete": true,
+      "pins": {
+        "digest": {
+          "bytes": 32,
+          "sha256": "5de42e5ed70f3e1589748ba5442e858be84556c017be00179cb3fd55c55c72a9"
+        },
+        "public": {
+          "bytes": 636,
+          "sha256": "ff7ac5df342e19bb5fb0211c41d0b9e82c174c7707a7d48e7d0708f683b0df4e"
+        },
+        "witness": {
+          "bytes": 3144,
+          "sha256": "6a95676b545d3c3c631119d0aa73c98f96fd31b002b41a6fdb28023bb9121a8d"
+        }
+      },
+      "profile": "linux-rebuild",
+      "program_vkey": "00328e6c6e2ee28f00c0d738dea997989698495545ea906cd27d3f192e7bd1e6",
+      "stdout": {
+        "bytes": 58,
+        "sha256": "6b226ec27c08cab6b2ef607d434a039df1ac6e3dadd6bc94f22edf2452ceb28b"
+      }
+    },
+    "native_build_record": {
+      "binary": {
+        "bytes": 87955560,
+        "sha256": "55bb7bc801f98aed4f947fda27a0dcf3d3640de9b30ab5366ebf843464841fbe"
+      },
+      "cargo_report": {
+        "bytes": 718522,
+        "sha256": "e2b27b503ba50c9fce42126c5f55922961cfb5bb18945bc52033cd10add1fe8f"
+      },
+      "configuration": "native-gnark",
+      "example_sha256": "19f4fc10af9cae3b8237e661d462941a3554ca65d2f2da803650dd659c7ac9b0",
+      "go_version": "go1.25.14",
+      "locks": {
+        "Cargo.lock": "fdaff98cd18d8671e7ead0c626dccdf832644d362cbfb9992a45a5e12143bdcd",
+        "crates/recursion/gnark-ffi/go/go.mod": "b1286654011c91fadc9178174fdd3e2475bcfe37d36b9045d79ff3e775cd7d39",
+        "crates/recursion/gnark-ffi/go/go.sum": "5e19d9a86d7a07302aab453b64c6ff5393e082df7c3a146d913ab6f6e6ed862c"
+      },
+      "rustc": {
+        "host": "x86_64-unknown-linux-gnu",
+        "release": "1.99.1"
+      },
+      "sdk_commit": "d83ed91f96701209613720708f36ffce0e98ed33",
+      "target": {
+        "GOARCH": "amd64",
+        "GOOS": "linux"
+      }
+    },
+    "overlay_sha256": "19f4fc10af9cae3b8237e661d462941a3554ca65d2f2da803650dd659c7ac9b0",
+    "proof_generation": "NOT_RUN",
+    "run_attempt": "1",
+    "run_id": "47237077256",
+    "rustc": {
+      "host": "x86_64-unknown-linux-gnu",
+      "release": "1.99.1"
+    },
+    "scope": "Native SP1 workspace example build",
+    "sdk_revision": "d83ed91f96701209613720708f36ffce0e98ed33",
+    "sdk_tree": "8a6efd6806ce9358a25fef47202d40bdb9b71750",
+    "stage": "complete",
+    "status": "PASSED",
+    "target": {
+      "GOARCH": "amd64",
+      "GOOS": "linux"
+    },
+    "toolchain_integrity": {
+      "go_sha256": "a21ae5633a269bcd7e90cf767e48225633795e99d831742cbf3397064fee7712",
+      "guest_rust_sha256": "23905647c8ba007bed72e9207ceada06d08023f4dca73c87a122acbe7468ce07",
+      "protoc_sha384": "14cd3c5e051fe7e13c93795055edabc079764cc65249c797c037e9979d552db5251dafa140eadd7c701e691cb39f850a",
+      "rust_components": {
+        "cargo": {
+          "bytes": 10954816,
+          "sha256": "53f3521949404d595efb06a55c12c5658d4ed1c75566f33d3d514eaebe70bd8a"
+        },
+        "clippy": {
+          "bytes": 5254436,
+          "sha256": "458339712a058e52cc4522ff9ef8b59cd1ea1340312216cd94194c464a3f6dc5"
+        },
+        "llvm-tools": {
+          "bytes": 41066868,
+          "sha256": "8429c5117debfb45c22cf2f97712ef00e0e94976c96cf92f661974a458ca7e84"
+        },
+        "rust-std": {
+          "bytes": 31563228,
+          "sha256": "109b074225bf5b9ea3820890876bfdf4ed161adbfaf94b2b4b5984c85ee5d958"
+        },
+        "rustc": {
+          "bytes": 84098960,
+          "sha256": "2ff05ff9c08a90861e7f6e4065b40a8b87463b4576186fd613871c3e37f2091f"
+        },
+        "rustc-dev": {
+          "bytes": 125171268,
+          "sha256": "e2b1c9ffe50910d5274339b52774eec05433682835219566449cd09c67c1d1d2"
+        }
+      },
+      "rust_release_manifest_sha256": "fb152be80975c194aa5fc684b2aec3a6e14e2b855efe2faa4e5f8ae6e590f463"
+    },
+    "workflow_head": "310ad3672d4fe18376e5c5ae16b72b18cc50736d"
+  },
+  "compression": "NOT_RUN",
+  "independent_amd64_guest": {
+    "guest": {
+      "actual_exit": 0,
+      "archived_elf": {
+        "bytes": 8516112,
+        "sha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc"
+      },
+      "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+      "cargo_lock_sha256": "360c3d8aa8321b289406a065eb82039c9e205bb6cc5441a09d651260eb1e8c45",
+      "compiler_wasm": {
+        "bytes": 5023639,
+        "sha256": "72eb8cf885a7bb95882e0c0e0f39877587268aabad37a7e41893285b20c3aa2c"
+      },
+      "crate_identity": {
+        "expected": {
+          "zeno_phase1_wasm": "9ce10f18b54d8c4e",
+          "zeno_settlement_claim": "323fc84d25ce8a0d",
+          "zeno_sp1_wasm_guest": "50afc62a065ae490"
+        },
+        "from_codegen_units": {
+          "zeno_phase1_wasm": [
+            "65c468cf421c06e9"
+          ],
+          "zeno_settlement_claim": [
+            "19e82b8eef461088"
+          ],
+          "zeno_sp1_wasm_guest": [
+            "1ee3e1629ecd3993"
+          ]
+        },
+        "from_rust_v0_functions": {
+          "zeno_phase1_wasm": [
+            "65c468cf421c06e9"
+          ],
+          "zeno_settlement_claim": [
+            "19e82b8eef461088"
+          ],
+          "zeno_sp1_wasm_guest": [
+            "1ee3e1629ecd3993"
+          ]
+        },
+        "matches_archived": false
+      },
+      "elf": {
+        "bytes": 8518664,
+        "sha256": "3abea101d9b741dd531a79f9576a42bb426e56c395456d6d9560fb0e37081aac"
+      },
+      "host": "linux/amd64",
+      "matches_archived": false,
+      "profile": "archived-layout",
+      "rustc": [
+        "rustc 1.96.0-dev",
+        "binary: rustc",
+        "commit-hash: unknown",
+        "commit-date: unknown",
+        "host: x86_64-unknown-linux-gnu",
+        "release: 1.96.0-dev",
+        "LLVM version: 22.1.2"
+      ],
+      "section_sha256": {
+        ".rodata": "fa6ad40939b26a4ab6c9cf6c275863dfa166a112fecd1b4ab4f708dce4a14f31",
+        ".text": "f45390338f1ab44318d51ec727620f0281d63e9ce87d285910252761b58536bc"
+      },
+      "source_files": 29,
+      "source_revision": "90bdcd1aa818411c6f5afdf74a8c6e0b4a8045e1",
+      "target": "riscv64im-succinct-zkvm-elf",
+      "toolchain_sha256": "23905647c8ba007bed72e9207ceada06d08023f4dca73c87a122acbe7468ce07"
+    },
+    "job_id": 144724839990,
+    "result": "ELF_PIN_MISMATCH",
+    "run": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47238852715",
+    "used_for_setup_or_proving": false
+  },
+  "job": {
+    "id": 144725133319,
+    "url": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47237077256/job/144725133319"
+  },
+  "managed_proof_capture": "NOT_RUN",
+  "native_setup": {
+    "actual_exit": 0,
+    "cli_archive": {
+      "bytes": 21138096,
+      "sha256": "10394a834a0ab325b3736a74d0b7087274f2c6a66e2b38f96ecf3e9ecdf9e7b5"
+    },
+    "guest": {
+      "bytes": 8517544,
+      "sha256": "1df75c502358f04309fa002df6890b87233d2aa3266e8582fe6190fa32307ba5"
+    },
+    "program_key": "00328e6c6e2ee28f00c0d738dea997989698495545ea906cd27d3f192e7bd1e6",
+    "status": "PASS",
+    "stdout_sha256": "d29420cd182bd5a67cd5259410326c31644891035f574ad0e82ffa30d3d2b506"
+  },
+  "plonk_wrap": "NOT_RUN",
+  "run": {
+    "head_sha": "310ad3672d4fe18376e5c5ae16b72b18cc50736d",
+    "id": 47237077256,
+    "run_attempt": 1,
+    "url": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47237077256"
+  },
+  "scope": "Locked Linux amd64 SP1 producer consuming the pinned Linux arm64 guest fixture",
+  "synthetic_input_check": "PASS",
+  "transferred_guest": {
+    "archive": {
+      "artifact_id": 15789194517,
+      "bytes": 2197410,
+      "sha256": "cde17b14229d5cda9d4490b73634b7208495a296714d49433ddfc0b7dfe699c8"
+    },
+    "guest": {
+      "actual_exit": 0,
+      "archived_elf": {
+        "bytes": 8516112,
+        "sha256": "9391cba7cb5d0778c6997bfc0160f96869a8b76b58afb55677321de75d1bc6bc"
+      },
+      "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+      "cargo_lock_sha256": "360c3d8aa8321b289406a065eb82039c9e205bb6cc5441a09d651260eb1e8c45",
+      "compiler_wasm": {
+        "bytes": 5023639,
+        "sha256": "72eb8cf885a7bb95882e0c0e0f39877587268aabad37a7e41893285b20c3aa2c"
+      },
+      "crate_identity": {
+        "expected": {
+          "zeno_phase1_wasm": "9ce10f18b54d8c4e",
+          "zeno_settlement_claim": "323fc84d25ce8a0d",
+          "zeno_sp1_wasm_guest": "50afc62a065ae490"
+        },
+        "from_codegen_units": {
+          "zeno_phase1_wasm": [
+            "173866d9fbd6ea57"
+          ],
+          "zeno_settlement_claim": [
+            "2dae93f58b74b14d"
+          ],
+          "zeno_sp1_wasm_guest": [
+            "5932fac3d2f15c43"
+          ]
+        },
+        "from_rust_v0_functions": {
+          "zeno_phase1_wasm": [
+            "173866d9fbd6ea57"
+          ],
+          "zeno_settlement_claim": [
+            "2dae93f58b74b14d"
+          ],
+          "zeno_sp1_wasm_guest": [
+            "5932fac3d2f15c43"
+          ]
+        },
+        "matches_archived": false
+      },
+      "elf": {
+        "bytes": 8517544,
+        "sha256": "1df75c502358f04309fa002df6890b87233d2aa3266e8582fe6190fa32307ba5"
+      },
+      "host": "linux/arm64",
+      "matches_archived": false,
+      "profile": "archived-layout",
+      "rustc": [
+        "rustc 1.96.0-dev",
+        "binary: rustc",
+        "commit-hash: unknown",
+        "commit-date: unknown",
+        "host: aarch64-unknown-linux-gnu",
+        "release: 1.96.0-dev",
+        "LLVM version: 22.1.2"
+      ],
+      "section_sha256": {
+        ".rodata": "7352063affc1980e6f7385b3bc8164d2fd6cec7c0570584323accb679a012dcd",
+        ".text": "10fa560af60470707e7535671a6c4aab1f7e07d240b10a2ff212801fef09fed8"
+      },
+      "source_files": 29,
+      "source_revision": "90bdcd1aa818411c6f5afdf74a8c6e0b4a8045e1",
+      "target": "riscv64im-succinct-zkvm-elf",
+      "toolchain_sha256": "0feb8467a2f3452873f95d03d02f8e1e4b615ae3e0648d59af9307ad8f625adb"
+    },
+    "source_job": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47237077256/job/144718817035"
+  }
+}
