@@ -1,8 +1,8 @@
-name: Check successful Phase 1 transitions in SP1
+name: Check Phase 1 transition outcomes in SP1
 
 'on':
   push:
-    branches: [qualification/r2-successful-transitions]
+    branches: [qualification/r2-metering-outcomes]
   workflow_dispatch:
 
 permissions:
@@ -42,7 +42,7 @@ jobs:
         with:
           go-version: '1.25.14'
           cache: false
-      - name: Export successful calls and deposits from the pinned Go executor
+      - name: Export the pinned calls, deposits, and resource outcomes
         id: native
         shell: bash
         run: bash experiments/research/proving/sp1-plonk/run-successful-transitions.sh
@@ -63,4 +63,4 @@ jobs:
           rustup toolchain install 1.99.1 --profile minimal
           cargo +1.99.1 test --manifest-path "$manifest" --locked --release --lib --no-run
           timeout 300 cargo +1.99.1 test --manifest-path "$manifest" --locked --release --lib \
-            transitions::successful_transitions_match_go -- --exact --ignored --nocapture
+            transitions::transition_outcomes_match_go -- --exact --ignored --nocapture

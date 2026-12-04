@@ -19,7 +19,7 @@ fn read_fixture(dir: &Path, name: &str, extension: &str, size: &str, hash: &str)
 
 #[test]
 #[ignore = "requires the Linux-rebuilt ELF and the native transition corpus"]
-fn successful_transitions_match_go() {
+fn transition_outcomes_match_go() {
     let dir = PathBuf::from(env::var_os("ZENO_TRANSITION_OUTPUT").expect("corpus directory"));
     let elf = fs::read(env::var_os("ZENO_TRANSITION_ELF").expect("guest path")).expect("read ELF");
     assert_eq!(elf.len(), 8_517_544);
@@ -51,5 +51,5 @@ fn successful_transitions_match_go() {
             "R2_GUEST_MATCH case={name} witness_bytes={witness_size} public_bytes={public_size} guest_clock={clock} witness_sha256={witness_hash} public_sha256={public_hash}"
         );
     }
-    assert_eq!(seen.len(), 52, "successful call and deposit cases");
+    assert_eq!(seen.len(), 74, "call, deposit and metering cases");
 }

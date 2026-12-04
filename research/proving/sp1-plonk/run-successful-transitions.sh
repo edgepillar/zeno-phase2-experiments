@@ -27,10 +27,11 @@ cd "$work/executor"
 go mod edit "-replace=github.com/zenon-network/go-zenon=$node"
 go list -mod=mod -deps -test ./plugins/wasm >/dev/null
 go test -mod=readonly -trimpath -buildvcs=false -count=1 -p 1 -json \
-  -run '^TestExportSuccessfulPhase1Transitions$' ./plugins/wasm |
+  -run '^TestExportPhase1TransitionOutcomes$' ./plugins/wasm |
   head -c 262145 | tee "$work/test.jsonl"
 
 python3 -B - "$fixture" "$work" <<'PY'
+from collections import Counter
 import hashlib
 import json
 from pathlib import Path
@@ -40,14 +41,18 @@ import sys
 fixture, work = map(Path, sys.argv[1:])
 data = json.loads(fixture.read_text())
 assert len(data["vectors"]) == 226
-wanted = [v for v in data["vectors"] if v["shape"] == "call" and v["status"] == "SUCCESS"]
-assert len(wanted) == 52 and all(v["input_kind"] in (0, 1) for v in wanted)
+statuses = {"SUCCESS", "REVERT", "OUT_OF_GAS", "STORAGE_QUOTA_EXCEEDED"}
+wanted = [v for v in data["vectors"]
+          if v["shape"] == "call" and v["status"] in statuses and v["id"] != "CV-ABORT-2"]
+counts = Counter(v["status"] for v in wanted)
+assert counts == {"SUCCESS": 52, "REVERT": 7, "OUT_OF_GAS": 12, "STORAGE_QUOTA_EXCEEDED": 3}
+assert len(wanted) == 74 and all(v["input_kind"] in (0, 1) for v in wanted)
 expected = [v["id"] for v in wanted]
 raw = (work / "test.jsonl").read_bytes()
 assert 0 < len(raw) <= 256 << 10
 rows = [json.loads(line) for line in raw.splitlines()]
 assert not any(row["Action"] in {"fail", "skip"} for row in rows)
-test = "TestExportSuccessfulPhase1Transitions"
+test = "TestExportPhase1TransitionOutcomes"
 passes = [row["Test"] for row in rows if row["Action"] == "pass" and "Test" in row]
 assert passes == [f"{test}/{case}" for case in expected] + [test]
 output = work / "output"
@@ -68,6 +73,7 @@ assert len(list(output.iterdir())) == 2 * len(wanted)
 (output / "cases.tsv").write_text("".join("\t".join(row) + "\n" for row in manifest))
 print("R2_NATIVE_EXPORT " + json.dumps({
     "vectors": len(data["vectors"]), "cases": len(wanted),
+    "outcomes": counts,
     "calls": sum(v["input_kind"] == 0 for v in wanted),
     "deposits": sum(v["input_kind"] == 1 for v in wanted),
     "fixture_sha256": hashlib.sha256(fixture.read_bytes()).hexdigest(),

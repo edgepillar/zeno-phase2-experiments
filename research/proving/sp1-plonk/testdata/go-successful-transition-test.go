@@ -21,7 +21,7 @@ import (
 	"github.com/Zeno-L2/zeno-executor/plugins/wasm/internal/module"
 )
 
-func TestExportSuccessfulPhase1Transitions(t *testing.T) {
+func TestExportPhase1TransitionOutcomes(t *testing.T) {
 	artifact, err := os.ReadFile(vectorFilePath)
 	if err != nil {
 		t.Fatal(err)
@@ -52,14 +52,28 @@ func TestExportSuccessfulPhase1Transitions(t *testing.T) {
 	})
 	count := 0
 	for _, vector := range vectors.Vectors {
-		if vector.Shape != "call" || vector.Status != "SUCCESS" {
+		if !includedTransitionOutcome(vector) {
 			continue
 		}
 		count++
 		t.Run(vector.ID, func(t *testing.T) { exportPhase1Transition(t, plugin, vector, output) })
 	}
-	if count != 52 {
-		t.Fatalf("exported %d successful transitions, want 52", count)
+	if count != 74 {
+		t.Fatalf("exported %d transitions, want 74", count)
+	}
+}
+
+func includedTransitionOutcome(vector vectorJSON) bool {
+	if vector.Shape != "call" {
+		return false
+	}
+	switch vector.Status {
+	case "SUCCESS", "OUT_OF_GAS", "STORAGE_QUOTA_EXCEEDED":
+		return true
+	case "REVERT":
+		return vector.ID != "CV-ABORT-2"
+	default:
+		return false
 	}
 }
 
@@ -158,6 +172,15 @@ func exportPhase1Transition(t *testing.T, plugin *Plugin, v vectorJSON, output s
 	post, err := store.Apply(eff.StateDiff)
 	if err != nil {
 		t.Fatal(err)
+	}
+	if eff.Status.String() != v.Status {
+		t.Fatalf("executor status = %v, want %s", eff.Status, v.Status)
+	}
+	if eff.GasUsed != v.GasUsed {
+		t.Fatalf("executor charged %d gas, want %d", eff.GasUsed, v.GasUsed)
+	}
+	if v.Status != "SUCCESS" && post != pre {
+		t.Fatal("non-success outcome changed the state root")
 	}
 	ref := refDerive(t, eff, view, v.GlobalInputIndex, v.BatchID, pre, post, sha3.Sum256(callBytes))
 	keys := make([]string, 0, len(ref.WitnessKeys))
