@@ -214,5 +214,5 @@ jobs:
           assert len(messages) == 1 and messages[0].endswith("bd2dbb4cf190ca592231f72daee7a77877caa07e00e65f080d2e931a6d644221")
           print("R9_GO_TESTS " + json.dumps(sorted(passed)), flush=True)
           PY
-          rustup toolchain install 1.85.1 --profile minimal
-          cargo +1.85.1 test --locked --lib
+          rustup toolchain install 1.90.0 --profile minimal
+          cargo +1.90.0 test --locked --lib
