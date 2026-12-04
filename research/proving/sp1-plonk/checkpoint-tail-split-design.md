@@ -138,9 +138,8 @@ arm64 guest ELF, bound witness, expected public claim, masked digest and
 program key. The archive has SHA-256
 `cde17b14229d5cda9d4490b73634b7208495a296714d49433ddfc0b7dfe699c8`.
 The [original Actions artifact](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47237077256/artifacts/15789194517)
-and the release archive have the same bytes. Use the release link
-after the Actions artifact expires. Check the archive before importing
-or extracting any inputs.
+has the same bytes as the release archive. Check the archive before
+importing or extracting any inputs.
 
 ```sh
 python3 -B hosted_fixture.py "$FIXTURE_ZIP"
@@ -259,16 +258,16 @@ The Linux rebuild archive passed read-only intake on Linux arm64.
 ### Recover the producer after hosted artifact expiry
 
 The [Linux amd64 producer release archive](https://github.com/edgepillar/zeno-phase2-experiments/releases/download/checkpoint-inputs-linux-amd64-v1/zeno-synthetic-producer-linux-amd64.zip)
-preserves the 28,717,180 bytes of the reviewed Actions archive after the
-one-day download expires. Its SHA-256 is
-\`0402622ab623317082b80934e5e8ec6d8986590f03931cceb3f90ce27088f8a2\`.
+preserves the 28,717,180 bytes of the reviewed Actions archive. The Actions
+download expires after one day. Its SHA-256 is
+`0402622ab623317082b80934e5e8ec6d8986590f03931cceb3f90ce27088f8a2`.
 Use the existing archive intake to check the Cargo report and ELF before
 capturing the executable.
 
-\`\`\`sh
+```sh
 python3 -B hosted_prover.py --guest-profile linux-rebuild --host-arch amd64 \
   --check-archive "$AMD64_PRODUCER_ZIP"
-\`\`\`
+```
 
 If the archive is unavailable, rebuild from the pinned workspace using
 the local build procedure above. Record the new Cargo report, executable

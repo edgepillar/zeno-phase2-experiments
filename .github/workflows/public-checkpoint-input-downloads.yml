@@ -16,7 +16,7 @@ jobs:
       - name: Check out the candidate
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
-          ref: 12365b52f218b7c7cf2e9d1d62e91076d9f7650d
+          ref: 0de30564854e2781ba4e1a986e5a216b0d2d090e
           persist-credentials: false
       - name: Authenticate the released SP1 test inputs
         shell: bash
@@ -64,7 +64,7 @@ jobs:
       - name: Check out the candidate
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
-          ref: 12365b52f218b7c7cf2e9d1d62e91076d9f7650d
+          ref: 0de30564854e2781ba4e1a986e5a216b0d2d090e
           persist-credentials: false
       - name: Run the complete public Python harness suites
         shell: bash
@@ -112,7 +112,7 @@ jobs:
       - name: Check out the candidate
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
-          ref: 12365b52f218b7c7cf2e9d1d62e91076d9f7650d
+          ref: 0de30564854e2781ba4e1a986e5a216b0d2d090e
           persist-credentials: false
       - name: Authenticate the released SP1 test inputs
         shell: bash
@@ -168,7 +168,7 @@ jobs:
       - name: Check out the exact guide revision
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
-          ref: 12365b52f218b7c7cf2e9d1d62e91076d9f7650d
+          ref: 0de30564854e2781ba4e1a986e5a216b0d2d090e
           persist-credentials: false
       - name: Verify the release downloads and their pinned contents
         shell: bash
