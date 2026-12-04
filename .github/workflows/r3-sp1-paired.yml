@@ -1,0 +1,27 @@
+name: Execute paired R3 SMT guests
+
+'on':
+  push:
+    branches: [qualification/r3-sp1-paired]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  paired:
+    name: Paired SMT guest execution
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 24
+    steps:
+      - name: Check out the experiment
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Install pinned Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '26.5.0'
+      - name: Build and execute the same synthetic paths under three SMT profiles
+        shell: bash
+        run: bash research/proving/r3-smt-bench/run-paired-sp1.sh

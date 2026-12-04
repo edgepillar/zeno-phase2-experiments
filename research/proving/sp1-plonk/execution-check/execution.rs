@@ -1,4 +1,7 @@
 #[cfg(test)]
+mod r3;
+
+#[cfg(test)]
 mod tests {
     use sha2::{Digest, Sha256};
     use sp1_core_executor::{MinimalExecutorEnum, Program};

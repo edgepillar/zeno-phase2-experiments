@@ -6,6 +6,7 @@ extern crate alloc;
 
 use alloc::vec::Vec;
 
+pub mod compressed_smt;
 pub mod prefix;
 pub mod replay_witness;
 
