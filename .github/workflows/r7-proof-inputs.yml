@@ -1,0 +1,144 @@
+name: Rebuild and verify the public R7 proof inputs
+
+'on':
+  push:
+    branches: [qualification/r7-proof-inputs]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Rebuild three pinned SP1 ELFs and stage the proof inputs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      artifact_id: ${{ steps.bundle.outputs.artifact-id }}
+      artifact_digest: ${{ steps.bundle.outputs.artifact-digest }}
+    steps:
+      - name: Check out the experiments
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          path: experiments
+          persist-credentials: false
+      - name: Check out the pinned Helios release
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: succinctlabs/sp1-helios
+          ref: 0dd8749f1e6c2c2302cd92931f8af63a6330af08
+          path: helios
+          persist-credentials: false
+      - name: Check out the pinned SP1 source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: succinctlabs/sp1
+          ref: c84ada1ed5911f28c4d3c9d0ed2f9e6cd7edb824
+          path: sp1-upstream
+          persist-credentials: false
+      - name: Verify the released binaries, fixtures and dependency lock
+        working-directory: helios
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = 0dd8749f1e6c2c2302cd92931f8af63a6330af08
+          sha256sum --check <<'CHECKSUMS'
+          1cf9c9c9d2ec2b87442c51da0c4136dcae64038be97554e244b1193bda18fdaa  elf/light_client
+          efc7a65e74530780d1825092386738de42d13e9a09ac7b4be2745c7792771c9a  elf/execution_header
+          eb94cee1512b488d759a3ed6a23a7a18e7903eb010ce73d0d1ac1bf90713417e  script/tests/fixtures/gloas_current.cbor
+          e620bde3689195d8e759e8c99ca37d9ac44950bb9a1177ffccdf22310b99e4bb  script/tests/fixtures/gloas_transition.cbor
+          1a2ad48cb2e6554121ceaf6350c24d93724141fff00184ee72c042e1ab11274f  Cargo.lock
+          CHECKSUMS
+      - name: Build the two source-bound guests
+        working-directory: helios
+        env:
+          SP1_DOCKER_IMAGE: ghcr.io/succinctlabs/sp1@sha256:2ddd7c1d74be98be628e5e58f9b177a739eb3e7c0a6b8f7b97b358682cb4677b
+        shell: bash
+        run: |
+          archive="$RUNNER_TEMP/cargo-prove.tar.gz"
+          curl --fail --silent --show-error --location --proto '=https' --max-time 120 --max-filesize 21053919 \
+            'https://github.com/succinctlabs/sp1/releases/download/v6.8.1/cargo_prove_v6.8.1_linux_amd64.tar.gz' \
+            --output "$archive"
+          printf '%s  %s\n' 0c120463d00d2aaebbacdbae4b965ac7b12b88f6ae87411b1e388ff32e6782a7 "$archive" | sha256sum --check
+          python3 -B - "$archive" "$RUNNER_TEMP/cargo-prove" <<'PY'
+          import shutil
+          import sys
+          import tarfile
+          from pathlib import Path, PurePosixPath
+
+          with tarfile.open(sys.argv[1], "r:gz") as archive:
+              binaries = [item for item in archive.getmembers()
+                          if item.isfile() and PurePosixPath(item.name).name == "cargo-prove"]
+              assert len(binaries) == 1 and 1024 <= binaries[0].size <= 128 << 20
+              with archive.extractfile(binaries[0]) as source, Path(sys.argv[2]).open("xb") as executable:
+                  shutil.copyfileobj(source, executable)
+          Path(sys.argv[2]).chmod(0o700)
+          PY
+          "$RUNNER_TEMP/cargo-prove" prove --version
+          patch="$GITHUB_WORKSPACE/experiments/research/proving/helios-release-execution/helios-v130-source-journal.patch"
+          git apply --check "$patch"
+          git apply "$patch"
+          mkdir -p zeno-profile-elf
+          docker pull "$SP1_DOCKER_IMAGE"
+          cd program
+          "$RUNNER_TEMP/cargo-prove" prove build --docker --tag v6.8.1 --locked \
+            --output-directory ../zeno-profile-elf --binaries light_client execution_header
+          cd ..
+          git diff --exit-code -- Cargo.lock elf script/tests/fixtures
+          sha256sum zeno-profile-elf/light_client zeno-profile-elf/execution_header
+      - name: Rebuild the previously qualified verifier guest
+        working-directory: sp1-upstream/crates/verifier/guest-verify-programs
+        env:
+          SP1_DOCKER_IMAGE: ghcr.io/succinctlabs/sp1@sha256:2ddd7c1d74be98be628e5e58f9b177a739eb3e7c0a6b8f7b97b358682cb4677b
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = c84ada1ed5911f28c4d3c9d0ed2f9e6cd7edb824
+          printf '%s  %s\n' df454e19bd8bfed9d35c14ffb27393d35d16a0974ac119d48686e9702c734cc5 Cargo.lock | sha256sum --check
+          harness="$GITHUB_WORKSPACE/experiments/research/proving/sp1-plonk/v681-wrapper-replay"
+          printf '%s  %s\n' \
+            cf0e62ec75978b6acae07ac4c5f132e46bb471ba16db0288e26fdd675bc94fe8 "$harness/helios_guest.rs" \
+            79a206049916380e75285600f3076503f6a64615cfe995f218069cfba6eda722 "$harness/helios_inner.rs" | sha256sum --check
+          install -m 0644 "$harness/helios_inner.rs" src/helios_inner.rs
+          install -m 0644 "$harness/helios_guest.rs" src/plonk_verify.rs
+          "$RUNNER_TEMP/cargo-prove" prove build --docker --tag v6.8.1 --locked \
+            --workspace-directory ../../.. --output-directory ../../../zeno-helios-inner-elf --binaries plonk_verify
+          git diff --exit-code -- Cargo.lock
+          printf '%s  %s\n' ef5883017de7e40edae77e4cb976647c2502c0f2dc9b9da643f119d796b390e1 \
+            ../../../zeno-helios-inner-elf/plonk_verify | sha256sum --check
+      - name: Stage the exact public proof inputs
+        shell: bash
+        run: |
+          python3 -B experiments/research/proving/helios-release-execution/proof-input-bundle.py \
+            "$RUNNER_TEMP/r7-proof-inputs" --stage-from "$GITHUB_WORKSPACE"
+      - name: Retain the reviewed input files
+        id: bundle
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r7-proof-inputs-sp1-v681
+          path: ${{ runner.temp }}/r7-proof-inputs/
+          if-no-files-found: error
+          retention-days: 30
+  verify:
+    name: Verify the downloaded public input artifact
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Check out the experiments
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Download the recorded artifact by ID
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact_id }}
+          path: ${{ runner.temp }}/r7-proof-inputs/
+      - name: Check the exact files and manifest
+        shell: bash
+        env:
+          ARTIFACT_ID: ${{ needs.build.outputs.artifact_id }}
+          ARCHIVE_SHA256: ${{ needs.build.outputs.artifact_digest }}
+        run: |
+          [[ "$ARTIFACT_ID" =~ ^[0-9]+$ ]]
+          [[ "$ARCHIVE_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          python3 -B research/proving/helios-release-execution/proof-input-bundle.py "$RUNNER_TEMP/r7-proof-inputs"
+          printf 'R7_PROOF_INPUT_ARTIFACT %s %s\n' "$ARTIFACT_ID" "$ARCHIVE_SHA256"
