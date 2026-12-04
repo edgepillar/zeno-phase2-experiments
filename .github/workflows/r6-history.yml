@@ -1,0 +1,73 @@
+name: Qualify signed native election history
+
+'on':
+  push:
+    branches: [qualification/r6-native-history]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  history:
+    name: Compare signed cutoff projections with native election
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GOTOOLCHAIN: local
+      CGO_ENABLED: '0'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          path: experiments
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: digitalSloth/go-zenon
+          ref: 2835c436b197fece5c76adf4ba8dc1decca2e3ea
+          path: reference-go
+          persist-credentials: false
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5
+        with:
+          go-version: '1.25.14'
+          cache: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '26.5.0'
+      - name: Replay the two cutoff elections from the signed archive
+        shell: bash
+        run: |
+          test "$(git -C reference-go rev-parse HEAD)" = 2835c436b197fece5c76adf4ba8dc1decca2e3ea
+          proving="$GITHUB_WORKSPACE/experiments/research/proving"
+          work="$(mktemp -d "$RUNNER_TEMP/r6-history.XXXXXX")"
+          trap 'rm -f "$work/go.work" "$work/go.work.sum"; rmdir "$work"' EXIT
+          (
+            cd "$work"
+            GOWORK=auto go work init "$proving/settlement-claim" "$GITHUB_WORKSPACE/reference-go"
+          )
+          export GOWORK="$work/go.work"
+          export R6_HISTORY_EXPORT="$RUNNER_TEMP/r6-signed-election-fixture.json"
+          export GO_RAND_SOURCE="$(go env GOROOT)/src/math/rand/rng.go"
+          (
+            cd "$proving/settlement-claim"
+            test -z "$(gofmt -l election_native_history_test.go)"
+            go test -mod=readonly -count=3 -tags r6_history -run '^TestSignedNativeElectionHistory$' -v
+          )
+          test "$(wc -c < "$R6_HISTORY_EXPORT")" -le 262144
+          (
+            cd "$RUNNER_TEMP"
+            sha256sum r6-signed-election-fixture.json | tee r6-signed-election-fixture.sha256
+          )
+          node --test --test-reporter=tap \
+            "$proving/election-projection.test.mts" \
+            "$proving/election-native-history.test.mjs"
+          git -C "$GITHUB_WORKSPACE/reference-go" diff --exit-code
+      - name: Publish the bounded synthetic fixture and checksum
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r6-signed-election-fixture
+          path: |
+            ${{ runner.temp }}/r6-signed-election-fixture.json
+            ${{ runner.temp }}/r6-signed-election-fixture.sha256
+          if-no-files-found: error
+          retention-days: 30
