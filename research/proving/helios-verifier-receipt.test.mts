@@ -5,6 +5,8 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import type { HeliosSourceProfile } from "./helios-source-journal.mts";
 import { encodeHeliosVerifierPolicy, verifyHeliosVerifierReceipt } from "./helios-source-journal.mts";
+import { createSp1V61HeliosBackends } from "./sp1-plonk/helios-backend.mts";
+import { encodeNativeRegisteredProof } from "./sp1-plonk/native-registered-verifier.mts";
 
 const hashes = new Map([
     ["current/execution-header", "52f18b1afe4f644598cb95dbbf09c45a1d705554e8f6651ad3119186b4385eb8"],
@@ -102,9 +104,58 @@ test("R7 requires canonical receipt framing and a complete source frame", async 
     const read = (publicValues: Uint8Array) => verifyHeliosVerifierReceipt(proof, verifier, source, checkpoint, window,
         new Map([[registryId, () => publicValues]]));
     await assert.rejects(read(receipt.subarray(0, 35)), /receipt size/);
-    await assert.rejects(read(Buffer.alloc(36 + 2077)), /receipt size/);
+    await assert.rejects(read(Buffer.alloc(2_098)), /receipt size/);
     await assert.rejects(read(frame), /receipt tag/);
     await assert.rejects(read(receipt.subarray(0, -1)), /journal length/);
+});
+
+const publishedProofPath = process.env.SP1_PLONK_FIXTURE;
+const publishedKeyPath = process.env.SP1_PLONK_KEY;
+
+test("R7 carries maximum canonical receipts through the native verifier request", {
+    skip: publishedProofPath && publishedKeyPath ? false : "Supply SP1_PLONK_FIXTURE and SP1_PLONK_KEY",
+}, async () => {
+    assert(publishedProofPath && publishedKeyPath);
+    const publishedFixture = readFileSync(publishedProofPath);
+    assert.equal(sha256(publishedFixture), "e27f39ff21309ab408ab7a094c40d0ec0d286baa60c279d16302d1c9e1cb3d16");
+    const wrappedProof = Buffer.from(JSON.parse(publishedFixture.toString()).proofBytes.slice(2), "hex");
+    const key = readFileSync(publishedKeyPath);
+    assert.equal(sha256(key), "5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac");
+    const registryPayload = Buffer.concat([Buffer.of(1), wrappedProof.subarray(36, 68), key]);
+    const registryId = createHash("sha3-256").update("zeno:validity-verifier:v1\0").update(registryPayload).digest("hex");
+    const wrapper = { registryId, registryPayload };
+    const registeredGuest = { registryId, programVKey: "006ee82b6e69f0b593ee961de7cf42fbad94c2e232f5ebb182f1cd0bb620ecdc" };
+
+    const scenarios = [
+        { fixture: fixtures[1], abiBytes: 384, storageSlots: 16, receiptBytes: 2_097 },
+        { fixture: fixtures[0], abiBytes: 448, storageSlots: 15, receiptBytes: 2_065 },
+    ];
+    for (const { fixture, abiBytes, storageSlots, receiptBytes } of scenarios) {
+        const { source, checkpoint, window, frame } = fixture;
+        const expandedPolicy = { ...source, maxStorageSlots: storageSlots };
+        const encoded = encodeHeliosVerifierPolicy(expandedPolicy, checkpoint, window);
+        const prefix = Buffer.from(frame.subarray(0, 141 + abiBytes));
+        prefix.writeBigUInt64BE(BigInt(storageSlots), prefix.length - 8);
+        const slots = Buffer.alloc(storageSlots * 96);
+        for (let index = 0; index < storageSlots; index++) {
+            slots[index * 96 + 31] = index;
+            slots[index * 96 + 63] = index + 1;
+        }
+        const receipt = Buffer.concat([Buffer.from("ZHR1"), Buffer.from(sha256(encoded), "hex"), prefix, slots]);
+        assert.equal(receipt.length, receiptBytes);
+        let requests = 0;
+        const backends = createSp1V61HeliosBackends(wrapper, receipt, (request) => {
+            requests += 1;
+            assert.equal(Buffer.from(request.programVKey).toString("hex"), registeredGuest.programVKey);
+            const wire = encodeNativeRegisteredProof(request);
+            assert(Buffer.byteLength(wire) <= 51 * 1024);
+            assert.deepEqual(Buffer.from(JSON.parse(wire).publicValues, "base64"), receipt);
+            return true; // Transport test. The published proof supplies a release wrapper header.
+        });
+        const result = await verifyHeliosVerifierReceipt(wrappedProof, registeredGuest, expandedPolicy, checkpoint, window, backends);
+        assert.equal(requests, 1);
+        assert.equal(result.journal.storageSlots.length, storageSlots);
+    }
 });
 
 test("R7 retains the selected pre-state across verifier guest authentication", async () => {

@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { closeSync, constants, fstatSync, lstatSync, openSync, readSync, type BigIntStats } from "node:fs";
 import { isAbsolute } from "node:path";
+import { hasHeliosVerifierReceiptTag, maxHeliosVerifierReceiptBytes } from "../helios-source-journal.mts";
 import type { HistoricalValidityProof } from "../validity-acceptance-history.mts";
 
 export interface RegisteredVerifierExecutable {
@@ -14,11 +15,17 @@ export interface RegisteredVerifierExecutable {
 export const maxVerifierPublicValuesBytes = 2_076;
 export const verifierRegistryPayloadBytes = 34_401;
 
+export function supportsNativeVerifierPublicValues(publicValues: Uint8Array): boolean {
+    const size = publicValues.byteLength;
+    return size > 0 && (size <= maxVerifierPublicValuesBytes ||
+        (size <= maxHeliosVerifierReceiptBytes && hasHeliosVerifierReceiptTag(publicValues)));
+}
+
 /** Encode the bounded request accepted by the standalone Go verifier. */
 export function encodeNativeRegisteredProof(proof: HistoricalValidityProof): string {
     const { registryPayload, programVKey, publicValues, wrappedProof } = proof;
     if (registryPayload.byteLength !== verifierRegistryPayloadBytes || programVKey.byteLength !== 32 ||
-        publicValues.byteLength === 0 || publicValues.byteLength > maxVerifierPublicValuesBytes || wrappedProof.byteLength !== 964) {
+        !supportsNativeVerifierPublicValues(publicValues) || wrappedProof.byteLength !== 964) {
         throw new RangeError("Invalid verification input size");
     }
     return JSON.stringify({

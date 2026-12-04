@@ -14,7 +14,16 @@ const policyTag = Buffer.from("ZHI1", "ascii");
 const receiptTag = Buffer.from("ZHR1", "ascii");
 const policyBytes = 254;
 const receiptHeaderBytes = receiptTag.length + 32;
-const maxVerifierFrameBytes = 2076;
+const lightClientBaseJournalBytes = 384;
+const storageSlotBytes = 96;
+const maxLightClientStorageSlots = 16;
+const maxExecutionHeaderStorageSlots = 15;
+export const maxHeliosVerifierReceiptBytes =
+    receiptHeaderBytes + journalOffset + lightClientBaseJournalBytes + maxLightClientStorageSlots * storageSlotBytes;
+
+export function hasHeliosVerifierReceiptTag(publicValues: Uint8Array): boolean {
+    return Buffer.from(publicValues.subarray(0, receiptTag.length)).equals(receiptTag);
+}
 
 interface Fork {
     readonly epoch: bigint;
@@ -136,7 +145,7 @@ function encodeSelectedPolicy(programVKey: string, selected: SelectedJournal): B
     const { mode, profile, maxStorageSlots, checkpoint, window } = selected;
     const program = hex(programVKey, 32, "program verification key");
     if (!program.some((byte) => byte !== 0)) throw new Error("Empty Helios program verification key");
-    const storageLimit = mode === "light-client" ? 16 : 15;
+    const storageLimit = mode === "light-client" ? maxLightClientStorageSlots : maxExecutionHeaderStorageSlots;
     if (!Number.isInteger(maxStorageSlots) || maxStorageSlots < 0 || maxStorageSlots > storageLimit) {
         throw new RangeError("Invalid Helios verifier storage slot limit");
     }
@@ -179,11 +188,11 @@ export async function verifyHeliosVerifierReceipt(
     const authenticate = backends.get(registryId);
     if (!authenticate) throw new Error("No backend for the registered Helios verifier guest");
     const authenticated = await authenticate(programVKey, proof);
-    if (authenticated.byteLength < receiptHeaderBytes || authenticated.byteLength > receiptHeaderBytes + maxVerifierFrameBytes) {
+    if (authenticated.byteLength < receiptHeaderBytes || authenticated.byteLength > maxHeliosVerifierReceiptBytes) {
         throw new Error("Invalid authenticated Helios verifier receipt size");
     }
     const receipt = Buffer.from(authenticated);
-    if (!receipt.subarray(0, receiptTag.length).equals(receiptTag)) {
+    if (!hasHeliosVerifierReceiptTag(receipt)) {
         throw new Error("Missing authenticated Helios verifier receipt tag");
     }
     if (!receipt.subarray(receiptTag.length, receiptHeaderBytes).equals(digest)) {

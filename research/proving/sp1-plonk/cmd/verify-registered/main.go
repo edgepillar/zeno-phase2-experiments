@@ -14,10 +14,11 @@ import (
 )
 
 const (
-	registryHeaderSize = 33
-	registrySize       = registryHeaderSize + 34_368
-	maxPublicValues    = 2_076
-	maxRequestSize     = 51 * 1024
+	registryHeaderSize    = 33
+	registrySize          = registryHeaderSize + 34_368
+	maxPublicValues       = 2_076
+	maxHeliosReceiptBytes = 36 + 141 + 384 + 16*96
+	maxRequestSize        = 51 * 1024
 )
 
 type verificationRequest struct {
@@ -25,6 +26,12 @@ type verificationRequest struct {
 	ProgramVKey     []byte `json:"programVKey"`
 	PublicValues    []byte `json:"publicValues"`
 	WrappedProof    []byte `json:"wrappedProof"`
+}
+
+func supportsPublicValues(publicValues []byte) bool {
+	size := len(publicValues)
+	return size > 0 && (size <= maxPublicValues ||
+		(size <= maxHeliosReceiptBytes && bytes.HasPrefix(publicValues, []byte("ZHR1"))))
 }
 
 func verifyRequest(input io.Reader) error {
@@ -45,7 +52,7 @@ func verifyRequest(input io.Reader) error {
 		return errors.New("expected one verification request")
 	}
 	if len(request.RegistryPayload) != registrySize || len(request.ProgramVKey) != 32 ||
-		len(request.PublicValues) == 0 || len(request.PublicValues) > maxPublicValues ||
+		!supportsPublicValues(request.PublicValues) ||
 		len(request.WrappedProof) != sp1plonk.WrappedProofSize {
 		return errors.New("invalid verification input size")
 	}

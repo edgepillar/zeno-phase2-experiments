@@ -1,7 +1,7 @@
 import { Buffer } from "node:buffer";
 import type { AuthenticateHeliosProof, HeliosProofBackends } from "../helios-source-journal.mts";
 import type { VerifyRegisteredValidityProof } from "../validity-acceptance-history.mts";
-import { maxVerifierPublicValuesBytes, verifierRegistryPayloadBytes } from "./native-registered-verifier.mts";
+import { supportsNativeVerifierPublicValues, verifierRegistryPayloadBytes } from "./native-registered-verifier.mts";
 import { sp1V61VerifierInputs } from "./statement.mts";
 
 interface Sp1WrapperRegistration {
@@ -14,7 +14,7 @@ export function createSp1V61HeliosBackends(
     registration: Sp1WrapperRegistration, receivedPublicValues: Uint8Array,
     verifyRegisteredProof: VerifyRegisteredValidityProof,
 ): HeliosProofBackends {
-    if (receivedPublicValues.byteLength === 0 || receivedPublicValues.byteLength > maxVerifierPublicValuesBytes) {
+    if (!supportsNativeVerifierPublicValues(receivedPublicValues)) {
         throw new RangeError("Invalid SP1 Helios public values size");
     }
     if (registration.registryPayload.byteLength !== verifierRegistryPayloadBytes) {
