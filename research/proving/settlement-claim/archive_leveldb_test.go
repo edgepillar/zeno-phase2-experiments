@@ -63,8 +63,8 @@ func archiveKey(tag byte, domain uint32, ordinal uint64) []byte {
 }
 
 type diskUsage struct {
-	DirectoryBytes int64 \`json:"directory_bytes"\`
-	TableBytes     int64 \`json:"table_bytes"\`
+	DirectoryBytes int64 `json:"directory_bytes"`
+	TableBytes     int64 `json:"table_bytes"`
 }
 
 func compactAndMeasure(t *testing.T, path string, engine *leveldb.DB) diskUsage {
