@@ -73,23 +73,23 @@ func DecodeAdmissionRecord(data []byte) (AdmissionRecord, error) {
 	if consumed {
 		trailer = 32
 	}
-	if uint64(len(input)) != uint64(length)+trailer {
-		return AdmissionRecord{}, errors.New("admission record length differs from its header")
+	if length > depositInputSize+4+maxCallPayload || uint64(len(input)) != uint64(length)+trailer {
+		return AdmissionRecord{}, errors.New("invalid admission record length")
 	}
 	record := AdmissionRecord{
-		DomainID: binary.BigEndian.Uint32(header[0:4]),
-		Ordinal: binary.BigEndian.Uint64(header[4:12]),
+		DomainID:    binary.BigEndian.Uint32(header[0:4]),
+		Ordinal:     binary.BigEndian.Uint64(header[4:12]),
 		GlobalIndex: binary.BigEndian.Uint64(header[12:20]),
-		Sender: [20]byte(header[20:40]),
+		Sender:      [20]byte(header[20:40]),
 		Anchor: AdmissionAnchor{
-			Version: binary.BigEndian.Uint64(header[40:48]),
-			Height: binary.BigEndian.Uint64(header[48:56]),
-			UnixTime: binary.BigEndian.Uint64(header[56:64]),
-			Hash: [32]byte(header[64:96]),
+			Version:   binary.BigEndian.Uint64(header[40:48]),
+			Height:    binary.BigEndian.Uint64(header[48:56]),
+			UnixTime:  binary.BigEndian.Uint64(header[56:64]),
+			Hash:      [32]byte(header[64:96]),
 			StateRoot: [32]byte(header[96:128]),
 		},
 		DeveloperFee: [32]byte(header[128:160]),
-		Input: bytes.Clone(input[:length]),
+		Input:        bytes.Clone(input[:length]),
 	}
 	if consumed {
 		record.ConsumedDeployment = [32]byte(input[length:])
