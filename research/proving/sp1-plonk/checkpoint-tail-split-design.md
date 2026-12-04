@@ -108,9 +108,9 @@ workspace archive. Its manifest pins the run, attempt, archive hash,
 Cargo report and executable. Use `hosted_prover.py --check-archive
 --guest-profile linux-rebuild` for read-only verification. To capture
 the executable, call the same tool inside an owned storage task with
-`--guest-profile linux-rebuild` and the verified archive. After the
-artifact expires, rebuild from the pinned workspace source. The
-historical archive remains usable for its supported profiles when retained.
+`--guest-profile linux-rebuild` and the verified archive. The retained
+producer archive below is the same build and remains available after
+the Actions artifact expires.
 [Workspace archive record](hosted-linux-rebuild-workspace-results.json) ·
 [Workspace build and input check](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47231599328/attempts/1)
 [Fixed-path build](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47224181325/attempts/1) ·
@@ -120,10 +120,11 @@ historical archive remains usable for its supported profiles when retained.
 
 The native amd64 producer accepts the same fixture and program key as
 the arm64 producer. The official amd64 CLI independently derived the
-expected program key from the transferred ELF. Rebuild that exact guest
-with the pinned arm64 path and transfer the checked ELF when the hosted
-input archive expires. A separate source build with the amd64 guest
-toolchain produced a different ELF and stopped at the hash check.
+expected program key from the transferred ELF. Both supported hosts
+can use the retained fixture archive. When neither fixture copy is
+available, rebuild the exact guest with the pinned arm64 path. A
+separate source build with the amd64 guest toolchain produced a
+different ELF and stopped at the hash check.
 [amd64 producer and host comparison](hosted-linux-amd64-workspace-results.json)
 
 Select `host_arch = "amd64"` for the amd64 producer archive. That setting
@@ -287,6 +288,11 @@ The Linux rebuild archive passed read-only intake on Linux arm64.
 [Historical managed capture](managed-hosted-prover-results.json) · [Linux archive verification](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47234530770/attempts/1)
 
 ### Recover the producer after hosted artifact expiry
+
+The [Linux arm64 producer release archive](https://github.com/edgepillar/zeno-phase2-experiments/releases/download/checkpoint-producer-linux-arm64-v1/zeno-synthetic-producer-linux-arm64.zip) is the reviewed
+27,817,765-byte Actions archive. Its SHA-256 is
+`0b8e25f36d5b255e72b111737ce9a69adee8da869dc358416a423a17f6a4d86d`.
+Use this archive on arm64 with the same guest and fixture as amd64.
 
 The [Linux amd64 producer release archive](https://github.com/edgepillar/zeno-phase2-experiments/releases/download/checkpoint-inputs-linux-amd64-v1/zeno-synthetic-producer-linux-amd64.zip)
 preserves the 28,717,180 bytes of the reviewed Actions archive. The Actions
