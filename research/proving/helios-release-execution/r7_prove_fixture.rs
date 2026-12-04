@@ -1,8 +1,11 @@
+#[path = "r7_modules/r7_split_proof.rs"]
+mod r7_split_proof;
+
 use alloy_primitives::hex;
 use anyhow::{bail, ensure, Context, Result};
 use sp1_sdk::{
-    HashableKey, ProveRequest, Prover, ProverClient, ProvingKey, SP1Proof, SP1PublicValues,
-    SP1Stdin, SP1_CIRCUIT_VERSION,
+    HashableKey, ProveRequest, Prover, ProverClient, ProvingKey, SP1Proof, SP1ProofWithPublicValues, SP1PublicValues,
+    SP1Stdin, SP1VerifyingKey, SP1_CIRCUIT_VERSION,
 };
 use std::{
     env,
@@ -108,39 +111,36 @@ fn checked_output(output: &Path) -> Result<PathBuf> {
     }
 }
 
-#[tokio::main]
-async fn main() -> Result<()> {
-    let args: Vec<_> = env::args_os().skip(1).collect();
-    let (label, input, proof_path) = match args.as_slice() {
-        [check, label, input] if check == "--check-inputs" => (label, input, None),
-        [label, input, proof] => (label, input, Some(proof)),
-        _ => bail!("usage: r7_prove_fixture [--check-inputs] LABEL INPUT_DIRECTORY [WRAPPED_PROOF]"),
-    };
-    let label = label.to_str().context("Fixture labels must be UTF-8")?;
-    let fixture = select_fixture(label, Path::new(input))?;
-    println!(
-        "R7_INPUTS_CHECKED fixture={label} program_vkey={} frame_sha256={}",
-        hex::encode(fixture.program_key),
-        digest(&fixture.public_values),
-    );
-    let Some(proof_path) = proof_path else {
-        return Ok(());
-    };
-    check_circuits()?;
-    let output = checked_output(Path::new(proof_path))?;
+#[derive(Clone, Copy)]
+enum RunMode<'a> {
+    CheckInputs,
+    Plonk(&'a Path),
+    Compress(&'a Path),
+    VerifyCompressed(&'a Path, &'a std::ffi::OsStr),
+    WrapCompressed(&'a Path, &'a std::ffi::OsStr, &'a Path),
+}
 
-    let client = ProverClient::builder().cpu().build().await;
-    let key = client.setup(fixture.elf.into()).await?;
-    ensure!(key.verifying_key().bytes32_raw() == fixture.program_key, "Derived program key differs from the source-bound fixture");
-    let mut stdin = SP1Stdin::new();
-    stdin.write_slice(&fixture.stdin_bytes);
-    let proof = client.prove(&key, stdin).plonk().await?;
-    ensure!(proof.public_values.as_slice() == fixture.public_values.as_slice(), "Guest journal differs from pinned public values");
+fn write_proof(path: PathBuf, proof: &[u8]) -> Result<()> {
+    let mut file = OpenOptions::new().write(true).create_new(true).open(path)?;
+    file.write_all(proof)?;
+    file.sync_all()?;
+    Ok(())
+}
+
+fn write_plonk(
+    label: &str,
+    proof: SP1ProofWithPublicValues,
+    expected_public_values: &[u8],
+    verifier: &impl Prover,
+    key: &SP1VerifyingKey,
+    output: PathBuf,
+) -> Result<()> {
+    ensure!(proof.public_values.as_slice() == expected_public_values, "Guest journal differs from pinned public values");
     let SP1Proof::Plonk(plonk) = &proof.proof else {
         bail!("Expected a PLONK proof");
     };
     ensure!(plonk.public_inputs[1] == proof.public_values.hash_bn254().to_string(), "Expected the SHA-256 public-values profile");
-    client.verify(&proof, key.verifying_key(), None)?;
+    verifier.verify(&proof, key, None)?;
 
     let wrapped = proof.bytes();
     ensure!(
@@ -150,9 +150,89 @@ async fn main() -> Result<()> {
             && hex::encode(&wrapped[36..68]) == RECURSION_ROOT,
         "Proof envelope differs from the pinned wrapper profile",
     );
-    let mut file = OpenOptions::new().write(true).create_new(true).open(output)?;
-    file.write_all(&wrapped)?;
-    file.sync_all()?;
+    write_proof(output, &wrapped)?;
     println!("R7_WRAPPED_PROOF fixture={label} proof_sha256={} bytes={}", digest(&wrapped), wrapped.len());
     Ok(())
+}
+
+fn check_program_key(key: &SP1VerifyingKey, expected: [u8; 32]) -> Result<()> {
+    ensure!(key.bytes32_raw() == expected, "Derived program key differs from the source-bound fixture");
+    Ok(())
+}
+
+#[tokio::main]
+async fn main() -> Result<()> {
+    let args: Vec<_> = env::args_os().skip(1).collect();
+    let (label, input, mode) = match args.as_slice() {
+        [check, label, input] if check == "--check-inputs" => (label, input, RunMode::CheckInputs),
+        [compress, label, input, bundle] if compress == "--compressed" =>
+            (label, input, RunMode::Compress(Path::new(bundle))),
+        [verify, label, input, bundle, sha256] if verify == "--verify-compressed" =>
+            (label, input, RunMode::VerifyCompressed(Path::new(bundle), sha256)),
+        [wrap, label, input, bundle, sha256, output] if wrap == "--wrap-compressed" =>
+            (label, input, RunMode::WrapCompressed(Path::new(bundle), sha256, Path::new(output))),
+        [label, input, proof] => (label, input, RunMode::Plonk(Path::new(proof))),
+        _ => bail!("usage: r7_prove_fixture [--check-inputs|--compressed|--verify-compressed|--wrap-compressed] LABEL INPUT_DIRECTORY [STAGE_INPUTS_OR_OUTPUT]"),
+    };
+    let label = label.to_str().context("Fixture labels must be UTF-8")?;
+    let fixture = select_fixture(label, Path::new(input))?;
+    println!(
+        "R7_INPUTS_CHECKED fixture={label} program_vkey={} frame_sha256={}",
+        hex::encode(fixture.program_key),
+        digest(&fixture.public_values),
+    );
+    if matches!(mode, RunMode::CheckInputs) {
+        return Ok(());
+    }
+    ensure!(
+        SP1_CIRCUIT_VERSION == CIRCUIT_VERSION
+            && env::var("SP1_CIRCUIT_MODE").as_deref().unwrap_or("release") == "release"
+            && env::var_os("SP1_DUMP").is_none(),
+        "Use the pinned release circuit profile without debug dumps",
+    );
+
+    match mode {
+        RunMode::Plonk(path) => {
+            check_circuits()?;
+            let output = checked_output(path)?;
+            let client = ProverClient::builder().cpu().build().await;
+            let key = client.setup(fixture.elf.into()).await?;
+            check_program_key(key.verifying_key(), fixture.program_key)?;
+            let mut stdin = SP1Stdin::new();
+            stdin.write_slice(&fixture.stdin_bytes);
+            let proof = client.prove(&key, stdin).plonk().await?;
+            write_plonk(label, proof, &fixture.public_values, &client, key.verifying_key(), output)
+        }
+        RunMode::Compress(path) => {
+            let output = checked_output(path)?;
+            let client = ProverClient::builder().cpu().build().await;
+            let key = client.setup(fixture.elf.into()).await?;
+            check_program_key(key.verifying_key(), fixture.program_key)?;
+            let mut stdin = SP1Stdin::new();
+            stdin.write_slice(&fixture.stdin_bytes);
+            let proof = client.prove(&key, stdin).compressed().await?;
+            r7_split_proof::verify(&proof, &fixture.public_values, &client, key.verifying_key())?;
+            let bundle = r7_split_proof::encode(&proof)?;
+            write_proof(output, &bundle)?;
+            println!("R7_COMPRESSED_PROOF fixture={label} bundle_sha256={} bytes={}", digest(&bundle), bundle.len());
+            Ok(())
+        }
+        RunMode::VerifyCompressed(path, expected) | RunMode::WrapCompressed(path, expected, _) => {
+            let digest = expected.to_str().context("Supply the producer's bundle SHA-256")?;
+            let proof = r7_split_proof::read(path, digest)?;
+            let verifier = ProverClient::builder().light().build().await;
+            let key = verifier.setup(fixture.elf.into()).await?;
+            check_program_key(key.verifying_key(), fixture.program_key)?;
+            r7_split_proof::verify(&proof, &fixture.public_values, &verifier, key.verifying_key())?;
+            println!("R7_COMPRESSED_VERIFIED fixture={label} bundle_sha256={digest}");
+            if let RunMode::WrapCompressed(_, _, path) = mode {
+                check_circuits()?;
+                let output = checked_output(path)?;
+                let wrapped = r7_split_proof::wrap(proof).await?;
+                write_plonk(label, wrapped, &fixture.public_values, &verifier, key.verifying_key(), output)?;
+            }
+            Ok(())
+        }
+        RunMode::CheckInputs => unreachable!("check-inputs returns above"),
+    }
 }

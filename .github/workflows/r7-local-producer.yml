@@ -1,8 +1,8 @@
-name: Build and check the R7 local producer
+name: Build and check the split R7 local producer
 
 'on':
   push:
-    branches: [qualification/r7-linked-producer]
+    branches: [qualification/r7-split-producer]
   workflow_dispatch:
     inputs:
       input_run_id:
@@ -45,8 +45,13 @@ jobs:
           test "$(git rev-parse HEAD)" = 0dd8749f1e6c2c2302cd92931f8af63a6330af08
           printf '%s  %s\n' 1a2ad48cb2e6554121ceaf6350c24d93724141fff00184ee72c042e1ab11274f Cargo.lock | sha256sum --check
           install -D -m 0644 "$GITHUB_WORKSPACE/experiments/research/proving/helios-release-execution/r7_prove_fixture.rs" script/examples/r7_prove_fixture.rs
+          overlay="$GITHUB_WORKSPACE/experiments/research/proving/helios-release-execution/r7-split-sdk.patch"
+          printf '%s  %s\n' b109a96385bf2d9a5d1dd462571f9a2f825d873c77c3ae859a6fc3f01326c10d script/Cargo.toml | sha256sum --check
+          git apply --check "$overlay"
+          git apply "$overlay"
+          install -D -m 0644 "$GITHUB_WORKSPACE/experiments/research/proving/helios-release-execution/r7_split_proof.rs" script/examples/r7_modules/r7_split_proof.rs
           install -m 0644 "$GITHUB_WORKSPACE/experiments/research/proving/sp1-plonk/v681-wrapper-replay/helios-frames.txt" script/examples/helios-frames.txt
-          sha256sum script/examples/r7_prove_fixture.rs script/examples/helios-frames.txt
+          sha256sum script/examples/r7_prove_fixture.rs script/examples/r7_modules/r7_split_proof.rs script/examples/helios-frames.txt
       - name: Install the pinned Protocol Buffers compiler
         shell: bash
         run: |
@@ -99,7 +104,9 @@ jobs:
           export CARGO_TARGET_DIR="$RUNNER_TEMP/r7-native-target"
           rustup toolchain install 1.96.0 --profile minimal
           cargo +1.96.0 build --release --locked -p sp1-helios-script --example r7_prove_fixture
-          git diff --exit-code -- Cargo.lock elf
+          cargo +1.96.0 test --release --locked -p sp1-helios-script --example r7_prove_fixture
+          git diff --exit-code -- elf
+          printf '%s  %s\n' 638a537052c441772dee3ba7d8b57444b42c7c58393453117442e980718e15e5 Cargo.lock 0d2c1037320fe1cc8abf590dd3ded189e4b05cc9b263ae42ee6fc5e840c8ecfe script/Cargo.toml | sha256sum --check
       - name: Run the linked executable on the four pinned input selections
         shell: bash
         run: |
