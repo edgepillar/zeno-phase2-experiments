@@ -1,0 +1,460 @@
+{
+  "go_wasi_elf_bytes": 8517544,
+  "qualification": {
+    "commit": "6248ac0dd29736838a44d2204fbe231c3640d870",
+    "compiler_decisions_matched": 221,
+    "compiler_rows_sha256": "cd36870cc097201db5a82e6658baf7bbe017c4766a35828dd5da0d76fb86cfa3",
+    "guest_elf": {
+      "bytes": 3580280,
+      "sha256": "f9be883be90de051a9301c0f217e415bcdaa6c81a83eaeb001b84d81edd964f6"
+    },
+    "lifecycle": {
+      "consumed-deployment-full": {
+        "baseline_guest_clocks": 29348703,
+        "candidate_guest_clocks": 24072549,
+        "go_wasi_guest_clocks": 2628812822,
+        "guest_clock_delta": -5276154,
+        "speedup_over_go_wasi": 109.203758
+      },
+      "consumed-deployment-resume": {
+        "baseline_guest_clocks": 29148128,
+        "candidate_guest_clocks": 23881054,
+        "go_wasi_guest_clocks": 2627029679,
+        "guest_clock_delta": -5267074,
+        "speedup_over_go_wasi": 110.004763
+      },
+      "consumed-deployment-staging": {
+        "baseline_guest_clocks": 241718,
+        "candidate_guest_clocks": 236420,
+        "go_wasi_guest_clocks": 1817758,
+        "guest_clock_delta": -5298,
+        "speedup_over_go_wasi": 7.688681
+      },
+      "lifecycle-full": {
+        "baseline_guest_clocks": 32259517,
+        "candidate_guest_clocks": 26327476,
+        "go_wasi_guest_clocks": 2641912835,
+        "guest_clock_delta": -5932041,
+        "speedup_over_go_wasi": 100.348124
+      },
+      "lifecycle-resume": {
+        "baseline_guest_clocks": 32064401,
+        "candidate_guest_clocks": 26141617,
+        "go_wasi_guest_clocks": 2640129354,
+        "guest_clock_delta": -5922784,
+        "speedup_over_go_wasi": 100.993345
+      },
+      "lifecycle-staging": {
+        "baseline_guest_clocks": 241694,
+        "candidate_guest_clocks": 236396,
+        "go_wasi_guest_clocks": 1817734,
+        "guest_clock_delta": -5298,
+        "speedup_over_go_wasi": 7.68936
+      }
+    },
+    "lifecycle_replays_matched": 6,
+    "parity_test_functions_passed": 3,
+    "replay_pairs_sha256": "9de69fb1b8eb6f7678e309da244acb541176b8af4ee2e21cf831cfb00f8ff577",
+    "replay_unit_suite": {
+      "failed": 0,
+      "ignored": 5,
+      "passed": 6
+    },
+    "transition_clock_summary": {
+      "improved": 74,
+      "increased": 0,
+      "unchanged": 0
+    },
+    "transition_replays_matched": 74,
+    "transitions": {
+      "cv-abort-1": {
+        "baseline_guest_clocks": 893948,
+        "candidate_guest_clocks": 706229,
+        "guest_clock_delta": -187719
+      },
+      "cv-abort-3": {
+        "baseline_guest_clocks": 1193109,
+        "candidate_guest_clocks": 1004601,
+        "guest_clock_delta": -188508
+      },
+      "cv-abort-6": {
+        "baseline_guest_clocks": 891882,
+        "candidate_guest_clocks": 704351,
+        "guest_clock_delta": -187531
+      },
+      "cv-assets-3": {
+        "baseline_guest_clocks": 1205437,
+        "candidate_guest_clocks": 1009347,
+        "guest_clock_delta": -196090
+      },
+      "cv-assets-4": {
+        "baseline_guest_clocks": 1205954,
+        "candidate_guest_clocks": 1009859,
+        "guest_clock_delta": -196095
+      },
+      "cv-blob-oog-1": {
+        "baseline_guest_clocks": 871865,
+        "candidate_guest_clocks": 687629,
+        "guest_clock_delta": -184236
+      },
+      "cv-cap-1": {
+        "baseline_guest_clocks": 906078,
+        "candidate_guest_clocks": 720834,
+        "guest_clock_delta": -185244
+      },
+      "cv-cap-12": {
+        "baseline_guest_clocks": 920224,
+        "candidate_guest_clocks": 734145,
+        "guest_clock_delta": -186079
+      },
+      "cv-cap-4": {
+        "baseline_guest_clocks": 891500,
+        "candidate_guest_clocks": 706780,
+        "guest_clock_delta": -184720
+      },
+      "cv-cap-5": {
+        "baseline_guest_clocks": 955583,
+        "candidate_guest_clocks": 768273,
+        "guest_clock_delta": -187310
+      },
+      "cv-cap-9": {
+        "baseline_guest_clocks": 905955,
+        "candidate_guest_clocks": 720711,
+        "guest_clock_delta": -185244
+      },
+      "cv-events-1": {
+        "baseline_guest_clocks": 902322,
+        "candidate_guest_clocks": 716513,
+        "guest_clock_delta": -185809
+      },
+      "cv-frame-1": {
+        "baseline_guest_clocks": 893757,
+        "candidate_guest_clocks": 705666,
+        "guest_clock_delta": -188091
+      },
+      "cv-frame-2": {
+        "baseline_guest_clocks": 891314,
+        "candidate_guest_clocks": 704359,
+        "guest_clock_delta": -186955
+      },
+      "cv-grow-1": {
+        "baseline_guest_clocks": 904270,
+        "candidate_guest_clocks": 713454,
+        "guest_clock_delta": -190816
+      },
+      "cv-grow-2": {
+        "baseline_guest_clocks": 904302,
+        "candidate_guest_clocks": 713454,
+        "guest_clock_delta": -190848
+      },
+      "cv-grow-3": {
+        "baseline_guest_clocks": 2493341,
+        "candidate_guest_clocks": 2299552,
+        "guest_clock_delta": -193789
+      },
+      "cv-grow-4": {
+        "baseline_guest_clocks": 2493327,
+        "candidate_guest_clocks": 2299538,
+        "guest_clock_delta": -193789
+      },
+      "cv-grow-5": {
+        "baseline_guest_clocks": 967273,
+        "candidate_guest_clocks": 773740,
+        "guest_clock_delta": -193533
+      },
+      "cv-limit-11": {
+        "baseline_guest_clocks": 1484244,
+        "candidate_guest_clocks": 1297874,
+        "guest_clock_delta": -186370
+      },
+      "cv-limit-13": {
+        "baseline_guest_clocks": 3606711,
+        "candidate_guest_clocks": 3049965,
+        "guest_clock_delta": -556746
+      },
+      "cv-limit-2": {
+        "baseline_guest_clocks": 2320483,
+        "candidate_guest_clocks": 1767172,
+        "guest_clock_delta": -553311
+      },
+      "cv-limit-5": {
+        "baseline_guest_clocks": 1324984,
+        "candidate_guest_clocks": 1104373,
+        "guest_clock_delta": -220611
+      },
+      "cv-limit-7": {
+        "baseline_guest_clocks": 891640,
+        "candidate_guest_clocks": 707006,
+        "guest_clock_delta": -184634
+      },
+      "cv-limit-9": {
+        "baseline_guest_clocks": 957133,
+        "candidate_guest_clocks": 772318,
+        "guest_clock_delta": -184815
+      },
+      "cv-locals-1": {
+        "baseline_guest_clocks": 1064450,
+        "candidate_guest_clocks": 875386,
+        "guest_clock_delta": -189064
+      },
+      "cv-locals-2": {
+        "baseline_guest_clocks": 1052620,
+        "candidate_guest_clocks": 865523,
+        "guest_clock_delta": -187097
+      },
+      "cv-neg-1": {
+        "baseline_guest_clocks": 864701,
+        "candidate_guest_clocks": 681078,
+        "guest_clock_delta": -183623
+      },
+      "cv-neg-2": {
+        "baseline_guest_clocks": 865344,
+        "candidate_guest_clocks": 681666,
+        "guest_clock_delta": -183678
+      },
+      "cv-oog-1": {
+        "baseline_guest_clocks": 756433,
+        "candidate_guest_clocks": 590642,
+        "guest_clock_delta": -165791
+      },
+      "cv-oog-2": {
+        "baseline_guest_clocks": 864133,
+        "candidate_guest_clocks": 681548,
+        "guest_clock_delta": -182585
+      },
+      "cv-oog-3": {
+        "baseline_guest_clocks": 889000,
+        "candidate_guest_clocks": 702366,
+        "guest_clock_delta": -186634
+      },
+      "cv-oog-4": {
+        "baseline_guest_clocks": 1162388,
+        "candidate_guest_clocks": 903816,
+        "guest_clock_delta": -258572
+      },
+      "cv-order-11": {
+        "baseline_guest_clocks": 1162405,
+        "candidate_guest_clocks": 903833,
+        "guest_clock_delta": -258572
+      },
+      "cv-order-12": {
+        "baseline_guest_clocks": 1202117,
+        "candidate_guest_clocks": 942955,
+        "guest_clock_delta": -259162
+      },
+      "cv-order-13": {
+        "baseline_guest_clocks": 905986,
+        "candidate_guest_clocks": 721302,
+        "guest_clock_delta": -184684
+      },
+      "cv-preload-oog-1": {
+        "baseline_guest_clocks": 645715,
+        "candidate_guest_clocks": 496812,
+        "guest_clock_delta": -148903
+      },
+      "cv-quota-1": {
+        "baseline_guest_clocks": 2884491,
+        "candidate_guest_clocks": 2187550,
+        "guest_clock_delta": -696941
+      },
+      "cv-quota-2": {
+        "baseline_guest_clocks": 1466004,
+        "candidate_guest_clocks": 1134058,
+        "guest_clock_delta": -331946
+      },
+      "cv-quota-3": {
+        "baseline_guest_clocks": 3177756,
+        "candidate_guest_clocks": 2409018,
+        "guest_clock_delta": -768738
+      },
+      "cv-quota-4": {
+        "baseline_guest_clocks": 2601447,
+        "candidate_guest_clocks": 1977375,
+        "guest_clock_delta": -624072
+      },
+      "cv-quota-9": {
+        "baseline_guest_clocks": 882967,
+        "candidate_guest_clocks": 698016,
+        "guest_clock_delta": -184951
+      },
+      "cv-read-2": {
+        "baseline_guest_clocks": 1212658,
+        "candidate_guest_clocks": 944392,
+        "guest_clock_delta": -268266
+      },
+      "cv-read-3": {
+        "baseline_guest_clocks": 923692,
+        "candidate_guest_clocks": 730059,
+        "guest_clock_delta": -193633
+      },
+      "cv-read-4": {
+        "baseline_guest_clocks": 1212871,
+        "candidate_guest_clocks": 944605,
+        "guest_clock_delta": -268266
+      },
+      "cv-read-6": {
+        "baseline_guest_clocks": 1214895,
+        "candidate_guest_clocks": 946389,
+        "guest_clock_delta": -268506
+      },
+      "cv-reserved-1": {
+        "baseline_guest_clocks": 3188997,
+        "candidate_guest_clocks": 2421467,
+        "guest_clock_delta": -767530
+      },
+      "cv-seg-afterend-1": {
+        "baseline_guest_clocks": 884036,
+        "candidate_guest_clocks": 697117,
+        "guest_clock_delta": -186919
+      },
+      "cv-seg-brif-1": {
+        "baseline_guest_clocks": 882039,
+        "candidate_guest_clocks": 695731,
+        "guest_clock_delta": -186308
+      },
+      "cv-seg-if-1": {
+        "baseline_guest_clocks": 881737,
+        "candidate_guest_clocks": 695560,
+        "guest_clock_delta": -186177
+      },
+      "cv-seg-outer-1": {
+        "baseline_guest_clocks": 878243,
+        "candidate_guest_clocks": 692966,
+        "guest_clock_delta": -185277
+      },
+      "cv-state-1": {
+        "baseline_guest_clocks": 1454724,
+        "candidate_guest_clocks": 1123446,
+        "guest_clock_delta": -331278
+      },
+      "cv-state-3": {
+        "baseline_guest_clocks": 2594899,
+        "candidate_guest_clocks": 1971029,
+        "guest_clock_delta": -623870
+      },
+      "cv-witness-1": {
+        "baseline_guest_clocks": 2975038,
+        "candidate_guest_clocks": 2262156,
+        "guest_clock_delta": -712882
+      },
+      "cv-witness-oog-1": {
+        "baseline_guest_clocks": 1460791,
+        "candidate_guest_clocks": 1126950,
+        "guest_clock_delta": -333841
+      },
+      "exec-001": {
+        "baseline_guest_clocks": 875308,
+        "candidate_guest_clocks": 691036,
+        "guest_clock_delta": -184272
+      },
+      "exec-002": {
+        "baseline_guest_clocks": 2350489,
+        "candidate_guest_clocks": 1794066,
+        "guest_clock_delta": -556423
+      },
+      "exec-003": {
+        "baseline_guest_clocks": 2592181,
+        "candidate_guest_clocks": 1968936,
+        "guest_clock_delta": -623245
+      },
+      "exec-004": {
+        "baseline_guest_clocks": 2880284,
+        "candidate_guest_clocks": 2185699,
+        "guest_clock_delta": -694585
+      },
+      "exec-005": {
+        "baseline_guest_clocks": 2315517,
+        "candidate_guest_clocks": 1763940,
+        "guest_clock_delta": -551577
+      },
+      "exec-006": {
+        "baseline_guest_clocks": 2889621,
+        "candidate_guest_clocks": 2197895,
+        "guest_clock_delta": -691726
+      },
+      "exec-007": {
+        "baseline_guest_clocks": 881888,
+        "candidate_guest_clocks": 697491,
+        "guest_clock_delta": -184397
+      },
+      "exec-008": {
+        "baseline_guest_clocks": 891408,
+        "candidate_guest_clocks": 706965,
+        "guest_clock_delta": -184443
+      },
+      "exec-009": {
+        "baseline_guest_clocks": 2332067,
+        "candidate_guest_clocks": 1780955,
+        "guest_clock_delta": -551112
+      },
+      "exec-010": {
+        "baseline_guest_clocks": 884984,
+        "candidate_guest_clocks": 698267,
+        "guest_clock_delta": -186717
+      },
+      "exec-012": {
+        "baseline_guest_clocks": 2367475,
+        "candidate_guest_clocks": 1808352,
+        "guest_clock_delta": -559123
+      },
+      "exec-dep-1": {
+        "baseline_guest_clocks": 2319591,
+        "candidate_guest_clocks": 1766374,
+        "guest_clock_delta": -553217
+      },
+      "exec-dep-11": {
+        "baseline_guest_clocks": 908878,
+        "candidate_guest_clocks": 720871,
+        "guest_clock_delta": -188007
+      },
+      "exec-dep-12": {
+        "baseline_guest_clocks": 889124,
+        "candidate_guest_clocks": 704268,
+        "guest_clock_delta": -184856
+      },
+      "exec-dep-2": {
+        "baseline_guest_clocks": 896262,
+        "candidate_guest_clocks": 710766,
+        "guest_clock_delta": -185496
+      },
+      "exec-dep-5": {
+        "baseline_guest_clocks": 1183682,
+        "candidate_guest_clocks": 981856,
+        "guest_clock_delta": -201826
+      },
+      "exec-dep-6": {
+        "baseline_guest_clocks": 897914,
+        "candidate_guest_clocks": 712428,
+        "guest_clock_delta": -185486
+      },
+      "exec-dep-7": {
+        "baseline_guest_clocks": 900286,
+        "candidate_guest_clocks": 712879,
+        "guest_clock_delta": -187407
+      },
+      "exec-dep-8": {
+        "baseline_guest_clocks": 771945,
+        "candidate_guest_clocks": 605733,
+        "guest_clock_delta": -166212
+      }
+    },
+    "workflow": {
+      "attempt": 1,
+      "job": 145679852472,
+      "run": 47521887823,
+      "status": "success",
+      "url": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47521887823"
+    }
+  },
+  "scope": "Linux ARM64 compiler parity and guest execution clocks. SP1 proving remains pending.",
+  "sha3_baseline_commit": "2fec31fcaad47d26c87bbca0f7ada48702d2fd19",
+  "sha3_baseline_elf": {
+    "bytes": 4020624,
+    "rustc_sha256": "630c39503038b55c78a47fdab9f708aa190d8aa71f4ef4849cb32d59a73b8b93",
+    "sha256": "b78423ec133ef448b22cdc7464a78043b58d571573ee6a07e8f9946bf1742e73"
+  },
+  "sha3_baseline_workflow": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47520135195",
+  "sha3_precompile_revision": "39cf27640573dd613006084e825a0e558bfe5f03",
+  "title": "Optimized native SP1 deployment compiler and sparse witness replay",
+  "toolchain": "SP1 6.10.0, succinct-1.96.0-64bit-v3, Linux ARM64"
+}
