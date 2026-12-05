@@ -14,43 +14,117 @@
         "candidate_guest_clocks": 24072549,
         "go_wasi_guest_clocks": 2628812822,
         "guest_clock_delta": -5276154,
-        "speedup_over_go_wasi": 109.203758
+        "post_state_root": "3cd91ea5f5c7e841392f7d4942265bbae8d17935969f83c40cb3bd7465bd174c",
+        "pre_state_root": "0000000000000000000000000000000000000000000000000000000000000000",
+        "protocol_version": 2,
+        "public_bytes": 540,
+        "public_sha256": "971858f589f1f91c74b26a6dad489c732a477d19952886286e6c44ee0422b918",
+        "range": [
+          0,
+          17
+        ],
+        "speedup_over_go_wasi": 109.203758,
+        "witness_bytes": 67846,
+        "witness_sha256": "a1f512e361f085d442afc36969008e7f377118779a31f9b9a4f1193be4ce212d"
       },
       "consumed-deployment-resume": {
         "baseline_guest_clocks": 29148128,
         "candidate_guest_clocks": 23881054,
         "go_wasi_guest_clocks": 2627029679,
         "guest_clock_delta": -5267074,
-        "speedup_over_go_wasi": 110.004763
+        "post_state_root": "3cd91ea5f5c7e841392f7d4942265bbae8d17935969f83c40cb3bd7465bd174c",
+        "pre_state_root": "0000000000000000000000000000000000000000000000000000000000000000",
+        "protocol_version": 2,
+        "public_bytes": 540,
+        "public_sha256": "d59914458edfbf156086794a9a42f18a361ca6704d497ef1d6d926194c4276c6",
+        "range": [
+          3,
+          17
+        ],
+        "speedup_over_go_wasi": 110.004763,
+        "witness_bytes": 50604,
+        "witness_sha256": "765d56b49dee08b0cdcbf268f115226860f37aac36d8d0f233f317c75b676d1d"
       },
       "consumed-deployment-staging": {
         "baseline_guest_clocks": 241718,
         "candidate_guest_clocks": 236420,
         "go_wasi_guest_clocks": 1817758,
         "guest_clock_delta": -5298,
-        "speedup_over_go_wasi": 7.688681
+        "post_state_root": "0000000000000000000000000000000000000000000000000000000000000000",
+        "pre_state_root": "0000000000000000000000000000000000000000000000000000000000000000",
+        "protocol_version": 2,
+        "public_bytes": 540,
+        "public_sha256": "fcdbd2c28f9871861503f923627a7071cdd6ce826c2b5a935ced4edb6a2d487e",
+        "range": [
+          0,
+          3
+        ],
+        "speedup_over_go_wasi": 7.688681,
+        "witness_bytes": 17571,
+        "witness_sha256": "a0ec01f0186603ddd92274a4c4421bfad683ca0ce5e055e4d883e6b8134c68e1"
       },
       "lifecycle-full": {
         "baseline_guest_clocks": 32259517,
         "candidate_guest_clocks": 26327476,
         "go_wasi_guest_clocks": 2641912835,
         "guest_clock_delta": -5932041,
-        "speedup_over_go_wasi": 100.348124
+        "post_state_root": "3cd91ea5f5c7e841392f7d4942265bbae8d17935969f83c40cb3bd7465bd174c",
+        "pre_state_root": "0000000000000000000000000000000000000000000000000000000000000000",
+        "protocol_version": 1,
+        "public_bytes": 540,
+        "public_sha256": "1a5482d734f1c4c3e44412b7ffe0460575daef3618af601fbefc3240772c6d1c",
+        "range": [
+          0,
+          17
+        ],
+        "speedup_over_go_wasi": 100.348124,
+        "witness_bytes": 68930,
+        "witness_sha256": "b4b9d4db620dae935b92f34fc0074a2dc219ffcb277200728b1a6efe787e1649"
       },
       "lifecycle-resume": {
         "baseline_guest_clocks": 32064401,
         "candidate_guest_clocks": 26141617,
         "go_wasi_guest_clocks": 2640129354,
         "guest_clock_delta": -5922784,
-        "speedup_over_go_wasi": 100.993345
+        "post_state_root": "3cd91ea5f5c7e841392f7d4942265bbae8d17935969f83c40cb3bd7465bd174c",
+        "pre_state_root": "0000000000000000000000000000000000000000000000000000000000000000",
+        "protocol_version": 1,
+        "public_bytes": 540,
+        "public_sha256": "4d56d6658a64cb501cfd9cdf74032898ecdb6545f7ab77d8d54203a72fc2d057",
+        "range": [
+          3,
+          17
+        ],
+        "speedup_over_go_wasi": 100.993345,
+        "witness_bytes": 51688,
+        "witness_sha256": "4fcea984dd8201f62b1a27bfafe9450aab348b1dd80f156070cdfcb4a864734f"
       },
       "lifecycle-staging": {
         "baseline_guest_clocks": 241694,
         "candidate_guest_clocks": 236396,
         "go_wasi_guest_clocks": 1817734,
         "guest_clock_delta": -5298,
-        "speedup_over_go_wasi": 7.68936
+        "post_state_root": "0000000000000000000000000000000000000000000000000000000000000000",
+        "pre_state_root": "0000000000000000000000000000000000000000000000000000000000000000",
+        "protocol_version": 1,
+        "public_bytes": 540,
+        "public_sha256": "d4f22d61dc8a6e9f58fd5436ddf6c898759a582c9a2b61ca3a20b9830384ac72",
+        "range": [
+          0,
+          3
+        ],
+        "speedup_over_go_wasi": 7.68936,
+        "witness_bytes": 17571,
+        "witness_sha256": "65402ca36786c041d62c3ab9cf3c3a7ceccabab204b47069997a4270e90d1023"
       }
+    },
+    "lifecycle_claim_evidence": {
+      "go_export": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47522827044/job/145682725185#step:10:39",
+      "guest_replay": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47522827044/job/145682725185#step:12:709",
+      "guest_resume": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47522827044/job/145682725185#step:12:713",
+      "manifest_sha256": "191da96482c002bacce52b1ee7c682304ece9067f6da81771a39d85e59faa795",
+      "scope": "The Go exporter decoded the claim fields and the guest replay compared the same six claims byte for byte.",
+      "source_commit": "1e4c792f7a41364690dd483f622dd8f2d7954d6c"
     },
     "lifecycle_replays_matched": 6,
     "parity_test_functions_passed": 3,
