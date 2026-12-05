@@ -1,3 +1,7 @@
 [workspace]
 members = ["guest", "runtime"]
 resolver = "3"
+
+[patch.crates-io]
+# Use the SDK-matched SHA3-256 permutation on SP1 and the portable fallback on other targets.
+sha3 = { git = "https://github.com/sp1-patches/RustCrypto-hashes", rev = "39cf27640573dd613006084e825a0e558bfe5f03" }
