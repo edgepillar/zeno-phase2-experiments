@@ -18,6 +18,12 @@ The `coverage.json` receipt lists the ten corpus entries without a Wasm input.
 The runner performs compiler validation and instrumentation. The transition
 and lifecycle replay tests check execution separately.
 
+The [Linux arm64 qualification workflow](.github/workflows/sp1-native-guest-linux-arm64.yml)
+also builds the default guest with the pinned Succinct toolchain and replays
+the 74 Go transition outputs and six lifecycle claims. Its build step records
+the source revision, ELF size, and SHA-256. The replay steps load that ELF by
+digest.
+
 ## Guest source and compiler inputs
 
 The [guest workspace](research/proving/sp1-wasm) and its

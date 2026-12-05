@@ -1,0 +1,96 @@
+name: Qualify the native SP1 guest on Linux arm64
+
+'on':
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sp1-native-guest-linux-arm64.yml'
+      - 'research/proving/sp1-plonk/run-linux-native-guest.sh'
+      - 'research/proving/sp1-plonk/run-successful-transitions.sh'
+      - 'research/proving/sp1-plonk/testdata/go-successful-transition-test.go'
+      - 'research/proving/sp1-plonk/execution-check/**'
+      - 'research/proving/sp1-wasm/**'
+      - 'research/proving/settlement-claim/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    name: Native compiler and guest execution
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    env:
+      CGO_ENABLED: '0'
+      GOENV: 'off'
+      GOTOOLCHAIN: local
+      GOWORK: 'off'
+      CARGO_INCREMENTAL: '0'
+      CARGO_BUILD_JOBS: '2'
+      CARGO_PROFILE_RELEASE_DEBUG: '0'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          path: experiments
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: digitalSloth/go-zenon
+          ref: 2835c436b197fece5c76adf4ba8dc1decca2e3ea
+          path: node-reference
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: Zeno-L2/zeno-executor
+          ref: a14bf0e08dad8eabeb1a0e0add9bbaf1e2adac9f
+          path: executor-reference
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: Zeno-L2/zeno-contract-sdk-rs
+          ref: 3a28ff61a2c25a37c08a327a2aedfab47e4101d0
+          path: contract-sdk
+          persist-credentials: false
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5
+        with:
+          go-version: '1.25.14'
+          cache: false
+      - name: Compare the Go and Rust compilers
+        shell: bash
+        run: |
+          rustup toolchain install 1.99.1 --profile minimal
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/compiler-parity-target"
+          rustup run 1.99.1 python3 -B experiments/research/proving/sp1-wasm/testdata/run-compiler-parity.py \
+            executor-reference contract-sdk "$RUNNER_TEMP/compiler-parity"
+      - name: Export Go transition inputs and expected outputs
+        id: transitions
+        shell: bash
+        run: bash experiments/research/proving/sp1-plonk/run-successful-transitions.sh
+      - name: Export Go lifecycle inputs and expected claims
+        id: lifecycle
+        shell: bash
+        run: bash experiments/research/proving/sp1-wasm/testdata/run-lifecycle-seed-export.sh
+      - name: Build the default Rust guest
+        id: guest
+        shell: bash
+        run: |
+          bash experiments/research/proving/sp1-plonk/run-linux-native-guest.sh \
+            "$GITHUB_WORKSPACE/experiments" "$GITHUB_WORKSPACE/executor-reference"
+      - name: Replay the transition and lifecycle corpora in the built ELF
+        shell: bash
+        env:
+          ZENO_NATIVE_INSTRUMENTOR_ELF: ${{ steps.guest.outputs.elf }}
+          ZENO_NATIVE_INSTRUMENTOR_ELF_SHA256: ${{ steps.guest.outputs.sha256 }}
+          TRANSITION_FIXTURES: ${{ steps.transitions.outputs.output }}
+          LIFECYCLE_FIXTURES: ${{ steps.lifecycle.outputs.output }}
+        run: |
+          manifest=experiments/research/proving/sp1-plonk/execution-check/Cargo.toml
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/sp1-execution-target"
+          cargo +1.99.1 test --manifest-path "$manifest" --locked --release --lib --no-run
+          ZENO_TRANSITION_OUTPUT="$TRANSITION_FIXTURES" timeout 300 \
+            cargo +1.99.1 test --manifest-path "$manifest" --locked --release --lib \
+            transitions::native_instrumentor_transition_outcomes_match_go -- --exact --ignored --nocapture
+          ZENO_TRANSITION_OUTPUT="$LIFECYCLE_FIXTURES" timeout 300 \
+            cargo +1.99.1 test --manifest-path "$manifest" --locked --release --lib \
+            transitions::native_instrumentor_deployment_lifecycle_matches_go -- --exact --ignored --nocapture
