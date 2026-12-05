@@ -7,11 +7,17 @@ mod admitted;
 mod batch;
 mod caps;
 mod commitments;
+#[cfg(not(feature = "native-instrumentor"))]
+mod compiler;
+#[cfg(feature = "native-instrumentor")]
+#[path = "native_compiler.rs"]
 mod compiler;
 mod da;
 mod deployment;
 mod effects;
 mod host;
+#[cfg(feature = "native-instrumentor")]
+mod instrument;
 mod sparse;
 mod transition;
 mod wire;

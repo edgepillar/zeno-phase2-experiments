@@ -68,6 +68,39 @@ fn main() {
     let output = PathBuf::from(env::var_os("OUT_DIR").expect("cargo output directory"));
     fs::write(output.join("gas.rs"), constants).expect("write verified gas constants");
 
+    if env::var_os("CARGO_FEATURE_NATIVE_INSTRUMENTOR").is_some() {
+        write_instrumentation_costs(&table, &output);
+    } else {
+        embed_deployment_compiler(&output);
+    }
+}
+
+fn write_instrumentation_costs(table: &Value, output: &std::path::Path) {
+    let mut opcode_costs = [0u64; 256];
+    let opcodes = table["opcodes"].as_array().expect("opcode gas table");
+    assert_eq!(opcodes.len(), 104);
+    for opcode in opcodes {
+        let index = opcode["opcode"].as_str().expect("opcode hex");
+        let index = usize::from_str_radix(&index[2..], 16).expect("opcode byte");
+        let cost = opcode["cost"].as_u64().expect("opcode cost");
+        assert_eq!(opcode_costs[index], 0);
+        assert!(cost > 0);
+        opcode_costs[index] = cost;
+    }
+    let local = table["function_entry"]["gas_per_local"].as_u64().expect("locals charge");
+    let target = table["surcharges"]["br_table"]["per_target_entry"].as_u64().expect("br_table charge");
+    fs::write(
+        output.join("instrument_gas.rs"),
+        format!(
+            "const OPCODE_COST: [u64; 256] = {opcode_costs:?};\n\
+             const LOCAL_COST: u64 = {local};\n\
+             const BR_TARGET_COST: u64 = {target};\n"
+        ),
+    )
+    .expect("write verified opcode costs");
+}
+
+fn embed_deployment_compiler(output: &std::path::Path) {
     const COMPILER_ENV: &str = "ZENO_DEPLOY_COMPILER_WASM";
     const COMPILER_SHA256: &str =
         "72eb8cf885a7bb95882e0c0e0f39877587268aabad37a7e41893285b20c3aa2c";

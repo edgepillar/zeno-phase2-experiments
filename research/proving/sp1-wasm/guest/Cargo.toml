@@ -5,6 +5,9 @@ edition = "2024"
 rust-version = "1.96"
 publish = false
 
+[features]
+native-instrumentor = ["zeno-phase1-wasm/native-instrumentor"]
+
 [dependencies]
 sp1-zkvm = { version = "=6.10.0", default-features = false, features = ["lib"] }
 zeno-phase1-wasm = { path = "../runtime" }
