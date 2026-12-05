@@ -69,7 +69,10 @@ pub(crate) fn node(left: &Path, right: &Path) -> Path {
     if *left == ZERO && *right == ZERO {
         ZERO
     } else {
-        hash(&[left, right])
+        let mut preimage = [0; 64];
+        preimage[..32].copy_from_slice(left);
+        preimage[32..].copy_from_slice(right);
+        Sha3_256::digest(preimage).into()
     }
 }
 
@@ -94,4 +97,19 @@ pub(crate) fn merkle_root_from_leaves(mut level: Vec<Path>) -> Path {
         width = width.div_ceil(2);
     }
     level.first().copied().unwrap_or(ZERO)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn sparse_internal_node_matches_the_streamed_commitment() {
+        let left = [0xa5; 32];
+        let right = [0x5a; 32];
+        for (a, b) in [(&left, &right), (&ZERO, &right), (&left, &ZERO)] {
+            assert_eq!(node(a, b), hash(&[a, b]));
+        }
+        assert_eq!(node(&ZERO, &ZERO), ZERO);
+    }
 }
