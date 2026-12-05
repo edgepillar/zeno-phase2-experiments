@@ -1,0 +1,538 @@
+{
+  "baseline_commit": "e1d021b5fd3ee0737c6d887e3696312d90184382",
+  "baseline_elf": {
+    "bytes": 4026264,
+    "sha256": "b09de1cbe0777638aff706af4a82d3942ca18337ab0e0aedffacc922519573dc"
+  },
+  "baseline_log_sha256": "ed448c28b6034eec07973adfa521fb952faee72aa3b2e004d6443534a488a884",
+  "candidate_branch": "experiment/sp1-sha3-precompile",
+  "candidate_commit": "2fec31fcaad47d26c87bbca0f7ada48702d2fd19",
+  "candidate_elf": {
+    "bytes": 4020624,
+    "rustc_sha256": "630c39503038b55c78a47fdab9f708aa190d8aa71f4ef4849cb32d59a73b8b93",
+    "sha256": "b78423ec133ef448b22cdc7464a78043b58d571573ee6a07e8f9946bf1742e73"
+  },
+  "candidate_log_observation": "The hosted GitHub Actions job retains the source log.",
+  "compiler_decisions": 221,
+  "compiler_identical_outputs": 183,
+  "compiler_matching_rejections": 38,
+  "compiler_rows_sha256": "cd36870cc097201db5a82e6658baf7bbe017c4766a35828dd5da0d76fb86cfa3",
+  "decision": "Keep the precompile candidate available on its experiment branch for independent review.",
+  "digest_encoding": "UTF-8 rows sorted by case name with tab-separated fields and one LF per row. Replay rows bind case name, witness bytes, public bytes, witness SHA-256 and public SHA-256. Compiler rows bind case name and either a rejection marker or output bytes and SHA-256.",
+  "lifecycle": {
+    "consumed-deployment-full": {
+      "archived_go_wasi_guest_clocks": 2628812822,
+      "baseline_guest_clocks": 120534079,
+      "candidate_guest_clocks": 29348703,
+      "candidate_speedup_over_go_wasi": 89.571686,
+      "candidate_speedup_over_native_rust": 4.106964,
+      "guest_clock_delta": -91185376
+    },
+    "consumed-deployment-resume": {
+      "archived_go_wasi_guest_clocks": 2627029679,
+      "baseline_guest_clocks": 118747547,
+      "candidate_guest_clocks": 29148128,
+      "candidate_speedup_over_go_wasi": 90.126875,
+      "candidate_speedup_over_native_rust": 4.073934,
+      "guest_clock_delta": -89599419
+    },
+    "consumed-deployment-staging": {
+      "archived_go_wasi_guest_clocks": 1817758,
+      "baseline_guest_clocks": 1821262,
+      "candidate_guest_clocks": 241718,
+      "candidate_speedup_over_go_wasi": 7.52016,
+      "candidate_speedup_over_native_rust": 7.534656,
+      "guest_clock_delta": -1579544
+    },
+    "lifecycle-full": {
+      "archived_go_wasi_guest_clocks": 2641912835,
+      "baseline_guest_clocks": 133378958,
+      "candidate_guest_clocks": 32259517,
+      "candidate_speedup_over_go_wasi": 81.89561,
+      "candidate_speedup_over_native_rust": 4.134562,
+      "guest_clock_delta": -101119441
+    },
+    "lifecycle-resume": {
+      "archived_go_wasi_guest_clocks": 2640129354,
+      "baseline_guest_clocks": 131597885,
+      "candidate_guest_clocks": 32064401,
+      "candidate_speedup_over_go_wasi": 82.338334,
+      "candidate_speedup_over_native_rust": 4.104174,
+      "guest_clock_delta": -99533484
+    },
+    "lifecycle-staging": {
+      "archived_go_wasi_guest_clocks": 1817734,
+      "baseline_guest_clocks": 1821238,
+      "candidate_guest_clocks": 241694,
+      "candidate_speedup_over_go_wasi": 7.520807,
+      "candidate_speedup_over_native_rust": 7.535305,
+      "guest_clock_delta": -1579544
+    }
+  },
+  "lifecycle_replays_matched": 6,
+  "qualification": "PASSED",
+  "replay_pairs_sha256": "9de69fb1b8eb6f7678e309da244acb541176b8af4ee2e21cf831cfb00f8ff577",
+  "rust_tests_passed": 3,
+  "scope": "Linux ARM64 compiler parity and SP1 execution replay. The data measures guest execution clocks. SP1 proof generation remains pending.",
+  "sha3_revision": "39cf27640573dd613006084e825a0e558bfe5f03",
+  "title": "3A SP1 SHA3 precompile candidate qualification",
+  "transition_clock_summary": {
+    "improved": 74,
+    "increased": 0,
+    "unchanged": 0
+  },
+  "transition_replays_matched": 74,
+  "transitions": {
+    "cv-abort-1": {
+      "baseline_guest_clocks": 3947809,
+      "candidate_guest_clocks": 893948,
+      "candidate_speedup_over_native_rust": 4.416151,
+      "guest_clock_delta": -3053861
+    },
+    "cv-abort-3": {
+      "baseline_guest_clocks": 4784698,
+      "candidate_guest_clocks": 1193109,
+      "candidate_speedup_over_native_rust": 4.010277,
+      "guest_clock_delta": -3591589
+    },
+    "cv-abort-6": {
+      "baseline_guest_clocks": 3939820,
+      "candidate_guest_clocks": 891882,
+      "candidate_speedup_over_native_rust": 4.417423,
+      "guest_clock_delta": -3047938
+    },
+    "cv-assets-3": {
+      "baseline_guest_clocks": 4658247,
+      "candidate_guest_clocks": 1205437,
+      "candidate_speedup_over_native_rust": 3.864364,
+      "guest_clock_delta": -3452810
+    },
+    "cv-assets-4": {
+      "baseline_guest_clocks": 4658764,
+      "candidate_guest_clocks": 1205954,
+      "candidate_speedup_over_native_rust": 3.863136,
+      "guest_clock_delta": -3452810
+    },
+    "cv-blob-oog-1": {
+      "baseline_guest_clocks": 3919803,
+      "candidate_guest_clocks": 871865,
+      "candidate_speedup_over_native_rust": 4.495883,
+      "guest_clock_delta": -3047938
+    },
+    "cv-cap-1": {
+      "baseline_guest_clocks": 4001292,
+      "candidate_guest_clocks": 906078,
+      "candidate_speedup_over_native_rust": 4.416057,
+      "guest_clock_delta": -3095214
+    },
+    "cv-cap-12": {
+      "baseline_guest_clocks": 4026911,
+      "candidate_guest_clocks": 920224,
+      "candidate_speedup_over_native_rust": 4.376012,
+      "guest_clock_delta": -3106687
+    },
+    "cv-cap-4": {
+      "baseline_guest_clocks": 3963311,
+      "candidate_guest_clocks": 891500,
+      "candidate_speedup_over_native_rust": 4.445666,
+      "guest_clock_delta": -3071811
+    },
+    "cv-cap-5": {
+      "baseline_guest_clocks": 4126998,
+      "candidate_guest_clocks": 955583,
+      "candidate_speedup_over_native_rust": 4.318827,
+      "guest_clock_delta": -3171415
+    },
+    "cv-cap-9": {
+      "baseline_guest_clocks": 4001169,
+      "candidate_guest_clocks": 905955,
+      "candidate_speedup_over_native_rust": 4.416521,
+      "guest_clock_delta": -3095214
+    },
+    "cv-events-1": {
+      "baseline_guest_clocks": 4003020,
+      "candidate_guest_clocks": 902322,
+      "candidate_speedup_over_native_rust": 4.436354,
+      "guest_clock_delta": -3100698
+    },
+    "cv-frame-1": {
+      "baseline_guest_clocks": 3953592,
+      "candidate_guest_clocks": 893757,
+      "candidate_speedup_over_native_rust": 4.423565,
+      "guest_clock_delta": -3059835
+    },
+    "cv-frame-2": {
+      "baseline_guest_clocks": 3975049,
+      "candidate_guest_clocks": 891314,
+      "candidate_speedup_over_native_rust": 4.459763,
+      "guest_clock_delta": -3083735
+    },
+    "cv-grow-1": {
+      "baseline_guest_clocks": 3958130,
+      "candidate_guest_clocks": 904270,
+      "candidate_speedup_over_native_rust": 4.377155,
+      "guest_clock_delta": -3053860
+    },
+    "cv-grow-2": {
+      "baseline_guest_clocks": 3958162,
+      "candidate_guest_clocks": 904302,
+      "candidate_speedup_over_native_rust": 4.377036,
+      "guest_clock_delta": -3053860
+    },
+    "cv-grow-3": {
+      "baseline_guest_clocks": 5553176,
+      "candidate_guest_clocks": 2493341,
+      "candidate_speedup_over_native_rust": 2.227203,
+      "guest_clock_delta": -3059835
+    },
+    "cv-grow-4": {
+      "baseline_guest_clocks": 5553162,
+      "candidate_guest_clocks": 2493327,
+      "candidate_speedup_over_native_rust": 2.22721,
+      "guest_clock_delta": -3059835
+    },
+    "cv-grow-5": {
+      "baseline_guest_clocks": 4027108,
+      "candidate_guest_clocks": 967273,
+      "candidate_speedup_over_native_rust": 4.163362,
+      "guest_clock_delta": -3059835
+    },
+    "cv-limit-11": {
+      "baseline_guest_clocks": 5625531,
+      "candidate_guest_clocks": 1484244,
+      "candidate_speedup_over_native_rust": 3.790166,
+      "guest_clock_delta": -4141287
+    },
+    "cv-limit-13": {
+      "baseline_guest_clocks": 16947477,
+      "candidate_guest_clocks": 3606711,
+      "candidate_speedup_over_native_rust": 4.698873,
+      "guest_clock_delta": -13340766
+    },
+    "cv-limit-2": {
+      "baseline_guest_clocks": 12794408,
+      "candidate_guest_clocks": 2320483,
+      "candidate_speedup_over_native_rust": 5.513683,
+      "guest_clock_delta": -10473925
+    },
+    "cv-limit-5": {
+      "baseline_guest_clocks": 5393509,
+      "candidate_guest_clocks": 1324984,
+      "candidate_speedup_over_native_rust": 4.070622,
+      "guest_clock_delta": -4068525
+    },
+    "cv-limit-7": {
+      "baseline_guest_clocks": 3969403,
+      "candidate_guest_clocks": 891640,
+      "candidate_speedup_over_native_rust": 4.4518,
+      "guest_clock_delta": -3077763
+    },
+    "cv-limit-9": {
+      "baseline_guest_clocks": 4148395,
+      "candidate_guest_clocks": 957133,
+      "candidate_speedup_over_native_rust": 4.334189,
+      "guest_clock_delta": -3191262
+    },
+    "cv-locals-1": {
+      "baseline_guest_clocks": 4118310,
+      "candidate_guest_clocks": 1064450,
+      "candidate_speedup_over_native_rust": 3.868956,
+      "guest_clock_delta": -3053860
+    },
+    "cv-locals-2": {
+      "baseline_guest_clocks": 4100558,
+      "candidate_guest_clocks": 1052620,
+      "candidate_speedup_over_native_rust": 3.895573,
+      "guest_clock_delta": -3047938
+    },
+    "cv-neg-1": {
+      "baseline_guest_clocks": 3906664,
+      "candidate_guest_clocks": 864701,
+      "candidate_speedup_over_native_rust": 4.517936,
+      "guest_clock_delta": -3041963
+    },
+    "cv-neg-2": {
+      "baseline_guest_clocks": 3907307,
+      "candidate_guest_clocks": 865344,
+      "candidate_speedup_over_native_rust": 4.515322,
+      "guest_clock_delta": -3041963
+    },
+    "cv-oog-1": {
+      "baseline_guest_clocks": 3804371,
+      "candidate_guest_clocks": 756433,
+      "candidate_speedup_over_native_rust": 5.029356,
+      "guest_clock_delta": -3047938
+    },
+    "cv-oog-2": {
+      "baseline_guest_clocks": 3912071,
+      "candidate_guest_clocks": 864133,
+      "candidate_speedup_over_native_rust": 4.527163,
+      "guest_clock_delta": -3047938
+    },
+    "cv-oog-3": {
+      "baseline_guest_clocks": 3942913,
+      "candidate_guest_clocks": 889000,
+      "candidate_speedup_over_native_rust": 4.435223,
+      "guest_clock_delta": -3053913
+    },
+    "cv-oog-4": {
+      "baseline_guest_clocks": 5705431,
+      "candidate_guest_clocks": 1162388,
+      "candidate_speedup_over_native_rust": 4.908371,
+      "guest_clock_delta": -4543043
+    },
+    "cv-order-11": {
+      "baseline_guest_clocks": 5705448,
+      "candidate_guest_clocks": 1162405,
+      "candidate_speedup_over_native_rust": 4.908313,
+      "guest_clock_delta": -4543043
+    },
+    "cv-order-12": {
+      "baseline_guest_clocks": 6109251,
+      "candidate_guest_clocks": 1202117,
+      "candidate_speedup_over_native_rust": 5.082077,
+      "guest_clock_delta": -4907134
+    },
+    "cv-order-13": {
+      "baseline_guest_clocks": 4312423,
+      "candidate_guest_clocks": 905986,
+      "candidate_speedup_over_native_rust": 4.759922,
+      "guest_clock_delta": -3406437
+    },
+    "cv-preload-oog-1": {
+      "baseline_guest_clocks": 3693653,
+      "candidate_guest_clocks": 645715,
+      "candidate_speedup_over_native_rust": 5.720253,
+      "guest_clock_delta": -3047938
+    },
+    "cv-quota-1": {
+      "baseline_guest_clocks": 16280198,
+      "candidate_guest_clocks": 2884491,
+      "candidate_speedup_over_native_rust": 5.644045,
+      "guest_clock_delta": -13395707
+    },
+    "cv-quota-2": {
+      "baseline_guest_clocks": 7484521,
+      "candidate_guest_clocks": 1466004,
+      "candidate_speedup_over_native_rust": 5.105389,
+      "guest_clock_delta": -6018517
+    },
+    "cv-quota-3": {
+      "baseline_guest_clocks": 18047522,
+      "candidate_guest_clocks": 3177756,
+      "candidate_speedup_over_native_rust": 5.679329,
+      "guest_clock_delta": -14869766
+    },
+    "cv-quota-4": {
+      "baseline_guest_clocks": 14533587,
+      "candidate_guest_clocks": 2601447,
+      "candidate_speedup_over_native_rust": 5.586732,
+      "guest_clock_delta": -11932140
+    },
+    "cv-quota-9": {
+      "baseline_guest_clocks": 3942438,
+      "candidate_guest_clocks": 882967,
+      "candidate_speedup_over_native_rust": 4.464989,
+      "guest_clock_delta": -3059471
+    },
+    "cv-read-2": {
+      "baseline_guest_clocks": 5753056,
+      "candidate_guest_clocks": 1212658,
+      "candidate_speedup_over_native_rust": 4.74417,
+      "guest_clock_delta": -4540398
+    },
+    "cv-read-3": {
+      "baseline_guest_clocks": 3983465,
+      "candidate_guest_clocks": 923692,
+      "candidate_speedup_over_native_rust": 4.312547,
+      "guest_clock_delta": -3059773
+    },
+    "cv-read-4": {
+      "baseline_guest_clocks": 5753269,
+      "candidate_guest_clocks": 1212871,
+      "candidate_speedup_over_native_rust": 4.743513,
+      "guest_clock_delta": -4540398
+    },
+    "cv-read-6": {
+      "baseline_guest_clocks": 5761216,
+      "candidate_guest_clocks": 1214895,
+      "candidate_speedup_over_native_rust": 4.742151,
+      "guest_clock_delta": -4546321
+    },
+    "cv-reserved-1": {
+      "baseline_guest_clocks": 18035989,
+      "candidate_guest_clocks": 3188997,
+      "candidate_speedup_over_native_rust": 5.655693,
+      "guest_clock_delta": -14846992
+    },
+    "cv-seg-afterend-1": {
+      "baseline_guest_clocks": 3937896,
+      "candidate_guest_clocks": 884036,
+      "candidate_speedup_over_native_rust": 4.454452,
+      "guest_clock_delta": -3053860
+    },
+    "cv-seg-brif-1": {
+      "baseline_guest_clocks": 3935899,
+      "candidate_guest_clocks": 882039,
+      "candidate_speedup_over_native_rust": 4.462273,
+      "guest_clock_delta": -3053860
+    },
+    "cv-seg-if-1": {
+      "baseline_guest_clocks": 3935597,
+      "candidate_guest_clocks": 881737,
+      "candidate_speedup_over_native_rust": 4.463459,
+      "guest_clock_delta": -3053860
+    },
+    "cv-seg-outer-1": {
+      "baseline_guest_clocks": 3932103,
+      "candidate_guest_clocks": 878243,
+      "candidate_speedup_over_native_rust": 4.477238,
+      "guest_clock_delta": -3053860
+    },
+    "cv-state-1": {
+      "baseline_guest_clocks": 7474902,
+      "candidate_guest_clocks": 1454724,
+      "candidate_speedup_over_native_rust": 5.138364,
+      "guest_clock_delta": -6020178
+    },
+    "cv-state-3": {
+      "baseline_guest_clocks": 14531114,
+      "candidate_guest_clocks": 2594899,
+      "candidate_speedup_over_native_rust": 5.599877,
+      "guest_clock_delta": -11936215
+    },
+    "cv-witness-1": {
+      "baseline_guest_clocks": 16393441,
+      "candidate_guest_clocks": 2975038,
+      "candidate_speedup_over_native_rust": 5.51033,
+      "guest_clock_delta": -13418403
+    },
+    "cv-witness-oog-1": {
+      "baseline_guest_clocks": 7455785,
+      "candidate_guest_clocks": 1460791,
+      "candidate_speedup_over_native_rust": 5.103937,
+      "guest_clock_delta": -5994994
+    },
+    "exec-001": {
+      "baseline_guest_clocks": 3928003,
+      "candidate_guest_clocks": 875308,
+      "candidate_speedup_over_native_rust": 4.487567,
+      "guest_clock_delta": -3052695
+    },
+    "exec-002": {
+      "baseline_guest_clocks": 12807600,
+      "candidate_guest_clocks": 2350489,
+      "candidate_speedup_over_native_rust": 5.448909,
+      "guest_clock_delta": -10457111
+    },
+    "exec-003": {
+      "baseline_guest_clocks": 14516600,
+      "candidate_guest_clocks": 2592181,
+      "candidate_speedup_over_native_rust": 5.600149,
+      "guest_clock_delta": -11924419
+    },
+    "exec-004": {
+      "baseline_guest_clocks": 16252559,
+      "candidate_guest_clocks": 2880284,
+      "candidate_speedup_over_native_rust": 5.642693,
+      "guest_clock_delta": -13372275
+    },
+    "exec-005": {
+      "baseline_guest_clocks": 12769330,
+      "candidate_guest_clocks": 2315517,
+      "candidate_speedup_over_native_rust": 5.514678,
+      "guest_clock_delta": -10453813
+    },
+    "exec-006": {
+      "baseline_guest_clocks": 16214505,
+      "candidate_guest_clocks": 2889621,
+      "candidate_speedup_over_native_rust": 5.611291,
+      "guest_clock_delta": -13324884
+    },
+    "exec-007": {
+      "baseline_guest_clocks": 3940584,
+      "candidate_guest_clocks": 881888,
+      "candidate_speedup_over_native_rust": 4.46835,
+      "guest_clock_delta": -3058696
+    },
+    "exec-008": {
+      "baseline_guest_clocks": 3962054,
+      "candidate_guest_clocks": 891408,
+      "candidate_speedup_over_native_rust": 4.444714,
+      "guest_clock_delta": -3070646
+    },
+    "exec-009": {
+      "baseline_guest_clocks": 12802136,
+      "candidate_guest_clocks": 2332067,
+      "candidate_speedup_over_native_rust": 5.489609,
+      "guest_clock_delta": -10470069
+    },
+    "exec-010": {
+      "baseline_guest_clocks": 3925782,
+      "candidate_guest_clocks": 884984,
+      "candidate_speedup_over_native_rust": 4.435992,
+      "guest_clock_delta": -3040798
+    },
+    "exec-012": {
+      "baseline_guest_clocks": 12806250,
+      "candidate_guest_clocks": 2367475,
+      "candidate_speedup_over_native_rust": 5.409244,
+      "guest_clock_delta": -10438775
+    },
+    "exec-dep-1": {
+      "baseline_guest_clocks": 12793530,
+      "candidate_guest_clocks": 2319591,
+      "candidate_speedup_over_native_rust": 5.515425,
+      "guest_clock_delta": -10473939
+    },
+    "exec-dep-11": {
+      "baseline_guest_clocks": 3974679,
+      "candidate_guest_clocks": 908878,
+      "candidate_speedup_over_native_rust": 4.373171,
+      "guest_clock_delta": -3065801
+    },
+    "exec-dep-12": {
+      "baseline_guest_clocks": 3948999,
+      "candidate_guest_clocks": 889124,
+      "candidate_speedup_over_native_rust": 4.441449,
+      "guest_clock_delta": -3059875
+    },
+    "exec-dep-2": {
+      "baseline_guest_clocks": 3967590,
+      "candidate_guest_clocks": 896262,
+      "candidate_speedup_over_native_rust": 4.426819,
+      "guest_clock_delta": -3071328
+    },
+    "exec-dep-5": {
+      "baseline_guest_clocks": 4831288,
+      "candidate_guest_clocks": 1183682,
+      "candidate_speedup_over_native_rust": 4.081576,
+      "guest_clock_delta": -3647606
+    },
+    "exec-dep-6": {
+      "baseline_guest_clocks": 3969242,
+      "candidate_guest_clocks": 897914,
+      "candidate_speedup_over_native_rust": 4.420515,
+      "guest_clock_delta": -3071328
+    },
+    "exec-dep-7": {
+      "baseline_guest_clocks": 3948214,
+      "candidate_guest_clocks": 900286,
+      "candidate_speedup_over_native_rust": 4.385511,
+      "guest_clock_delta": -3047928
+    },
+    "exec-dep-8": {
+      "baseline_guest_clocks": 3831821,
+      "candidate_guest_clocks": 771945,
+      "candidate_speedup_over_native_rust": 4.963852,
+      "guest_clock_delta": -3059876
+    }
+  },
+  "workflow": {
+    "attempt": 1,
+    "conclusion": "success",
+    "id": 47520135195,
+    "job": 145674396407,
+    "url": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47520135195"
+  }
+}
