@@ -74,8 +74,8 @@ historical build record and its own fingerprints.
 
 ## Check the standalone guest inputs
 
-Use the full Git commit ID of this companion checkout as
-`COMPANION_REVISION`. Run the [build driver](research/proving/sp1-plonk/build_guest.py)
+Use `c941b6cd62f818a4f283d9f2121736dc338aae61` as
+`COMPANION_REVISION` for the archived compiler and guest inputs. Run the [build driver](research/proving/sp1-plonk/build_guest.py)
 for each profile. The input check verifies source and lockfile
 digests without invoking Cargo.
 
@@ -102,9 +102,9 @@ ELF byte count and digest for the selected profile.
 
 ## Rebuild the released Linux arm64 guest
 
-Run the Linux arm64 guest build workflow at the tested companion
-revision. It verifies the 29 pinned guest files, rebuilds the embedded
-deployment compiler, and builds the guest with Cargo 1.99.1 and the
+Run the Linux arm64 guest build workflow to reproduce the archived executable.
+It reads the 29 pinned guest files from the archived source revision, rebuilds
+its embedded deployment compiler, and builds the guest with Cargo 1.99.1 and the
 authenticated Succinct Rust toolchain. The build driver uses the fixed
 isolated layout for the Linux profile.
 

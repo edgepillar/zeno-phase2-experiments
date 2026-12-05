@@ -10,7 +10,6 @@ use crate::{
     admitted::AdmittedTransition,
     caps::{Caps, MAX_ASSETS},
     commitments::{ZERO, hash, merkle_leaf, merkle_root_from_leaves},
-    compiler::Compiler,
     da,
     effects::decode_result,
     transition::{AppliedTransition, apply_batch},
@@ -50,7 +49,6 @@ pub fn replay_batch(witness: &[u8], network_name: &[u8]) -> Result<Vec<u8>, Repl
     let chain_id = hash(&[b"ZENON_WASM_L2:", network_name]);
     let mut post = pre;
     let mut outputs = BatchOutputs::default();
-    let mut compiler = Compiler::default();
     for record in records {
         let requires_deployment = protocol_version == 2 && matches!(record.input[0], 4 | 5);
         if record.consumed_deployment.is_some() != requires_deployment {
@@ -77,7 +75,6 @@ pub fn replay_batch(witness: &[u8], network_name: &[u8]) -> Result<Vec<u8>, Repl
             &mut caps,
             record,
             native.chunk,
-            &mut compiler,
         )?;
         if applied.result != native.result {
             return Err(ReplayError::DaWitness);
@@ -280,7 +277,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "requires native Go Driver lifecycle fixtures and the deployment compiler"]
+    #[ignore = "requires native Go Driver lifecycle fixtures"]
     fn lifecycle_claims_match_go_and_reject_wrong_staging() {
         let dir =
             PathBuf::from(env::var_os("ZENO_SP1_REPLAY_FIXTURES").expect("fixture directory"));

@@ -68,11 +68,7 @@ fn main() {
     let output = PathBuf::from(env::var_os("OUT_DIR").expect("cargo output directory"));
     fs::write(output.join("gas.rs"), constants).expect("write verified gas constants");
 
-    if env::var_os("CARGO_FEATURE_NATIVE_INSTRUMENTOR").is_some() {
-        write_instrumentation_costs(&table, &output);
-    } else {
-        embed_deployment_compiler(&output);
-    }
+    write_instrumentation_costs(&table, &output);
 }
 
 fn write_instrumentation_costs(table: &Value, output: &std::path::Path) {
@@ -98,19 +94,4 @@ fn write_instrumentation_costs(table: &Value, output: &std::path::Path) {
         ),
     )
     .expect("write verified opcode costs");
-}
-
-fn embed_deployment_compiler(output: &std::path::Path) {
-    const COMPILER_ENV: &str = "ZENO_DEPLOY_COMPILER_WASM";
-    const COMPILER_SHA256: &str =
-        "72eb8cf885a7bb95882e0c0e0f39877587268aabad37a7e41893285b20c3aa2c";
-    println!("cargo:rerun-if-env-changed={COMPILER_ENV}");
-    let compiler = env::var_os(COMPILER_ENV).map_or_else(Vec::new, |path| {
-        let path = PathBuf::from(path);
-        println!("cargo:rerun-if-changed={}", path.display());
-        let bytes = fs::read(path).expect("read deployment compiler WASM");
-        assert_eq!(format!("{:x}", Sha256::digest(&bytes)), COMPILER_SHA256);
-        bytes
-    });
-    fs::write(output.join("deploy-compiler.wasm"), compiler).expect("embed deployment compiler");
 }

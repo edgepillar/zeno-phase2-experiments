@@ -1,0 +1,109 @@
+{
+  "archived_linux_reproduction": "Historical compiler, source digests, and declared ELF pin verified at input check.",
+  "baseline_elf": {
+    "bytes": 8517544,
+    "sha256": "1df75c502358f04309fa002df6890b87233d2aa3266e8582fe6190fa32307ba5"
+  },
+  "baseline_source_revision": "c941b6cd62f818a4f283d9f2121736dc338aae61",
+  "build_host": "aarch64-apple-darwin",
+  "compiler_parity": {
+    "accepted": 183,
+    "corpus_inputs": 216,
+    "corpus_without_module_bytes": 10,
+    "full_result": "compiler-corpus-parity-results.json",
+    "rejected": 38,
+    "sdk_contracts": 5
+  },
+  "consumed_full_and_resume_post_state_root": "3cd91ea5f5c7e841392f7d4942265bbae8d17935969f83c40cb3bd7465bd174c",
+  "end_to_end_execution_of_all_226_corpus_vectors": "NOT_ESTABLISHED",
+  "gas_table_sha256": "1a1cab016d17033fddea289e0e56ba8d382a61f6bf8d65f6b939012b905cbe02",
+  "guest": {
+    "bytes": 4024768,
+    "sha256": "00d51a704d5f5501e78336fa33513a508a99cb2d3b3e751be6358809ceaa25fe"
+  },
+  "lifecycle": {
+    "consumed-deployment-full": {
+      "clock_reduction_ratio": 21.80971,
+      "go_wasi_guest_clock": 2628812822,
+      "public_bytes": 540,
+      "public_sha256": "3ea95e0631b9535a6dba622a0db81e8b4b2b57376399786dc9d4cb9b4a9c2ff3",
+      "rust_guest_clock": 120534079,
+      "witness_sha256": "dc6e078a551a14640b2c4b71eb98a08788a35181473eb2b111a09e7e1e569a6c"
+    },
+    "consumed-deployment-resume": {
+      "clock_reduction_ratio": 22.12281,
+      "go_wasi_guest_clock": 2627029679,
+      "public_bytes": 540,
+      "public_sha256": "090d143af2870de8e55b9256c9200ad61bab08c814f2a750716dc43bd2ac9ecc",
+      "rust_guest_clock": 118747547,
+      "witness_sha256": "563b50c3c83fc6efda44e476e8d3fb6fafe406bee9169264ef51319563a0d582"
+    },
+    "consumed-deployment-staging": {
+      "clock_reduction_ratio": 0.99808,
+      "go_wasi_guest_clock": 1817758,
+      "public_bytes": 540,
+      "public_sha256": "9e0856a6f6216830a4fc9dbf4ae8a13d5654ea0e407a2441577f8a1415622740",
+      "rust_guest_clock": 1821262,
+      "witness_sha256": "6bbf757bf870a1b7bd035acb90eb60dbb6b15bdf64b81241c7b3f3fa4c7206b5"
+    },
+    "lifecycle-full": {
+      "clock_reduction_ratio": 19.80757,
+      "go_wasi_guest_clock": 2641912835,
+      "public_bytes": 540,
+      "public_sha256": "bf04a82603cc0424b575461ccda21db8b061e3cbdac95b5f32b88c20622bae87",
+      "rust_guest_clock": 133378958,
+      "witness_sha256": "11e14074dcaea8cf1ddaf7e9f69100a2c411d6984c99807f25869494a7148826"
+    },
+    "lifecycle-resume": {
+      "clock_reduction_ratio": 20.0621,
+      "go_wasi_guest_clock": 2640129354,
+      "public_bytes": 540,
+      "public_sha256": "a9281461263ad3d000ab48f5f40f4558084f31be5ba2f0457fa322c12abca158",
+      "rust_guest_clock": 131597885,
+      "witness_sha256": "9674705d745d278e734cc7757c79265067e9714377ee105a1d0fa78a853fd8a3"
+    },
+    "lifecycle-staging": {
+      "clock_reduction_ratio": 0.99808,
+      "go_wasi_guest_clock": 1817734,
+      "public_bytes": 540,
+      "public_sha256": "23c8b36535e429b917b897d80f309ec22bab56bcc56a140b6997938847709b00",
+      "rust_guest_clock": 1821238,
+      "witness_sha256": "121208db5fe330b29dadbcee4b24b3e78d48ea889f9de432675c3a2d691a1714"
+    }
+  },
+  "proof_generation": "NOT_RUN",
+  "scope": "Default experimental guest built from source and replayed against pinned Go artifacts.",
+  "sp1_execution_version": "6.10.0",
+  "streams": {
+    "archive_input_check": {
+      "bytes": 1065,
+      "sha256": "f6f4a745734ec08e017c02e79f4d2de9602dd4869fde175f1bfac7f8e7667434"
+    },
+    "compiler_parity": {
+      "bytes": 18768,
+      "sha256": "1722f4345d0fc9cefedd3c8fa50237540f8748c761ccea1c6b51f4f4a30d3d4f"
+    },
+    "host_unit_tests": {
+      "bytes": 1029,
+      "sha256": "5b4276e072c184b9510a9d2c05df99a12696865086ed0ed42072ee839f908a38"
+    },
+    "lifecycle": {
+      "bytes": 2125,
+      "sha256": "76290b19f0f0d55e291fe8563a946379c189b75cc264e29c2f22a41f5abf5f78"
+    },
+    "transition": {
+      "bytes": 21703,
+      "sha256": "8b463731ce392453b7a0256200de4e3b25b6a33905c18ce93fcacb107c9796ee"
+    }
+  },
+  "target": "riscv64im-succinct-zkvm-elf",
+  "tested_parent": "c967cc82d49428c531bdfd56993c11772c634909",
+  "tested_tree_change_sha256": "92ed26e07cde5ee37c17e488db06f802132170c351fc16e20c21342210213ee2",
+  "transition_count": 74,
+  "transition_outcomes": {
+    "OUT_OF_GAS": 12,
+    "REVERT": 7,
+    "STORAGE_QUOTA_EXCEEDED": 3,
+    "SUCCESS": 52
+  }
+}

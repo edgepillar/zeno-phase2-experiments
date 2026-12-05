@@ -4,7 +4,7 @@ use zeno_settlement_claim::prefix::AdmissionAnchor;
 use crate::{
     Path, ReplayError, StateView,
     commitments::{ZERO, hash, settlement_path},
-    compiler::Compiler,
+    instrument,
     sparse::SparseWitness,
     transition::{Status, decode_quota, quota_value},
     wire::{cut, finish, read_u32, read_u64, sized, take},
@@ -69,7 +69,6 @@ pub(crate) fn apply(
     cx: LifecycleContext<'_>,
     state: StateView<'_>,
     reads: &mut BTreeSet<Path>,
-    compiler: &mut Compiler,
 ) -> Result<Effects, ReplayError> {
     let mut input = cx.input;
     let [kind] = take(&mut input)?;
@@ -83,7 +82,7 @@ pub(crate) fn apply(
     let effects = match kind {
         START => start(&mut input)?,
         CHUNK => chunk(&mut input, cx.chunk)?,
-        FINALIZE => finalize(&cx, take(&mut input)?, compiler)?,
+        FINALIZE => finalize(&cx, take(&mut input)?)?,
         UPGRADE | TRANSFER | BUY_STORAGE => {
             let target = take(&mut input)?;
             let mut contract = ContractState {
@@ -93,7 +92,7 @@ pub(crate) fn apply(
             };
             let code = contract.get(&CODE)?;
             match kind {
-                UPGRADE => upgrade(&cx, &mut contract, code, take(&mut input)?, compiler)?,
+                UPGRADE => upgrade(&cx, &mut contract, code, take(&mut input)?)?,
                 TRANSFER => transfer(&cx, &mut contract, code, take(&mut input)?)?,
                 _ => buy_storage(&mut contract, code, read_u64(&mut input)?)?,
             }
@@ -126,15 +125,11 @@ fn chunk(input: &mut &[u8], bytes: &[u8]) -> Result<Effects, ReplayError> {
     Ok(Effects::status(Status::Success, ZERO, ZERO))
 }
 
-fn finalize(
-    cx: &LifecycleContext<'_>,
-    pre_code: Path,
-    compiler: &mut Compiler,
-) -> Result<Effects, ReplayError> {
+fn finalize(cx: &LifecycleContext<'_>, pre_code: Path) -> Result<Effects, ReplayError> {
     let Prepared {
         metadata,
         instrumented,
-    } = prepare(cx, &pre_code, compiler)?;
+    } = prepare(cx, &pre_code)?;
     let Some((instrumented, (policy, owner))) = instrumented.zip(decode_metadata(metadata)) else {
         return Ok(Effects::status(Status::ValidationFailed, ZERO, ZERO));
     };
@@ -181,7 +176,6 @@ fn upgrade(
     state: &mut ContractState<'_, '_>,
     code: Option<&[u8]>,
     new_pre_code: Path,
-    compiler: &mut Compiler,
 ) -> Result<Effects, ReplayError> {
     state.get(&PRE_CODE)?;
     let authorized = state.owner_authorized(&cx.caller)?;
@@ -197,7 +191,7 @@ fn upgrade(
         });
     }
     let current = current.expect("authorized contract code");
-    let Prepared { instrumented, .. } = prepare(cx, &new_pre_code, compiler)?;
+    let Prepared { instrumented, .. } = prepare(cx, &new_pre_code)?;
     let new_code = instrumented.map(|bytes| hash(&[&bytes]));
     let Some(new_code) = new_code.filter(|code| *code != current) else {
         return Ok(Effects::status(Status::ValidationFailed, contract, current));
@@ -291,18 +285,14 @@ struct Prepared<'a> {
     instrumented: Option<Vec<u8>>,
 }
 
-fn prepare<'a>(
-    cx: &LifecycleContext<'a>,
-    pre_code: &Path,
-    compiler: &mut Compiler,
-) -> Result<Prepared<'a>, ReplayError> {
+fn prepare<'a>(cx: &LifecycleContext<'a>, pre_code: &Path) -> Result<Prepared<'a>, ReplayError> {
     let (metadata, source) = match cx.consumed_deployment {
         Some(commitment) => verify_consumed_staging(cx, pre_code, &commitment),
         None => verify_anchored_staging(cx, pre_code),
     }
     .map_err(|_| ReplayError::DeploymentWitness)?;
     let instrumented = if &hash(&[source]) == pre_code {
-        compiler.instrument(source)?
+        instrument::instrument(source).ok()
     } else {
         None
     };

@@ -6,7 +6,6 @@ use crate::{
     Exit, MAX_RETURN_DATA, Outcome, Path, ReplayError, State, StateDiff, StateView,
     caps::{Caps, MAX_ASSETS},
     commitments::{ZERO, hash, merkle_root, state_root},
-    compiler::Compiler,
     deployment::{self, LifecycleContext},
     effects::{self, MAX_RESULT_MESSAGES, Message},
     gas, run,
@@ -245,7 +244,6 @@ pub(crate) fn apply_batch(
     caps: &mut Caps<'_>,
     record: AdmissionRecord<'_>,
     chunk: &[u8],
-    compiler: &mut Compiler,
 ) -> Result<AppliedTransition, ReplayError> {
     if transition.input.first().is_some_and(|kind| *kind <= 1) {
         return apply(transition, state, Some(proof), caps);
@@ -272,7 +270,6 @@ pub(crate) fn apply_batch(
         },
         view,
         &mut reads,
-        compiler,
     )?;
     caps.finish()?;
     let cx = Context {

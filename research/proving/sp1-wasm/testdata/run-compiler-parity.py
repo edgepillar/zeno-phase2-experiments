@@ -148,7 +148,7 @@ def main():
     accepted, rejected = generate_manifest(stage, fixtures, cases)
     subprocess.run(
         ["cargo", "test", "--locked", "--lib", "-p", "zeno-phase1-wasm",
-         "--features", "native-instrumentor", "instrument::tests::matches_go_instrumentation_bytes",
+         "instrument::tests::matches_go_instrumentation_bytes",
          "--", "--exact", "--ignored", "--nocapture"],
         cwd=Path(__file__).resolve().parents[1],
         env=dict(os.environ, ZENO_EXECUTOR_GAS_TABLE=str(stage / GAS_TABLE),
