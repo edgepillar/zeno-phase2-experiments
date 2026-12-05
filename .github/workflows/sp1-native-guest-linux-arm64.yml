@@ -63,6 +63,13 @@ jobs:
           export CARGO_TARGET_DIR="$RUNNER_TEMP/compiler-parity-target"
           rustup run 1.99.1 python3 -B experiments/research/proving/sp1-wasm/testdata/run-compiler-parity.py \
             executor-reference contract-sdk "$RUNNER_TEMP/compiler-parity"
+      - name: Run the Rust replay unit tests
+        shell: bash
+        run: |
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/compiler-parity-target"
+          export ZENO_EXECUTOR_GAS_TABLE="$GITHUB_WORKSPACE/executor-reference/plugins/wasm/internal/module/wasm-gas-table-v1.json"
+          cargo +1.99.1 test --manifest-path experiments/research/proving/sp1-wasm/Cargo.toml \
+            --locked --lib -p zeno-phase1-wasm
       - name: Export Go transition inputs and expected outputs
         id: transitions
         shell: bash

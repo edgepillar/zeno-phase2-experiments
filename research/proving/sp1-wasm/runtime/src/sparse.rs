@@ -109,12 +109,13 @@ fn fold(
     values: &State,
     frontier: &mut Frontier<'_>,
 ) -> Result<Path, ReplayError> {
-    if paths.is_empty() {
-        return frontier.read();
-    }
-    if depth == 256 {
-        let path = &paths[0];
-        return Ok(values.get(path).map_or(ZERO, |value| hash(&[path, value])));
+    match paths {
+        [] => return frontier.read(),
+        [path] => {
+            let leaf = values.get(path).map_or(ZERO, |value| hash(&[path, value]));
+            return fold_singleton(path, depth, &leaf, frontier);
+        }
+        _ => {}
     }
     let split = paths.partition_point(|path| !bit(path, depth));
     let (left, right) = paths.split_at(split);
@@ -123,12 +124,73 @@ fn fold(
     Ok(node(&left, &right))
 }
 
+fn fold_singleton(
+    path: &Path,
+    depth: usize,
+    leaf: &Path,
+    frontier: &mut Frontier<'_>,
+) -> Result<Path, ReplayError> {
+    if depth == 256 {
+        return Ok(*leaf);
+    }
+    // The frontier encodes a left sibling before the selected subtree and a
+    // right sibling after it, even when the sibling's bitmap bit is clear.
+    if bit(path, depth) {
+        let left = frontier.read()?;
+        let right = fold_singleton(path, depth + 1, leaf, frontier)?;
+        Ok(node(&left, &right))
+    } else {
+        let left = fold_singleton(path, depth + 1, leaf, frontier)?;
+        let right = frontier.read()?;
+        Ok(node(&left, &right))
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use alloc::vec;
 
     use super::*;
     use crate::{StateView, commitments::state_root};
+
+    #[test]
+    fn singleton_consumes_left_and_right_siblings_in_frontier_order() {
+        let path = [0x80; 32];
+        let value = vec![42];
+        let top = [1; 32];
+        let deep = [2; 32];
+        let near = [3; 32];
+        let mut expected = hash(&[&path, &value]);
+        for depth in (0..256).rev() {
+            let sibling = match depth {
+                0 => &top,
+                255 => &deep,
+                1 => &near,
+                _ => &ZERO,
+            };
+            expected = if bit(&path, depth) {
+                node(sibling, &expected)
+            } else {
+                node(&expected, sibling)
+            };
+        }
+
+        let mut bitmap = [0; 32];
+        bitmap[0] = 0x80; // Left sibling at depth 0, before descending.
+        bitmap[4] = 0x80; // Right sibling at depth 255, after 32 left slots.
+        bitmap[31] = 1; // Right sibling at depth 1, after the other slots.
+        let siblings = [top, deep, near].concat();
+        let mut frontier = Frontier {
+            bitmap: &bitmap,
+            siblings: &siblings,
+            next: 0,
+            slots: 256,
+        };
+        let values = State::from([(path, value)]);
+        assert_eq!(fold(&[path], 0, &values, &mut frontier).unwrap(), expected);
+        assert_eq!(frontier.next, 256);
+        assert!(frontier.siblings.is_empty());
+    }
 
     #[test]
     fn authenticates_a_leaf_and_preserves_an_opaque_sibling() {
