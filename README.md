@@ -95,9 +95,8 @@ the same candidate overlay and a published SP1 v6.1.0 proof fixture.
 | Go build and release prerequisites | [Pinned Go workflow](https://github.com/edgepillar/zeno-phase2-experiments/blob/78528f8d16b18cc99bb50f11cc35e4fe1647e54f/.github/workflows/r4-node-prerequisites.yml) | [Run](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47333467052/attempts/1) · [Receipt](research/proving/sp1-plonk/current-node-prerequisites-results.json) |
 | Cross-build and native library load | [Pinned xgo workflow](https://github.com/edgepillar/zeno-phase2-experiments/blob/b9f6ac81b38e8d19cb0f7374ad77cda616ed7d01/.github/workflows/r4-xgo-qualification.yml) | [Run](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47330768728/attempts/1) · [Receipt](research/proving/sp1-plonk/current-xgo-results.json) |
 
-To repeat either check from the Actions tab, select its workflow and the
-corresponding branch, `qualification/r4-node-current` or
-`qualification/r4-xgo-current`. Check that the branch head equals
-`tested_source` in the receipt to reproduce the recorded revision.
+To repeat either check, open its workflow in the Actions tab and use
+`workflow_dispatch` on `main`. Compare the source commit in the new run
+with `tested_source` in the linked receipt when reproducing its results.
 Native Zeno proof generation and Settlement integration require separate
 runs. [R4 proposal](https://github.com/Zeno-L2/zeno-docs/pull/1)

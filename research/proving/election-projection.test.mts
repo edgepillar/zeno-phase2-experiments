@@ -118,7 +118,7 @@ test("R6 matches seven consecutive permutations from the pinned Go stream", { sk
     ]);
 });
 
-test("R6 fills the 30 slots from the ranked and remaining pools", () => {
+test("R6 fills the 30 slots from the ranked and remaining pools", { skip: !process.env.GO_RAND_SOURCE }, () => {
     const roster = Array.from({ length: 31 }, (_, index) => ({
         name: String(index), producingAddress: address(index + 1).toString("hex"), weightBaseUnits: 1000n - BigInt(index),
     }));
