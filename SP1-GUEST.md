@@ -1,5 +1,23 @@
 # Reproduce the synthetic SP1 checkpoint tail
 
+## Check native compiler parity
+
+Use Git checkouts containing the pinned [Go executor revision](https://github.com/Zeno-L2/zeno-executor/tree/a14bf0e08dad8eabeb1a0e0add9bbaf1e2adac9f)
+and [Rust SDK revision](https://github.com/Zeno-L2/zeno-contract-sdk-rs/tree/3a28ff61a2c25a37c08a327a2aedfab47e4101d0).
+With Go, Cargo, and Python 3 on `PATH`, pass the checkouts and a new child
+directory within a managed work area to the parity runner.
+
+```sh
+python3 -B research/proving/sp1-wasm/testdata/run-compiler-parity.py \
+  "$EXECUTOR" "$CONTRACT_SDK" "$WORK/compiler-parity"
+```
+
+The runner checks the pinned corpus digest, extracts its 216 compiler inputs
+and the five SDK contracts, and compares Go and Rust decisions and output bytes.
+The `coverage.json` receipt lists the ten corpus entries without a Wasm input.
+The runner performs compiler validation and instrumentation. The transition
+and lifecycle replay tests check execution separately.
+
 ## Guest source and compiler inputs
 
 The [guest workspace](research/proving/sp1-wasm) and its

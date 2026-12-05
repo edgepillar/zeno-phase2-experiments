@@ -1,0 +1,42 @@
+{
+  "byte_identical_outputs": 183,
+  "case_manifest_sha256": "cd36870cc097201db5a82e6658baf7bbe017c4766a35828dd5da0d76fb86cfa3",
+  "comparison_host": "aarch64-apple-darwin",
+  "compiler_inputs_from_corpus": 216,
+  "corpus_scope": "Compiler validation and instrumentation only. Protocol state and Wasm execution are outside this test.",
+  "corpus_sha256": "81d73132371fe1bcfec57bb5cdbbf80deb2d252df52c2ddbcb7370b3f9c0d860",
+  "corpus_vectors": 226,
+  "executor": "a14bf0e08dad8eabeb1a0e0add9bbaf1e2adac9f",
+  "go_version": "1.23.12",
+  "matching_rejections": 38,
+  "runtime_test_summary": "test result: ok. 4 passed; 0 failed; 5 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+  "rust_version": "1.99.1",
+  "sdk": "3a28ff61a2c25a37c08a327a2aedfab47e4101d0",
+  "sdk_contracts": 5,
+  "streams": {
+    "compiler_parity": {
+      "actual_exit": 0,
+      "bytes": 19356,
+      "output_complete": true,
+      "sha256": "ce93b1adcbcdd251f0d779b667d745166293788d1439dcbb6dcb6eb8f3fe3215"
+    },
+    "runtime": {
+      "actual_exit": 0,
+      "bytes": 1057,
+      "output_complete": true,
+      "sha256": "dc3b0a899a21648818816a53ff0df88dfa744f1f214f58ff37c26c310349c6b9"
+    }
+  },
+  "vectors_without_module_bytes": [
+    "EXEC-UNSUP-1",
+    "EXEC-TRANSFER-1",
+    "EXEC-TRANSFER-2",
+    "CV-TRANSFER-UNAUTH-1",
+    "CV-TRANSFER-UNDEPLOYED-1",
+    "CV-QUOTA-6",
+    "CV-QUOTA-7",
+    "CV-QUOTA-8",
+    "CV-DEPOSIT-UNDEPLOYED-1",
+    "CV-CALL-UNDEPLOYED-1"
+  ]
+}
