@@ -1,4 +1,4 @@
-# Reproduce the synthetic SP1 checkpoint tail
+# Reproduce the SP1 guest
 
 ## Check native compiler parity
 
@@ -18,19 +18,23 @@ The `coverage.json` receipt lists the ten corpus entries without a Wasm input.
 The runner performs compiler validation and instrumentation. The transition
 and lifecycle replay tests check execution separately.
 
-The [Linux arm64 qualification workflow](.github/workflows/sp1-native-guest-linux-arm64.yml)
-also builds the default guest with the pinned Succinct toolchain and replays
-the 74 Go transition outputs and six lifecycle claims. Its build step records
-the source revision, ELF size, and SHA-256. The replay steps load that ELF by
-digest.
+## Rebuild and check the default Rust guest
+
+Run the [Linux arm64 qualification workflow](.github/workflows/sp1-native-guest-linux-arm64.yml)
+at the tested revision recorded in the [optimized guest results](research/proving/sp1-plonk/optimized-native-guest-linux-results.json).
+The locked Rust build uses the pinned SP1 SHA3-256 precompile. The workflow
+runs the compiler comparison and Rust unit tests, then loads the rebuilt ELF
+by SHA-256 and compares 74 transition outputs and six lifecycle claims with
+the Go reference. It records the ELF size and guest execution clocks.
+
+[Verified `main` run](https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47522827044)
 
 ## Guest source and compiler inputs
 
-The [guest workspace](research/proving/sp1-wasm) and its
-[settlement-claim dependency](research/proving/settlement-claim)
-contain the 29 files pinned by the retained source inventory. The
-inventory ties the archived ELF to the Rust sources, Cargo locks
-and embedded deployment compiler.
+The remaining sections describe the archived Go WASI checkpoint guest. Its
+program key and bound checkpoint inputs apply to that ELF. The source inventory
+pins 29 files from the archived revisions of the guest workspace and its
+settlement-claim dependency, including the Cargo locks and deployment compiler.
 
 [Source inventory](research/proving/sp1-plonk/checkpoint-tail-guest-source.json) ·
 [Public source handoff](research/proving/sp1-plonk/checkpoint-tail-public-source-handoff.json) ·
