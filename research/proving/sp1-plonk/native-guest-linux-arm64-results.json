@@ -1,0 +1,128 @@
+{
+  "build_host": "aarch64-unknown-linux-gnu",
+  "compiler_parity": {
+    "byte_identical_outputs": 183,
+    "compiler_inputs_from_corpus": 216,
+    "corpus_sha256": "81d73132371fe1bcfec57bb5cdbbf80deb2d252df52c2ddbcb7370b3f9c0d860",
+    "corpus_vectors": 226,
+    "executor": "a14bf0e08dad8eabeb1a0e0add9bbaf1e2adac9f",
+    "matching_rejections": 38,
+    "sdk": "3a28ff61a2c25a37c08a327a2aedfab47e4101d0",
+    "sdk_contracts": 5,
+    "vectors_without_module_bytes": [
+      "EXEC-UNSUP-1",
+      "EXEC-TRANSFER-1",
+      "EXEC-TRANSFER-2",
+      "CV-TRANSFER-UNAUTH-1",
+      "CV-TRANSFER-UNDEPLOYED-1",
+      "CV-QUOTA-6",
+      "CV-QUOTA-7",
+      "CV-QUOTA-8",
+      "CV-DEPOSIT-UNDEPLOYED-1",
+      "CV-CALL-UNDEPLOYED-1"
+    ]
+  },
+  "consumed_full_and_resume_post_state_root": "3cd91ea5f5c7e841392f7d4942265bbae8d17935969f83c40cb3bd7465bd174c",
+  "darwin_guest": {
+    "bytes": 4024768,
+    "sha256": "00d51a704d5f5501e78336fa33513a508a99cb2d3b3e751be6358809ceaa25fe"
+  },
+  "darwin_lifecycle_fixture_program_key": "4242424242424242424242424242424242424242424242424242424242424242",
+  "elf_matches_darwin_build": false,
+  "guest": {
+    "bytes": 4026264,
+    "sha256": "b09de1cbe0777638aff706af4a82d3942ca18337ab0e0aedffacc922519573dc"
+  },
+  "guest_workspace_tree": "97fe96d35a7bee893c29ff0b054b0dc4cb6cb9df",
+  "lifecycle": {
+    "consumed-deployment-full": {
+      "archived_go_wasi_guest_clock": 2628812822,
+      "clock_reduction_ratio": 21.80971,
+      "guest_clock": 120534079,
+      "public_bytes": 540,
+      "public_sha256": "971858f589f1f91c74b26a6dad489c732a477d19952886286e6c44ee0422b918",
+      "witness_bytes": 67846,
+      "witness_sha256": "a1f512e361f085d442afc36969008e7f377118779a31f9b9a4f1193be4ce212d"
+    },
+    "consumed-deployment-resume": {
+      "archived_go_wasi_guest_clock": 2627029679,
+      "clock_reduction_ratio": 22.12281,
+      "guest_clock": 118747547,
+      "public_bytes": 540,
+      "public_sha256": "d59914458edfbf156086794a9a42f18a361ca6704d497ef1d6d926194c4276c6",
+      "witness_bytes": 50604,
+      "witness_sha256": "765d56b49dee08b0cdcbf268f115226860f37aac36d8d0f233f317c75b676d1d"
+    },
+    "consumed-deployment-staging": {
+      "archived_go_wasi_guest_clock": 1817758,
+      "clock_reduction_ratio": 0.99808,
+      "guest_clock": 1821262,
+      "public_bytes": 540,
+      "public_sha256": "fcdbd2c28f9871861503f923627a7071cdd6ce826c2b5a935ced4edb6a2d487e",
+      "witness_bytes": 17571,
+      "witness_sha256": "a0ec01f0186603ddd92274a4c4421bfad683ca0ce5e055e4d883e6b8134c68e1"
+    },
+    "lifecycle-full": {
+      "archived_go_wasi_guest_clock": 2641912835,
+      "clock_reduction_ratio": 19.80757,
+      "guest_clock": 133378958,
+      "public_bytes": 540,
+      "public_sha256": "1a5482d734f1c4c3e44412b7ffe0460575daef3618af601fbefc3240772c6d1c",
+      "witness_bytes": 68930,
+      "witness_sha256": "b4b9d4db620dae935b92f34fc0074a2dc219ffcb277200728b1a6efe787e1649"
+    },
+    "lifecycle-resume": {
+      "archived_go_wasi_guest_clock": 2640129354,
+      "clock_reduction_ratio": 20.0621,
+      "guest_clock": 131597885,
+      "public_bytes": 540,
+      "public_sha256": "4d56d6658a64cb501cfd9cdf74032898ecdb6545f7ab77d8d54203a72fc2d057",
+      "witness_bytes": 51688,
+      "witness_sha256": "4fcea984dd8201f62b1a27bfafe9450aab348b1dd80f156070cdfcb4a864734f"
+    },
+    "lifecycle-staging": {
+      "archived_go_wasi_guest_clock": 1817734,
+      "clock_reduction_ratio": 0.99808,
+      "guest_clock": 1821238,
+      "public_bytes": 540,
+      "public_sha256": "d4f22d61dc8a6e9f58fd5436ddf6c898759a582c9a2b61ca3a20b9830384ac72",
+      "witness_bytes": 17571,
+      "witness_sha256": "65402ca36786c041d62c3ab9cf3c3a7ceccabab204b47069997a4270e90d1023"
+    }
+  },
+  "lifecycle_baseline": {
+    "guest": {
+      "bytes": 8517544,
+      "inventory_files": 29,
+      "program_key": "00328e6c6e2ee28f00c0d738dea997989698495545ea906cd27d3f192e7bd1e6",
+      "sha256": "1df75c502358f04309fa002df6890b87233d2aa3266e8582fe6190fa32307ba5",
+      "source_rebuilt": true
+    },
+    "run_url": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47355036197",
+    "source_commit": "2d9a0561a7929f3b52e0700e2e03b90dc791934b"
+  },
+  "lifecycle_manifest_sha256": "191da96482c002bacce52b1ee7c682304ece9067f6da81771a39d85e59faa795",
+  "linux_lifecycle_fixture_program_key": "00328e6c6e2ee28f00c0d738dea997989698495545ea906cd27d3f192e7bd1e6",
+  "scope": "Linux ARM64 build and SP1 6.10.0 guest execution. Proof generation was not run.",
+  "source_commit": "e1d021b5fd3ee0737c6d887e3696312d90184382",
+  "sp1_rustc_sha256": "630c39503038b55c78a47fdab9f708aa190d8aa71f4ef4849cb32d59a73b8b93",
+  "transition_count": 74,
+  "transition_input_manifest_sha256": "8a2b939b823b116874c82fc569124602ac4f962f9a90df1f9d7bc64bff56902a",
+  "transition_outcomes": {
+    "OUT_OF_GAS": 12,
+    "REVERT": 7,
+    "STORAGE_QUOTA_EXCEEDED": 3,
+    "SUCCESS": 52
+  },
+  "workflow": {
+    "attempt": 1,
+    "conclusion": "success",
+    "job": 145666297737,
+    "job_log": {
+      "bytes": 245036,
+      "sha256": "ed448c28b6034eec07973adfa521fb952faee72aa3b2e004d6443534a488a884"
+    },
+    "run": 47517530483,
+    "url": "https://github.com/edgepillar/zeno-phase2-experiments/actions/runs/47517530483"
+  }
+}
