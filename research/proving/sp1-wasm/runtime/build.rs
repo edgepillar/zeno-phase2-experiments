@@ -9,7 +9,9 @@ fn main() {
     println!("cargo:rerun-if-env-changed={TABLE_ENV}");
     let table_path = env::var_os(TABLE_ENV)
         .map(PathBuf::from)
-        .expect("pinned executor gas table");
+        .expect(
+            "set ZENO_EXECUTOR_GAS_TABLE to the path of zeno-executor/plugins/wasm/internal/module/wasm-gas-table-v1.json",
+        );
     println!("cargo:rerun-if-changed={}", table_path.display());
     let table_bytes = fs::read(table_path).expect("read executor gas table");
     assert_eq!(format!("{:x}", Sha256::digest(&table_bytes)), TABLE_SHA256);
